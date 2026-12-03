@@ -13,8 +13,11 @@
    COLOUR desk blue #173a6e ground, paper white, phiếu pink #d6456a print, red pen #d0342c, graphite fill
    TYPE Merriweather 700 titles + Nunito text, paper text in Merriweather
    LAYOUT laptop: dạng list left on the blue desk, paper right; exam: paper + sticky phiếu; phone: chooser, paper, phiếu stacked */
-:root{color-scheme:light dark;--desk:light-dark(#173a6e,#0b1a33);--desk2:light-dark(#1f4a87,#132a4f);--on:light-dark(#eef3fb,#dfe7f4);--muted:light-dark(#b9c9e3,#93a5c4);--paper:#fff;--pink:#d6456a;--pinkL:#f7d5df;--red:#d0342c;--ok:#13795b;--okL:#d9f1e8;--badL:#fbe2df;--graph:#262a31;--line:#dfe3ea;--txt:#1b2230}
+:root{color-scheme:light dark;--desk:#173a6e;--desk2:#1f4a87;--on:#eef3fb;--muted:#b9c9e3;--paper:#fff;--pink:#d6456a;--pinkL:#f7d5df;--red:#d0342c;--ok:#13795b;--okL:#d9f1e8;--badL:#fbe2df;--graph:#262a31;--line:#dfe3ea;--txt:#1b2230}
+@media (prefers-color-scheme:dark){:root{--desk:#0b1a33;--desk2:#132a4f;--on:#dfe7f4;--muted:#93a5c4}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.oterr,.nojs{margin:12px max(4vw,16px);padding:12px 14px;border:2px solid #d0342c;border-radius:10px;background:#fff;color:#1d2433;font:15px/1.5 system-ui,sans-serif}
+.oterr small{display:block;margin-top:6px;color:#5a6b86;word-break:break-all}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--desk);color:var(--on);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -458,6 +461,19 @@ Q₃     =      22.5</pre></div><span>Trang 3, bấm tiếp ▼ để xem max(x)
 </main>
 <div class="scrim" id="scrim"></div>
 <div class="modal" id="modal"><div class="box" role="dialog" aria-modal="true" aria-labelledby="mh"><h3 id="mh"></h3><p id="mp"></p><div class="acts"><button class="btn red" type="button" id="mok"></button><button class="btn alt" type="button" id="mno">Làm tiếp</button></div><div class="mlist" id="mlist" hidden></div></div></div>
+<noscript><div class="nojs"><b>Trình duyệt đang tắt JavaScript nên trang không chạy được.</b> Trên iPhone: vào Cài đặt, chọn Safari, chọn Nâng cao, rồi bật JavaScript.</div></noscript>
+<script>
+/* Báo lỗi khi trang không khởi động được (viết kiểu cũ để trình duyệt nào cũng chạy được) */
+window.__otErr = function (m) {
+  if (window.__otOK) return;
+  var b = document.getElementById('oterr');
+  if (!b) { b = document.createElement('div'); b.id = 'oterr'; b.className = 'oterr'; document.body.insertBefore(b, document.body.firstChild); }
+  b.innerHTML = '<b>Trang chưa chạy được trên trình duyệt này.</b> Hãy chụp màn hình này gửi thầy cô để sửa.<small></small>';
+  b.lastChild.textContent = m + ' | ' + navigator.userAgent;
+};
+window.onerror = function (msg, src, line, col) { window.__otErr(msg + ' (dòng ' + line + ':' + col + ')'); };
+window.addEventListener('load', function () { setTimeout(function () { if (!window.__otOK) window.__otErr('Mã của trang chưa khởi động xong.'); }, 4000); });
+</script>
 <script>
 /* ===== core.js : RNG, phân số, định dạng số, công cụ SVG ===== */
 (function (G) {
@@ -2596,8 +2612,10 @@ Q₃     =      22.5</pre></div><span>Trang 3, bấm tiếp ▼ để xem max(x)
   function start(data) {
     if (data && data.exam !== undefined && E === null) E = data.exam;
     if (data && data.stats && !Object.keys(stats).length) stats = data.stats;
-    newPractice(P.id, true); route();
+    route();
+    try { newPractice(P.id, true); } catch (e) { newPractice('p1_1', true); }
     if (E && !E.done) tick();
+    window.__otOK = true;
   }
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ exam: E, stats: stats }));
   if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
