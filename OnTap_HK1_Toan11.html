@@ -57,6 +57,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .stem{margin:0 0 10px}
 .stem b{color:#173a6e}
 .fig{margin:10px 0 12px;overflow-x:auto}
+.fig[hidden]{display:none}
+.figt{margin:12px 0 4px}.figt .figb{min-height:40px;padding:0 16px;font-size:15px}
 .fig svg{display:block;height:auto;width:100%}
 .tbwrap{overflow-x:auto;margin:8px 0}
 table.ft,table.dt{border-collapse:collapse;font-family:'Times New Roman',Times,serif;font-size:16.5px}
@@ -287,8 +289,17 @@ table.ft th{white-space:normal;min-width:5.5em;max-width:8.5em}
 .dm{text-align:center;margin:6px 0 2px;overflow-x:auto;overflow-y:hidden}
 .fbox ul,.fbox ol{margin:4px 0 0;padding-left:1.3em}
 .fbox li+li{margin-top:2px}
-.vd{background:#fff8e8;border:1px dashed #d9a640;border-radius:10px;padding:10px 14px;margin:4px 0 0;font-size:16.5px;line-height:1.8;overflow-x:auto;overflow-y:hidden}
-.vd>b{color:#8a5a00}
+.vd,.tip{background:#fff8e8;border:1px dashed #d9a640;border-radius:10px;padding:10px 14px;margin:4px 0 0;font-size:16.5px;line-height:1.8;overflow-x:auto;overflow-y:hidden}
+.vd>b,.tip>b{color:#8a5a00}
+.tip{margin:8px 0;font-size:inherit;line-height:1.7}
+/* hệ ngoặc nhọn viết bằng HTML (Phần IV câu 2): lí do là chữ thường, tự xuống dòng trên màn hình hẹp */
+.hs{margin:4px 0 6px}
+.he{position:relative;display:inline-block;vertical-align:middle;padding-left:15px;margin:2px 6px 2px 2px;max-width:100%;box-sizing:border-box;text-align:left}
+.he-b{position:absolute;left:0;top:3px;bottom:3px;width:11px}
+.he-b svg{display:block;width:100%;height:100%;overflow:visible}
+.he-r{display:block}
+.he-r>span{display:block;line-height:1.7;padding:1px 0 1px 1em;text-indent:-1em}
+.he-c{display:inline-block;vertical-align:middle}
 table.gt tr.pos td{border:0;padding-top:2px;color:#2056b5;font-size:13.5px}
 table.gt tr.pos th{border:0;background:none}
 .opts.figs .oc{flex:1 1 auto;min-width:0}
@@ -315,7 +326,7 @@ table.gt tr.pos th{border:0;background:none}
 <script>
 window.MathJax = {
   tex: { inlineMath: [['$', '$']], displayMath: [], macros: { vv: ['\\overrightarrow{#1}', 1] } },
-  svg: { fontCache: 'global' },
+  svg: { fontCache: 'global', mtextInheritFont: true },
   options: { enableMenu: false },
   startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { if (window.__mjReady) window.__mjReady(); }); } }
 };
@@ -343,7 +354,7 @@ window.MathJax = {
       <div class="cthead">
         <h2>Công thức cần nhớ</h2>
         <p class="howto">Phần số của đề kiểm tra học kì I. Mỗi mục có một ví dụ ngay bên dưới để em đối chiếu cách dùng.</p>
-        <nav class="ctnav" aria-label="Các mục công thức"><a href="#ct1">Cấp số nhân</a><a href="#ct2">Tổng lùi vô hạn</a><a href="#ct3">Giới hạn dãy số</a><a href="#ct4">Giới hạn hàm số</a><a href="#ct5">Hàm số liên tục</a><a href="#ct6">Mẫu số liệu ghép nhóm</a></nav>
+        <nav class="ctnav" aria-label="Các mục công thức"><a href="#ct1">Cấp số nhân</a><a href="#ct2">Tổng lùi vô hạn</a><a href="#ct3">Giới hạn dãy số</a><a href="#ct4">Giới hạn hàm số</a><a href="#ct5">Hàm số liên tục</a><a href="#ct6">Mẫu số liệu ghép nhóm</a><a href="#ct7">Chứng minh song song</a></nav>
       </div>
 
       <section class="ctsec" id="ct1"><h3>1. Cấp số nhân</h3>
@@ -404,6 +415,32 @@ window.MathJax = {
           Tính $\frac n4=\frac{50}{4}=12{,}5$, vậy $Q_1$ thuộc nhóm $[1{,}4;1{,}6)$: $Q_1=1{,}4+\frac{12{,}5-5}{15}\cdot0{,}2=1{,}5$.<br>
           Tính $\frac n2=\frac{50}{2}=25$, vậy $Q_2$ thuộc nhóm $[1{,}6;1{,}8)$: $Q_2=1{,}6+\frac{25-(5+15)}{20}\cdot0{,}2=1{,}65$.<br>
           Tính $\frac{3n}{4}=\frac{3\cdot50}{4}=37{,}5$, vậy $Q_3$ thuộc nhóm $[1{,}6;1{,}8)$: $Q_3=1{,}6+\frac{37{,}5-(5+15)}{20}\cdot0{,}2=1{,}775$.</div>
+      </section>
+
+      <section class="ctsec" id="ct7"><h3>7. Chứng minh quan hệ song song trong không gian</h3>
+        <p class="howto">Phần này nhắc lại các kết quả của hình học phẳng hay dùng để có hai đường thẳng song song, sau đó là mẫu trình bày hai bài toán chứng minh thường gặp.</p>
+        <div class="fbox"><b>Đường trung bình của tam giác.</b> Đoạn thẳng nối trung điểm hai cạnh của tam giác thì song song với cạnh thứ ba và bằng nửa cạnh ấy.<br>Tam giác $ABC$ có $M, N$ lần lượt là trung điểm của $AB, AC$ thì $MN\parallel BC$ và $MN=\frac12 BC$.</div>
+        <div class="fbox"><b>Đường trung bình của hình thang.</b> Đoạn thẳng nối trung điểm hai cạnh bên của hình thang thì song song với hai đáy và bằng nửa tổng hai đáy.</div>
+        <div class="fbox"><b>Hình bình hành.</b>
+          <ul><li>Tính chất: các cạnh đối song song và bằng nhau, hai đường chéo cắt nhau tại trung điểm của mỗi đường.</li><li>Dấu hiệu: tứ giác có một cặp cạnh đối vừa song song vừa bằng nhau là hình bình hành. Tứ giác có hai đường chéo cắt nhau tại trung điểm của mỗi đường là hình bình hành.</li></ul></div>
+        <div class="fbox"><b>Định lí Thales đảo.</b> Nếu một đường thẳng cắt hai cạnh của tam giác và định ra trên hai cạnh này những đoạn thẳng tương ứng tỉ lệ thì đường thẳng đó song song với cạnh còn lại.<br>Tam giác $ABC$ có $M\in AB$, $N\in AC$ và $\frac{AM}{AB}=\frac{AN}{AC}$ thì $MN\parallel BC$.</div>
+        <div class="fbox"><b>Trọng tâm tam giác.</b> $G$ là trọng tâm tam giác $ABC$, $M$ là trung điểm của $BC$ thì $AG=\frac23 AM$.</div>
+        <div class="fbox"><b>Bắc cầu.</b> Hai đường thẳng phân biệt cùng song song với một đường thẳng thứ ba thì song song với nhau (đúng cả trong không gian).<br><b>Hình hộp, hình lăng trụ.</b> Các mặt bên là hình bình hành, các cạnh bên song song và bằng nhau, hai mặt đáy song song với nhau. Các mặt của hình hộp đều là hình bình hành.</div>
+
+        <div class="fbox"><b>Chứng minh đường thẳng $d$ song song với mặt phẳng $(P)$.</b> Tìm trong $(P)$ một đường thẳng $d'$ song song với $d$.
+          <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$d\parallel d'$ (nêu lí do)</span><span>$d'\subset (P)$</span><span>$d\not\subset (P)$</span></span></span> <span class="he-c">$\Rightarrow d\parallel (P).$</span></div>
+        </div>
+        <div class="fbox"><b>Chứng minh mặt phẳng $(P)$ song song với mặt phẳng $(Q)$.</b> Tìm trong $(P)$ hai đường thẳng cắt nhau $a, b$ lần lượt song song với hai đường thẳng cắt nhau $a', b'$ nằm trong $(Q)$.
+          <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$a\parallel a'$ (nêu lí do)</span><span>$b\parallel b'$ (nêu lí do)</span><span>$a\cap b=I$ trong $(P)$</span><span>$a'\cap b'=J$ trong $(Q)$</span></span></span> <span class="he-c">$\Rightarrow (P)\parallel (Q).$</span></div>
+        </div>
+        <div class="vd"><b>Ví dụ.</b> Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N, P$ lần lượt là trung điểm của các cạnh $SA, SB, SC$.
+          <div class="fig"><svg class="fg" viewBox="0 0 330 263" width="330" style="max-width:330px" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="134.3" y1="199.7" x2="306.0" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="24.0" y1="239.3" x2="134.3" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="149.5" y1="24.0" x2="134.3" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="141.9" y1="111.8" x2="227.8" y2="111.8" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="172.6" y1="131.7" x2="141.9" y2="111.8" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="306.0" y1="199.7" x2="195.7" y2="239.3" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="195.7" y1="239.3" x2="24.0" y2="239.3" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="306.0" y1="199.7" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="195.7" y1="239.3" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="24.0" y1="239.3" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="227.8" y1="111.8" x2="172.6" y2="131.7" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><circle cx="134.3" cy="199.7" r="2.3" fill="#111"/><circle cx="306.0" cy="199.7" r="2.3" fill="#111"/><circle cx="195.7" cy="239.3" r="2.3" fill="#111"/><circle cx="24.0" cy="239.3" r="2.3" fill="#111"/><circle cx="149.5" cy="24.0" r="2.3" fill="#111"/><circle cx="141.9" cy="111.8" r="2.3" fill="#111"/><circle cx="227.8" cy="111.8" r="2.3" fill="#111"/><circle cx="172.6" cy="131.7" r="2.3" fill="#111"/><text x="134.3" y="212.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">A</text><text x="318.0" y="204.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">B</text><text x="200.6" y="251.3" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">C</text><text x="12.0" y="244.3" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">D</text><text x="149.5" y="11.0" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">S</text><text x="128.9" y="111.8" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">M</text><text x="236.9" y="102.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">N</text><text x="160.6" y="136.6" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">P</text></svg></div>
+          a) Chứng minh $MN\parallel (ABCD)$.
+          <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$MN\parallel AB$ ($MN$ là đường trung bình của tam giác $SAB$)</span><span>$AB\subset (ABCD)$</span><span>$MN\not\subset (ABCD)$</span></span></span> <span class="he-c">$\Rightarrow MN\parallel (ABCD).$</span></div>
+          Vậy $MN\parallel (ABCD)$.<br>
+          b) Chứng minh $(MNP)\parallel (ABCD)$.
+          <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$MN\parallel AB$ (cmt)</span><span>$NP\parallel BC$ ($NP$ là đường trung bình của tam giác $SBC$)</span><span>$MN\cap NP=N$ trong $(MNP)$</span><span>$AB\cap BC=B$ trong $(ABCD)$</span></span></span> <span class="he-c">$\Rightarrow (MNP)\parallel (ABCD).$</span></div>
+          Vậy $(MNP)\parallel (ABCD)$.</div>
       </section>
     </div>
 
@@ -824,24 +861,31 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   };
 
   /* ---------- Câu 2: số hạng của cấp số nhân ---------- */
+  /* Câu 2: dạng dễ (cho u1 và q, tìm u_k). Dạng khó (cho u_k và u_(k+j), j = 1, 2, 3) chỉ ra sau khi đã làm 3 câu dễ */
+  let n12 = 0;
   OT.gen.p1_2 = function () {
-    const t = R.int(0, 2);
-    if (t === 0) {
-      const u1 = R.pick([2, 3, 5, -2, -3, 4]), q = R.pick([2, 3, -2, -3]), k = R.int(4, 6);
-      const ans = u1 * Math.pow(q, k - 1);
-      const sol = `Ta có $u_n=u_1\\cdot q^{n-1}$ nên $u_{${k}}=u_1\\cdot q^{${k - 1}}=${u1}\\cdot ${pv(q)}^{${k - 1}}=${ans}$.`;
-      return OT.mcq({ stem: `Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1=${u1}$, công bội $q=${q}$. Giá trị của $u_{${k}}$ bằng`, correct: $(ans), wrongs: [$(u1 * Math.pow(q, k)), $(u1 * Math.pow(q, k - 2)), $(u1 + (k - 1) * q), $(-ans), $(u1 * q * k)], solution: sol, check: { u1, q, k, ans } });
+    if (n12 < 3 || R.chance(0.5)) {
+      let u1, q, qT, k, ans;
+      if (R.chance(0.75)) { u1 = R.pick([2, 3, 5, -2, -3, 4, -1]); q = R.pick([2, 3, -2, -3]); qT = String(q); k = R.int(4, 6); ans = F(u1 * Math.pow(q, k - 1)); }
+      else { k = R.int(4, 6); q = R.pick([0.5, -0.5]); qT = q > 0 ? '\\frac{1}{2}' : '-\\frac{1}{2}'; u1 = R.pick([1, -1, 3]) * Math.pow(2, k + R.int(0, 1)); ans = F(u1 * Math.pow(q, k - 1)); }
+      const qP = q < 0 || q % 1 ? `\\left(${qT}\\right)` : qT;
+      const sol = `Ta có $u_n=u_1\\cdot q^{n-1}$ nên $u_{${k}}=u_1\\cdot q^{${k - 1}}=${u1}\\cdot ${qP}^{${k - 1}}=${ans.tex()}$.`;
+      const W = [u1 * Math.pow(q, k), u1 * Math.pow(q, k - 2), -u1 * Math.pow(q, k - 1), u1 * Math.pow(Math.abs(q), k - 1), u1 + (k - 1) * q].map(v => F(Math.round(v * 64), 64).tex());
+      n12++;
+      return OT.mcq({ stem: `Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1=${u1}$, công bội $q=${qT}$. Giá trị của $u_{${k}}$ bằng`, correct: $(ans.tex()), wrongs: W.filter(w => w !== ans.tex()).map(w => $(w)), solution: sol, check: { kind: 'de', u1, q, k, ans: ans.val() } });
     }
-    if (t === 1) {
-      const u1 = R.pick([1, 2, 3]), q = R.pick([2, 3]), n = q === 2 ? R.int(7, 11) : R.int(5, 7);
-      const v = u1 * Math.pow(q, n - 1);
-      const sol = `Ta có $u_n=u_1\\cdot q^{n-1}=${u1 === 1 ? '' : u1 + '\\cdot '}${q}^{n-1}$.<br>$u_n=${v}\\Leftrightarrow ${q}^{n-1}=${v / u1}=${q}^{${n - 1}}\\Leftrightarrow n-1=${n - 1}\\Leftrightarrow n=${n}$.<br>Vậy số $${v}$ là số hạng thứ $${n}$.`;
-      return OT.mcq({ stem: `Cho cấp số nhân $(u_n)$ có $u_1=${u1}$, $q=${q}$. Hỏi số $${v}$ là số hạng thứ mấy?`, correct: $(n), wrongs: [$(n - 1), $(n + 1), $(n - 2)], solution: sol, check: { u1, q, v, n } });
-    }
-    const u1 = R.pick([2, -2, 3, -3, 1, -1]), q = R.pick([2, 3, -2, -3]), m = R.int(6, 8);
-    const u4 = u1 * Math.pow(q, 3), ans = u1 * Math.pow(q, m - 1);
-    const sol = `Ta có $u_4=u_1\\cdot q^3\\Leftrightarrow ${u4}=${u1}\\cdot q^3\\Leftrightarrow q^3=${Math.pow(q, 3)}\\Leftrightarrow q=${q}$.<br>Suy ra $u_{${m}}=u_1\\cdot q^{${m - 1}}=${u1}\\cdot ${pv(q)}^{${m - 1}}=${ans}$.`;
-    return OT.mcq({ stem: `Cho cấp số nhân $(u_n)$ với $u_1=${u1}$, $u_4=${u4}$. Tính $u_{${m}}$.`, correct: $(`u_{${m}}=${ans}`), wrongs: [$(`u_{${m}}=${-ans}`), $(`u_{${m}}=${u1 * Math.pow(q, m)}`), $(`u_{${m}}=${-u1 * Math.pow(q, m)}`)], solution: sol, check: { u1, u4, m, ans } });
+    const j = R.pick([1, 2, 2, 3]), k = R.pick([2, 3]), u1 = R.pick([1, -1, 2, -2, 3, -3]), q = R.pick([2, 3, -2, -3]);
+    const n = k + j + R.int(1, 3), uk = u1 * Math.pow(q, k - 1), ukj = u1 * Math.pow(q, k + j - 1), ans = u1 * Math.pow(q, n - 1);
+    if (Math.abs(ans) > 3000) throw 0;
+    const r = ukj / uk, sign = j === 2 ? (q > 0 ? 'dương' : 'âm') : '';
+    const stem = `Cho cấp số nhân $(u_n)$${sign ? ` có công bội ${sign}` : ''}, biết $u_{${k}}=${uk}$ và $u_{${k + j}}=${ukj}$. Giá trị của $u_{${n}}$ bằng`;
+    let s1;
+    if (j === 1) s1 = `Ta có $q=\\frac{u_{${k + 1}}}{u_{${k}}}=\\frac{${ukj}}{${uk}}=${q}$.`;
+    else s1 = `Ta có $u_{${k + j}}=u_{${k}}\\cdot q^{${j}}\\Leftrightarrow ${ukj}=${uk}\\cdot q^{${j}}\\Leftrightarrow q^{${j}}=${r}` + (j === 2 ? `\\Leftrightarrow q=\\pm${Math.abs(q)}$. Vì công bội ${sign} nên $q=${q}$.` : `\\Leftrightarrow q=\\sqrt[3]{${r}}=${q}$.`);
+    const qk = k === 2 ? 'q' : `q^{${k - 1}}`, qkv = k === 2 ? pv(q) : `${pv(q)}^{${k - 1}}`;
+    const sol = `${s1}<br>Từ $u_{${k}}=u_1\\cdot ${qk}$ suy ra $u_1=\\frac{u_{${k}}}{${qk}}=\\frac{${uk}}{${qkv}}=${u1}$.<br>Vậy $u_{${n}}=u_1\\cdot q^{${n - 1}}=${u1}\\cdot ${pv(q)}^{${n - 1}}=${ans}$.`;
+    const W = [u1 * Math.pow(-q, n - 1), u1 * Math.pow(q, n), uk * Math.pow(q, n - 1), u1 * Math.pow(q, n - 2), -ans];
+    return OT.mcq({ stem, correct: $(ans), wrongs: W.filter(w => w !== ans).map($), solution: sol, check: { kind: 'kho', j, k, n, uk, ukj, sign, u1, q, ans } });
   };
 
   /* ---------- Câu 3: bảng ghép nhóm — số nhóm, nhóm chứa mốt, số trung bình ---------- */
@@ -1037,7 +1081,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       return { pieces: [{ f: x => y1 - 0.4 * (x0 - x), a: -0.6, b: x0 }, { f: x => y2 + 0.8 * (x - x0), a: x0, b: 3.5 }], dots: [[x0, y1, 'closed'], [x0, y2, 'open']], guides: [[x0, y1], [x0, y2]], lim: [y1, y2], f0: y1 };
     }
     /* lỗ hổng: giới hạn tồn tại nhưng khác giá trị */
-    const y3 = y1 + 1;
+    const y3 = y1 <= 2 ? y1 + 1 : y1 - 1;
     return { pieces: [{ f: x => y1 + 0.6 * (x - x0), a: -0.6, b: 3.5 }], dots: [[x0, y1, 'open'], [x0, y3, 'closed']], guides: [[x0, y1], [x0, y3]], hole: true, lim: [y1, y1], f0: y3 };
   }
   const discWhy = (d, x0) => d.hole
@@ -1052,14 +1096,24 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       return OT.mcq({ stem: 'Hàm số $y=f(x)$ có đồ thị như hình bên không liên tục tại điểm có hoành độ là bao nhiêu?', fig, correct: `$x=${xd}$`, wrongs: opts.filter(v => v !== xd).map(v => `$x=${v}$`), solution: `Đồ thị bị đứt tại $x=${xd}$: khi $x\\to ${xd}^-$ thì $f(x)\\to ${OT.tn(OT.roundTo(top, 2))}$, khi $x\\to ${xd}^+$ thì $f(x)\\to 0$. Giới hạn trái khác giới hạn phải nên hàm số không liên tục tại $x=${xd}$.<br>Tại các điểm còn lại đồ thị liền nét nên hàm số liên tục.`, check: { xd } });
     }
     const x0 = R.pick([1, 2]);
+    const draw = g => plot({ pieces: g.pieces, dots: g.dots, guides: g.guides, sc: 28, ymax: 3.4 });
+    const L = 'ABCD';
+    if (R.chance(0.5)) {
+      /* ba đồ thị gián đoạn tại x0, một đồ thị liên tục: hỏi hàm số liên tục */
+      const c = cont(x0, R.pick(['line', 'para', 'vee', 'para2']));
+      const ds = R.shuffle(['jumpL', 'jumpR', 'hole']).map(k => disc(x0, k));
+      const correct = draw(c), wrongs = ds.map(draw);
+      const q = OT.mcq({ stem: `Hình nào trong các hình dưới đây là đồ thị của hàm số liên tục tại $x=${x0}$?`, correct, wrongs, solution: '', check: { x0, ask: 'lt' } });
+      q.solution = `Phương án ${L[q.answer]}: ${c.why} nên hàm số liên tục tại $x=${x0}$.<br>` + q.options.map((o, i) => i === q.answer ? '' : `Phương án ${L[i]}: ${discWhy(ds[wrongs.indexOf(o)], x0)}`).filter(Boolean).join('<br>');
+      q.optFig = true;
+      return q;
+    }
     const d = disc(x0, R.pick(['jumpL', 'jumpR', 'hole']));
     const kinds = R.sample(['line', 'para', 'vee', 'para2'], 3);
     const cs = kinds.map(k => cont(x0, k));
-    const draw = g => plot({ pieces: g.pieces, dots: g.dots, guides: g.guides, sc: 28, ymax: 3.4 });
     const correct = draw(d);
     const wrongs = cs.map(draw);
-    const q = OT.mcq({ stem: `Hình nào trong các hình dưới đây là đồ thị của hàm số không liên tục tại $x=${x0}$?`, correct, wrongs, solution: '', check: { x0 } });
-    const L = 'ABCD';
+    const q = OT.mcq({ stem: `Hình nào trong các hình dưới đây là đồ thị của hàm số không liên tục tại $x=${x0}$?`, correct, wrongs, solution: '', check: { x0, ask: 'klt' } });
     q.solution = `Phương án ${L[q.answer]}: ${discWhy(d, x0)}<br>` + q.options.map((o, i) => i === q.answer ? '' : `Phương án ${L[i]}: ${cs[wrongs.indexOf(o)].why} nên hàm số liên tục tại $x=${x0}$.`).filter(Boolean).join('<br>');
     q.optFig = true;
     return q;
@@ -1130,15 +1184,30 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const faces = [['A', 'B', 'C', 'D'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'D'], ['S', 'D', 'A']];
     const facts = [], quads = [];
     if (base === 'hbh') {
-      facts.push({ a: ['A', 'B'], b: ['C', 'D'], s: 'Vì $ABCD$ là hình bình hành nên $AB\\parallel CD$.', base: true });
-      facts.push({ a: ['A', 'D'], b: ['B', 'C'], s: 'Vì $ABCD$ là hình bình hành nên $AD\\parallel BC$.', base: true });
+      facts.push({ a: ['A', 'B'], b: ['C', 'D'], s: 'Vì $ABCD$ là hình bình hành nên $AB\\parallel CD$.', base: true, why: '$ABCD$ là hình bình hành' });
+      facts.push({ a: ['A', 'D'], b: ['B', 'C'], s: 'Vì $ABCD$ là hình bình hành nên $AD\\parallel BC$.', base: true, why: '$ABCD$ là hình bình hành' });
       quads.push({ q: ['A', 'B', 'C', 'D'], why: '' });
     } else if (base === 'thangAB') {
-      facts.push({ a: ['A', 'B'], b: ['C', 'D'], s: 'Vì $ABCD$ là hình thang có hai đáy $AB, CD$ nên $AB\\parallel CD$.', base: true });
+      facts.push({ a: ['A', 'B'], b: ['C', 'D'], s: 'Vì $ABCD$ là hình thang có hai đáy $AB, CD$ nên $AB\\parallel CD$.', base: true, why: '$ABCD$ là hình thang' });
     } else {
-      facts.push({ a: ['A', 'D'], b: ['B', 'C'], s: 'Vì $ABCD$ là hình thang có hai đáy $AD, BC$ nên $AD\\parallel BC$.', base: true });
+      facts.push({ a: ['A', 'D'], b: ['B', 'C'], s: 'Vì $ABCD$ là hình thang có hai đáy $AD, BC$ nên $AD\\parallel BC$.', base: true, why: '$ABCD$ là hình thang' });
     }
     return { kind: 'chop', base, label: 'S.ABCD', P, faces, facts, quads, verts: Object.keys(P) };
+  };
+  /* hình lăng trụ tam giác ABC.A'B'C' (vẽ xiên để không bị hiểu nhầm là lăng trụ đứng) */
+  SOLID.lang = function (view) {
+    const base = view === 'V2' ? { A: [0, 0, 0], B: [3.4, 0, 0], C: [1.3, 3.2, 0] } : { A: [-1.2, 2.8, 0], B: [1.3, 0, 0], C: [3.6, 2.6, 0] };
+    const up = view === 'V2' ? [0.45, 0.35, 2.7] : [0.55, 0.3, 2.7], P = {};
+    for (const L of 'ABC') { P[L] = base[L]; P[L + "'"] = add(base[L], up); }
+    const lat = [['A', 'B', "B'", "A'"], ['B', 'C', "C'", "B'"], ['A', 'C', "C'", "A'"]];
+    const faces = [['A', 'B', 'C'], ["A'", "B'", "C'"]].concat(lat);
+    const facts = [], LT = "$ABC.A'B'C'$ là hình lăng trụ";
+    for (const [x, y] of [['A', 'B'], ['B', 'C'], ['A', 'C']]) {
+      const q = lat.find(f => f.includes(x) && f.includes(y));
+      facts.push({ a: [x, y], b: [x + "'", y + "'"], s: `Vì $${nm(q)}$ là hình bình hành (mặt bên của hình lăng trụ) nên $${sg(x, y)}\\parallel ${sg(x + "'", y + "'")}$.`, base: true, why: `$${nm(q)}$ là hình bình hành` });
+    }
+    for (const [x, y] of [['A', 'B'], ['B', 'C'], ['A', 'C']]) facts.push({ a: [x, x + "'"], b: [y, y + "'"], s: `Vì ${LT} nên $${sg(x, x + "'")}\\parallel ${sg(y, y + "'")}$.`, base: true, why: LT });
+    return { kind: 'lang', label: "ABC.A'B'C'", P, faces, facts, quads: lat.map(q => ({ q, why: '' })), verts: Object.keys(P) };
   };
   SOLID.tudien = function () {
     const P = { A: [1.7, 1.0, 3.7], B: [0, 1.5, 0], C: [1.9, -0.3, 0], D: [4.2, 1.9, 0] };
@@ -1190,15 +1259,15 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const F = { cfg, sol, P, names, defs, mids, lines, L, facts: [] };
     /* các sự kiện song song */
     const seen = new Set();
-    const addFact = (a, b, s, base, keep) => {
+    const addFact = (a, b, s, base, keep, why, kind) => {
       const la = L(a[0], a[1]), lb = L(b[0], b[1]);
       if (la === undefined || lb === undefined || la === lb) return;
       const k = Math.min(la, lb) + '|' + Math.max(la, lb); if (seen.has(k)) return; seen.add(k);
       if (!keep) { a = a.slice().sort(byRk); b = b.slice().sort(byRk); }
-      F.facts.push({ la, lb, na: a, nb: b, s, base: !!base });
+      F.facts.push({ la, lb, na: a, nb: b, s, base: !!base, why: why || '', kind: kind || '' });
     };
-    for (const f of sol.facts) addFact(f.a, f.b, f.s, f.base);
-    for (const f of cfg.facts || []) addFact([f[0], f[1]], [f[2], f[3]], f[4], false, true);
+    for (const f of sol.facts) addFact(f.a, f.b, f.s, f.base, false, f.why);
+    for (const f of cfg.facts || []) addFact([f[0], f[1]], [f[2], f[3]], f[4], false, true, '', /Thales|trọng tâm/.test(f[4]) ? 'thales' : '');
     /* đường trung bình */
     const mp = names.filter(n => mids[n].length);
     for (let i = 0; i < mp.length; i++) for (let j = i + 1; j < mp.length; j++) {
@@ -1211,7 +1280,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         if (![X, Y, Z].every(v => sol.verts.includes(v) || v === 'O')) continue;
         const tri = [X, Y, Z].sort(byRk), pq = [[p, sg(X, Y)], [q, sg(X, Z)]].sort((u, v) => byRk(u[0], v[0]));
         const PQ = sg(p, q), YZ = sg(Y, Z);
-        addFact([p, q], [Y, Z], `Tam giác $${nm(tri)}$ có $${T(pq[0][0])}, ${T(pq[1][0])}$ lần lượt là trung điểm của $${pq[0][1]}, ${pq[1][1]}$ nên $${PQ}$ là đường trung bình của tam giác $${nm(tri)}$, suy ra $${PQ}\\parallel ${YZ}$.`);
+        addFact([p, q], [Y, Z], `Tam giác $${nm(tri)}$ có $${T(pq[0][0])}, ${T(pq[1][0])}$ lần lượt là trung điểm của $${pq[0][1]}, ${pq[1][1]}$ nên $${PQ}$ là đường trung bình của tam giác $${nm(tri)}$, suy ra $${PQ}\\parallel ${YZ}$.`, false, false, `$${PQ}$ là đường trung bình của tam giác $${nm(tri)}$`);
       }
     }
     /* Thales đảo cho điểm chia cùng tỉ số */
@@ -1222,7 +1291,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const X = a[2], Y = a[3], Z = b[3], K = rp[i], Lp = rp[j];
       const fr = OT.F(Math.round(a[4] * 6), 6).tex();
       const txt = (cfg.ratioText && cfg.ratioText[K] && cfg.ratioText[Lp]) ? `Vì $${cfg.ratioText[K]}$, $${cfg.ratioText[Lp]}$ nên ` : 'Vì ';
-      addFact([K, Lp], [Y, Z], `${txt}$\\frac{${sg(X, K)}}{${sg(X, Y)}}=\\frac{${sg(X, Lp)}}{${sg(X, Z)}}=${fr}$. Tam giác $${nm([X, Y, Z].sort(byRk))}$ có $\\frac{${sg(X, K)}}{${sg(X, Y)}}=\\frac{${sg(X, Lp)}}{${sg(X, Z)}}$ nên $${sg(K, Lp)}\\parallel ${sg(Y, Z)}$ (định lí Thales đảo).`);
+      addFact([K, Lp], [Y, Z], `${txt}$\\frac{${sg(X, K)}}{${sg(X, Y)}}=\\frac{${sg(X, Lp)}}{${sg(X, Z)}}=${fr}$. Tam giác $${nm([X, Y, Z].sort(byRk))}$ có $\\frac{${sg(X, K)}}{${sg(X, Y)}}=\\frac{${sg(X, Lp)}}{${sg(X, Z)}}$ nên $${sg(K, Lp)}\\parallel ${sg(Y, Z)}$ (định lí Thales đảo).`, false, false, '', 'thales');
     }
     /* trung điểm hai cạnh đối của hình bình hành */
     for (const Q of sol.quads.concat((cfg.quads || []).map(q => ({ q: q[0], why: q[1] })))) {
@@ -1272,11 +1341,11 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   }
 
   /* ---------- Tìm chuỗi song song ---------- */
-  function chain(F, from, targetSet, maxLen) {
+  function chain(F, from, targetSet, maxLen, noThales) {
     const prev = new Map([[from, null]]); let q = [from];
     for (let d = 0; d < maxLen && q.length; d++) {
       const nq = [];
-      for (const u of q) for (const e of F.adj[u]) if (!prev.has(e.to)) { prev.set(e.to, { u, e }); nq.push(e.to); }
+      for (const u of q) for (const e of F.adj[u]) if (!prev.has(e.to) && !(noThales && F.facts[e.i].kind === 'thales')) { prev.set(e.to, { u, e }); nq.push(e.to); }
       q = nq;
     }
     const res = [];
@@ -1287,8 +1356,23 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     return res;
   }
   /* trình bày chuỗi: trả về {sents: [câu], first: tên đường đầu, last: tên đường cuối} */
-  function sayChain(F, path, nameFrom, done) {
+  function sayChain(F, path, nameFrom, done, inline) {
     const sents = []; let cur = nameFrom;
+    if (inline) {
+      /* lí do (đường trung bình, cạnh đáy) ghi bằng chữ ngay trong hệ; sự kiện khác vẫn có câu giải thích riêng */
+      const rows = path.map(e => {
+        const f = F.facts[e.i], nmE = T(e.from[0]) + T(e.from[1]), to = T(e.toN[0]) + T(e.toN[1]);
+        let why;
+        if (f.why && (f.base || !done.has(e.i))) why = f.why;
+        else { if (!done.has(e.i)) sents.push(f.s); why = 'cmt'; }
+        done.add(e.i);
+        return { m: nmE + '\\parallel ' + to, why, to };
+      });
+      const last = rows[rows.length - 1].to;
+      if (rows.length === 1) return { sents, last, why: rows[0].why, tag: '\\text{ (cmt)}' };
+      sents.push(sysHTML(rows, '\\Rightarrow ' + nameFrom + '\\parallel ' + last + '.'));
+      return { sents, last, why: 'cmt', tag: '\\text{ (cmt)}' };
+    }
     path.forEach((e, k) => {
       const f = F.facts[e.i];
       const toName = T(e.toN[0]) + T(e.toN[1]);
@@ -1302,7 +1386,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         done.add(e.i); cur = toName;
       }
     });
-    return { sents, last: cur };
+    return { sents, last: cur, tag: '\\text{ (cmt)}' };
+  }
+  const BRACE = '<span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span>';
+  function sysHTML(rows, concl) {
+    const row = r => '<span>$' + r.m + '$' + (r.why ? ' (' + r.why + ')' : '') + (r.tail || '') + '</span>';
+    return '<div class="hs">Ta có: <span class="he">' + BRACE + '<span class="he-r">' + rows.map(row).join('') + '</span></span> <span class="he-c">$' + concl + '$</span></div>';
   }
   function baseTag(F, f) {
     if (F.sol.kind === 'hop') return ' (tính chất hình hộp)';
@@ -1320,15 +1409,16 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     for (let i = 0; i < on.length; i++) for (let j = i + 1; j < on.length; j++) targets.add(F.L(on[i], on[j]));
     const from = F.L(l[0], l[1]);
     const pin = l => F.lines[l].filter(x => pts.includes(x)).length >= 2 ? 0 : 1.5;
-    const cands = chain(F, from, targets, 3).sort((x, y) => x.path.length + pin(x.to) - y.path.length - pin(y.to));
+    const cands = chain(F, from, targets, 3, opt.noThales).sort((x, y) => x.path.length + pin(x.to) - y.path.length - pin(y.to));
     if (!cands.length) return null;
     const best = cands[0], done = opt.done || new Set();
     const ln = lineName(l[0], l[1]);
-    const ch = sayChain(F, best.path, ln, done);
+    const ch = sayChain(F, best.path, ln, done, opt.inline);
     const mLine = F.lines[best.to].filter(x => on.includes(x));
     const mName = ch.last;
-    const sys = `\\left\\{\\begin{aligned}&${ln}\\parallel ${mName}\\text{ (cmt)}\\\\&${mName}\\subset ${PL(pts)}\\\\&${ln}\\not\\subset ${PL(pts)}\\end{aligned}\\right.\\Rightarrow ${ln}\\parallel ${PL(pts)}.`;
-    return { sents: ch.sents, sys, len: best.path.length, m: mLine };
+    const sys = `\\left\\{\\begin{aligned}&${ln}\\parallel ${mName}${ch.tag}\\\\&${mName}\\subset ${PL(pts)}\\\\&${ln}\\not\\subset ${PL(pts)}\\end{aligned}\\right.\\Rightarrow ${ln}\\parallel ${PL(pts)}.`;
+    const html = opt.inline ? sysHTML([{ m: `${ln}\\parallel ${mName}`, why: ch.why }, { m: `${mName}\\subset ${PL(pts)}` }, { m: `${ln}\\not\\subset ${PL(pts)}` }], `\\Rightarrow ${ln}\\parallel ${PL(pts)}.`) : '';
+    return { sents: ch.sents, sys, html, len: best.path.length, m: mLine };
   }
   /* chứng minh hai mặt phẳng song song */
   function provePP(F, a, b, opt) {
@@ -1340,7 +1430,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     for (let i = 0; i < on2.length; i++) for (let j = i + 1; j < on2.length; j++) L2.add(F.L(on2[i], on2[j]));
     const pref1 = l => { const ps = F.lines[l].filter(x => a.includes(x)).length; return ps >= 2 ? 0 : 1; };
     const reach = [];
-    for (const l of L1) for (const c of chain(F, l, L2, 3)) reach.push({ l, to: c.to, path: c.path });
+    for (const l of L1) for (const c of chain(F, l, L2, 3, opt.noThales)) reach.push({ l, to: c.to, path: c.path });
     let best = null;
     for (let i = 0; i < reach.length; i++) for (let j = i + 1; j < reach.length; j++) {
       const r1 = reach[i], r2 = reach[j];
@@ -1358,11 +1448,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const ordr = [best.r1, best.r2].sort((u, v) => Math.min(...u.path.map(e => e.i)) - Math.min(...v.path.map(e => e.i)));
     const legs = ordr.map(r => {
       const e0 = r.path[0]; const ln = T(e0.from[0]) + T(e0.from[1]);
-      const ch = sayChain(F, r.path, ln, done); out.push(...ch.sents);
-      return { ln, mn: ch.last, l: r.l, to: r.to };
+      const ch = sayChain(F, r.path, ln, done, opt.inline); out.push(...ch.sents);
+      return { ln, mn: ch.last, l: r.l, to: r.to, tag: ch.tag, why: ch.why };
     });
-    const sys = `\\left\\{\\begin{aligned}&${legs[0].ln}\\parallel ${legs[0].mn}\\text{ (cmt)}\\\\&${legs[1].ln}\\parallel ${legs[1].mn}\\text{ (cmt)}\\\\&${legs[0].ln}\\cap ${legs[1].ln}=${T(best.X)}\\text{ trong }${PL(a)}\\\\&${legs[0].mn}\\cap ${legs[1].mn}=${T(best.Y)}\\text{ trong }${PL(b)}\\end{aligned}\\right.\\Rightarrow ${PL(a)}\\parallel ${PL(b)}.`;
-    return { sents: out, sys, len: best.r1.path.length + best.r2.path.length };
+    const sys = `\\left\\{\\begin{aligned}&${legs[0].ln}\\parallel ${legs[0].mn}${legs[0].tag}\\\\&${legs[1].ln}\\parallel ${legs[1].mn}${legs[1].tag}\\\\&${legs[0].ln}\\cap ${legs[1].ln}=${T(best.X)}\\text{ trong }${PL(a)}\\\\&${legs[0].mn}\\cap ${legs[1].mn}=${T(best.Y)}\\text{ trong }${PL(b)}\\end{aligned}\\right.\\Rightarrow ${PL(a)}\\parallel ${PL(b)}.`;
+    const html = opt.inline ? sysHTML([{ m: `${legs[0].ln}\\parallel ${legs[0].mn}`, why: legs[0].why }, { m: `${legs[1].ln}\\parallel ${legs[1].mn}`, why: legs[1].why },
+      { m: `${legs[0].ln}\\cap ${legs[1].ln}=${T(best.X)}`, tail: ` trong $${PL(a)}$` }, { m: `${legs[0].mn}\\cap ${legs[1].mn}=${T(best.Y)}`, tail: ` trong $${PL(b)}$` }], `\\Rightarrow ${PL(a)}\\parallel ${PL(b)}.`) : '';
+    return { sents: out, sys, html, len: best.r1.path.length + best.r2.path.length };
   }
   /* lí do mệnh đề sai */
   function whyNotLP(F, l, pts) {
@@ -1468,7 +1560,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
 
   /* Hệ ngoặc nhọn: tách phần kết luận thành công thức riêng để màn hình hẹp có thể xuống dòng sau hệ */
   const sysH = t => { const i = t.lastIndexOf('\\right.'); return i < 0 ? '$' + t + '$' : '$' + t.slice(0, i + 7) + '$<wbr>$' + t.slice(i + 7) + '$'; };
-  OT.GEO = Object.assign(GEO, { sysH, build, draw, plane, truthLP, truthPP, proveLP, provePP, whyNotLP, whyNotPP, linePar, ptsOn, onPlane, SOLID });
+  OT.GEO = Object.assign(GEO, { sysH, sysHTML, build, draw, plane, truthLP, truthPP, proveLP, provePP, whyNotLP, whyNotPP, linePar, ptsOn, onPlane, SOLID });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ===== geobank.js : ngân hàng hình mẫu (hình hộp, hình chóp, tứ diện) ===== */
@@ -1500,6 +1592,22 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   B.push({ id: 'H18', solid: 'hop', view: 'V2', text: HOP + ' ' + mids(['M', 'N', 'P'], ['BC', 'CD', "CC'"]), pts: [['M', 'mid', 'B', 'C'], ['N', 'mid', 'C', 'D'], ['P', 'mid', 'C', "C'"]], draw: tri('M', 'N', 'P') });
   B.push({ id: 'H19', solid: 'hop', view: 'V3', text: HOP + ' ' + mids(['M', 'N'], ["AA'", "CC'"]), pts: [['M', 'mid', 'A', "A'"], ['N', 'mid', 'C', "C'"]], draw: quad('B', 'M', "D'", 'N') });
   B.push({ id: 'H20', solid: 'hop', view: 'V4', text: HOP + ' ' + mids(['M', 'N', 'P', 'Q'], ["AA'", "BB'", "CC'", "DD'"]), pts: [['M', 'mid', 'A', "A'"], ['N', 'mid', 'B', "B'"], ['P', 'mid', 'C', "C'"], ['Q', 'mid', 'D', "D'"]], draw: quad('M', 'N', 'P', 'Q') });
+
+  /* ---------- Hình lăng trụ tam giác (10 hình) ---------- */
+  const LT = "Cho hình lăng trụ $ABC.A'B'C'$.";
+  B.push({ id: 'L01', solid: 'lang', view: 'V1', text: LT + ' ' + mids(['M', 'N', 'P'], ['AB', 'AC', "AA'"]), pts: [['M', 'mid', 'A', 'B'], ['N', 'mid', 'A', 'C'], ['P', 'mid', 'A', "A'"]], draw: tri('M', 'N', 'P').concat([["A'", 'B'], ["A'", 'C']]) });
+  B.push({ id: 'L02', solid: 'lang', view: 'V2', text: LT + ' ' + mids(['M', 'N'], ['BC', "B'C'"]), pts: [['M', 'mid', 'B', 'C'], ['N', 'mid', "B'", "C'"]], draw: [['A', 'M'], ["A'", 'N'], ['M', 'N']] });
+  B.push({ id: 'L03', solid: 'lang', view: 'V1', text: LT + ' ' + mids(['M', 'N', 'P'], ["AA'", "BB'", "CC'"]), pts: [['M', 'mid', 'A', "A'"], ['N', 'mid', 'B', "B'"], ['P', 'mid', 'C', "C'"]], draw: tri('M', 'N', 'P') });
+  B.push({ id: 'L04', solid: 'lang', view: 'V2', text: LT + ' ' + mids(['M', 'N', 'P'], ["A'B'", 'AB', "A'C'"]), pts: [['M', 'mid', "A'", "B'"], ['N', 'mid', 'A', 'B'], ['P', 'mid', "A'", "C'"]], draw: tri('M', 'N', 'P') });
+  B.push({ id: 'L05', solid: 'lang', view: 'V1', text: LT + ' ' + mids(['M', 'N', 'P'], ["A'B'", "A'C'", "AA'"]), pts: [['M', 'mid', "A'", "B'"], ['N', 'mid', "A'", "C'"], ['P', 'mid', 'A', "A'"]], draw: tri('M', 'N', 'P').concat([['A', "B'"], ['A', "C'"]]) });
+  B.push({ id: 'L06', solid: 'lang', view: 'V2', text: LT + ' ' + mids(['M', 'N'], ['AB', "A'B'"]), pts: [['M', 'mid', 'A', 'B'], ['N', 'mid', "A'", "B'"]], draw: [['M', 'N'], ['C', 'M'], ["C'", 'N']] });
+  B.push({ id: 'L07', solid: 'lang', view: 'V1', text: LT + ' ' + mids(['M', 'N', 'P'], ['BC', 'AC', "CC'"]), pts: [['M', 'mid', 'B', 'C'], ['N', 'mid', 'A', 'C'], ['P', 'mid', 'C', "C'"]], draw: tri('M', 'N', 'P').concat([['A', "C'"], ['B', "C'"]]) });
+  B.push({ id: 'L08', solid: 'lang', view: 'V2', text: LT + ' ' + mids(['M', 'N', 'P'], ["A'B'", "B'C'", "BB'"]), pts: [['M', 'mid', "A'", "B'"], ['N', 'mid', "B'", "C'"], ['P', 'mid', 'B', "B'"]], draw: tri('M', 'N', 'P').concat([["A'", 'B'], ['B', "C'"]]) });
+  B.push({ id: 'L09', solid: 'lang', view: 'V1', text: LT + ' ' + mids(['M', 'N', 'P'], ['AC', 'BC', "B'C'"]), pts: [['M', 'mid', 'A', 'C'], ['N', 'mid', 'B', 'C'], ['P', 'mid', "B'", "C'"]], draw: tri('M', 'N', 'P') });
+  B.push({ id: 'L10', solid: 'lang', view: 'V2', text: LT + ' ' + mids(['M', 'N'], ["AA'", "CC'"]), pts: [['M', 'mid', 'A', "A'"], ['N', 'mid', 'C', "C'"]], draw: [['M', 'N'], ['B', 'M'], ['B', 'N']] });
+  /* ---------- Hai hình có dùng định lí Thales đảo (chỉ ra sau khi đã làm nhiều câu) ---------- */
+  B.push({ id: 'HT1', solid: 'hop', view: 'V1', thales: true, text: HOP + " Gọi $M, N, P$ lần lượt là các điểm thuộc các cạnh $AB, AD, AA'$ sao cho $AM=2MB$, $AN=2ND$, $AP=2PA'$.", pts: [['M', 'ratio', 'A', 'B', 2 / 3], ['N', 'ratio', 'A', 'D', 2 / 3], ['P', 'ratio', 'A', "A'", 2 / 3]], ratioText: { M: 'AM=2MB', N: 'AN=2ND', P: "AP=2PA'" }, draw: tri('M', 'N', 'P').concat([["A'", 'B'], ["A'", 'D'], ['B', 'D']]) });
+  B.push({ id: 'LT1', solid: 'lang', view: 'V2', thales: true, text: LT + " Gọi $M, N, P$ lần lượt là các điểm thuộc các cạnh $AB, AC, AA'$ sao cho $AM=2MB$, $AN=2NC$, $AP=2PA'$.", pts: [['M', 'ratio', 'A', 'B', 2 / 3], ['N', 'ratio', 'A', 'C', 2 / 3], ['P', 'ratio', 'A', "A'", 2 / 3]], ratioText: { M: 'AM=2MB', N: 'AN=2NC', P: "AP=2PA'" }, draw: tri('M', 'N', 'P').concat([["A'", 'B'], ["A'", 'C']]) });
 
   /* ---------- Hình chóp ---------- */
   const CH = 'Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành';
@@ -1680,10 +1788,11 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   const HOPF = [['A', 'B', 'C', 'D'], ["A'", "B'", "C'", "D'"], ['A', 'B', "B'", "A'"], ['B', 'C', "C'", "B'"], ['C', 'D', "D'", "C'"], ['A', 'D', "D'", "A'"]];
   const CHOPF = [['A', 'B', 'C', 'D'], ['S', 'A', 'B'], ['S', 'B', 'C'], ['S', 'C', 'D'], ['S', 'A', 'D']];
   const TDF = [['A', 'B', 'C'], ['A', 'C', 'D'], ['A', 'B', 'D'], ['B', 'C', 'D']];
+  const LANGF = [['A', 'B', 'C'], ["A'", "B'", "C'"], ['A', 'B', "B'", "A'"], ['B', 'C', "C'", "B'"], ['A', 'C', "C'", "A'"], ["A'", 'B', 'C'], ['A', "B'", "C'"], ['A', 'B', "C'"], ["A'", "B'", 'C']];
   const extraPts = F => (F.cfg.pts || []).map(e => e[0]);
   function planesOf(F) {
     const k = F.sol.kind, ex = extraPts(F);
-    let ps = k === 'hop' ? HOPF.concat(TRI) : k === 'chop' ? CHOPF.concat([['S', 'A', 'C'], ['S', 'B', 'D']]) : TDF.slice();
+    let ps = k === 'hop' ? HOPF.concat(TRI) : k === 'lang' ? LANGF.slice() : k === 'chop' ? CHOPF.concat([['S', 'A', 'C'], ['S', 'B', 'D']]) : TDF.slice();
     if (ex.length >= 3) { const t = ex.slice(0, 3); ps = ps.concat([t]); if (ex.length === 4) ps.push(ex.slice(0, 4)); }
     if (ex.includes('O') && ex.length >= 3) { const o = ex.filter(x => x !== 'O'); ps.push(['O', o[0], o[1]]); }
     return ps;
@@ -1693,6 +1802,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     for (const [a, b] of F.cfg.draw || []) out.push([a, b]);
     if (F.sol.kind === 'hop') out.push(["A", "A'"], ["C", "C'"], ["A'", "C'"], ["B'", "D'"], ['A', 'C'], ["B", "D'"], ["A", "B'"], ["C'", "D"]);
     if (F.sol.kind === 'chop') out.push(['S', 'A'], ['S', 'C'], ['A', 'C'], ['B', 'D']);
+    if (F.sol.kind === 'lang') out.push(['A', "A'"], ['B', "B'"], ['C', "C'"], ["A'", "B'"], ["B'", "C'"], ["A'", "C'"], ['A', "B'"], ["A'", 'B'], ['B', "C'"], ['A', "C'"]);
     const seen = new Set();
     return out.filter(l => { const k = l.slice().sort().join('|'); if (seen.has(k)) return false; seen.add(k); return true; });
   }
@@ -1761,7 +1871,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     throw new Error('p1_12');
   };
 
-  /* ---------- Phần II câu 2: hình hộp (chủ yếu) hoặc hình chóp ---------- */
+  /* ---------- Phần II câu 2: hình hộp hoặc hình lăng trụ ---------- */
   const STRUCT_HOP = [
     ["Hình hộp $ABCD.A'B'C'D'$ có $6$ mặt và $12$ cạnh.", true, 'Hình hộp có $6$ mặt, $12$ cạnh và $8$ đỉnh.'],
     ["Hình hộp $ABCD.A'B'C'D'$ có $8$ đỉnh và các mặt đều là hình bình hành.", true, 'Hình hộp có $8$ đỉnh, $6$ mặt đều là hình bình hành.'],
@@ -1773,29 +1883,38 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     ["Các mặt của hình hộp $ABCD.A'B'C'D'$ đều là hình chữ nhật.", false, 'Các mặt của hình hộp là hình bình hành, chỉ hình hộp chữ nhật mới có các mặt là hình chữ nhật.'],
     ["Mặt phẳng $(ABB'A')$ song song với mặt phẳng $(BCC'B')$.", false, "Hai mặt phẳng $(ABB'A')$ và $(BCC'B')$ có điểm chung $B$ nên không song song."]
   ];
-  const STRUCT_CHOP = [
-    ['Hình chóp $S.ABCD$ có $5$ mặt và $8$ cạnh.', true, 'Hình chóp tứ giác có $4$ mặt bên và $1$ mặt đáy, $4$ cạnh bên và $4$ cạnh đáy.'],
-    ['Hình chóp $S.ABCD$ có $5$ đỉnh.', true, 'Các đỉnh là $S, A, B, C, D$.'],
-    ['Hình chóp $S.ABCD$ có $4$ mặt và $8$ cạnh.', false, 'Hình chóp $S.ABCD$ có $5$ mặt (gồm $4$ mặt bên và mặt đáy).'],
-    ['Hình chóp $S.ABCD$ có $6$ cạnh.', false, 'Hình chóp $S.ABCD$ có $8$ cạnh.']
+  const STRUCT_LANG = [
+    ["Hình lăng trụ $ABC.A'B'C'$ có $5$ mặt và $9$ cạnh.", true, 'Hình lăng trụ tam giác có $2$ mặt đáy và $3$ mặt bên, $3$ cạnh bên và $6$ cạnh đáy.'],
+    ["Hình lăng trụ $ABC.A'B'C'$ có $6$ đỉnh.", true, "Các đỉnh là $A, B, C, A', B', C'$."],
+    ["Các mặt bên của hình lăng trụ $ABC.A'B'C'$ đều là hình bình hành.", true, 'Mặt bên của hình lăng trụ là hình bình hành.'],
+    ["Các cạnh bên $AA', BB', CC'$ song song và bằng nhau.", true, 'Các cạnh bên của hình lăng trụ song song và bằng nhau.'],
+    ["Mặt phẳng $(ABC)$ song song với mặt phẳng $(A'B'C')$.", true, 'Hai mặt đáy của hình lăng trụ song song với nhau.'],
+    ["Hình lăng trụ $ABC.A'B'C'$ có $6$ mặt.", false, 'Hình lăng trụ tam giác có $5$ mặt gồm $2$ mặt đáy và $3$ mặt bên.'],
+    ["Hình lăng trụ $ABC.A'B'C'$ có $8$ cạnh.", false, 'Hình lăng trụ tam giác có $9$ cạnh.'],
+    ["Các mặt bên của hình lăng trụ $ABC.A'B'C'$ đều là hình chữ nhật.", false, 'Các mặt bên của hình lăng trụ là hình bình hành, chỉ hình lăng trụ đứng mới có các mặt bên là hình chữ nhật.'],
+    ["Mặt phẳng $(ABB'A')$ song song với mặt phẳng $(ACC'A')$.", false, "Hai mặt phẳng $(ABB'A')$ và $(ACC'A')$ có điểm chung $A$ nên không song song."]
   ];
+  /* Hình có định lí Thales đảo chỉ xuất hiện sau khi học sinh đã làm khá nhiều câu dạng này */
+  let n22 = 0;
   OT.gen.p2_2 = function () {
-    const hop = R.chance(0.8);
-    const ids = OT.GBANK.filter(c => hop ? c.solid === 'hop' && c.pts.length : (c.solid === 'chop' && c.base === 'hbh')).map(c => c.id);
-    for (let tr = 0; tr < 30; tr++) {
-      const F = OT.geoFig(R.pick(ids));
+    const thales = n22 >= 10 && R.chance(0.15);
+    const ids = OT.GBANK.filter(c => (c.solid === 'hop' || c.solid === 'lang') && c.pts.length && !!c.thales === thales).map(c => c.id);
+    for (let tr = 0; tr < 40; tr++) {
+      const F = OT.geoFig(R.pick(ids)), hop = F.sol.kind === 'hop', ex = extraPts(F);
       const lp = allLP(F), ppx = allPP(F, true), pp0 = allPP(F, false);
-      const want = [R.chance(), R.chance(), R.chance(), R.chance()];
-      const a = pickTF(lp.filter(s => s.l.some(x => extraPts(F).includes(x))).length ? lp.filter(s => s.l.some(x => extraPts(F).includes(x))) : lp, want[0]);
-      const b = pickTF(ppx, want[1]);
-      const st = R.pick((hop ? STRUCT_HOP : STRUCT_CHOP).filter(x => x[1] === want[2])) || R.pick(hop ? STRUCT_HOP : STRUCT_CHOP);
+      const want = [thales || R.chance(), R.chance(), R.chance(), R.chance()];
+      const lpx = lp.filter(s => s.l.some(x => ex.includes(x)));
+      const a = pickTF(thales ? lpx.filter(s => s.truth && /Thales/.test(s.why)) : (lpx.length ? lpx : lp), want[0]);
+      const b = pickTF((ppx.length ? ppx : pp0).filter(s => !a || s.text !== a.text), want[1]);
+      const SL = hop ? STRUCT_HOP : STRUCT_LANG;
+      const st = R.pick(SL.filter(x => x[1] === want[2]));
       const c = { text: st[0], truth: st[1], why: st[2] };
-      let d;
-      if (hop) d = pickTF(pp0.filter(s => TRI.some(t => t.join() === s.a.join()) && TRI.some(t => t.join() === s.b.join())), want[3]);
-      else d = pickTF(lp.filter(s => s !== a && !s.l.some(x => extraPts(F).includes(x)) === false), want[3]);
-      if (!a || !b || !d || (d.text === a.text)) continue;
-      const items = [a, b, c, d].map(x => ({ text: x.text, truth: x.truth, why: (x.truth ? '' : '') + x.why + (x.truth ? '<br>Vậy mệnh đề đúng.' : ' Vậy mệnh đề sai.') }));
-      return { kind: 'tf', stem: F.cfg.text + ' Xét tính đúng sai của các mệnh đề sau:', fig: GE.draw(F), items, solution: '', check: { id: F.cfg.id, items: [a, b, c, d].map(x => ({ l: x.l, p: x.p, a: x.a, b: x.b, truth: x.truth })) } };
+      const d = hop ? pickTF(pp0.filter(s => TRI.some(t => t.join() === s.a.join()) && TRI.some(t => t.join() === s.b.join())), want[3])
+        : pickTF(lp.filter(s => !s.l.some(x => ex.includes(x)) && (!a || s.text !== a.text)), want[3]);
+      if (!a || !b || !d || new Set([a.text, b.text, d.text]).size < 3) continue;
+      const items = [a, b, c, d].map(x => ({ text: x.text, truth: x.truth, why: x.why + (x.truth ? '<br>Vậy mệnh đề đúng.' : ' Vậy mệnh đề sai.') }));
+      n22++;
+      return { kind: 'tf', stem: F.cfg.text + ' Xét tính đúng sai của các mệnh đề sau:', fig: GE.draw(F), items, solution: '', check: { id: F.cfg.id, thales, items: [a, b, c, d].map(x => ({ l: x.l, p: x.p, a: x.a, b: x.b, truth: x.truth })) } };
     }
     throw new Error('p2_2');
   };
@@ -1889,7 +2008,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const den = deg === 3 ? `${aT}n^3+${d0}` : `${d0}${kap === -1 ? '-' : '+'}${kap === 2 ? '2a' : 'a'}n^2+2n`;
     const stem = `Cho $\\lim\\limits_{n\\to+\\infty}\\frac{${num}}{${den}}=${v.tex()}$ với $a\\in\\mathbb{R}$. Tính $${et}$.`;
     const lead = kap === 1 ? 'a' : kap === 2 ? '2a' : '-a';
-    const sol = `Chia cả tử và mẫu cho $n^${deg}$: $\\lim\\limits_{n\\to+\\infty}\\frac{${num}}{${den}}=\\frac{${B}}{${lead}}$.<br>Suy ra $\\frac{${B}}{${lead}}=${v.tex()}\\Leftrightarrow ${lead}=${F(B).div(v).tex()}\\Leftrightarrow a=${a}$.<br>Vậy $${et}=${et.replace(/a/g, a < 0 ? '(' + a + ')' : String(a)).replace(/(\d)\(/g, '$1\\cdot(').replace(/(\d)(\d)/g, '$1\\cdot $2')}=${ans}$.`;
+    const fq = (c, d) => (c < 0 ? '-' : '+') + `\\frac{${Math.abs(c)}}{${d}}`;
+    const numD = deg === 3 ? `${B}${fq(n2, 'n')}${fq(c0, 'n^3')}` : `${B}${fq(n2, 'n')}${fq(c0, 'n^2')}`;
+    const denD = deg === 3 ? `${aT}+\\frac{${d0}}{n^3}` : `\\frac{${d0}}{n^2}${kap === -1 ? '-' : '+'}${kap === 2 ? '2a' : 'a'}+\\frac{2}{n}`;
+    const LIM = '\\lim\\limits_{n\\to+\\infty}';
+    const tip = `<div class="tip"><b>Quy tắc tính nhanh.</b> Khi bậc của tử bằng bậc của mẫu, giới hạn bằng hệ số của lũy thừa cao nhất ở tử chia cho hệ số của lũy thừa cao nhất ở mẫu. Ở câu này tử và mẫu cùng bậc ${deg}, hệ số của $n^${deg}$ ở tử là $${B}$, ở mẫu là $${lead}$, nên giới hạn bằng $\\frac{${B}}{${lead}}$.</div>`;
+    const sol = `Chia cả tử và mẫu cho $n^${deg}$: $${LIM}\\frac{${num}}{${den}}=${LIM}\\frac{${numD}}{${denD}}=\\frac{${B}}{${lead}}$.${tip}Suy ra $\\frac{${B}}{${lead}}=${v.tex()}${kap === 1 ? '' : `\\Leftrightarrow ${lead}=${F(B).div(v).tex()}`}\\Leftrightarrow a=${a}$.<br>Vậy $${et}=${et.replace(/a/g, a < 0 ? '(' + a + ')' : String(a)).replace(/(\d)\(/g, '$1\\cdot(').replace(/(\d)(\d)/g, '$1\\cdot $2')}=${ans}$.`;
     return sa({ stem, answer: ans, solution: sol, check: { B, kap, a, v: v.val(), ans, et } });
   };
 
@@ -1965,44 +2089,54 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   const pv = v => v < 0 ? '(' + v + ')' : String(v);
   const quad = (a, b, c) => (a === 1 ? '' : a === -1 ? '-' : a) + 'x^2' + (b === 0 ? '' : (b === 1 ? '+x' : b === -1 ? '-x' : sg(b) + 'x')) + (c === 0 ? '' : sg(c));
 
-  /* ---------- Câu 1: tính giới hạn dạng 0/0 ---------- */
+  /* ---------- Câu 1: tính giới hạn dạng 0/0 ----------
+     Lời giải là một chuỗi đẳng thức liên tiếp, ghi đủ từng bước biến đổi, không có câu giải thích. */
+  const chainTeX = lines => { const u = lines.filter((l, i) => i === 0 || l !== lines[i - 1]); return '$\\begin{aligned}L&=' + u.join('\\\\&=') + '\\end{aligned}$'; };
+  const fr = (a, b) => `\\frac{${a}}{${b}}`;
   OT.gen.p4_1 = function () {
     const t = R.pick([0, 0, 1, 2, 3]);
-    let stem, sol, L, chk;
+    let stem, L, chk, lines;
     if (t === 0) {
-      const x0 = R.pick([1, 2, 3, -1, -2]); let r; do { r = R.int(-5, 5); } while (r === x0);
-      const b = -(x0 + r), c = x0 * r; L = F(x0 - r);
-      stem = `Tính giới hạn $L=\\lim\\limits_{x\\to ${x0}}\\frac{${quad(1, b, c)}}{${lin(x0)}}$.`;
-      sol = `$L=\\lim\\limits_{x\\to ${x0}}\\frac{(${lin(x0)})(${lin(r)})}{${lin(x0)}}=\\lim\\limits_{x\\to ${x0}}(${lin(r)})=${x0}${sg(-r)}=${L.tex()}$.`;
+      const x0 = R.pick([1, 2, 3, -1, -2]); let r; do { r = R.int(-5, 5); } while (r === x0 || r === 0);
+      const b = -(x0 + r), c = x0 * r, lim = `\\lim\\limits_{x\\to ${x0}}`; L = F(x0 - r);
+      stem = `Tính giới hạn $L=${lim}\\frac{${quad(1, b, c)}}{${lin(x0)}}$.`;
+      lines = [lim + fr(quad(1, b, c), lin(x0)), lim + fr(`(${lin(x0)})(${lin(r)})`, lin(x0)), `${lim}(${lin(r)})`, `${x0}${sg(-r)}`, L.tex()];
       chk = { t, x0, b, c };
     } else if (t === 1) {
-      const x0 = R.pick([1, -1, 2]), a = R.pick([2, 3]); let r; do { r = R.pick([2, 3, 4, 5, -2, -3]); } while (a * x0 === r || x0 === 0);
-      /* tử: (x - x0)(a x - r), mẫu: x0^2 - x^2 = -(x - x0)(x + x0) */
-      const A = a, B = -(a * x0 + r), C = x0 * r;
-      L = F(a * x0 - r, -(2 * x0));
-      stem = `Tính giới hạn $L=\\lim\\limits_{x\\to ${x0}}\\frac{${quad(A, B, C)}}{${x0 * x0}-x^2}$.`;
-      sol = `Ta có $${quad(A, B, C)}=(${lin(x0)})(${a}x${sg(-r)})$ và $${x0 * x0}-x^2=-(${lin(x0)})(x${sg(x0)})$.<br>$L=\\lim\\limits_{x\\to ${x0}}\\frac{(${lin(x0)})(${a}x${sg(-r)})}{-(${lin(x0)})(x${sg(x0)})}=\\lim\\limits_{x\\to ${x0}}\\frac{${a}x${sg(-r)}}{-(x${sg(x0)})}=\\frac{${a}\\cdot ${pv(x0)}${sg(-r)}}{-(${x0}${sg(x0)})}=${L.tex()}$.`;
+      const x0 = R.pick([1, 2, -1, -2]), k = Math.abs(x0), a = R.pick([2, 3]); let r; do { r = R.pick([2, 3, 4, 5, -2, -3, -4, -5]); } while (a * x0 === r);
+      const A = a, B = -(a * x0 + r), C = x0 * r, lim = `\\lim\\limits_{x\\to ${x0}}`, ax = `${a}x${sg(-r)}`;
+      L = F(a * x0 - r, x0 > 0 ? -2 * k : 2 * k);
+      stem = `Tính giới hạn $L=${lim}\\frac{${quad(A, B, C)}}{${k * k}-x^2}$.`;
+      lines = [lim + fr(quad(A, B, C), `${k * k}-x^2`)];
+      if (x0 > 0) lines.push(lim + fr(`(x-${k})(${ax})`, `(${k}-x)(${k}+x)`), lim + fr(`(x-${k})(${ax})`, `-(x-${k})(${k}+x)`), lim + fr(ax, `-(${k}+x)`),
+        fr(`${a}\\cdot ${k}${sg(-r)}`, `-(${k}+${k})`), fr(a * k - r, -2 * k), L.tex());
+      else lines.push(lim + fr(`(x+${k})(${ax})`, `(${k}-x)(x+${k})`), lim + fr(ax, `${k}-x`), fr(`${a}\\cdot (-${k})${sg(-r)}`, `${k}-(-${k})`), fr(-a * k - r, 2 * k), L.tex());
       chk = { t, x0, A, B, C };
     } else if (t === 2) {
-      const d = R.pick([1, 2, 3]), x0 = R.pick([1, 2, 3, 5]), k = d * d - x0;
+      const d = R.pick([1, 2, 3]), x0 = R.pick([1, 2, 3, 5]), k = d * d - x0, lim = `\\lim\\limits_{x\\to ${x0}}`;
+      const rad = `\\sqrt{x${k === 0 ? '' : sg(k)}}`, den = `(${lin(x0)})(${rad}+${d})`;
       L = F(1, 2 * d);
-      const rad = `\\sqrt{x${k === 0 ? '' : sg(k)}}`;
-      stem = `Tính giới hạn $L=\\lim\\limits_{x\\to ${x0}}\\frac{${rad}-${d}}{${lin(x0)}}$.`;
-      sol = `Nhân cả tử và mẫu với lượng liên hợp $${rad}+${d}$:<br>$L=\\lim\\limits_{x\\to ${x0}}\\frac{(${rad}-${d})(${rad}+${d})}{(${lin(x0)})(${rad}+${d})}=\\lim\\limits_{x\\to ${x0}}\\frac{x${k === 0 ? '' : sg(k)}-${d * d}}{(${lin(x0)})(${rad}+${d})}$<br>$=\\lim\\limits_{x\\to ${x0}}\\frac{${lin(x0)}}{(${lin(x0)})(${rad}+${d})}=\\lim\\limits_{x\\to ${x0}}\\frac{1}{${rad}+${d}}=\\frac{1}{${d}+${d}}=${L.tex()}$.`;
+      stem = `Tính giới hạn $L=${lim}\\frac{${rad}-${d}}{${lin(x0)}}$.`;
+      lines = [lim + fr(`${rad}-${d}`, lin(x0)), lim + fr(`(${rad}-${d})(${rad}+${d})`, den), lim + fr(`\\left(${rad}\\right)^2-${d}^2`, den),
+        lim + fr(`x${k === 0 ? '' : sg(k)}-${d * d}`, den), lim + fr(lin(x0), den), lim + fr(1, `${rad}+${d}`),
+        fr(1, `\\sqrt{${x0}${k === 0 ? '' : sg(k)}}+${d}`), fr(1, `\\sqrt{${d * d}}+${d}`), fr(1, `${d}+${d}`), L.tex()];
       chk = { t, x0, k, d };
     } else {
-      const d = R.pick([2, 3]), x0 = R.pick([7, 5, 6, 4]), k = x0 - d * d;
-      if (k <= 0) throw 0;
+      const d = 2, x0 = R.pick([5, 6, 7, 8]), k = x0 - d * d, lim = `\\lim\\limits_{x\\to ${x0}}`;
+      const rad = `\\sqrt{x-${k}}`, q = x0 * x0;
       L = F(-1, 2 * x0 * 2 * d);
-      const rad = `\\sqrt{x-${k}}`;
-      stem = `Tính giới hạn $L=\\lim\\limits_{x\\to ${x0}}\\frac{${d}-${rad}}{x^2-${x0 * x0}}$.`;
-      sol = `Nhân cả tử và mẫu với lượng liên hợp $${d}+${rad}$:<br>$L=\\lim\\limits_{x\\to ${x0}}\\frac{${d * d}-(x-${k})}{(x^2-${x0 * x0})(${d}+${rad})}=\\lim\\limits_{x\\to ${x0}}\\frac{${x0}-x}{(x-${x0})(x+${x0})(${d}+${rad})}$<br>$=\\lim\\limits_{x\\to ${x0}}\\frac{-1}{(x+${x0})(${d}+${rad})}=\\frac{-1}{(${x0}+${x0})(${d}+${d})}=${L.tex()}$.`;
+      stem = `Tính giới hạn $L=${lim}\\frac{${d}-${rad}}{x^2-${q}}$.`;
+      const den = `(x^2-${q})(${d}+${rad})`, den2 = `(x-${x0})(x+${x0})(${d}+${rad})`;
+      lines = [lim + fr(`${d}-${rad}`, `x^2-${q}`), lim + fr(`(${d}-${rad})(${d}+${rad})`, den), lim + fr(`${d}^2-\\left(${rad}\\right)^2`, den),
+        lim + fr(`${d * d}-(x-${k})`, den), lim + fr(`${d * d}-x+${k}`, den), lim + fr(`${x0}-x`, den), lim + fr(`${x0}-x`, den2), lim + fr(`-(x-${x0})`, den2),
+        lim + fr(-1, `(x+${x0})(${d}+${rad})`), fr(-1, `(${x0}+${x0})(${d}+\\sqrt{${x0}-${k}})`), fr(-1, `${2 * x0}\\cdot(${d}+\\sqrt{${d * d}})`),
+        fr(-1, `${2 * x0}\\cdot(${d}+${d})`), fr(-1, `${2 * x0}\\cdot ${2 * d}`), L.tex()];
       chk = { t, x0, k, d };
     }
-    return { kind: 'essay', stem, solution: sol + `<br>Vậy $L=${L.tex()}$.`, short: `$L=${L.tex()}$`, check: Object.assign(chk, { L: L.val() }) };
+    return { kind: 'essay', stem, solution: chainTeX(lines), short: `$L=${L.tex()}$`, check: Object.assign(chk, { L: L.val(), lines }) };
   };
 
-  /* ---------- Câu 2: chứng minh song song (ngân hàng 22 bài) ---------- */
+  /* ---------- Câu 2: chứng minh song song (ngân hàng 24 bài) ---------- */
   const IV2 = [
     ['C03', ['LP', ['B', 'D'], ['P', 'N', 'Q']], ['PP', ['M', 'N', 'P'], ['S', 'A', 'C']]],
     ['C02', ['LP', ['M', 'N'], ['S', 'C', 'D']], ['PP', ['M', 'N', 'P'], ['A', 'B', 'C', 'D']]],
@@ -2014,29 +2148,32 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     ['C06', ['LP', ['N', 'E'], ['S', 'A', 'D']], ['PP', ['N', 'E', 'F'], ['S', 'A', 'D']]],
     ['C06', ['LP', ['M', 'E'], ['S', 'B', 'C']], ['PP', ['M', 'E', 'F'], ['S', 'B', 'C']]],
     ['C06', ['LP', ['M', 'P'], ['A', 'B', 'C', 'D']], ['PP', ['M', 'N', 'P'], ['A', 'B', 'C', 'D']]],
-    ['C07', ['LP', ['G1', 'G3'], ['A', 'B', 'C', 'D']], ['PP', ['G1', 'G2', 'G3'], ['A', 'B', 'C', 'D']]],
     ['D01', ['LP', ['M', 'N'], ['S', 'C', 'D']], ['PP', ['B', 'M', 'N'], ['S', 'C', 'D']]],
     ['D03', ['LP', ['M', 'N'], ['A', 'B', 'C', 'D']], ['PP', ['M', 'N', 'E'], ['A', 'B', 'C', 'D']]],
     ['D03', ['LP', ['N', 'I'], ['S', 'A', 'D']], ['PP', ['N', 'I', 'C'], ['S', 'A', 'D']]],
     ['D03', ['LP', ['M', 'I'], ['S', 'B', 'C']], ['PP', ['M', 'I', 'D'], ['S', 'B', 'C']]],
-    ['D04', ['LP', ['K', 'L'], ['S', 'C', 'D']], ['PP', ['O', 'K', 'L'], ['S', 'C', 'D']]],
     ['C08', ['LP', ['M', 'N'], ['S', 'C', 'D']], ['PP', ['O', 'M', 'N'], ['S', 'C', 'D']]],
     ['C09', ['LP', ['M', 'N'], ['A', 'B', 'C', 'D']], ['PP', ['M', 'N', 'P'], ['A', 'B', 'C', 'D']]],
     ['C11', ['LP', ['M', 'N'], ['A', 'B', 'C', 'D']], ['PP', ['M', 'N', 'P'], ['A', 'B', 'C', 'D']]],
-    ['C10', ['LP', ['K', 'L'], ['S', 'C', 'D']], ['PP', ['K', 'L', 'P'], ['A', 'B', 'C', 'D']]],
     ['C12', ['LP', ['M', 'N'], ['S', 'A', 'B']], ['PP', ['O', 'M', 'N'], ['S', 'A', 'B']]],
-    ['T04', ['LP', ['M', 'N'], ['B', 'C', 'D']], ['PP', ['M', 'N', 'P'], ['B', 'C', 'D']]]
+    ['T04', ['LP', ['M', 'N'], ['B', 'C', 'D']], ['PP', ['M', 'N', 'P'], ['B', 'C', 'D']]],
+    ['C01', ['LP', ['O', 'M'], ['S', 'A', 'B']], ['LP', ['S', 'A'], ['M', 'B', 'D']]],
+    ['C03', ['LP', ['M', 'P'], ['S', 'C', 'D']], ['PP', ['M', 'P', 'Q'], ['S', 'C', 'D']]],
+    ['C09', ['LP', ['N', 'P'], ['S', 'A', 'B']], ['PP', ['M', 'N', 'P'], ['A', 'B', 'C', 'D']]],
+    ['T02', ['LP', ['M', 'N'], ['A', 'C', 'D']], ['PP', ['M', 'N', 'P'], ['A', 'C', 'D']]],
+    ['T05', ['LP', ['M', 'P'], ['B', 'C', 'D']], ['LP', ['N', 'P'], ['A', 'B', 'D']]]
   ];
+  /* Dạng này không dùng định lí Thales đảo */
   OT.IV2 = IV2;
   const claimT = c => c[0] === 'LP' ? `$${GE.sg(c[1][0], c[1][1])}\\parallel ${GE.PL(c[2])}$` : `$${GE.PL(c[1])}\\parallel ${GE.PL(c[2])}$`;
   OT.solveIV2 = function (i) {
     const [id, ca, cb] = IV2[i], Fg = OT.geoFig(id), done = new Set();
-    const part = c => { const r = c[0] === 'LP' ? GE.proveLP(Fg, c[1], c[2], { done }) : GE.provePP(Fg, c[1], c[2], { done }); if (!r) throw new Error('IV2 ' + id + ' ' + claimT(c)); return r; };
+    const part = c => { const o = { done, inline: true, noThales: true }, r = c[0] === 'LP' ? GE.proveLP(Fg, c[1], c[2], o) : GE.provePP(Fg, c[1], c[2], o); if (!r) throw new Error('IV2 ' + id + ' ' + claimT(c)); return r; };
     const ra = part(ca), rb = part(cb);
     /* vẽ thêm các đường thẳng được dùng trong hệ (ví dụ AC, SC) để hình khớp với lời giải */
     const seg = {}; for (const p of Fg.names) for (const q of Fg.names) if (p !== q) seg[GE.T(p) + GE.T(q)] = [p, q];
     const used = []; for (const r of [ra, rb]) r.sys.split('\\\\').forEach(row => { const m = row.replace(/^.*?&/, '').split('\\text')[0]; if (m.indexOf('\\parallel') >= 0) m.split('\\parallel').forEach(x => { if (seg[x.trim()]) used.push(seg[x.trim()]); }); });
-    const block = (lab, c, r) => `<b>${lab}) Chứng minh ${claimT(c)}.</b><br>` + (r.sents.length ? r.sents.join('<br>') + '<br>' : '') + 'Ta có: ' + GE.sysH(r.sys) + `<br>Vậy ${claimT(c)}.`;
+    const block = (lab, c, r) => `<b>${lab}) Chứng minh ${claimT(c)}.</b><br>` + (r.sents.length ? r.sents.join('<br>') : '') + r.html + `Vậy ${claimT(c)}.`;
     return { Fg, ca, cb, used, sol: `<div class="fig">${GE.draw(Fg, { lines: used })}</div>` + block('a', ca, ra) + '<br>' + block('b', cb, rb) };
   };
   let last = -1;
@@ -2044,7 +2181,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     let i; do { i = R.int(0, IV2.length - 1); } while (i === last && IV2.length > 1); last = i;
     const r = OT.solveIV2(i);
     const stem = r.Fg.cfg.text + `<br>a) Chứng minh ${claimT(r.ca)}.<br>b) Chứng minh ${claimT(r.cb)}.`;
-    return { kind: 'essay', stem, solution: r.sol, short: '', check: { bank: i } };
+    return { kind: 'essay', stem, figBtn: GE.draw(r.Fg), solution: r.sol, short: '', check: { bank: i } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2067,11 +2204,11 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     ['p1_7', 1, 7, 'Tổng cấp số nhân lùi vô hạn'],
     ['p1_8', 1, 8, 'Giới hạn của tổng, hiệu, tích'],
     ['p1_9', 1, 9, 'Giới hạn thay trực tiếp'],
-    ['p1_10', 1, 10, 'Đồ thị hàm số không liên tục'],
+    ['p1_10', 1, 10, 'Đồ thị và tính liên tục'],
     ['p1_11', 1, 11, 'Lí thuyết quan hệ song song'],
     ['p1_12', 1, 12, 'Mặt phẳng, đường thẳng song song'],
     ['p2_1', 2, 1, 'Hàm số liên tục tại một điểm'],
-    ['p2_2', 2, 2, 'Quan hệ song song trong hình hộp'],
+    ['p2_2', 2, 2, 'Quan hệ song song (hình hộp, lăng trụ)'],
     ['p3_1', 3, 1, 'Giới hạn trong bài toán thực tế'],
     ['p3_2', 3, 2, 'Tìm tham số từ giới hạn dãy số'],
     ['p3_3', 3, 3, 'Tứ phân vị, trung vị mẫu ghép nhóm'],
@@ -2259,6 +2396,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const q = P.q, st = P.st, d = DMAP[P.id];
     let h = `<div class="qh"><b>Phần ${ROMAN[d.part]}, Câu ${d.no}</b><span>${d.name}</span><span class="cnt">${statTxt(d.id)}</span></div>`;
     h += `<div class="stem">${q.stem}</div>` + (q.fig ? `<div class="fig">${q.fig}</div>` : '');
+    if (q.figBtn) h += `<div class="figt"><button class="btn alt figb" type="button" data-act="fig" aria-expanded="${!!st.figOn}">${st.figOn ? 'Ẩn hình vẽ' : 'Xem hình vẽ'}</button><div class="fig"${st.figOn ? '' : ' hidden'}>${q.figBtn}</div></div>`;
     if (q.kind === 'mcq') h += optsHTML(q, { sel: st.sel, reveal: st.done });
     if (q.kind === 'tf') h += tfHTML(q, st.tf, st.done);
     if (q.kind === 'sa') h += saHTML(st.sa, st.done, q.answerStr) + saReadHTML(st.sa) + (st.done ? '' : '<p class="howto">Tô mỗi cột một kí hiệu, bắt đầu từ cột bên trái và bỏ trống các cột thừa bên phải. Dấu trừ chỉ có ở cột 1, dấu phẩy ở cột 2 hoặc 3. Chạm lại vào ô đã tô để xóa.</p>');
@@ -2288,6 +2426,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (act.dataset.act === 'check') checkPractice();
     else if (act.dataset.act === 'next') newPractice(P.id);
     else if (act.dataset.act === 'nextd') newPractice(nextId(P.id));
+    else if (act.dataset.act === 'fig') { st.figOn = !st.figOn; act.nextElementSibling.hidden = !st.figOn; act.setAttribute('aria-expanded', String(st.figOn)); act.textContent = st.figOn ? 'Ẩn hình vẽ' : 'Xem hình vẽ'; }
     void q;
   });
   $('#dlist').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) newPractice(b.dataset.id); });
