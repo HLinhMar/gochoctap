@@ -321,6 +321,10 @@ table.gt tr.pos th{border:0;background:none}
 
 @media(max-width:430px){.dm.w{font-size:12.5px}}
 @media(max-width:340px){.stem mjx-container,.why mjx-container,.sol mjx-container,.dm mjx-container{font-size:90%}}
+/* Điện thoại hẹp: tên tab rút gọn để ba tab nằm trên một hàng, thanh đồng hồ gọn lại cho vừa một hàng */
+.tabs .tshort{display:none}
+@media(max-width:430px){.tabs .tfull{display:none}.tabs .tshort{display:inline}}
+@media(max-width:350px){.tabs{gap:4px}.tabs a{padding:0 8px;font-size:14px}.bar{gap:6px;padding:8px}.bar .tm{font-size:19px}.bar .pg{font-size:12.5px}.bar .btn{padding:0 10px;min-height:38px;font-size:14.5px}}
 
 </style>
 <script>
@@ -336,7 +340,7 @@ window.MathJax = {
 <header class="top">
   <h1>Ôn tập kiểm tra học kì I, Toán 11</h1>
   <p>Luyện từng dạng bài của đề cương năm học 2026–2027 với số liệu mới sau mỗi lần bấm, hoặc làm thử phần trắc nghiệm 7 điểm trong 40 phút.</p>
-  <nav class="tabs" aria-label="Chọn trang"><a href="#luyen-dang" id="tab-dang">Luyện theo dạng</a><a href="#luyen-de" id="tab-de">Luyện đề 7 điểm</a><a href="#cong-thuc" id="tab-ct">Công thức</a></nav>
+  <nav class="tabs" aria-label="Chọn trang"><a href="#luyen-dang" id="tab-dang"><span class="tfull">Luyện theo dạng</span><span class="tshort">Theo dạng</span></a><a href="#luyen-de" id="tab-de"><span class="tfull">Luyện đề 7 điểm</span><span class="tshort">Luyện đề</span></a><a href="#cong-thuc" id="tab-ct">Công thức</a></nav>
 </header>
 <main class="wrap">
   <section id="v-dang" class="view" aria-label="Luyện theo dạng">
@@ -2562,14 +2566,16 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     else if (q.kind === 'tf') setOn(art.querySelectorAll('.tfb button'), b => (a || [])[+b.dataset.k] === (b.dataset.v === '1'));
   }
   function changed(i) { saveE(); renderPhieu(); syncCard(i); }
+  /* tên tab Luyện đề: bản đầy đủ và bản rút gọn cho điện thoại hẹp */
+  const tabDe = (full, short) => { $('#tab-de').innerHTML = '<span class="tfull">' + full + '</span><span class="tshort">' + short + '</span>'; };
   function warn(msg) { const w = $('#warn'); if (!w) return; w.textContent = msg; setTimeout(() => { if (w.textContent === msg) w.textContent = ''; }, 8000); }
   function tick() {
     clearInterval(timer);
     const f = () => {
-      if (!E || E.done) { clearInterval(timer); $('#tab-de').textContent = 'Luyện đề 7 điểm'; return; }
+      if (!E || E.done) { clearInterval(timer); tabDe('Luyện đề 7 điểm', 'Luyện đề'); return; }
       const left = Math.max(0, Math.round((E.start + E.dur * 1000 - Date.now()) / 1000));
       const el = $('#tm'); if (el) { el.textContent = mmss(left); el.classList.toggle('warn', left <= 300); }
-      $('#tab-de').textContent = `Luyện đề, còn ${mmss(left)}`;
+      tabDe(`Luyện đề, còn ${mmss(left)}`, `Đề ${mmss(left)}`);
       if (left <= 300 && left > 60 && !E.w5) { E.w5 = true; saveE(); warn('Còn 5 phút!'); }
       if (left <= 60 && left > 0 && !E.w1) { E.w1 = true; saveE(); warn('Còn 1 phút, kiểm tra lại phiếu!'); }
       if (left <= 0) submit(true);
@@ -2590,7 +2596,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (!E || E.done) return;
     if (!Q) buildQ();
     closeSheet();
-    E.done = true; E.end = Math.min(Date.now(), E.start + E.dur * 1000); E.auto = !!auto; saveE(); clearInterval(timer); $('#tab-de').textContent = 'Luyện đề 7 điểm';
+    E.done = true; E.end = Math.min(Date.now(), E.start + E.dur * 1000); E.auto = !!auto; saveE(); clearInterval(timer); tabDe('Luyện đề 7 điểm', 'Luyện đề');
     renderResult(); const ex = $('#exam'); if (ex && location.hash === '#luyen-de') ex.scrollIntoView({ block: 'start' });
   }
   function renderResult() {
