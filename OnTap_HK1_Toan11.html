@@ -325,6 +325,40 @@ table.gt tr.pos th{border:0;background:none}
 .tabs .tshort{display:none}
 @media(max-width:430px){.tabs .tfull{display:none}.tabs .tshort{display:inline}}
 @media(max-width:350px){.tabs{gap:4px}.tabs a{padding:0 8px;font-size:14px}.bar{gap:6px;padding:8px}.bar .tm{font-size:19px}.bar .pg{font-size:12.5px}.bar .btn{padding:0 10px;min-height:38px;font-size:14.5px}}
+.fbk{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:#fff4f2;border:1px solid #f1c1b9;line-height:1.65;overflow-x:auto;overflow-y:hidden}
+.fbk .fbh{display:block;color:#a3281b;margin-bottom:2px;font-family:Nunito,system-ui,sans-serif}
+.fbk .fig{margin:8px 0 2px}
+/* câu tương tự và mức đã vững */
+.qh .simtag{display:inline-block;padding:1px 8px;border-radius:999px;background:#e7f0fb;color:#1f4f8f;font:800 12.5px Nunito,system-ui,sans-serif}
+.streak{margin:8px 0 0;color:#4a5568;font-size:15px}
+.hints{margin:12px 0 4px}
+.hint{margin:0 0 8px;padding:10px 14px;border-radius:10px;background:#eef5ff;border:1px solid #c5daf3;line-height:1.65;overflow-x:auto;overflow-y:hidden}
+.hint .fbh{display:block;color:#1f4f8f;margin-bottom:2px;font-family:Nunito,system-ui,sans-serif}
+.steps .stp{padding:6px 0;border-bottom:1px dashed #d8dee8;overflow-x:auto;overflow-y:hidden}
+.steps .stp:last-of-type{border-bottom:0}
+.streak.good{color:#17663f}
+#dlist button.vung .st{color:#17663f;font-weight:800}
+/* dòng của hệ chạm được để tô hình, thanh xoay hình, hình nổi */
+.he-r>span.hr{cursor:pointer;border-radius:6px;margin-left:-4px;padding-left:calc(1em + 4px)}
+.he-r>span.hr:hover{background:#f2f6fc}
+.he-r>span.hr.on{background:#fff1bf}
+.rotbar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.rotbar button{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #c8d3e3;background:#fff;color:#173a6e;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
+.nofg .rotbar>*{margin:0 3px 6px}
+#figpop{position:fixed;right:10px;bottom:10px;z-index:40;background:#fff;border:1px solid #c8d3e3;border-radius:12px;box-shadow:0 6px 24px rgba(10,30,60,.25);padding:6px 6px 4px;width:230px;max-width:62vw}
+#figpop svg{display:block;width:100%;height:auto;max-width:none!important}
+#figpop .pclose{position:absolute;top:2px;right:4px;width:32px;height:32px;border:0;background:none;font-size:22px;line-height:1;color:#555;cursor:pointer}
+/* lỗi thường gặp và cách tự kiểm tra */
+.tips{margin:14px 0 2px;border:1px solid #d9e1ec;border-radius:10px;background:#fbfcfe}
+.tips summary{cursor:pointer;padding:10px 14px;font:800 15px Nunito,system-ui,sans-serif;color:#173a6e;min-height:44px;box-sizing:border-box}
+.tips h5{margin:6px 14px 2px;font:800 14px Nunito,system-ui,sans-serif;color:#a3281b}
+.tips h5:nth-of-type(n+2){color:#17663f}
+.tips ul{margin:2px 0 10px;padding:0 16px 0 34px;line-height:1.65;list-style:disc}
+.tips li{display:list-item;margin:3px 0}
+#mjnote{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;max-width:92vw;padding:9px 14px;border-radius:10px;background:#173a6e;color:#fff;font:700 14px/1.4 Nunito,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);text-align:center}
+#mjnote.bad{background:#a3281b}
+#swnote{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:50;max-width:92vw;padding:9px 14px;border-radius:10px;background:#17663f;color:#fff;font:700 14px/1.4 Nunito,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);text-align:center}
+#swnote.off{background:#5a6b86}
 
 </style>
 <script>
@@ -332,7 +366,7 @@ window.MathJax = {
   tex: { inlineMath: [['$', '$']], displayMath: [], macros: { vv: ['\\overrightarrow{#1}', 1] } },
   svg: { fontCache: 'global', mtextInheritFont: true },
   options: { enableMenu: false },
-  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { if (window.__mjReady) window.__mjReady(); }); } }
+  startup: { typeset: false, ready: function () { MathJax.startup.defaultReady(); MathJax.startup.promise.then(function () { if (window.__mjReady) window.__mjReady(); }); } }
 };
 </script>
 </head>
@@ -415,16 +449,15 @@ window.MathJax = {
           <div class="tbwrap"><table class="ft gt"><tr><th>Cân nặng (kg)</th><td>$[1{,}2;1{,}4)$</td><td>$[1{,}4;1{,}6)$</td><td>$[1{,}6;1{,}8)$</td><td>$[1{,}8;2{,}0)$</td></tr><tr><th>Số trái</th><td>5</td><td>15</td><td>20</td><td>10</td></tr><tr class="pos"><th></th><td>$x_1\to x_5$</td><td>$x_6\to x_{20}$</td><td>$x_{21}\to x_{40}$</td><td>$x_{41}\to x_{50}$</td></tr></table></div>
           Giá trị đại diện là $1{,}3;\ 1{,}5;\ 1{,}7;\ 1{,}9$. Cỡ mẫu $n=5+15+20+10=50$.<br>
           $\overline{x}=\frac{5\cdot1{,}3+15\cdot1{,}5+20\cdot1{,}7+10\cdot1{,}9}{50}=1{,}64$.<br>
-          Nhóm chứa mốt là $[1{,}6;1{,}8)$: $M_0=1{,}6+\frac{20-15}{20-15+20-10}\cdot0{,}2\approx1{,}67$.<br>
-          Tính $\frac n4=\frac{50}{4}=12{,}5$, vậy $Q_1$ thuộc nhóm $[1{,}4;1{,}6)$: $Q_1=1{,}4+\frac{12{,}5-5}{15}\cdot0{,}2=1{,}5$.<br>
-          Tính $\frac n2=\frac{50}{2}=25$, vậy $Q_2$ thuộc nhóm $[1{,}6;1{,}8)$: $Q_2=1{,}6+\frac{25-(5+15)}{20}\cdot0{,}2=1{,}65$.<br>
-          Tính $\frac{3n}{4}=\frac{3\cdot50}{4}=37{,}5$, vậy $Q_3$ thuộc nhóm $[1{,}6;1{,}8)$: $Q_3=1{,}6+\frac{37{,}5-(5+15)}{20}\cdot0{,}2=1{,}775$.</div>
+          Nhóm chứa mốt là $[1{,}6;1{,}8)$.<br>$M_0=1{,}6+\frac{20-15}{20-15+20-10}\cdot0{,}2\approx1{,}67$.<br>
+          Tính $\frac n4=\frac{50}{4}=12{,}5$, vậy $Q_1$ thuộc nhóm $[1{,}4;1{,}6)$.<br>$Q_1=1{,}4+\frac{12{,}5-5}{15}\cdot0{,}2=1{,}5$.<br>
+          Tính $\frac n2=\frac{50}{2}=25$, vậy $Q_2$ thuộc nhóm $[1{,}6;1{,}8)$.<br>$Q_2=1{,}6+\frac{25-(5+15)}{20}\cdot0{,}2=1{,}65$.<br>
+          Tính $\frac{3n}{4}=\frac{3\cdot50}{4}=37{,}5$, vậy $Q_3$ thuộc nhóm $[1{,}6;1{,}8)$.<br>$Q_3=1{,}6+\frac{37{,}5-(5+15)}{20}\cdot0{,}2=1{,}775$.</div>
       </section>
 
       <section class="ctsec" id="ct7"><h3>7. Chứng minh quan hệ song song trong không gian</h3>
         <p class="howto">Phần này nhắc lại các kết quả của hình học phẳng hay dùng để có hai đường thẳng song song, sau đó là mẫu trình bày hai bài toán chứng minh thường gặp.</p>
         <div class="fbox"><b>Đường trung bình của tam giác.</b> Đoạn thẳng nối trung điểm hai cạnh của tam giác thì song song với cạnh thứ ba và bằng nửa cạnh ấy.<br>Tam giác $ABC$ có $M, N$ lần lượt là trung điểm của $AB, AC$ thì $MN\parallel BC$ và $MN=\frac12 BC$.</div>
-        <div class="fbox"><b>Đường trung bình của hình thang.</b> Đoạn thẳng nối trung điểm hai cạnh bên của hình thang thì song song với hai đáy và bằng nửa tổng hai đáy.</div>
         <div class="fbox"><b>Hình bình hành.</b>
           <ul><li>Tính chất: các cạnh đối song song và bằng nhau, hai đường chéo cắt nhau tại trung điểm của mỗi đường.</li><li>Dấu hiệu: tứ giác có một cặp cạnh đối vừa song song vừa bằng nhau là hình bình hành. Tứ giác có hai đường chéo cắt nhau tại trung điểm của mỗi đường là hình bình hành.</li></ul></div>
         <div class="fbox"><b>Định lí Thales đảo.</b> Nếu một đường thẳng cắt hai cạnh của tam giác và định ra trên hai cạnh này những đoạn thẳng tương ứng tỉ lệ thì đường thẳng đó song song với cạnh còn lại.<br>Tam giác $ABC$ có $M\in AB$, $N\in AC$ và $\frac{AM}{AB}=\frac{AN}{AC}$ thì $MN\parallel BC$.</div>
@@ -438,12 +471,12 @@ window.MathJax = {
           <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$a\parallel a'$ (nêu lí do)</span><span>$b\parallel b'$ (nêu lí do)</span><span>$a\cap b=I$ trong $(P)$</span><span>$a'\cap b'=J$ trong $(Q)$</span></span></span> <span class="he-c">$\Rightarrow (P)\parallel (Q).$</span></div>
         </div>
         <div class="vd"><b>Ví dụ.</b> Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M, N, P$ lần lượt là trung điểm của các cạnh $SA, SB, SC$.
-          <div class="fig"><svg class="fg" viewBox="0 0 330 263" width="330" style="max-width:330px" xmlns="http://www.w3.org/2000/svg" role="img"><line x1="134.3" y1="199.7" x2="306.0" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="24.0" y1="239.3" x2="134.3" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="149.5" y1="24.0" x2="134.3" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="141.9" y1="111.8" x2="227.8" y2="111.8" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="172.6" y1="131.7" x2="141.9" y2="111.8" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="306.0" y1="199.7" x2="195.7" y2="239.3" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="195.7" y1="239.3" x2="24.0" y2="239.3" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="306.0" y1="199.7" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="195.7" y1="239.3" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="24.0" y1="239.3" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="227.8" y1="111.8" x2="172.6" y2="131.7" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><circle cx="134.3" cy="199.7" r="2.3" fill="#111"/><circle cx="306.0" cy="199.7" r="2.3" fill="#111"/><circle cx="195.7" cy="239.3" r="2.3" fill="#111"/><circle cx="24.0" cy="239.3" r="2.3" fill="#111"/><circle cx="149.5" cy="24.0" r="2.3" fill="#111"/><circle cx="141.9" cy="111.8" r="2.3" fill="#111"/><circle cx="227.8" cy="111.8" r="2.3" fill="#111"/><circle cx="172.6" cy="131.7" r="2.3" fill="#111"/><text x="134.3" y="212.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">A</text><text x="318.0" y="204.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">B</text><text x="200.6" y="251.3" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">C</text><text x="12.0" y="244.3" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">D</text><text x="149.5" y="11.0" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">S</text><text x="128.9" y="111.8" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">M</text><text x="236.9" y="102.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">N</text><text x="160.6" y="136.6" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">P</text></svg></div>
+          <div class="fig"><svg class="fg" viewBox="0 0 330 263" width="330" style="max-width:330px" xmlns="http://www.w3.org/2000/svg" role="img" data-p="A:134.3,199.7;B:306.0,199.7;C:195.7,239.3;D:24.0,239.3;S:149.5,24.0;M:141.9,111.8;N:227.8,111.8;P:172.6,131.7" data-id="C02" data-rot="0" data-lines=""><line x1="134.3" y1="199.7" x2="306.0" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="24.0" y1="239.3" x2="134.3" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="149.5" y1="24.0" x2="134.3" y2="199.7" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="141.9" y1="111.8" x2="227.8" y2="111.8" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="172.6" y1="131.7" x2="141.9" y2="111.8" stroke="#222" stroke-width="1.15" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="306.0" y1="199.7" x2="195.7" y2="239.3" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="195.7" y1="239.3" x2="24.0" y2="239.3" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="306.0" y1="199.7" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="195.7" y1="239.3" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="24.0" y1="239.3" x2="149.5" y2="24.0" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><line x1="227.8" y1="111.8" x2="172.6" y2="131.7" stroke="#111" stroke-width="1.35" stroke-linecap="round"/><circle cx="134.3" cy="199.7" r="2.3" fill="#111"/><circle cx="306.0" cy="199.7" r="2.3" fill="#111"/><circle cx="195.7" cy="239.3" r="2.3" fill="#111"/><circle cx="24.0" cy="239.3" r="2.3" fill="#111"/><circle cx="149.5" cy="24.0" r="2.3" fill="#111"/><circle cx="141.9" cy="111.8" r="2.3" fill="#111"/><circle cx="227.8" cy="111.8" r="2.3" fill="#111"/><circle cx="172.6" cy="131.7" r="2.3" fill="#111"/><text x="134.3" y="212.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">A</text><text x="318.0" y="204.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">B</text><text x="200.6" y="251.3" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">C</text><text x="12.0" y="244.3" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">D</text><text x="149.5" y="11.0" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">S</text><text x="128.9" y="111.8" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">M</text><text x="236.9" y="102.7" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">N</text><text x="160.6" y="136.6" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">P</text></svg></div>
           a) Chứng minh $MN\parallel (ABCD)$.
-          <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$MN\parallel AB$ ($MN$ là đường trung bình của tam giác $SAB$)</span><span>$AB\subset (ABCD)$</span><span>$MN\not\subset (ABCD)$</span></span></span> <span class="he-c">$\Rightarrow MN\parallel (ABCD).$</span></div>
+          <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$MN\parallel AB$ <span class="nw">($MN$</span> là đường trung bình của tam giác $SAB$)</span><span>$AB\subset (ABCD)$</span><span>$MN\not\subset (ABCD)$</span></span></span> <span class="he-c">$\Rightarrow MN\parallel (ABCD).$</span></div>
           Vậy $MN\parallel (ABCD)$.<br>
           b) Chứng minh $(MNP)\parallel (ABCD)$.
-          <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$MN\parallel AB$ (cmt)</span><span>$NP\parallel BC$ ($NP$ là đường trung bình của tam giác $SBC$)</span><span>$MN\cap NP=N$ trong $(MNP)$</span><span>$AB\cap BC=B$ trong $(ABCD)$</span></span></span> <span class="he-c">$\Rightarrow (MNP)\parallel (ABCD).$</span></div>
+          <div class="hs">Ta có: <span class="he"><span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span><span class="he-r"><span>$MN\parallel AB$ (cmt)</span><span>$NP\parallel BC$ <span class="nw">($NP$</span> là đường trung bình của tam giác $SBC$)</span><span>$MN\cap NP=N$ trong $(MNP)$</span><span>$AB\cap BC=B$ trong $(ABCD)$</span></span></span> <span class="he-c">$\Rightarrow (MNP)\parallel (ABCD).$</span></div>
           Vậy $(MNP)\parallel (ABCD)$.</div>
       </section>
     </div>
@@ -460,7 +493,8 @@ window.__otErr = function (m) {
   if (window.__otOK) return;
   var b = document.getElementById('oterr');
   if (!b) { b = document.createElement('div'); b.id = 'oterr'; b.className = 'oterr'; document.body.insertBefore(b, document.body.firstChild); }
-  b.innerHTML = '<b>Trang chưa chạy được trên trình duyệt này.</b> Hãy chụp màn hình này gửi thầy cô để sửa.<small></small>';
+  var inApp = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(navigator.userAgent);
+  b.innerHTML = '<b>Trang chưa chạy được trên trình duyệt này.</b> ' + (inApp ? 'Em đang mở trang bên trong ứng dụng nhắn tin. Hãy bấm nút ba chấm, chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari). ' : 'Hãy thử mở bằng Chrome hoặc Safari, hoặc cập nhật trình duyệt lên bản mới hơn. ') + 'Nếu vẫn không được, chụp màn hình này gửi thầy cô.<small></small>';
   b.lastChild.textContent = m + ' | ' + navigator.userAgent;
 };
 /* Nhận biết trình duyệt chưa có gap cho flexbox */
@@ -634,12 +668,15 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   };
 
   /* ---------- Trình tạo câu trắc nghiệm ---------- */
+  /* Phương án nhiễu có thể kèm lời nhận xét lỗi sai: OT.W(giá trị, nhận xét) */
+  OT.W = (v, fb) => ({ v, fb });
   OT.mcq = function (o) {
-    const seen = new Set([o.correct]); const ws = [];
-    for (const w of o.wrongs) { if (w == null || seen.has(w)) continue; seen.add(w); ws.push(w); if (ws.length === 3) break; }
+    const val = w => (w && typeof w === 'object') ? w.v : w;
+    const seen = new Set([o.correct]); const ws = [], fbOf = {};
+    for (const w of o.wrongs) { const v = val(w); if (v == null || seen.has(v)) continue; seen.add(v); ws.push(v); if (w && typeof w === 'object' && w.fb) fbOf[v] = w.fb; if (ws.length === 3) break; }
     if (ws.length < 3) throw new Error('thiếu phương án nhiễu');
     const opts = R.shuffle([o.correct].concat(ws));
-    return { kind: 'mcq', stem: o.stem, fig: o.fig || '', options: opts, answer: opts.indexOf(o.correct), solution: o.solution, check: o.check };
+    return { kind: 'mcq', stem: o.stem, fig: o.fig || '', options: opts, answer: opts.indexOf(o.correct), fb: opts.map(x => fbOf[x] || ''), solution: o.solution, check: o.check };
   };
 
   /* ---------- SVG: phong cách hình vẽ trong đề ---------- */
@@ -701,8 +738,11 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   OT.S = S;
 
   /* ---------- Đăng ký và tạo câu theo seed ---------- */
-  OT.make = function (id, seed) {
+  /* OT.lv: số câu học sinh đã làm (n) và làm đúng (ok) ở dạng này, để mở dần bài khó */
+  OT.lv = {};
+  OT.make = function (id, seed, lv) {
     const g = OT.gen[id]; if (!g) throw new Error('Không có dạng ' + id);
+    OT.lv = lv || {};
     let last;
     for (let t = 0; t < 400; t++) {
       R.seed((seed + Math.imul(t, 2654435761)) >>> 0);
@@ -820,6 +860,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
 (function (G) {
   const OT = G.OT, R = OT.R, F = OT.F, Fr = OT.Fr, GS = OT.GS;
   const $ = s => '$' + s + '$';
+  const W = OT.W;
   const pv = v => (typeof v === 'number' ? v : v.val()) < 0 ? '\\left(' + (typeof v === 'number' ? v : v.tex()) + '\\right)' : (typeof v === 'number' ? String(v) : v.tex());
   const seqT = arr => arr.map(x => typeof x === 'string' ? x : Fr.of(x).tex()).join(';\\ ') + ';\\ \\ldots';
   const pw = (q, e) => { let r = F(1); for (let i = 0; i < e; i++) r = r.mul(q); return r; };
@@ -854,29 +895,32 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const c = csn(), ws = [], used = new Set();
       while (ws.length < 3) { const w = notCsn(); const key = w.s.join(','); if (used.has(key)) continue; used.add(key); ws.push(w); }
       const sol = `Dãy ${seqS(c.s)} có ${c.why} nên là cấp số nhân với công bội $q=${c.qt}$.<br>` + ws.map(w => `Dãy ${seqS(w.s)} ${w.why}, nên không phải cấp số nhân.`).join('<br>');
-      return OT.mcq({ stem: 'Trong các dãy số sau, dãy số nào là một cấp số nhân?', correct: seqS(c.s), wrongs: ws.map(w => seqS(w.s)), solution: sol, check: { kind: 'csn', s: c.s } });
+      return OT.mcq({ stem: 'Trong các dãy số sau, dãy số nào là một cấp số nhân?', correct: seqS(c.s), wrongs: ws.map(w => W(seqS(w.s), `Dãy này ${w.why}, nên không phải cấp số nhân. Cần kiểm tra tỉ số của mọi cặp số hạng liên tiếp, không chỉ cặp đầu tiên.`)), solution: sol, check: { kind: 'csn', s: c.s } });
     }
     const w = notCsn();
     const a = R.pick([2, 3]), u = R.pick([1, 2, 3]);
     const pool = [{ s: [u, u * a, u * a * a, u * a * a * a].map(String), d: `công bội $${a}$` }, { s: ['1', '1', '1', '1'], d: 'công bội $1$' }, { s: ['a', 'a^3', 'a^5', 'a^7'], d: 'công bội $a^2$ (với $a\\ne0$)' }, { s: ['5', '-10', '20', '-40'], d: 'công bội $-2$' }];
     const goods = R.sample(pool, 3);
     const sol = `Dãy ${seqS(w.s)} ${w.why}, nên không phải cấp số nhân.<br>` + goods.map(g => `Dãy ${seqS(g.s)} là cấp số nhân ${g.d}.`).join('<br>');
-    return OT.mcq({ stem: 'Trong các dãy số sau, dãy số nào <b>không phải</b> là một cấp số nhân?', correct: seqS(w.s), wrongs: goods.map(g => seqS(g.s)), solution: sol, check: { kind: 'notcsn', s: w.s } });
+    return OT.mcq({ stem: 'Trong các dãy số sau, dãy số nào <b>không phải</b> là một cấp số nhân?', correct: seqS(w.s), wrongs: goods.map(g => W(seqS(g.s), `Dãy này là cấp số nhân ${g.d}. Đề hỏi dãy <b>không phải</b> cấp số nhân.`)), solution: sol, check: { kind: 'notcsn', s: w.s } });
   };
 
   /* ---------- Câu 2: số hạng của cấp số nhân ---------- */
   /* Câu 2: dạng dễ (cho u1 và q, tìm u_k). Dạng khó (cho u_k và u_(k+j), j = 1, 2, 3) chỉ ra sau khi đã làm 3 câu dễ */
-  let n12 = 0;
   OT.gen.p1_2 = function () {
-    if (n12 < 3 || R.chance(0.5)) {
+    if ((OT.lv.ok || 0) < 3 || R.chance(0.5)) {
       let u1, q, qT, k, ans;
       if (R.chance(0.75)) { u1 = R.pick([2, 3, 5, -2, -3, 4, -1]); q = R.pick([2, 3, -2, -3]); qT = String(q); k = R.int(4, 6); ans = F(u1 * Math.pow(q, k - 1)); }
       else { k = R.int(4, 6); q = R.pick([0.5, -0.5]); qT = q > 0 ? '\\frac{1}{2}' : '-\\frac{1}{2}'; u1 = R.pick([1, -1, 3]) * Math.pow(2, k + R.int(0, 1)); ans = F(u1 * Math.pow(q, k - 1)); }
       const qP = q < 0 || q % 1 ? `\\left(${qT}\\right)` : qT;
       const sol = `Ta có $u_n=u_1\\cdot q^{n-1}$ nên $u_{${k}}=u_1\\cdot q^{${k - 1}}=${u1}\\cdot ${qP}^{${k - 1}}=${ans.tex()}$.`;
-      const W = [u1 * Math.pow(q, k), u1 * Math.pow(q, k - 2), -u1 * Math.pow(q, k - 1), u1 * Math.pow(Math.abs(q), k - 1), u1 + (k - 1) * q].map(v => F(Math.round(v * 64), 64).tex());
-      n12++;
-      return OT.mcq({ stem: `Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1=${u1}$, công bội $q=${qT}$. Giá trị của $u_{${k}}$ bằng`, correct: $(ans.tex()), wrongs: W.filter(w => w !== ans.tex()).map(w => $(w)), solution: sol, check: { kind: 'de', u1, q, k, ans: ans.val() } });
+      const fx = v => $(F(Math.round(v * 64), 64).tex());
+      const WS = [W(fx(u1 * Math.pow(q, k)), `Em đã dùng số mũ $${k}$. Công thức đúng là $u_${k}=u_1\\cdot q^{${k - 1}}$, số mũ là $k-1=${k - 1}$.`),
+        W(fx(u1 * Math.pow(q, k - 2)), `Em đã dùng số mũ $${k - 2}$. Công thức đúng là $u_${k}=u_1\\cdot q^{${k - 1}}$, số mũ là $k-1=${k - 1}$.`),
+        W(fx(-u1 * Math.pow(q, k - 1)), 'Kết quả bị đổi dấu. Chú ý dấu của $u_1$ và của lũy thừa: số âm mũ chẵn thì dương, mũ lẻ thì âm.'),
+        W(fx(u1 * Math.pow(Math.abs(q), k - 1)), `Em đã bỏ dấu âm của công bội. Phải tính $${qP}^{${k - 1}}$ có giữ dấu.`),
+        W(fx(u1 + (k - 1) * q), 'Đây là công thức của cấp số cộng $u_1+(k-1)d$. Cấp số nhân dùng phép nhân: $u_k=u_1\\cdot q^{k-1}$.')];
+      return OT.mcq({ stem: `Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1=${u1}$, công bội $q=${qT}$. Giá trị của $u_{${k}}$ bằng`, correct: $(ans.tex()), wrongs: WS, solution: sol, check: { kind: 'de', u1, q, k, ans: ans.val() } });
     }
     const j = R.pick([1, 2, 2, 3]), k = R.pick([2, 3]), u1 = R.pick([1, -1, 2, -2, 3, -3]), q = R.pick([2, 3, -2, -3]);
     const n = k + j + R.int(1, 3), uk = u1 * Math.pow(q, k - 1), ukj = u1 * Math.pow(q, k + j - 1), ans = u1 * Math.pow(q, n - 1);
@@ -888,21 +932,31 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     else s1 = `Ta có $u_{${k + j}}=u_{${k}}\\cdot q^{${j}}\\Leftrightarrow ${ukj}=${uk}\\cdot q^{${j}}\\Leftrightarrow q^{${j}}=${r}` + (j === 2 ? `\\Leftrightarrow q=\\pm${Math.abs(q)}$. Vì công bội ${sign} nên $q=${q}$.` : `\\Leftrightarrow q=\\sqrt[3]{${r}}=${q}$.`);
     const qk = k === 2 ? 'q' : `q^{${k - 1}}`, qkv = k === 2 ? pv(q) : `${pv(q)}^{${k - 1}}`;
     const sol = `${s1}<br>Từ $u_{${k}}=u_1\\cdot ${qk}$ suy ra $u_1=\\frac{u_{${k}}}{${qk}}=\\frac{${uk}}{${qkv}}=${u1}$.<br>Vậy $u_{${n}}=u_1\\cdot q^{${n - 1}}=${u1}\\cdot ${pv(q)}^{${n - 1}}=${ans}$.`;
-    const W = [u1 * Math.pow(-q, n - 1), u1 * Math.pow(q, n), uk * Math.pow(q, n - 1), u1 * Math.pow(q, n - 2), -ans];
-    return OT.mcq({ stem, correct: $(ans), wrongs: W.filter(w => w !== ans).map($), solution: sol, check: { kind: 'kho', j, k, n, uk, ukj, sign, u1, q, ans } });
+    const WS = [W($(u1 * Math.pow(-q, n - 1)), j === 2 ? `Em chọn sai dấu của $q$. Phương trình $q^2=${r}$ có hai nghiệm $q=\\pm${Math.abs(q)}$, đề cho công bội ${sign} nên $q=${q}$.` : `Em lấy sai dấu của $q$. Tính lại $q$ từ $u_{${k + j}}=u_{${k}}\\cdot q^{${j}}$.`),
+      W($(u1 * Math.pow(q, n)), `Em đã dùng số mũ $${n}$. Công thức đúng là $u_{${n}}=u_1\\cdot q^{${n - 1}}$.`),
+      W($(uk * Math.pow(q, n - 1)), `Em đã thay $u_{${k}}$ vào chỗ của $u_1$. Cần tính $u_1$ trước rồi mới dùng $u_{${n}}=u_1\\cdot q^{${n - 1}}$.`),
+      W($(u1 * Math.pow(q, n - 2)), `Em đã dùng số mũ $${n - 2}$. Công thức đúng là $u_{${n}}=u_1\\cdot q^{${n - 1}}$.`),
+      W($(-ans), 'Kết quả bị đổi dấu. Kiểm tra lại dấu của $u_1$ và của lũy thừa $q^{n-1}$.')];
+    return OT.mcq({ stem, correct: $(ans), wrongs: WS, solution: sol, check: { kind: 'kho', j, k, n, uk, ukj, sign, u1, q, ans } });
   };
 
+  const modeFb = (s, i) => `Nhóm này có tần số $${s.ns[i]}$, chưa phải lớn nhất. Nhóm chứa mốt là nhóm có tần số lớn nhất.`;
+  const quartFb = (s, i, p) => {
+    const nm = ['', 'tứ phân vị thứ nhất', 'trung vị', 'tứ phân vị thứ ba'], fr = ['', '\\frac{n}{4}', '\\frac{n}{2}', '\\frac{3n}{4}'];
+    for (const pp of [1, 2, 3]) if (pp !== p && GS.quart(s, pp).m === i) return `Đây là nhóm chứa ${nm[pp]} (ứng với $${fr[pp]}$). Đề hỏi ${nm[p]}, cần tính $${fr[p]}$.`;
+    return `Tính $${fr[p]}=${GS.tn(GS.quart(s, p).x)}$ rồi tìm nhóm <b>đầu tiên</b> có tần số tích lũy lớn hơn hoặc bằng số đó.`;
+  };
   /* ---------- Câu 3: bảng ghép nhóm — số nhóm, nhóm chứa mốt, số trung bình ---------- */
   OT.gen.p1_3 = function () {
     const t = R.pick([0, 0, 1, 2]);
     if (t === 0) {
       const s = GS.sample({ k: R.int(5, 8) });
-      return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Mẫu số liệu ghép nhóm trên có tất cả bao nhiêu nhóm?', correct: $(s.k), wrongs: [$(s.k - 1), $(s.k + 1), $(s.k - 2), $(s.k + 2)], solution: `Mỗi nửa khoảng $[a;\\,b)$ ở hàng đầu là một nhóm. Đếm được $${s.k}$ nhóm: ${s.u.slice(0, -1).map((x, i) => GS.grpT(s, i)).join(', ')}.`, check: { k: s.k } });
+      return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Mẫu số liệu ghép nhóm trên có tất cả bao nhiêu nhóm?', correct: $(s.k), wrongs: [W($(s.k - 1), 'Em đếm thiếu. Mỗi nửa khoảng $[a;\\,b)$ ở hàng đầu là một nhóm, hãy đếm lại từng ô.'), W($(s.k + 1), `Em có thể đã đếm số đầu mút. $${s.k}$ nhóm có $${s.k + 1}$ đầu mút, nhưng số nhóm là số nửa khoảng.`), W($(s.k - 2), 'Em đếm thiếu. Mỗi nửa khoảng ở hàng đầu là một nhóm.'), W($(s.k + 2), 'Em đếm thừa. Mỗi nửa khoảng ở hàng đầu là một nhóm.')], solution: `Mỗi nửa khoảng $[a;\\,b)$ ở hàng đầu là một nhóm. Đếm được $${s.k}$ nhóm: ${s.u.slice(0, -1).map((x, i) => GS.grpT(s, i)).join(', ')}.`, check: { k: s.k } });
     }
     if (t === 1) {
       const s = GS.sample({ k: R.int(5, 6) }); const mi = GS.modeInfo(s);
       const others = R.sample([...Array(s.k).keys()].filter(i => i !== mi.m), 3);
-      return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Nhóm chứa mốt của mẫu số liệu trên là', correct: GS.grpT(s, mi.m), wrongs: others.map(i => GS.grpT(s, i)), solution: `Nhóm chứa mốt là nhóm có tần số lớn nhất. Tần số lớn nhất là $${s.ns[mi.m]}$ nên nhóm chứa mốt là ${GS.grpT(s, mi.m)}.`, check: { ns: s.ns, m: mi.m } });
+      return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Nhóm chứa mốt của mẫu số liệu trên là', correct: GS.grpT(s, mi.m), wrongs: others.map(i => W(GS.grpT(s, i), modeFb(s, i))), solution: `Nhóm chứa mốt là nhóm có tần số lớn nhất. Tần số lớn nhất là $${s.ns[mi.m]}$ nên nhóm chứa mốt là ${GS.grpT(s, mi.m)}.`, check: { ns: s.ns, m: mi.m } });
     }
     let s, x;
     for (let tr = 0; tr < 50; tr++) { s = GS.sample({ k: 5 }); x = GS.mean(s); if (!OT.nearHalf(x, 2, 0.05)) break; }
@@ -912,7 +966,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const fmt = v => $(GS.tn(r2(v))) + ' ' + unit;
     const wr = [cs.reduce((a, b) => a + b, 0) / s.k, s.ns.reduce((a, v, i) => a + v * s.u[i], 0) / s.n, cs[GS.modeInfo(s).m], s.ns.reduce((a, v, i) => a + v * s.u[i + 1], 0) / s.n];
     const sol = `Giá trị đại diện của các nhóm lần lượt là $${cs.map(GS.tn).join(';\\ ')}$.<br>Cỡ mẫu $n=${s.ns.join('+')}=${s.n}$.<br>$\\overline{x}=\\frac{${s.ns.map((v, i) => v + '\\cdot ' + GS.tn(cs[i])).join('+')}}{${s.n}}\\approx ${GS.tn(r2(x))}$.`;
-    return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Số trung bình của mẫu số liệu trên (làm tròn đến hàng phần trăm) là', correct: fmt(x), wrongs: wr.map(fmt), solution: sol, check: { ns: s.ns, u: s.u, mean: x } });
+    return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Số trung bình của mẫu số liệu trên (làm tròn đến hàng phần trăm) là', correct: fmt(x), wrongs: wr.map((v, i) => W(fmt(v), ['Em lấy trung bình cộng các giá trị đại diện mà quên nhân với tần số.', 'Em dùng mút trái của mỗi nhóm thay cho giá trị đại diện $c_i=\\frac{u_i+u_{i+1}}{2}$.', 'Đây là giá trị đại diện của nhóm chứa mốt, không phải số trung bình.', 'Em dùng mút phải của mỗi nhóm thay cho giá trị đại diện $c_i=\\frac{u_i+u_{i+1}}{2}$.'][i])), solution: sol, check: { ns: s.ns, u: s.u, mean: x } });
   };
 
   /* ---------- Câu 4: đếm số đối tượng, nhóm chứa Q3 ---------- */
@@ -924,21 +978,23 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (t === 3) {
       const q = GS.quart(s, 3); const others = R.sample([...Array(s.k).keys()].filter(i => i !== q.m), 3);
       let c = 0; const cum = s.ns.map(v => (c += v));
-      return OT.mcq({ stem: s.c[0] + GS.table(s, { cum: true }) + 'Nhóm chứa tứ phân vị thứ ba của mẫu số liệu đã cho là', correct: GS.grpT(s, q.m), wrongs: others.map(i => GS.grpT(s, i)), solution: `Cỡ mẫu $n=${s.n}$. Ta có $\\frac{3n}{4}=${GS.tn(q.x)}$.<br>Nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng $${GS.tn(q.x)}$ là ${GS.grpT(s, q.m)} (tần số tích lũy $${cum[q.m]}$) nên đó là nhóm chứa $Q_3$.`, check: { ns: s.ns, m: q.m } });
+      return OT.mcq({ stem: s.c[0] + GS.table(s, { cum: true }) + 'Nhóm chứa tứ phân vị thứ ba của mẫu số liệu đã cho là', correct: GS.grpT(s, q.m), wrongs: others.map(i => W(GS.grpT(s, i), quartFb(s, i, 3))), solution: `Cỡ mẫu $n=${s.n}$. Ta có $\\frac{3n}{4}=${GS.tn(q.x)}$.<br>Nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng $${GS.tn(q.x)}$ là ${GS.grpT(s, q.m)} (tần số tích lũy $${cum[q.m]}$) nên đó là nhóm chứa $Q_3$.`, check: { ns: s.ns, m: q.m } });
     }
     if (t === 0) {
       const i = R.int(2, s.k - 2), ans = s.ns.slice(i).reduce((a, b) => a + b, 0);
-      const wr = [s.ns.slice(i + 1).reduce((a, b) => a + b, 0), s.ns.slice(0, i).reduce((a, b) => a + b, 0), s.ns[i], ans + s.ns[i - 1]];
-      return OT.mcq({ stem: s.c[0] + GS.table(s) + q(`từ $${GS.tn(s.u[i])}$`, ' trở lên'), correct: $(ans), wrongs: wr.map($), solution: `Các giá trị từ $${GS.tn(s.u[i])}$ trở lên thuộc các nhóm ${s.u.slice(i, -1).map((x, j) => GS.grpT(s, i + j)).join(', ')}.<br>Số ${who} là $${s.ns.slice(i).join('+')}=${ans}$.`, check: { ns: s.ns, i, ans } });
+      const ui = GS.tn(s.u[i]);
+      const wr = [W($(s.ns.slice(i + 1).reduce((a, b) => a + b, 0)), `Em bỏ sót nhóm ${GS.grpT(s, i)}. Nhóm này gồm các giá trị từ $${ui}$ đến dưới $${GS.tn(s.u[i + 1])}$ nên cũng thuộc "từ $${ui}$ trở lên".`), W($(s.ns.slice(0, i).reduce((a, b) => a + b, 0)), `Đây là số giá trị <b>dưới</b> $${ui}$, ngược với yêu cầu.`), W($(s.ns[i]), `Em chỉ lấy một nhóm. "Từ $${ui}$ trở lên" gồm tất cả các nhóm từ ${GS.grpT(s, i)} đến nhóm cuối.`), W($(ans + s.ns[i - 1]), `Em lấy thừa nhóm ${GS.grpT(s, i - 1)}: các giá trị trong nhóm này nhỏ hơn $${ui}$.`)];
+      return OT.mcq({ stem: s.c[0] + GS.table(s) + q(`từ $${GS.tn(s.u[i])}$`, ' trở lên'), correct: $(ans), wrongs: wr, solution: `Các giá trị từ $${GS.tn(s.u[i])}$ trở lên thuộc các nhóm ${s.u.slice(i, -1).map((x, j) => GS.grpT(s, i + j)).join(', ')}.<br>Số ${who} là $${s.ns.slice(i).join('+')}=${ans}$.`, check: { ns: s.ns, i, ans, t: 'tro-len' } });
     }
     if (t === 1) {
       const i = R.int(1, s.k - 2), ans = s.ns[i];
-      const wr = [s.ns[i - 1], s.ns[i + 1], s.ns.slice(0, i + 1).reduce((a, b) => a + b, 0), s.ns.slice(i).reduce((a, b) => a + b, 0)];
-      return OT.mcq({ stem: s.c[0] + GS.table(s) + q(`từ $${GS.tn(s.u[i])}$${unit ? ' ' + unit : ''} đến dưới $${GS.tn(s.u[i + 1])}$`, ''), correct: $(ans), wrongs: wr.map($), solution: `Các giá trị từ $${GS.tn(s.u[i])}$ đến dưới $${GS.tn(s.u[i + 1])}$ thuộc nhóm ${GS.grpT(s, i)}, có tần số $${ans}$.`, check: { ns: s.ns, i, ans } });
+      const wr = [W($(s.ns[i - 1]), `Em đọc nhầm sang nhóm liền trước ${GS.grpT(s, i - 1)}.`), W($(s.ns[i + 1]), `Em đọc nhầm sang nhóm liền sau ${GS.grpT(s, i + 1)}.`), W($(s.ns.slice(0, i + 1).reduce((a, b) => a + b, 0)), `Đây là số giá trị dưới $${GS.tn(s.u[i + 1])}$ (cộng dồn từ nhóm đầu). Đề chỉ hỏi một nhóm ${GS.grpT(s, i)}.`), W($(s.ns.slice(i).reduce((a, b) => a + b, 0)), `Đây là số giá trị từ $${GS.tn(s.u[i])}$ trở lên. Đề chỉ hỏi một nhóm ${GS.grpT(s, i)}.`)];
+      return OT.mcq({ stem: s.c[0] + GS.table(s) + q(`từ $${GS.tn(s.u[i])}$${unit ? ' ' + unit : ''} đến dưới $${GS.tn(s.u[i + 1])}$`, ''), correct: $(ans), wrongs: wr, solution: `Các giá trị từ $${GS.tn(s.u[i])}$ đến dưới $${GS.tn(s.u[i + 1])}$ thuộc nhóm ${GS.grpT(s, i)}, có tần số $${ans}$.`, check: { ns: s.ns, i, ans, t: 'khoang' } });
     }
     const i = R.int(2, s.k - 1), ans = s.ns.slice(0, i).reduce((a, b) => a + b, 0);
-    const wr = [s.ns.slice(0, i + 1).reduce((a, b) => a + b, 0), s.ns.slice(i).reduce((a, b) => a + b, 0), s.ns[i - 1], ans - s.ns[0]];
-    return OT.mcq({ stem: s.c[0] + GS.table(s) + q(`dưới $${GS.tn(s.u[i])}$`, ''), correct: $(ans), wrongs: wr.map($), solution: `Các giá trị dưới $${GS.tn(s.u[i])}$ thuộc các nhóm ${s.u.slice(0, i).map((x, j) => GS.grpT(s, j)).join(', ')}.<br>Số ${who} là $${s.ns.slice(0, i).join('+')}=${ans}$.`, check: { ns: s.ns, i, ans } });
+    const ui = GS.tn(s.u[i]);
+    const wr = [W($(s.ns.slice(0, i + 1).reduce((a, b) => a + b, 0)), `Em lấy thừa nhóm ${GS.grpT(s, i)}: các giá trị trong nhóm này không nhỏ hơn $${ui}$.`), W($(s.ns.slice(i).reduce((a, b) => a + b, 0)), `Đây là số giá trị từ $${ui}$ trở lên, ngược với yêu cầu.`), W($(s.ns[i - 1]), `Em chỉ lấy một nhóm. "Dưới $${ui}$" gồm tất cả các nhóm đứng trước ${GS.grpT(s, i)}.`), W($(ans - s.ns[0]), 'Em bỏ sót nhóm đầu tiên.')];
+    return OT.mcq({ stem: s.c[0] + GS.table(s) + q(`dưới $${GS.tn(s.u[i])}$`, ''), correct: $(ans), wrongs: wr, solution: `Các giá trị dưới $${GS.tn(s.u[i])}$ thuộc các nhóm ${s.u.slice(0, i).map((x, j) => GS.grpT(s, j)).join(', ')}.<br>Số ${who} là $${s.ns.slice(0, i).join('+')}=${ans}$.`, check: { ns: s.ns, i, ans, t: 'duoi' } });
   };
 
   /* ---------- Câu 5: độ dài nhóm, nhóm chứa trung vị, nhóm chứa mốt ---------- */
@@ -947,15 +1003,15 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const s = GS.sample({ k: R.int(4, 6) });
     if (t === 0) {
       const h = s.h;
-      return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Độ dài của mỗi nhóm trong mẫu số liệu trên bằng bao nhiêu?', correct: $(GS.tn(h)), wrongs: [$(GS.tn(2 * h)), $(GS.tn(h / 2)), $(GS.tn(s.u[0])), $(String(s.k))], solution: `Độ dài nhóm bằng mút phải trừ mút trái: $${GS.tn(s.u[1])}-${GS.tn(s.u[0])}=${GS.tn(h)}$.`, check: { h } });
+      return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Độ dài của mỗi nhóm trong mẫu số liệu trên bằng bao nhiêu?', correct: $(GS.tn(h)), wrongs: [W($(GS.tn(2 * h)), 'Đây là gấp đôi độ dài nhóm. Độ dài nhóm là mút phải trừ mút trái của <b>một</b> nhóm.'), W($(GS.tn(h / 2)), 'Đây là một nửa độ dài nhóm. Độ dài nhóm là mút phải trừ mút trái của một nhóm.'), W($(GS.tn(s.u[0])), 'Đây là mút trái của nhóm đầu tiên, không phải độ dài nhóm.'), W($(String(s.k)), 'Đây là số nhóm, không phải độ dài nhóm.')], solution: `Độ dài nhóm bằng mút phải trừ mút trái: $${GS.tn(s.u[1])}-${GS.tn(s.u[0])}=${GS.tn(h)}$.`, check: { h } });
     }
     if (t === 1) {
       const q = GS.quart(s, 2); const others = R.sample([...Array(s.k).keys()].filter(i => i !== q.m), 3);
       let c = 0; const cum = s.ns.map(v => (c += v));
-      return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Nhóm chứa trung vị của mẫu số liệu trên là', correct: GS.grpT(s, q.m), wrongs: others.map(i => GS.grpT(s, i)), solution: `Cỡ mẫu $n=${s.ns.join('+')}=${s.n}$, ta có $\\frac{n}{2}=${GS.tn(q.x)}$.<br>Tần số tích lũy lần lượt là $${cum.join(';\\ ')}$. Nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng $${GS.tn(q.x)}$ là ${GS.grpT(s, q.m)} nên đó là nhóm chứa trung vị.`, check: { ns: s.ns, m: q.m } });
+      return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Nhóm chứa trung vị của mẫu số liệu trên là', correct: GS.grpT(s, q.m), wrongs: others.map(i => W(GS.grpT(s, i), quartFb(s, i, 2))), solution: `Cỡ mẫu $n=${s.ns.join('+')}=${s.n}$, ta có $\\frac{n}{2}=${GS.tn(q.x)}$.<br>Tần số tích lũy lần lượt là $${cum.join(';\\ ')}$. Nhóm đầu tiên có tần số tích lũy lớn hơn hoặc bằng $${GS.tn(q.x)}$ là ${GS.grpT(s, q.m)} nên đó là nhóm chứa trung vị.`, check: { ns: s.ns, m: q.m } });
     }
     const mi = GS.modeInfo(s); const others = R.sample([...Array(s.k).keys()].filter(i => i !== mi.m), 3);
-    return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Nhóm chứa mốt của mẫu số liệu này là', correct: GS.grpT(s, mi.m), wrongs: others.map(i => GS.grpT(s, i)), solution: `Nhóm chứa mốt là nhóm có tần số lớn nhất ($${s.ns[mi.m]}$), đó là nhóm ${GS.grpT(s, mi.m)}.`, check: { ns: s.ns, m: mi.m } });
+    return OT.mcq({ stem: s.c[0] + GS.table(s) + 'Nhóm chứa mốt của mẫu số liệu này là', correct: GS.grpT(s, mi.m), wrongs: others.map(i => W(GS.grpT(s, i), modeFb(s, i))), solution: `Nhóm chứa mốt là nhóm có tần số lớn nhất ($${s.ns[mi.m]}$), đó là nhóm ${GS.grpT(s, mi.m)}.`, check: { ns: s.ns, m: mi.m, t: 'mot' } });
   };
 
   /* ---------- Câu 6: khẳng định về giới hạn dãy số ---------- */
@@ -970,7 +1026,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const f = R.pick(Fs), ts = R.sample(T, 3);
     const opt = x => $(x[0]) + x[1];
     const head = ops ? 'Cho $(u_n)$ và $(v_n)$ là các dãy số thỏa mãn $\\lim u_n=a$, $\\lim v_n=b$ $(a,b\\in\\mathbb R)$. Khẳng định nào sau đây sai?' : 'Trong các khẳng định dưới đây, khẳng định nào sai?';
-    return OT.mcq({ stem: head, correct: opt(f), wrongs: ts.map(opt), solution: `Khẳng định ${opt(f)} sai. ${f[2]}<br>Ba khẳng định còn lại là các giới hạn cơ bản và quy tắc tính giới hạn đã học.`, check: { f: f[0] } });
+    return OT.mcq({ stem: head, correct: opt(f), wrongs: ts.map(x => W(opt(x), 'Khẳng định này đúng, đó là giới hạn cơ bản hoặc quy tắc tính giới hạn đã học. Đề hỏi khẳng định <b>sai</b>.')), solution: `Khẳng định ${opt(f)} sai. ${f[2]}<br>Ba khẳng định còn lại là các giới hạn cơ bản và quy tắc tính giới hạn đã học.`, check: { f: f[0], ops } });
   };
 
   /* ---------- Câu 7: tổng cấp số nhân lùi vô hạn ---------- */
@@ -989,7 +1045,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (R.chance(0.2)) {
       const j = R.int(0, 3), a = Math.pow(2, j), n = R.pick([50, 100]), e = n - 1 - 2 * j;
       const sol = `Cạnh hình vuông sau bằng $\\frac{\\sqrt2}{2}$ cạnh hình vuông trước nên $S_{k+1}=\\frac12 S_k$. Dãy $S_1, S_2,\\ldots$ là cấp số nhân với $S_1=a^2$, $q=\\frac12$.<br>$S_1+S_2+\\ldots+S_{${n}}=a^2\\cdot\\frac{1-\\left(\\frac12\\right)^{${n}}}{1-\\frac12}=a^2\\cdot\\frac{2^{${n}}-1}{2^{${n - 1}}}$.<br>Suy ra $a^2\\cdot\\frac{2^{${n}}-1}{2^{${n - 1}}}=\\frac{2^{${n}}-1}{2^{${e}}}\\Leftrightarrow a^2=2^{${n - 1 - e}}=${a * a}\\Leftrightarrow a=${a}$.`;
-      return OT.mcq({ stem: `Cho hình vuông $ABCD$ có cạnh bằng $a$ và có diện tích $S_1$. Nối bốn trung điểm $A_1, B_1, C_1, D_1$ theo thứ tự của bốn cạnh $AB, BC, CD, DA$ ta được hình vuông thứ hai có diện tích $S_2$. Tiếp tục làm như thế, ta được hình vuông thứ ba $A_2B_2C_2D_2$ có diện tích $S_3$, … và cứ tiếp tục như thế ta được các hình vuông có diện tích $S_4, S_5, \\ldots, S_{${n}}$ (hình vẽ). Biết $S_1+S_2+\\ldots+S_{${n}}=\\frac{2^{${n}}-1}{2^{${e}}}$. Tính $a$.`, fig: sqFig(), correct: $(`a=${a}`), wrongs: [1, 2, 4, 8, 16].filter(v => v !== a).slice(0, 3).map(v => $(`a=${v}`)), solution: sol, check: { a, n, e } });
+      return OT.mcq({ stem: `Cho hình vuông $ABCD$ có cạnh bằng $a$ và có diện tích $S_1$. Nối bốn trung điểm $A_1, B_1, C_1, D_1$ theo thứ tự của bốn cạnh $AB, BC, CD, DA$ ta được hình vuông thứ hai có diện tích $S_2$. Tiếp tục làm như thế, ta được hình vuông thứ ba $A_2B_2C_2D_2$ có diện tích $S_3$, … và cứ tiếp tục như thế ta được các hình vuông có diện tích $S_4, S_5, \\ldots, S_{${n}}$ (hình vẽ). Biết $S_1+S_2+\\ldots+S_{${n}}=\\frac{2^{${n}}-1}{2^{${e}}}$. Tính $a$.`, fig: sqFig(), correct: $(`a=${a}`), wrongs: [1, 2, 4, 8, 16].filter(v => v !== a).slice(0, 3).map(v => W($(`a=${v}`), `Với $a=${v}$ thì $a^2=${v * v}$. Từ $a^2\\cdot\\frac{2^{${n}}-1}{2^{${n - 1}}}=\\frac{2^{${n}}-1}{2^{${e}}}$ suy ra $a^2=2^{${n - 1 - e}}=${a * a}$.`)), solution: sol, check: { a, n, e } });
     }
     const q = R.pick([F(1, 2), F(1, 3), F(1, 4), F(-1, 2), F(-1, 3), F(2, 3), F(1, 5)]);
     const u1 = R.pick([F(1), F(2), F(3), F(4), F(1, 2), F(6)]);
@@ -998,7 +1054,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     for (let i = 1; i < 4; i++) st += (terms[i].n < 0 ? '-' : '+') + terms[i].abs().tex();
     const S = u1.div(F(1).sub(q));
     const sol = `Tổng $S$ là tổng của cấp số nhân lùi vô hạn có $u_1=${u1.tex()}$ và $q=\\frac{${terms[1].tex()}}{${terms[0].tex()}}=${q.tex()}$ (thỏa $|q|\\lt 1$).<br>$S=\\frac{u_1}{1-q}=\\frac{${u1.tex()}}{1-${pv(q)}}=${S.tex()}$.`;
-    return OT.mcq({ stem: `Tổng $S=${st}+\\ldots$ bằng`, correct: $(S.tex()), wrongs: [u1.div(F(1).add(q)), u1.mul(q).div(F(1).sub(q)), F(1).div(F(1).sub(q)), u1.mul(F(1).sub(q)), S.add(1), S.mul(2)].map(x => $(x.tex())), solution: sol, check: { u1: u1.val(), q: q.val(), S: S.val() } });
+    return OT.mcq({ stem: `Tổng $S=${st}+\\ldots$ bằng`, correct: $(S.tex()), wrongs: [[u1.div(F(1).add(q)), 'Công thức đúng là $S=\\frac{u_1}{1-q}$, mẫu là $1-q$ chứ không phải $1+q$.'], [u1.mul(q).div(F(1).sub(q)), 'Em lấy $u_2$ ở tử. Tử số là số hạng đầu $u_1$.'], [F(1).div(F(1).sub(q)), 'Em quên $u_1$ ở tử: $S=\\frac{u_1}{1-q}$.'], [u1.mul(F(1).sub(q)), 'Em nhân thay vì chia: $S=\\frac{u_1}{1-q}$.'], [S.add(1), 'Kiểm tra lại phép tính $\\frac{u_1}{1-q}$.'], [S.mul(2), 'Kiểm tra lại phép tính $\\frac{u_1}{1-q}$.']].map(x => W($(x[0].tex()), x[1])), solution: sol, check: { u1: u1.val(), q: q.val(), S: S.val() } });
   };
 
   /* ---------- Câu 8: giới hạn tổng hợp ---------- */
@@ -1015,7 +1071,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const ans = k * Lf + pv0;
     const sub = subT;
     const sol = `Ta có $\\lim\\limits_{x\\to ${x0}}\\left[${kf}${pT[0] === '-' ? '' : '+'}${pT}\\right]=${k === 1 ? '' : (k === -1 ? '-' : k + '\\cdot ')}\\lim\\limits_{x\\to ${x0}}f(x)+\\lim\\limits_{x\\to ${x0}}\\left(${pT}\\right)=${k === 1 ? '' : (k === -1 ? '-' : k + '\\cdot ')}${pv(Lf)}+\\left(${sub}\\right)=${ans}$.`;
-    return OT.mcq({ stem: `Cho $\\lim\\limits_{x\\to ${x0}}f(x)=${Lf}$. Giá trị của $\\lim\\limits_{x\\to ${x0}}\\left[${kf}${pT[0] === '-' ? '' : '+'}${pT}\\right]$ bằng`, correct: $(ans), wrongs: [Lf + pv0, k * Lf - pv0, k * (Lf + pv0), -ans, ans + 2].map($), solution: sol, check: { x0, Lf, k, pv0, ans } });
+    return OT.mcq({ stem: `Cho $\\lim\\limits_{x\\to ${x0}}f(x)=${Lf}$. Giá trị của $\\lim\\limits_{x\\to ${x0}}\\left[${kf}${pT[0] === '-' ? '' : '+'}${pT}\\right]$ bằng`, correct: $(ans), wrongs: [[Lf + pv0, `Em quên nhân hệ số $${k}$ với $\\lim f(x)$.`], [k * Lf - pv0, 'Sai dấu ở phần đa thức. Cộng hai giới hạn rồi giữ nguyên dấu của từng phần.'], [k * (Lf + pv0), `Em nhân $${k}$ cho cả phần đa thức. Hệ số $${k}$ chỉ đi với $f(x)$.`], [-ans, 'Kết quả bị đổi dấu.'], [ans + 2, `Kiểm tra lại phép thay $x=${x0}$ vào đa thức.`]].map(x => W($(x[0]), x[1])), solution: sol, check: { x0, Lf, k, pv0, ans, t } });
   };
 
   /* ---------- Câu 9: giới hạn thay trực tiếp ---------- */
@@ -1027,12 +1083,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const a = F(pf(x0), den);
     const kind = R.int(0, 2), c = R.pick([1, 2]);
     let S, Sx, wr;
-    if (kind === 0) { S = a.mul(a).add(c); Sx = `a^2+${c}`; wr = [a.add(c), a.mul(a).sub(c), a.mul(2).add(c), a.mul(a).add(c + 1)]; }
-    else if (kind === 1) { S = F(1).sub(a); Sx = '1-a'; wr = [F(1).add(a), a.sub(1), F(1).sub(a.mul(a)), F(1).sub(a).mul(2)]; }
-    else { S = a.mul(a).add(a); Sx = 'a^2+a'; wr = [a.mul(a).sub(a), a.mul(a), a.mul(2), a.mul(a).add(1)]; }
+    if (kind === 0) { S = a.mul(a).add(c); Sx = `a^2+${c}`; wr = [[a.add(c), 'Em quên bình phương $a$.'], [a.mul(a).sub(c), `Sai dấu: $S=a^2+${c}$.`], [a.mul(2).add(c), '$a^2$ là $a\\cdot a$, không phải $2a$.'], [a.mul(a).add(c + 1), 'Kiểm tra lại phép cộng.']]; }
+    else if (kind === 1) { S = F(1).sub(a); Sx = '1-a'; wr = [[F(1).add(a), 'Sai dấu: $S=1-a$.'], [a.sub(1), 'Em tính $a-1$, đề cho $S=1-a$.'], [F(1).sub(a.mul(a)), 'Em bình phương $a$, đề chỉ có $1-a$.'], [F(1).sub(a).mul(2), 'Kiểm tra lại phép tính.']]; }
+    else { S = a.mul(a).add(a); Sx = 'a^2+a'; wr = [[a.mul(a).sub(a), 'Sai dấu: $S=a^2+a$.'], [a.mul(a), 'Em quên cộng thêm $a$.'], [a.mul(2), '$a^2+a$ không bằng $2a$.'], [a.mul(a).add(1), 'Em cộng $1$ thay vì cộng $a$.']]; }
     const subst = pt.replace(/(\d)?x/g, (m, dg) => (dg ? dg + '\\cdot ' : '') + pv(x0));
     const sol = `Hàm số xác định tại $x=${x0}$ nên thay trực tiếp: $a=\\lim\\limits_{x\\to ${x0}}\\frac{${pt}}{x+${d}}=\\frac{${subst}}{${pv(x0)}+${d}}=${a.tex()}$.<br>Vậy $S=${Sx}=${S.tex()}$.`;
-    return OT.mcq({ stem: `Nếu biết $\\lim\\limits_{x\\to ${x0}}\\frac{${pt}}{x+${d}}=a$. Tổng $S=${Sx}$ bằng`, correct: $(S.tex()), wrongs: wr.map(x => $(x.tex())), solution: sol, check: { x0, d, a: a.val(), S: S.val(), kind, c } });
+    return OT.mcq({ stem: `Nếu biết $\\lim\\limits_{x\\to ${x0}}\\frac{${pt}}{x+${d}}=a$. Tổng $S=${Sx}$ bằng`, correct: $(S.tex()), wrongs: wr.map(x => W($(x[0].tex()), `Thay $x=${x0}$ vào cả tử và mẫu được $a=${a.tex()}$. ` + x[1])), solution: sol, check: { x0, d, a: a.val(), S: S.val(), kind, c } });
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1097,7 +1153,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const xd = R.pick([1, 2]), top = 3, a = (top - 1) / (xd * xd);
       const fig = plot({ pieces: [{ f: x => a * x * x + 1, a: -0.8, b: xd }, { f: x => x - xd, a: xd, b: 3.6 }], dots: [[xd, top, 'closed'], [xd, 0, 'open']], guides: [[xd, top], [xd + 1, 1]], ymax: 3.8, sc: 32 });
       const opts = [0, 1, 2, 3];
-      return OT.mcq({ stem: 'Hàm số $y=f(x)$ có đồ thị như hình bên không liên tục tại điểm có hoành độ là bao nhiêu?', fig, correct: `$x=${xd}$`, wrongs: opts.filter(v => v !== xd).map(v => `$x=${v}$`), solution: `Đồ thị bị đứt tại $x=${xd}$: khi $x\\to ${xd}^-$ thì $f(x)\\to ${OT.tn(OT.roundTo(top, 2))}$, khi $x\\to ${xd}^+$ thì $f(x)\\to 0$. Giới hạn trái khác giới hạn phải nên hàm số không liên tục tại $x=${xd}$.<br>Tại các điểm còn lại đồ thị liền nét nên hàm số liên tục.`, check: { xd } });
+      return OT.mcq({ stem: 'Hàm số $y=f(x)$ có đồ thị như hình bên không liên tục tại điểm có hoành độ là bao nhiêu?', fig, correct: `$x=${xd}$`, wrongs: opts.filter(v => v !== xd).map(v => OT.W(`$x=${v}$`, `Tại $x=${v}$ đồ thị vẫn liền nét, không bị đứt, nên hàm số liên tục tại đó. Hãy tìm chỗ đồ thị bị "nhảy".`)), solution: `Đồ thị bị đứt tại $x=${xd}$: khi $x\\to ${xd}^-$ thì $f(x)\\to ${OT.tn(OT.roundTo(top, 2))}$, khi $x\\to ${xd}^+$ thì $f(x)\\to 0$. Giới hạn trái khác giới hạn phải nên hàm số không liên tục tại $x=${xd}$.<br>Tại các điểm còn lại đồ thị liền nét nên hàm số liên tục.`, check: { xd } });
     }
     const x0 = R.pick([1, 2]);
     const draw = g => plot({ pieces: g.pieces, dots: g.dots, guides: g.guides, sc: 28, ymax: 3.4 });
@@ -1107,7 +1163,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const c = cont(x0, R.pick(['line', 'para', 'vee', 'para2']));
       const ds = R.shuffle(['jumpL', 'jumpR', 'hole']).map(k => disc(x0, k));
       const correct = draw(c), wrongs = ds.map(draw);
-      const q = OT.mcq({ stem: `Hình nào trong các hình dưới đây là đồ thị của hàm số liên tục tại $x=${x0}$?`, correct, wrongs, solution: '', check: { x0, ask: 'lt' } });
+      const q = OT.mcq({ stem: `Hình nào trong các hình dưới đây là đồ thị của hàm số liên tục tại $x=${x0}$?`, correct, wrongs: wrongs.map((w, i) => OT.W(w, discWhy(ds[i], x0))), solution: '', check: { x0, ask: 'lt' } });
       q.solution = `Phương án ${L[q.answer]}: ${c.why} nên hàm số liên tục tại $x=${x0}$.<br>` + q.options.map((o, i) => i === q.answer ? '' : `Phương án ${L[i]}: ${discWhy(ds[wrongs.indexOf(o)], x0)}`).filter(Boolean).join('<br>');
       q.optFig = true;
       return q;
@@ -1117,7 +1173,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const cs = kinds.map(k => cont(x0, k));
     const correct = draw(d);
     const wrongs = cs.map(draw);
-    const q = OT.mcq({ stem: `Hình nào trong các hình dưới đây là đồ thị của hàm số không liên tục tại $x=${x0}$?`, correct, wrongs, solution: '', check: { x0, ask: 'klt' } });
+    const q = OT.mcq({ stem: `Hình nào trong các hình dưới đây là đồ thị của hàm số không liên tục tại $x=${x0}$?`, correct, wrongs: wrongs.map((w, i) => OT.W(w, `${cs[i].why} nên hàm số liên tục tại $x=${x0}$. Đề hỏi hàm số <b>không</b> liên tục.`)), solution: '', check: { x0, ask: 'klt' } });
     q.solution = `Phương án ${L[q.answer]}: ${discWhy(d, x0)}<br>` + q.options.map((o, i) => i === q.answer ? '' : `Phương án ${L[i]}: ${cs[wrongs.indexOf(o)].why} nên hàm số liên tục tại $x=${x0}$.`).filter(Boolean).join('<br>');
     q.optFig = true;
     return q;
@@ -1263,12 +1319,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const F = { cfg, sol, P, names, defs, mids, lines, L, facts: [] };
     /* các sự kiện song song */
     const seen = new Set();
-    const addFact = (a, b, s, base, keep, why, kind) => {
+    const addFact = (a, b, s, base, keep, why, kind, tri) => {
       const la = L(a[0], a[1]), lb = L(b[0], b[1]);
       if (la === undefined || lb === undefined || la === lb) return;
       const k = Math.min(la, lb) + '|' + Math.max(la, lb); if (seen.has(k)) return; seen.add(k);
       if (!keep) { a = a.slice().sort(byRk); b = b.slice().sort(byRk); }
-      F.facts.push({ la, lb, na: a, nb: b, s, base: !!base, why: why || '', kind: kind || '' });
+      F.facts.push({ la, lb, na: a, nb: b, s, base: !!base, why: why || '', kind: kind || '', tri: tri || null });
     };
     for (const f of sol.facts) addFact(f.a, f.b, f.s, f.base, false, f.why);
     for (const f of cfg.facts || []) addFact([f[0], f[1]], [f[2], f[3]], f[4], false, true, '', /Thales|trọng tâm/.test(f[4]) ? 'thales' : '');
@@ -1284,7 +1340,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         if (![X, Y, Z].every(v => sol.verts.includes(v) || v === 'O')) continue;
         const tri = [X, Y, Z].sort(byRk), pq = [[p, sg(X, Y)], [q, sg(X, Z)]].sort((u, v) => byRk(u[0], v[0]));
         const PQ = sg(p, q), YZ = sg(Y, Z);
-        addFact([p, q], [Y, Z], `Tam giác $${nm(tri)}$ có $${T(pq[0][0])}, ${T(pq[1][0])}$ lần lượt là trung điểm của $${pq[0][1]}, ${pq[1][1]}$ nên $${PQ}$ là đường trung bình của tam giác $${nm(tri)}$, suy ra $${PQ}\\parallel ${YZ}$.`, false, false, `$${PQ}$ là đường trung bình của tam giác $${nm(tri)}$`);
+        addFact([p, q], [Y, Z], `Tam giác $${nm(tri)}$ có $${T(pq[0][0])}, ${T(pq[1][0])}$ lần lượt là trung điểm của $${pq[0][1]}, ${pq[1][1]}$ nên $${PQ}$ là đường trung bình của tam giác $${nm(tri)}$, suy ra $${PQ}\\parallel ${YZ}$.`, false, false, `$${PQ}$ là đường trung bình của tam giác $${nm(tri)}$`, '', tri);
       }
     }
     /* Thales đảo cho điểm chia cùng tỉ số */
@@ -1370,12 +1426,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         if (f.why && (f.base || !done.has(e.i))) why = f.why;
         else { if (!done.has(e.i)) sents.push(f.s); why = 'cmt'; }
         done.add(e.i);
-        return { m: nmE + '\\parallel ' + to, why, to };
+        return { m: nmE + '\\parallel ' + to, why, to, hl: [e.from, e.toN], tri: f.tri };
       });
-      const last = rows[rows.length - 1].to;
-      if (rows.length === 1) return { sents, last, why: rows[0].why, tag: '\\text{ (cmt)}' };
+      const last = rows[rows.length - 1].to, lastN = path[path.length - 1].toN;
+      if (rows.length === 1) return { sents, last, lastN, why: rows[0].why, tri: rows[0].tri, tag: '\\text{ (cmt)}' };
       sents.push(sysHTML(rows, '\\Rightarrow ' + nameFrom + '\\parallel ' + last + '.'));
-      return { sents, last, why: 'cmt', tag: '\\text{ (cmt)}' };
+      return { sents, last, lastN, why: 'cmt', tag: '\\text{ (cmt)}' };
     }
     path.forEach((e, k) => {
       const f = F.facts[e.i];
@@ -1393,8 +1449,11 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     return { sents, last: cur, tag: '\\text{ (cmt)}' };
   }
   const BRACE = '<span class="he-b" aria-hidden="true"><svg viewBox="0 0 12 100" preserveAspectRatio="none"><path d="M11,1 C7,1 6,3 6,8 L6,42 C6,47 4,50 1,50 C4,50 6,53 6,58 L6,92 C6,97 7,99 11,99" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"/></svg></span>';
+  /* mở ngoặc dính liền công thức đầu tiên để không bị xuống dòng ngay sau dấu "(" */
+  const paren = w => ' ' + (/^\$[^$]+\$/.test(w) ? w.replace(/^(\$[^$]+\$)/, '<span class="nw">($1</span>') : '(' + w) + ')';
   function sysHTML(rows, concl) {
-    const row = r => '<span>$' + r.m + '$' + (r.why ? ' (' + r.why + ')' : '') + (r.tail || '') + '</span>';
+    const at = r => r.hl ? ' class="hr" data-hl="' + r.hl.map(x => x.join('~')).join('|') + '"' + (r.tri ? ' data-tri="' + r.tri.join('~') + '"' : '') + (r.pl ? ' data-pl="' + r.pl.join('~') + '"' : '') + (r.pt ? ' data-pt="' + r.pt + '"' : '') : '';
+    const row = r => '<span' + at(r) + '>$' + r.m + '$' + (r.why ? paren(r.why) : '') + (r.tail || '') + '</span>';
     return '<div class="hs">Ta có: <span class="he">' + BRACE + '<span class="he-r">' + rows.map(row).join('') + '</span></span> <span class="he-c">$' + concl + '$</span></div>';
   }
   function baseTag(F, f) {
@@ -1421,8 +1480,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const mLine = F.lines[best.to].filter(x => on.includes(x));
     const mName = ch.last;
     const sys = `\\left\\{\\begin{aligned}&${ln}\\parallel ${mName}${ch.tag}\\\\&${mName}\\subset ${PL(pts)}\\\\&${ln}\\not\\subset ${PL(pts)}\\end{aligned}\\right.\\Rightarrow ${ln}\\parallel ${PL(pts)}.`;
-    const html = opt.inline ? sysHTML([{ m: `${ln}\\parallel ${mName}`, why: ch.why }, { m: `${mName}\\subset ${PL(pts)}` }, { m: `${ln}\\not\\subset ${PL(pts)}` }], `\\Rightarrow ${ln}\\parallel ${PL(pts)}.`) : '';
-    return { sents: ch.sents, sys, html, len: best.path.length, m: mLine };
+    const mN = ch.lastN || mLine.slice(0, 2);
+    const html = opt.inline ? sysHTML([{ m: `${ln}\\parallel ${mName}`, why: ch.why, hl: [l, mN], tri: ch.tri }, { m: `${mName}\\subset ${PL(pts)}`, hl: [mN], pl: pts }, { m: `${ln}\\not\\subset ${PL(pts)}`, hl: [l], pl: pts }], `\\Rightarrow ${ln}\\parallel ${PL(pts)}.`) : '';
+    return { sents: ch.sents, sys, html, keys: [{ m: `${ln}\\parallel ${mName}`, why: ch.why }], len: best.path.length, m: mLine };
   }
   /* chứng minh hai mặt phẳng song song */
   function provePP(F, a, b, opt) {
@@ -1453,12 +1513,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const legs = ordr.map(r => {
       const e0 = r.path[0]; const ln = T(e0.from[0]) + T(e0.from[1]);
       const ch = sayChain(F, r.path, ln, done, opt.inline); out.push(...ch.sents);
-      return { ln, mn: ch.last, l: r.l, to: r.to, tag: ch.tag, why: ch.why };
+      return { ln, mn: ch.last, l: r.l, to: r.to, tag: ch.tag, why: ch.why, fN: e0.from, tN: ch.lastN, tri: ch.tri };
     });
     const sys = `\\left\\{\\begin{aligned}&${legs[0].ln}\\parallel ${legs[0].mn}${legs[0].tag}\\\\&${legs[1].ln}\\parallel ${legs[1].mn}${legs[1].tag}\\\\&${legs[0].ln}\\cap ${legs[1].ln}=${T(best.X)}\\text{ trong }${PL(a)}\\\\&${legs[0].mn}\\cap ${legs[1].mn}=${T(best.Y)}\\text{ trong }${PL(b)}\\end{aligned}\\right.\\Rightarrow ${PL(a)}\\parallel ${PL(b)}.`;
-    const html = opt.inline ? sysHTML([{ m: `${legs[0].ln}\\parallel ${legs[0].mn}`, why: legs[0].why }, { m: `${legs[1].ln}\\parallel ${legs[1].mn}`, why: legs[1].why },
-      { m: `${legs[0].ln}\\cap ${legs[1].ln}=${T(best.X)}`, tail: ` trong $${PL(a)}$` }, { m: `${legs[0].mn}\\cap ${legs[1].mn}=${T(best.Y)}`, tail: ` trong $${PL(b)}$` }], `\\Rightarrow ${PL(a)}\\parallel ${PL(b)}.`) : '';
-    return { sents: out, sys, html, len: best.r1.path.length + best.r2.path.length };
+    const html = opt.inline ? sysHTML([{ m: `${legs[0].ln}\\parallel ${legs[0].mn}`, why: legs[0].why, hl: [legs[0].fN, legs[0].tN], tri: legs[0].tri }, { m: `${legs[1].ln}\\parallel ${legs[1].mn}`, why: legs[1].why, hl: [legs[1].fN, legs[1].tN], tri: legs[1].tri },
+      { m: `${legs[0].ln}\\cap ${legs[1].ln}=${T(best.X)}`, tail: ` trong $${PL(a)}$`, hl: [legs[0].fN, legs[1].fN], pl: a, pt: best.X }, { m: `${legs[0].mn}\\cap ${legs[1].mn}=${T(best.Y)}`, tail: ` trong $${PL(b)}$`, hl: [legs[0].tN, legs[1].tN], pl: b, pt: best.Y }], `\\Rightarrow ${PL(a)}\\parallel ${PL(b)}.`) : '';
+    return { sents: out, sys, html, keys: legs.map(g => ({ m: `${g.ln}\\parallel ${g.mn}`, why: g.why })), len: best.r1.path.length + best.r2.path.length };
   }
   /* lí do mệnh đề sai */
   function whyNotLP(F, l, pts) {
@@ -1507,6 +1567,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   /* opt: {lines:[[a,b],...], planes:[{pts:[..], fill}], hl:[[a,b,color]], only:[tên điểm cần hiện], scale} */
   function draw(F, opt) {
     opt = opt || {};
+    /* xoay hình quanh trục thẳng đứng đi qua tâm khối: tạo bản sao tọa độ đã xoay rồi vẽ như bình thường */
+    if (opt.rot) {
+      const t = opt.rot * Math.PI / 180, c = Math.cos(t), s = Math.sin(t), vs = F.sol.verts;
+      const g = vs.reduce((a, v) => add(a, F.P[v]), [0, 0, 0]).map(x => x / vs.length), P2 = {};
+      for (const n of Object.keys(F.P)) { const p = F.P[n], x = p[0] - g[0], y = p[1] - g[1]; P2[n] = [g[0] + c * x - s * y, g[1] + s * x + c * y, p[2]]; }
+      return draw(Object.assign({}, F, { P: P2, rotOf: F, rot: opt.rot }), Object.assign({}, opt, { rot: 0 }));
+    }
     const P = F.P, sc = opt.scale || 58, fis = faceInfo(F);
     const shown = F.names.filter(n => F.sol.verts.includes(n) || (F.cfg.pts || []).some(e => e[0] === n));
     const xy = {}; for (const n of shown) { const q = proj(P[n]); xy[n] = [q[0] * sc, -q[1] * sc]; }
@@ -1559,12 +1626,16 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       placed.push(best.c);
       s += `<text x="${best.c[0].toFixed(1)}" y="${best.c[1].toFixed(1)}" font-family="'Times New Roman',Times,serif" font-size="16" font-style="italic" text-anchor="middle" dominant-baseline="central" fill="#111">${svgName(n)}</text>`;
     }
-    return `<svg class="fg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="${W.toFixed(0)}" style="max-width:${Math.min(W, 340).toFixed(0)}px" xmlns="http://www.w3.org/2000/svg" role="img">${s}</svg>`;
+    /* tọa độ các điểm trên hình (để tô màu khi chạm vào lời giải) và thông tin để vẽ lại khi xoay */
+    const dp = shown.map(n => n + ':' + X(n).map(v => v.toFixed(1)).join(',')).join(';');
+    const id = F.cfg && F.cfg.id && OT.GBANK && OT.GBANK.some(c => c.id === F.cfg.id) ? F.cfg.id : '';
+    const ex = ` data-p="${dp}"` + (id ? ` data-id="${id}" data-rot="${F.rot || 0}" data-lines="${(opt.lines || []).map(l => l.join('~')).join('|')}"` : '');
+    return `<svg class="fg" viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" width="${W.toFixed(0)}" style="max-width:${Math.min(W, 340).toFixed(0)}px" xmlns="http://www.w3.org/2000/svg" role="img"${ex}>${s}</svg>`;
   }
 
   /* Hệ ngoặc nhọn: tách phần kết luận thành công thức riêng để màn hình hẹp có thể xuống dòng sau hệ */
   const sysH = t => { const i = t.lastIndexOf('\\right.'); return i < 0 ? '$' + t + '$' : '$' + t.slice(0, i + 7) + '$<wbr>$' + t.slice(i + 7) + '$'; };
-  OT.GEO = Object.assign(GEO, { sysH, sysHTML, build, draw, plane, truthLP, truthPP, proveLP, provePP, whyNotLP, whyNotPP, linePar, ptsOn, onPlane, SOLID });
+  OT.GEO = Object.assign(GEO, { sysH, sysHTML, paren, build, draw, plane, truthLP, truthPP, proveLP, provePP, whyNotLP, whyNotPP, linePar, ptsOn, onPlane, SOLID });
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ===== geobank.js : ngân hàng hình mẫu (hình hộp, hình chóp, tứ diện) ===== */
@@ -1774,12 +1845,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const L = 'ABCD';
     if (askTrue) {
       const t = R.pick(TH.TRUE), fs = R.sample(TH.FALSE, 3);
-      const q = OT.mcq({ stem: R.pick(['Kết luận nào sau đây là đúng?', 'Trong các mệnh đề sau, mệnh đề nào đúng?', 'Mệnh đề nào sau đây là đúng?']), correct: t.t, wrongs: fs.map(f => f.t), solution: '', check: { kind: 'true', t: t.t } });
+      const q = OT.mcq({ stem: R.pick(['Kết luận nào sau đây là đúng?', 'Trong các mệnh đề sau, mệnh đề nào đúng?', 'Mệnh đề nào sau đây là đúng?']), correct: t.t, wrongs: fs.map(f => OT.W(f.t, f.w + `<div class="fig">${OT.TFIG[f.fig]()}</div>`)), solution: '', check: { kind: 'true', t: t.t } });
       q.solution = q.options.map((o, i) => { const f = fs.find(x => x.t === o); return `<b>${L[i]}.</b> ` + (f ? f.w + `<div class="fig">${OT.TFIG[f.fig]()}</div>` : t.w); }).join('<br>');
       return q;
     }
     const f = R.pick(TH.FALSE), ts = R.sample(TH.TRUE, 3);
-    const q = OT.mcq({ stem: R.pick(['Mệnh đề nào sau đây là sai?', 'Trong các mệnh đề sau, mệnh đề nào sai?']), correct: f.t, wrongs: ts.map(x => x.t), solution: '', check: { kind: 'false', t: f.t } });
+    const q = OT.mcq({ stem: R.pick(['Mệnh đề nào sau đây là sai?', 'Trong các mệnh đề sau, mệnh đề nào sai?']), correct: f.t, wrongs: ts.map(x => OT.W(x.t, 'Mệnh đề này đúng. ' + x.w + ' Đề hỏi mệnh đề <b>sai</b>.')), solution: '', check: { kind: 'false', t: f.t } });
     q.solution = q.options.map((o, i) => { const tt = ts.find(x => x.t === o); return `<b>${L[i]}.</b> ` + (tt ? tt.w : f.w + `<div class="fig">${OT.TFIG[f.fig]()}</div>`); }).join('<br>');
     return q;
   };
@@ -1851,7 +1922,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const wrongs = R.shuffle(TRI.concat([R.pick([["A'", "C'", 'C'], ['A', 'C', "C'"]]), R.pick([['B', 'D', "D'"], ["B'", "D'", 'D']])])).filter(p => p.join() !== X.join() && p.join() !== Y.join() && !GE.truthPP(F, X, p) && GE.whyNotPP(F, X, p)).slice(0, 3);
       const pf = GE.provePP(F, X, Y);
       const L = 'ABCD';
-      const q = OT.mcq({ stem: `Cho hình hộp $ABCD.A'B'C'D'$ (hình vẽ). Mặt phẳng $${PL(X)}$ song song với mặt phẳng nào trong các mặt phẳng sau đây?`, fig: GE.draw(F), correct: `$${PL(Y)}$`, wrongs: wrongs.map(p => `$${PL(p)}$`), solution: '', check: { view, X, Y } });
+      const q = OT.mcq({ stem: `Cho hình hộp $ABCD.A'B'C'D'$ (hình vẽ). Mặt phẳng $${PL(X)}$ song song với mặt phẳng nào trong các mặt phẳng sau đây?`, fig: GE.draw(F), correct: `$${PL(Y)}$`, wrongs: wrongs.map(p => OT.W(`$${PL(p)}$`, GE.whyNotPP(F, X, p))), solution: '', check: { view, X, Y } });
       q.solution = proofHTML(pf) + `<div class="fig">${GE.draw(F, { planes: [{ pts: X, fill: 'rgba(31,95,168,.18)' }, { pts: Y, fill: 'rgba(192,57,43,.16)' }], lines: [[X[0], X[1]], [X[1], X[2]], [X[2], X[0]], [Y[0], Y[1]], [Y[1], Y[2]], [Y[2], Y[0]]] })}</div>` +
         q.options.map((o, i) => { const w = wrongs.find(p => `$${PL(p)}$` === o); return w ? `<b>${L[i]}.</b> ${GE.whyNotPP(F, X, w)}` : ''; }).filter(Boolean).join('<br>');
       return q;
@@ -1868,7 +1939,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       if (!goods.length || bads.length < 3) continue;
       const g = R.pick(goods), bs = R.sample(bads, 3), pf = GE.proveLP(F, l, g);
       const L = 'ABCD';
-      const q = OT.mcq({ stem: F.cfg.text + ` Khẳng định nào sau đây đúng?`, fig: GE.draw(F), correct: `$${lnT(l)}\\parallel ${PL(g)}$`, wrongs: bs.map(p => `$${lnT(l)}\\parallel ${PL(p)}$`), solution: '', check: { id: F.cfg.id, l, g } });
+      const q = OT.mcq({ stem: F.cfg.text + ` Khẳng định nào sau đây đúng?`, fig: GE.draw(F), correct: `$${lnT(l)}\\parallel ${PL(g)}$`, wrongs: bs.map(p => OT.W(`$${lnT(l)}\\parallel ${PL(p)}$`, 'Khẳng định này sai vì ' + GE.whyNotLP(F, l, p))), solution: '', check: { id: F.cfg.id, l, g } });
       q.solution = proofHTML(pf) + '<br>' + q.options.map((o, i) => { const b = bs.find(p => `$${lnT(l)}\\parallel ${PL(p)}$` === o); return b ? `<b>${L[i]}.</b> Sai vì ${GE.whyNotLP(F, l, b).replace(/^\$/, '$')}` : ''; }).filter(Boolean).join('<br>');
       return q;
     }
@@ -1899,9 +1970,8 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     ["Mặt phẳng $(ABB'A')$ song song với mặt phẳng $(ACC'A')$.", false, "Hai mặt phẳng $(ABB'A')$ và $(ACC'A')$ có điểm chung $A$ nên không song song."]
   ];
   /* Hình có định lí Thales đảo chỉ xuất hiện sau khi học sinh đã làm khá nhiều câu dạng này */
-  let n22 = 0;
   OT.gen.p2_2 = function () {
-    const thales = n22 >= 10 && R.chance(0.15);
+    const thales = (OT.lv.n || 0) >= 10 && R.chance(0.15);
     const ids = OT.GBANK.filter(c => (c.solid === 'hop' || c.solid === 'lang') && c.pts.length && !!c.thales === thales).map(c => c.id);
     for (let tr = 0; tr < 40; tr++) {
       const F = OT.geoFig(R.pick(ids)), hop = F.sol.kind === 'hop', ex = extraPts(F);
@@ -1917,7 +1987,6 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         : pickTF(lp.filter(s => !s.l.some(x => ex.includes(x)) && (!a || s.text !== a.text)), want[3]);
       if (!a || !b || !d || new Set([a.text, b.text, d.text]).size < 3) continue;
       const items = [a, b, c, d].map(x => ({ text: x.text, truth: x.truth, why: x.why + (x.truth ? '<br>Vậy mệnh đề đúng.' : ' Vậy mệnh đề sai.') }));
-      n22++;
       return { kind: 'tf', stem: F.cfg.text + ' Xét tính đúng sai của các mệnh đề sau:', fig: GE.draw(F), items, solution: '', check: { id: F.cfg.id, thales, items: [a, b, c, d].map(x => ({ l: x.l, p: x.p, a: x.a, b: x.b, truth: x.truth })) } };
     }
     throw new Error('p2_2');
@@ -1968,7 +2037,10 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   function sa(o) {
     const s = OT.ans(o.answer, o.k || 0);
     if (!OT.fillable(s)) throw new Error('không tô được: ' + s);
-    return { kind: 'sa', stem: o.stem, fig: o.fig || '', answer: OT.roundTo(o.answer, o.k || 0), answerStr: s, solution: o.solution, check: o.check };
+    const ans = OT.roundTo(o.answer, o.k || 0), seen = new Set([ans]);
+    /* đáp số sai thường gặp, làm tròn như đáp số đúng, kèm nhận xét */
+    const saFb = (o.fb || []).map(f => ({ v: OT.roundTo(f[0], o.k || 0), fb: f[1] })).filter(f => isFinite(f.v) && !seen.has(f.v) && seen.add(f.v));
+    return { kind: 'sa', stem: o.stem, fig: o.fig || '', answer: ans, answerStr: s, saFb, hints: o.hints, solution: o.solution, check: o.check };
   }
   const tn = x => OT.tn(x, 4), vn = x => OT.vn(x, 4);
 
@@ -1984,18 +2056,18 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const stem = `${head} Người ta bơm ${sub[1]} có nồng độ $${c}$ gam/lít vào bể với tốc độ $${r}$ lít/phút. Giả sử bể chứa đủ lớn để nước không bị tràn ra ngoài và nước trong bể luôn được khuấy đều. Gọi $C(t)$ là nồng độ ${sub[0]} của nước trong bể sau $t$ phút kể từ khi bắt đầu bơm (tính bằng khối lượng ${sub[0]} chia thể tích nước trong bể, đơn vị: gam/lít). Hãy tính nồng độ ${sub[0]} của nước trong bể khi $t$ dần đến dương vô cùng.`;
       const mass = salty ? `${c0}\\cdot ${V0}+${c}\\cdot ${r}t=${c0 * V0}+${c * r}t` : `${c}\\cdot ${r}t=${c * r}t`;
       const sol = `Sau $t$ phút, khối lượng ${sub[0]} trong bể là $${mass}$ (gam), thể tích nước là $${V0}+${r}t$ (lít).<br>$C(t)=\\frac{${salty ? c0 * V0 + '+' : ''}${c * r}t}{${V0}+${r}t}$.<br>$\\lim\\limits_{t\\to+\\infty}C(t)=\\lim\\limits_{t\\to+\\infty}\\frac{${salty ? `\\frac{${c0 * V0}}{t}+` : ''}${c * r}}{\\frac{${V0}}{t}+${r}}=\\frac{${c * r}}{${r}}=${c}$ (gam/lít).`;
-      return sa({ stem, answer: c, solution: sol, check: { c } });
+      return sa({ stem, answer: c, solution: sol, check: { c, t }, hints: [`Nồng độ bằng khối lượng ${sub[0]} chia cho thể tích nước trong bể. Viết hai đại lượng này theo $t$.`, `Sau $t$ phút: khối lượng ${sub[0]} là $${salty ? c0 * V0 + '+' : ''}${c * r}t$ (gam), thể tích là $${V0}+${r}t$ (lít). Lập $C(t)$ rồi chia cả tử và mẫu cho $t$.`], fb: [[c * r, `Đây là khối lượng ${sub[0]} bơm vào bể mỗi phút (gam), chưa phải nồng độ. Nồng độ là khối lượng chia thể tích.`], [r, 'Đây là tốc độ bơm, không phải nồng độ.'], [c0 || NaN, 'Đây là nồng độ ban đầu. Khi $t$ rất lớn, lượng dung dịch mới bơm vào chiếm gần hết bể nên nồng độ tiến về nồng độ của dung dịch bơm vào.'], [0, 'Chỉ các số hạng chia cho $t$ mới tiến về $0$. Chia cả tử và mẫu cho $t$ rồi mới cho $t\\to+\\infty$.']] });
     }
     if (t === 2) {
       const a = R.pick([2, 3, 1.5, 2.5, 4, 0.8]), b = R.pick([55, 40, 120, 75, 200]);
       const stem = `Chi phí (đơn vị: triệu đồng) để sản xuất $x$ sản phẩm của một công ty được xác định bởi hàm số $C(x)=${tn(a)}x+${b}$. Gọi $\\overline{C}(x)=\\frac{C(x)}{x}$ là chi phí trung bình để sản xuất một sản phẩm. Khi số lượng sản phẩm sản xuất được càng lớn thì chi phí trung bình để sản xuất một sản phẩm càng gần bao nhiêu triệu đồng?`;
       const sol = `$\\overline{C}(x)=\\frac{${tn(a)}x+${b}}{x}=${tn(a)}+\\frac{${b}}{x}$.<br>$\\lim\\limits_{x\\to+\\infty}\\overline{C}(x)=\\lim\\limits_{x\\to+\\infty}\\left(${tn(a)}+\\frac{${b}}{x}\\right)=${tn(a)}$ (triệu đồng).`;
-      return sa({ stem, answer: a, k: 1, solution: sol, check: { a } });
+      return sa({ stem, answer: a, k: 1, solution: sol, check: { a, t: 'cty' }, hints: ['Chi phí trung bình bằng tổng chi phí chia cho số sản phẩm $x$.', `Tách $\\overline{C}(x)=${tn(a)}+\\frac{${b}}{x}$. Khi $x\\to+\\infty$ thì $\\frac{${b}}{x}\\to 0$.`], fb: [[b, 'Đây là chi phí cố định. Khi chia cho $x$ rất lớn, phần này tiến về $0$.'], [a + b, 'Đây là chi phí khi chỉ sản xuất $1$ sản phẩm, chưa phải giới hạn khi $x\\to+\\infty$.'], [0, `Chỉ $\\frac{${b}}{x}$ tiến về $0$, còn số hạng $${tn(a)}$ giữ nguyên.`]] });
     }
     const a = R.pick([35, 40, 45, 60, 80]), b = R.pick([2, 3, 4, 5]) * 1000;
     const stem = `Một xưởng may áo có chi phí cố định mỗi tháng là $${b / 1000}$ triệu đồng, ngoài ra may mỗi chiếc áo tốn thêm $${a}$ nghìn đồng. Gọi $T(x)$ là chi phí trung bình (đơn vị: nghìn đồng) để may một chiếc áo khi xưởng may $x$ chiếc áo trong tháng. Khi số áo may được càng lớn thì $T(x)$ càng gần bao nhiêu nghìn đồng?`;
     const sol = `Tổng chi phí là $${b}+${a}x$ (nghìn đồng) nên $T(x)=\\frac{${b}+${a}x}{x}=\\frac{${b}}{x}+${a}$.<br>$\\lim\\limits_{x\\to+\\infty}T(x)=${a}$ (nghìn đồng).`;
-    return sa({ stem, answer: a, solution: sol, check: { a } });
+    return sa({ stem, answer: a, solution: sol, check: { a, t: 'xuong' }, hints: ['Tổng chi phí gồm chi phí cố định và tiền may $x$ chiếc áo. Đổi về cùng đơn vị nghìn đồng.', `$T(x)=\\frac{${b}+${a}x}{x}=\\frac{${b}}{x}+${a}$. Khi $x\\to+\\infty$ thì $\\frac{${b}}{x}\\to 0$.`], fb: [[b, 'Đây là chi phí cố định (đổi ra nghìn đồng). Khi chia cho $x$ rất lớn, phần này tiến về $0$.'], [b / 1000, 'Đây là chi phí cố định (triệu đồng). Khi chia cho $x$ rất lớn, phần này tiến về $0$.'], [0, `Chỉ $\\frac{${b}}{x}$ tiến về $0$, còn số hạng $${a}$ giữ nguyên.`]] });
   };
 
   /* ---------- Câu 2: tìm a từ giới hạn dãy số ---------- */
@@ -2018,7 +2090,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const LIM = '\\lim\\limits_{n\\to+\\infty}';
     const tip = `<div class="tip"><b>Quy tắc tính nhanh.</b> Khi bậc của tử bằng bậc của mẫu, giới hạn bằng hệ số của lũy thừa cao nhất ở tử chia cho hệ số của lũy thừa cao nhất ở mẫu. Ở câu này tử và mẫu cùng bậc ${deg}, hệ số của $n^${deg}$ ở tử là $${B}$, ở mẫu là $${lead}$, nên giới hạn bằng $\\frac{${B}}{${lead}}$.</div>`;
     const sol = `Chia cả tử và mẫu cho $n^${deg}$: $${LIM}\\frac{${num}}{${den}}=${LIM}\\frac{${numD}}{${denD}}=\\frac{${B}}{${lead}}$.${tip}Suy ra $\\frac{${B}}{${lead}}=${v.tex()}${kap === 1 ? '' : `\\Leftrightarrow ${lead}=${F(B).div(v).tex()}`}\\Leftrightarrow a=${a}$.<br>Vậy $${et}=${et.replace(/a/g, a < 0 ? '(' + a + ')' : String(a)).replace(/(\d)\(/g, '$1\\cdot(').replace(/(\d)(\d)/g, '$1\\cdot $2')}=${ans}$.`;
-    return sa({ stem, answer: ans, solution: sol, check: { B, kap, a, v: v.val(), ans, et } });
+    return sa({ stem, answer: ans, solution: sol, check: { B, kap, a, v: v.val(), ans, et }, hints: ['Tử và mẫu cùng bậc nên giới hạn bằng hệ số của lũy thừa cao nhất ở tử chia cho hệ số của lũy thừa cao nhất ở mẫu.', `Hệ số của $n^${deg}$ ở tử là $${B}$, ở mẫu là $${lead}$. Giải phương trình $\\frac{${B}}{${lead}}=${v.tex()}$ để tìm $a$.`], fb: [[ef(-a), 'Em tìm sai dấu của $a$. Kiểm tra lại dấu của hệ số $n^' + deg + '$ ở mẫu.'], [kap === 2 ? ef(2 * a) : NaN, `Hệ số của $n^${deg}$ ở mẫu là $2a$, không phải $a$.`], [a, `Đây là giá trị của $a$. Đề hỏi giá trị của $${et}$.`]] });
   };
 
   /* ---------- Câu 3: tứ phân vị, trung vị của mẫu ghép nhóm ---------- */
@@ -2034,7 +2106,10 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const nm = ['', 'tứ phân vị thứ nhất', 'trung vị', 'tứ phân vị thứ ba'][p];
       const stem = s.c[0] + GS.table(s) + `Tìm ${nm} của mẫu số liệu ghép nhóm trên (làm tròn đến hàng phần mười).`;
       const sol = GS.table(s, { pos: true }) + `Cỡ mẫu $n=${s.ns.join('+')}=${s.n}$.<br>${qs.head}<br>$${qs.line}\\approx ${tn(r1)}$.`;
-      return sa({ stem, answer: v, k: 1, solution: sol, check: { ns: s.ns, u: s.u, p, v } });
+      const q0 = qs.q, nmq = ['', '$Q_1$', 'trung vị', '$Q_3$'], frs = ['', '\\frac{n}{4}', '\\frac{n}{2}', '\\frac{3n}{4}'];
+      const fb = [[s.u[q0.m] + q0.x / s.ns[q0.m] * s.h, 'Em quên trừ $C$, là tổng tần số của các nhóm đứng trước nhóm chứa.']];
+      for (const pp of [1, 2, 3]) if (pp !== p) fb.push([GS.quart(s, pp).val, `Đây là ${nmq[pp]}, ứng với $${frs[pp]}$. Đề hỏi ${nmq[p]}, cần tính $${frs[p]}$.`]);
+      return sa({ stem, answer: v, k: 1, solution: sol, check: { ns: s.ns, u: s.u, p, v }, hints: [`Tính cỡ mẫu $n$ rồi tính $${frs[p]}$. Nhóm chứa là nhóm <b>đầu tiên</b> có tần số tích lũy lớn hơn hoặc bằng số đó.`, `Dùng công thức $Q=u_m+\\frac{${frs[p]}-C}{n_m}\\cdot h$, trong đó $C$ là tổng tần số các nhóm đứng trước nhóm chứa.`], fb });
     }
     throw new Error('p3_3');
   };
@@ -2048,7 +2123,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       if (OT.nearHalf(S, 0, 0.06)) throw 0;
       const stem = `${name} kí hợp đồng lao động trong $${n}$ năm với phương án trả lương như sau: Năm thứ nhất, tiền lương là $${u1}$ triệu đồng. Kể từ năm thứ hai trở đi, mỗi năm tiền lương được tăng thêm $${p}\\%$ so với năm liền trước. Tính tổng số tiền lương ${name.split(' ')[0].toLowerCase()} ${name.split(' ').slice(1).join(' ')} lĩnh được trong $${n}$ năm đầu đi làm (làm tròn kết quả đến hàng đơn vị, đơn vị triệu đồng).`;
       const sol = `Tiền lương các năm lập thành cấp số nhân có $u_1=${u1}$, $q=1+${p}\\%=${tn(q)}$.<br>$S_{${n}}=u_1\\cdot\\frac{q^{${n}}-1}{q-1}=${u1}\\cdot\\frac{${tn(q)}^{${n}}-1}{${tn(q)}-1}\\approx ${tn(OT.roundTo(S, 2))}\\approx ${Math.round(S)}$ (triệu đồng).`;
-      return sa({ stem, answer: S, solution: sol, check: { u1, q, n, S } });
+      return sa({ stem, answer: S, solution: sol, check: { u1, q, n, S }, hints: [`Tiền lương các năm lập thành cấp số nhân. Số hạng đầu $u_1=${u1}$, công bội $q=1+${p}\\%$.`, 'Tổng $n$ năm là $S_n=u_1\\cdot\\frac{q^n-1}{q-1}$.'], fb: [[u1 * Math.pow(q, n - 1), `Đây là tiền lương của năm thứ $${n}$. Đề hỏi tổng tiền lương của cả $${n}$ năm.`], [u1 * (Math.pow(q, n - 1) - 1) / (q - 1), `Em tính tổng $${n - 1}$ năm. Cần tính $S_{${n}}$.`]] });
     }
     if (t === 1) {
       const n = R.pick([5, 6]), S1 = n === 6 ? 256 : R.pick([128, 192, 256, 320]), tile = 0.25;
@@ -2057,7 +2132,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       if (Math.abs(cnt - Math.round(cnt)) > 1e-9) throw 0;
       const stem = `Một đội công nhân dùng gạch hình vuông cỡ $50\\text{ cm}\\times 50\\text{ cm}$ để lát nền cho một toà tháp gồm $${n}$ tầng (tính cả tầng trệt là tầng 1) theo cấu trúc diện tích mặt sàn của tầng trên bằng $75\\%$ diện tích mặt sàn của tầng ngay dưới nó. Biết diện tích mặt sàn tầng 1 là $${S1}\\text{ m}^2$. Giả sử gạch được lát kín mặt sàn, không phải cắt và không hao hụt. Hỏi đội công nhân cần dùng tất cả bao nhiêu viên gạch để lát nền cả $${n}$ tầng?`;
       const sol = `Diện tích mặt sàn các tầng lập thành cấp số nhân có $u_1=${S1}$, $q=0{,}75$.<br>Tổng diện tích: $S_{${n}}=${S1}\\cdot\\frac{1-0{,}75^{${n}}}{1-0{,}75}=${tn(tot)}\\ (\\text{m}^2)$.<br>Mỗi viên gạch có diện tích $0{,}5\\cdot 0{,}5=0{,}25\\ (\\text{m}^2)$.<br>Số viên gạch cần dùng: $${tn(tot)}:0{,}25=${Math.round(cnt)}$ (viên).`;
-      return sa({ stem, answer: Math.round(cnt), solution: sol, check: { S1, n, cnt } });
+      return sa({ stem, answer: Math.round(cnt), solution: sol, check: { S1, n, cnt }, hints: ['Diện tích mặt sàn các tầng lập thành cấp số nhân với công bội $q=0{,}75$.', 'Tính tổng diện tích bằng $S_n=u_1\\cdot\\frac{1-q^n}{1-q}$, rồi chia cho diện tích một viên gạch $0{,}5\\cdot 0{,}5$ m².'], fb: [[tot, 'Đây là tổng diện tích các tầng (m²). Cần chia cho diện tích một viên gạch.'], [tot / 0.5, 'Diện tích một viên gạch là $0{,}5\\cdot 0{,}5=0{,}25$ m², không phải $0{,}5$ m².'], [S1 * n / 0.25, 'Em coi mọi tầng có diện tích bằng tầng 1. Diện tích các tầng giảm dần theo cấp số nhân.']] });
     }
     if (t === 2) {
       const h = R.pick([8, 10, 12, 15, 20]), qq = R.pick([F(3, 4), F(1, 2), F(2, 3), F(3, 5)]);
@@ -2066,7 +2141,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const stem = `Một quả bóng được thả rơi từ độ cao $${h}$ m xuống mặt đất. Mỗi lần chạm đất, quả bóng lại nảy lên độ cao bằng $${qq.tex()}$ độ cao lần rơi ngay trước đó. Giả sử quả bóng luôn chuyển động theo phương thẳng đứng. Tính tổng quãng đường (đơn vị: mét) quả bóng đã di chuyển cho đến khi dừng hẳn.`;
       const up = F(h).mul(qq);
       const sol = `Các độ cao nảy lên lập thành cấp số nhân lùi vô hạn có $u_1=${up.tex()}$, $q=${qq.tex()}$, tổng $\\frac{${up.tex()}}{1-${qq.tex()}}=${up.div(F(1).sub(qq)).tex()}$.<br>Mỗi lần nảy lên rồi lại rơi xuống cùng độ cao đó, nên tổng quãng đường là $${h}+2\\cdot ${up.div(F(1).sub(qq)).tex()}=${Math.round(D)}$ (m).`;
-      return sa({ stem, answer: Math.round(D), solution: sol, check: { h, q, D } });
+      return sa({ stem, answer: Math.round(D), solution: sol, check: { h, q, D }, hints: ['Quãng đường gồm lần rơi đầu tiên, cộng với các lần nảy lên rồi rơi xuống cùng một độ cao.', 'Các độ cao nảy lên lập thành cấp số nhân lùi vô hạn, tổng bằng $\\frac{u_1}{1-q}$. Nhân tổng này với $2$ rồi cộng độ cao ban đầu.'], fb: [[h / (1 - q), 'Em chỉ tính quãng đường rơi xuống. Mỗi lần nảy lên rồi rơi xuống nên phần nảy phải nhân $2$.'], [2 * h / (1 - q), 'Lần thả đầu tiên chỉ có rơi xuống, không có nảy lên trước đó, nên không nhân $2$ cho lần này.']] });
     }
     if (t === 3) {
       const a = R.pick([2, 3, 1.5]), p = R.pick([5, 10, 20]), n = R.pick([7, 8, 10]);
@@ -2074,14 +2149,14 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       if (OT.nearHalf(S, 1, 0.08) || !OT.fillable(OT.ans(OT.roundTo(S, 1), 1))) throw 0;
       const stem = `Bạn Nam bắt đầu tập chạy bộ: ngày đầu tiên chạy $${tn(a)}$ km, mỗi ngày sau chạy nhiều hơn ngày liền trước $${p}\\%$. Tính tổng quãng đường bạn Nam chạy được trong $${n}$ ngày đầu tiên (đơn vị: km, làm tròn đến hàng phần mười).`;
       const sol = `Quãng đường các ngày lập thành cấp số nhân có $u_1=${tn(a)}$, $q=${tn(q)}$.<br>$S_{${n}}=${tn(a)}\\cdot\\frac{${tn(q)}^{${n}}-1}{${tn(q)}-1}\\approx ${tn(OT.roundTo(S, 1))}$ (km).`;
-      return sa({ stem, answer: S, k: 1, solution: sol, check: { a, q, n, S } });
+      return sa({ stem, answer: S, k: 1, solution: sol, check: { a, q, n, S }, hints: [`Quãng đường các ngày lập thành cấp số nhân với $u_1=${tn(a)}$, $q=1+${p}\\%$.`, 'Tổng $n$ ngày là $S_n=u_1\\cdot\\frac{q^n-1}{q-1}$, làm tròn ở bước cuối.'], fb: [[a * Math.pow(q, n - 1), `Đây là quãng đường của ngày thứ $${n}$. Đề hỏi tổng $${n}$ ngày.`], [a * (Math.pow(q, n - 1) - 1) / (q - 1), `Em tính tổng $${n - 1}$ ngày. Cần tính $S_{${n}}$.`]] });
     }
     const a = R.pick([5, 10, 20, 15]), n = R.pick([7, 8, 9]);
     const S = a * (Math.pow(2, n) - 1);
     if (S > 9999) throw 0;
     const stem = `Bạn An tiết kiệm tiền: tuần thứ nhất bỏ ống $${a}$ nghìn đồng, mỗi tuần sau bỏ ống gấp đôi tuần liền trước. Hỏi sau $${n}$ tuần, tổng số tiền bạn An đã bỏ ống là bao nhiêu nghìn đồng?`;
     const sol = `Số tiền mỗi tuần lập thành cấp số nhân có $u_1=${a}$, $q=2$.<br>$S_{${n}}=${a}\\cdot\\frac{2^{${n}}-1}{2-1}=${a}\\cdot ${Math.pow(2, n) - 1}=${S}$ (nghìn đồng).`;
-    return sa({ stem, answer: S, solution: sol, check: { a, n, S } });
+    return sa({ stem, answer: S, solution: sol, check: { a, n, S }, hints: ['Số tiền mỗi tuần lập thành cấp số nhân với công bội $q=2$.', 'Tổng $n$ tuần là $S_n=u_1\\cdot\\frac{q^n-1}{q-1}$.'], fb: [[a * Math.pow(2, n - 1), `Đây là số tiền bỏ ống của tuần thứ $${n}$. Đề hỏi tổng $${n}$ tuần.`], [a * Math.pow(2, n), `Kiểm tra lại công thức $S_n=u_1\\cdot\\frac{q^n-1}{q-1}$, em đã dùng $${a}\\cdot 2^{${n}}$.`], [a * (Math.pow(2, n - 1) - 1), `Em tính tổng $${n - 1}$ tuần. Cần tính $S_{${n}}$.`]] });
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2097,6 +2172,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
      Lời giải là một chuỗi đẳng thức liên tiếp, ghi đủ từng bước biến đổi, không có câu giải thích. */
   const chainTeX = lines => { const u = lines.filter((l, i) => i === 0 || l !== lines[i - 1]); return '$\\begin{aligned}L&=' + u.join('\\\\&=') + '\\end{aligned}$'; };
   const fr = (a, b) => `\\frac{${a}}{${b}}`;
+  const H41 = [
+    c => [`Thay $x=${c.x0}$ vào thì cả tử và mẫu đều bằng $0$ (dạng $\\frac00$). Hãy phân tích tử thành nhân tử có chứa $${lin(c.x0)}$.`, `Tử có nghiệm $x=${c.x0}$ nên $${quad(1, c.b, c.c)}=(${lin(c.x0)})(\\ldots)$. Rút gọn $${lin(c.x0)}$ rồi thay $x=${c.x0}$.`],
+    c => [`Thay $x=${c.x0}$ vào thì cả tử và mẫu đều bằng $0$. Phân tích cả tử và mẫu thành nhân tử.`, `Mẫu: $${c.x0 * c.x0}-x^2=(${Math.abs(c.x0)}-x)(${Math.abs(c.x0)}+x)$. Tử có nghiệm $x=${c.x0}$ nên chứa nhân tử $${lin(c.x0)}$.`],
+    c => ['Có căn thức và dạng $\\frac00$: nhân cả tử và mẫu với lượng liên hợp của tử.', `Nhân với $\\sqrt{x${c.k === 0 ? '' : sg(c.k)}}+${c.d}$ rồi dùng $(\\sqrt{A}-B)(\\sqrt{A}+B)=A-B^2$.`],
+    c => ['Có căn thức và dạng $\\frac00$: nhân cả tử và mẫu với lượng liên hợp của tử.', `Nhân với $${c.d}+\\sqrt{x-${c.k}}$, dùng $(B-\\sqrt{A})(B+\\sqrt{A})=B^2-A$ và $x^2-${c.x0 * c.x0}=(x-${c.x0})(x+${c.x0})$.`]
+  ];
   OT.gen.p4_1 = function () {
     const t = R.pick([0, 0, 1, 2, 3]);
     let stem, L, chk, lines;
@@ -2137,7 +2218,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         fr(-1, `${2 * x0}\\cdot(${d}+${d})`), fr(-1, `${2 * x0}\\cdot ${2 * d}`), L.tex()];
       chk = { t, x0, k, d };
     }
-    return { kind: 'essay', stem, solution: chainTeX(lines), short: `$L=${L.tex()}$`, check: Object.assign(chk, { L: L.val(), lines }) };
+    const u = lines.filter((l, i) => i === 0 || l !== lines[i - 1]);
+    const steps = u.map((l, i) => `$\\displaystyle ${i ? '' : 'L'}=${l}$`);
+    return { kind: 'essay', stem, solution: chainTeX(lines), steps, hints: H41[t](chk), short: `$L=${L.tex()}$`, check: Object.assign(chk, { L: L.val(), lines }) };
   };
 
   /* ---------- Câu 2: chứng minh song song (ngân hàng 24 bài) ---------- */
@@ -2177,15 +2260,22 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     /* vẽ thêm các đường thẳng được dùng trong hệ (ví dụ AC, SC) để hình khớp với lời giải */
     const seg = {}; for (const p of Fg.names) for (const q of Fg.names) if (p !== q) seg[GE.T(p) + GE.T(q)] = [p, q];
     const used = []; for (const r of [ra, rb]) r.sys.split('\\\\').forEach(row => { const m = row.replace(/^.*?&/, '').split('\\text')[0]; if (m.indexOf('\\parallel') >= 0) m.split('\\parallel').forEach(x => { if (seg[x.trim()]) used.push(seg[x.trim()]); }); });
-    const block = (lab, c, r) => `<b>${lab}) Chứng minh ${claimT(c)}.</b><br>` + (r.sents.length ? r.sents.join('<br>') : '') + r.html + `Vậy ${claimT(c)}.`;
-    return { Fg, ca, cb, used, sol: `<div class="fig">${GE.draw(Fg, { lines: used })}</div>` + block('a', ca, ra) + '<br>' + block('b', cb, rb) };
+    /* các bước của lời giải: tiêu đề kèm câu giải thích đầu tiên, các câu còn lại, hệ và kết luận */
+    const partSteps = (lab, c, r) => { const ss = r.sents.slice(); return [`<b>${lab}) Chứng minh ${claimT(c)}.</b>` + (ss.length ? '<br>' + ss.shift() : ''), ...ss, r.html + `Vậy ${claimT(c)}.`]; };
+    const fig = `<div class="fig">${GE.draw(Fg, { lines: used })}</div><p class="howto hrtip">Chạm vào từng dòng trong hệ để tô các đường thẳng tương ứng trên hình.</p>`;
+    const steps = [fig + partSteps('a', ca, ra)[0]].concat(partSteps('a', ca, ra).slice(1), partSteps('b', cb, rb));
+    const keyT = k => `$${k.m}$` + (k.why === 'cmt' ? ' (đã có ở câu a)' : k.why ? GE.paren(k.why) : '');
+    const hint1 = (lab, c) => c[0] === 'LP' ? `${lab}) Tìm trong mặt phẳng $${GE.PL(c[2])}$ một đường thẳng song song với $${GE.sg(c[1][0], c[1][1])}$.` : `${lab}) Tìm trong $${GE.PL(c[1])}$ hai đường thẳng cắt nhau, lần lượt song song với hai đường thẳng cắt nhau nằm trong $${GE.PL(c[2])}$.`;
+    const hints = [hint1('a', ca) + '<br>' + hint1('b', cb) + '<br>Đường trung bình của tam giác là công cụ chính để có các cặp đường thẳng song song.', `a) Chú ý ${ra.keys.map(keyT).join(' và ')}.<br>b) Chú ý ${rb.keys.map(keyT).join(' và ')}.`];
+    let sol = ''; steps.forEach((x, k) => { sol += (k && !/^<div/.test(x) ? '<br>' : '') + x; });
+    return { Fg, ca, cb, used, steps, hints, sol };
   };
   let last = -1;
   OT.gen.p4_2 = function () {
     let i; do { i = R.int(0, IV2.length - 1); } while (i === last && IV2.length > 1); last = i;
     const r = OT.solveIV2(i);
     const stem = r.Fg.cfg.text + `<br>a) Chứng minh ${claimT(r.ca)}.<br>b) Chứng minh ${claimT(r.cb)}.`;
-    return { kind: 'essay', stem, figBtn: GE.draw(r.Fg), solution: r.sol, short: '', check: { bank: i } };
+    return { kind: 'essay', stem, figBtn: GE.draw(r.Fg), solution: r.sol, steps: r.steps, hints: r.hints, short: '', check: { bank: i } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2222,6 +2312,54 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   ].map(r => ({ id: r[0], part: r[1], no: r[2], name: r[3] }));
   OT.EXAM = ['p1_1', 'p1_2', 'p1_3', 'p1_4', 'p1_5', 'p1_6', 'p1_7', 'p1_8', 'p1_9', 'p1_10', 'p1_11', 'p1_12', 'p2_1', 'p2_2', 'p3_1', 'p3_2', 'p3_3', 'p3_4'];
   OT.tfScore = k => [0, 0.1, 0.25, 0.5, 1][k];
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== tips.js : lỗi thường gặp và cách tự kiểm tra cho từng dạng ===== */
+(function (G) {
+  const OT = G.OT;
+  /* loi: lỗi thường gặp. may: tự kiểm tra bằng máy tính cầm tay. kt: tự kiểm tra không cần máy (dạng hình học) */
+  OT.TIPS = {
+    p1_1: { loi: ['Chỉ xét tỉ số của cặp số hạng đầu tiên rồi kết luận ngay.', 'Nhầm cấp số cộng (cộng thêm cùng một số) với cấp số nhân (nhân thêm cùng một số).', 'Nghĩ dãy đổi dấu liên tục thì không phải cấp số nhân. Dãy $5;\\ -10;\\ 20;\\ -40$ vẫn là cấp số nhân với công bội $-2$.'],
+      may: ['Chia lần lượt $u_2:u_1$, $u_3:u_2$, $u_4:u_3$. Các kết quả bằng nhau thì dãy là cấp số nhân.'] },
+    p1_2: { loi: ['Dùng số mũ $n$ thay cho $n-1$ trong $u_n=u_1\\cdot q^{n-1}$.', 'Bỏ ngoặc khi công bội âm: $-2^4=-16$ còn $(-2)^4=16$.', 'Giải $q^2=4$ chỉ lấy $q=2$. Phải xét cả $q=-2$ rồi chọn theo điều kiện đề cho.'],
+      may: ['Nhập $u_1\\times q^{n-1}$, công bội âm phải đặt trong ngoặc, ví dụ $3\\times(-2)^{5}$.', 'Tìm $q$ từ $q^3=-27$ bằng phím căn bậc ba của máy.'] },
+    p1_3: { loi: ['Đếm số đầu mút thay vì số nhóm.', 'Tính số trung bình bằng mút trái hoặc mút phải thay cho giá trị đại diện $c_i=\\frac{u_i+u_{i+1}}{2}$.', 'Cộng các giá trị đại diện rồi chia cho số nhóm, quên nhân tần số.'],
+      may: ['Vào chế độ Thống kê, bật cột tần số, nhập các giá trị đại diện $c_i$ cùng tần số $n_i$, rồi đọc $\\overline{x}$.'] },
+    p1_4: { loi: ['"Từ $a$ trở lên" gồm cả nhóm bắt đầu bằng $a$.', '"Dưới $a$" không gồm nhóm bắt đầu bằng $a$.', 'Nhầm nhóm chứa tứ phân vị thứ ba (ứng với $\\frac{3n}{4}$) với nhóm chứa trung vị (ứng với $\\frac n2$).'],
+      may: ['Cộng tất cả tần số trên máy và đối chiếu với cỡ mẫu $n$ để chắc mình không bỏ sót nhóm nào.'] },
+    p1_5: { loi: ['Độ dài nhóm là hiệu hai mút của một nhóm, không phải số nhóm.', 'Nhóm chứa trung vị là nhóm <b>đầu tiên</b> có tần số tích lũy lớn hơn hoặc bằng $\\frac n2$, không phải nhóm có tần số lớn nhất.', 'Nhóm chứa mốt là nhóm có tần số lớn nhất.'],
+      may: ['Lập dãy tần số tích lũy bằng cách cộng dồn từng nhóm trên máy.'] },
+    p1_6: { loi: ['$\\lim q^n=0$ chỉ đúng khi $|q|\\lt 1$. Với $q>1$ thì $\\lim q^n=+\\infty$.', '$\\lim\\frac{u_n}{v_n}=\\frac ab$ cần điều kiện $b\\ne 0$.', 'Dãy hằng có giới hạn bằng chính hằng số đó, không phải bằng $0$.'],
+      may: ['Thay $n=1000$ vào biểu thức bằng phím CALC để xem dãy tiến về đâu. Máy báo lỗi tràn số thường là dấu hiệu dãy tiến ra vô cực.'] },
+    p1_7: { loi: ['Viết nhầm mẫu số thành $1+q$. Công thức đúng là $S=\\frac{u_1}{1-q}$.', 'Tính công bội bằng $\\frac{u_1}{u_2}$. Đúng phải là $q=\\frac{u_2}{u_1}$.', 'Dùng công thức khi $|q|\\ge 1$. Công thức chỉ dùng cho cấp số nhân lùi vô hạn.'],
+      may: ['Dùng chức năng tổng $\\Sigma$ của máy tính tổng $30$ số hạng đầu $\\sum_{x=1}^{30}u_1q^{x-1}$. Kết quả rất gần đáp số là đúng.'] },
+    p1_8: { loi: ['Quên nhân hệ số với $\\lim f(x)$.', 'Thay $x_0$ âm vào lũy thừa mà thiếu ngoặc: $-(-2)^2=-4$ chứ không bằng $4$.'],
+      may: ['Tính giới hạn của phần đa thức bằng cách CALC tại $x=x_0$, rồi cộng với hệ số nhân $\\lim f(x)$.'] },
+    p1_9: { loi: ['Chỉ được thay trực tiếp khi mẫu khác $0$ tại $x_0$.', 'Tính xong $a$ thì quên tính biểu thức $S$ mà đề hỏi.'],
+      may: ['Nhập phân thức, CALC tại $x=x_0$ để được $a$, rồi tính $S$ theo $a$.'] },
+    p1_10: { loi: ['Đồ thị bị đứt, nhảy bậc hoặc có một lỗ tại $x_0$ thì hàm số không liên tục tại $x_0$.', 'Chấm rỗng là điểm <b>không</b> thuộc đồ thị, chấm đặc cho biết giá trị $f(x_0)$.'],
+      kt: ['Thử đưa bút chạy theo đồ thị qua $x_0$. Phải nhấc bút lên thì hàm số không liên tục tại đó.'] },
+    p1_11: { loi: ['Hai đường thẳng cùng song song với một mặt phẳng chưa chắc song song với nhau.', 'Hai mặt phẳng phân biệt cùng song song với một đường thẳng chưa chắc song song với nhau.', 'Đường thẳng nằm trong một mặt phẳng thì không gọi là song song với mặt phẳng đó.'],
+      kt: ['Với mỗi mệnh đề, thử tìm một phản ví dụ trên hình hộp hoặc ngay trong lớp học (cạnh bàn, mặt sàn, trần nhà, bức tường).'] },
+    p1_12: { loi: ['Chọn mặt phẳng chứa luôn đường thẳng đó.', 'Chọn mặt phẳng mà đường thẳng cắt tại một điểm đã có tên trên hình.', 'Hai mặt phẳng có điểm chung thì không song song.'],
+      kt: ['Tìm trong mặt phẳng một đường thẳng song song với đường đã cho, thường là đường trung bình hoặc cạnh của hình bình hành.'] },
+    p2_1: { loi: ['Tính $f(x_0)$ bằng công thức dành cho $x\\ne x_0$.', 'Thay thẳng $x_0$ vào được $\\frac00$ rồi dừng, quên nhân lượng liên hợp.', 'Chỉ cần có giới hạn đã kết luận liên tục. Phải có thêm $\\lim\\limits_{x\\to x_0}f(x)=f(x_0)$.'],
+      may: ['Kiểm tra giới hạn: CALC biểu thức tại $x=x_0+0{,}00001$ và $x=x_0-0{,}00001$. Hai kết quả gần cùng một số là giới hạn.', 'Giải phương trình theo $m$ bằng chức năng giải phương trình bậc hai của máy.'] },
+    p2_2: { loi: ['Đường thẳng song song với một đường thẳng trong mặt phẳng nhưng lại nằm trong chính mặt phẳng đó.', 'Hai mặt phẳng có điểm chung vẫn kết luận song song.', 'Mới có một cặp đường thẳng song song đã kết luận hai mặt phẳng song song. Cần hai đường thẳng cắt nhau.'],
+      kt: ['Xoay hình bằng các nút dưới hình để nhìn rõ hai mặt phẳng.', 'Với mặt phẳng chứa điểm mới, tìm các đường trung bình nối các trung điểm.'] },
+    p3_1: { loi: ['Lấy khối lượng chất bơm vào mỗi phút làm nồng độ.', 'Quên lượng chất có sẵn trong bể (nếu đề cho).', 'Cho $t\\to+\\infty$ ngay mà chưa chia cả tử và mẫu cho $t$.'],
+      may: ['CALC biểu thức $C(t)$ hoặc chi phí trung bình tại $t=1000000$. Kết quả rất gần đáp số là đúng.'] },
+    p3_2: { loi: ['Lấy hệ số của số hạng viết đầu tiên thay cho hệ số của lũy thừa cao nhất.', 'Quên hệ số $2$ khi mẫu có $2a$.', 'Tìm được $a$ rồi quên tính biểu thức mà đề hỏi.'],
+      may: ['Thay $a$ vừa tìm và $n=1000000$ vào dãy bằng CALC. Kết quả gần với giới hạn đề cho là đúng.'] },
+    p3_3: { loi: ['Quên trừ $C$, là tổng tần số các nhóm đứng trước nhóm chứa.', 'Dùng nhầm $\\frac n4$, $\\frac n2$, $\\frac{3n}{4}$.', 'Đọc $Q_1$, $Q_3$ trong chế độ Thống kê của máy tính. Máy tính tính cho số liệu rời, không theo công thức của mẫu ghép nhóm.'],
+      may: ['Nhập cả biểu thức $u_m+\\frac{x-C}{n_m}\\cdot h$ một lần rồi mới làm tròn, tránh làm tròn ở bước giữa.'] },
+    p3_4: { loi: ['Đề hỏi tổng nhưng chỉ tính số hạng cuối cùng.', 'Mỗi kì tăng $p\\%$ thì $q=1+p\\%$, không phải $q=p\\%$.', 'Bài bóng nảy quên nhân $2$ cho phần nảy lên rồi rơi xuống.'],
+      may: ['Kiểm tra tổng bằng chức năng $\\Sigma$: $\\sum_{x=1}^{n}u_1q^{x-1}$.'] },
+    p4_1: { loi: ['Thay $x_0$ vào được $\\frac00$ rồi kết luận giới hạn không tồn tại.', 'Phân tích nhân tử sai. Hãy nhân ngược lại để kiểm tra.', 'Nhân lượng liên hợp ở tử mà quên nhân ở mẫu.'],
+      may: ['CALC biểu thức ban đầu tại $x=x_0+0{,}00001$. Kết quả rất gần đáp số $L$ là đúng.'] },
+    p4_2: { loi: ['Kết luận $d\\parallel(P)$ mà thiếu ý $d\\not\\subset(P)$.', 'Kết luận hai mặt phẳng song song khi mới có một cặp đường thẳng song song.', 'Hai đường thẳng lấy trong mặt phẳng phải cắt nhau, ghi rõ giao điểm.'],
+      kt: ['Trong lời giải, chạm vào từng dòng của hệ để xem các đường thẳng tương ứng trên hình.'] }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ===== app.js : giao diện ===== */
@@ -2275,10 +2413,15 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const p = splitTex(t) || [t], last = '$' + p[p.length - 1] + '$';
     return p.slice(0, -1).map(x => '$' + x + '$<wbr>').join('') + (pc ? '<span class="nw">' + last + pc + '</span>' : last);
   }) : h;
-  function make(id, seed) {
-    const q = OT.make(id, seed);
+  const lvOf = id => { const s = stats[id] || {}; return { n: s.n || 0, ok: s.ok || 0 }; };
+  function make(id, seed, lv) {
+    const q = OT.make(id, seed, lv || lvOf(id));
     q.stem = wrapHTML(q.stem); q.solution = wrapHTML(q.solution); q.short = wrapHTML(q.short);
     if (q.items) q.items.forEach(it => { it.text = wrapHTML(it.text); it.why = wrapHTML(it.why); });
+    if (q.fb) q.fb = q.fb.map(wrapHTML);
+    if (q.saFb) q.saFb.forEach(f => { f.fb = wrapHTML(f.fb); });
+    if (q.hints) q.hints = q.hints.map(wrapHTML);
+    if (q.steps) q.steps = q.steps.map(wrapHTML);
     return q;
   }
 
@@ -2290,9 +2433,18 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   }
   function typeset(el) {
     if (mjOn()) { mjq = mjq.then(() => MathJax.typesetPromise([el])).catch(e => console.warn(e)).then(() => { el.classList.remove('typing'); fixOpts(el); }); return mjq; }
-    return new Promise(res => { waiting.set(el, res); setTimeout(() => { el.classList.remove('typing'); }, 5000); });
+    return new Promise(res => { waiting.set(el, res); setTimeout(() => { el.classList.remove('typing'); }, 8000); });
   }
-  window.__mjReady = () => { const all = Array.from(waiting.entries()); waiting.clear(); all.forEach(([el, res]) => { if (document.contains(el)) typeset(el).then(res); else res(); }); };
+  /* thông báo nhỏ khi công thức đang tải chậm (mạng yếu) hoặc không tải được */
+  function mjNote(txt, bad) {
+    let n = $('#mjnote'); if (!txt) { if (n) n.parentNode.removeChild(n); return; }
+    if (!n) { n = document.createElement('div'); n.id = 'mjnote'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    n.className = bad ? 'bad' : ''; n.textContent = txt;
+  }
+  let mjFailed = false;
+  setTimeout(() => { if (!mjOn() && !mjFailed) mjNote('Đang tải công thức toán, mạng chậm có thể mất vài giây…'); }, 1200);
+  window.__mjFail = () => { mjFailed = true; mjNote('Không tải được phần hiển thị công thức. Hãy kiểm tra kết nối mạng rồi tải lại trang.', true); };
+  window.__mjReady = () => { mjNote(''); const all = Array.from(waiting.entries()); waiting.clear(); all.forEach(([el, res]) => { if (document.contains(el)) typeset(el).then(res); else res(); }); };
   function setHTML(el, h) {
     if (mjOn() && MathJax.typesetClear) { try { MathJax.typesetClear([el]); } catch (e) { /* bỏ qua */ } }
     el.classList.add('typing'); el.innerHTML = h; return typeset(el);
@@ -2364,14 +2516,20 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   let stats = store.get('ot11_stats', {});
   const P = { id: store.get('ot11_dang', 'p1_1'), q: null, st: null };
   if (!DMAP[P.id]) P.id = 'p1_1';
-  function statTxt(id) { const s = stats[id]; if (!s || !s.n) return ''; return DMAP[id].part === 4 ? `đã xem ${s.n}` : `đúng ${s.ok}/${s.n}`; }
-  function bump(id, ok) { const s = stats[id] || { n: 0, ok: 0 }; s.n++; if (ok) s.ok++; stats[id] = s; store.set('ot11_stats', stats); }
+  /* "đã vững": làm đúng 2 câu liên tiếp của dạng đó (chỉ lưu trên máy này) */
+  const vung = id => { const s = stats[id]; return !!s && DMAP[id].part !== 4 && (s.st || 0) >= 2; };
+  function statTxt(id) { const s = stats[id]; if (!s || !s.n) return ''; return DMAP[id].part === 4 ? `đã xem ${s.n}` : `đúng ${s.ok}/${s.n}` + (vung(id) ? ' · đã vững' : ''); }
+  function bump(id, ok) { const s = stats[id] || { n: 0, ok: 0 }; s.n++; if (ok) s.ok++; s.st = ok ? (s.st || 0) + 1 : 0; stats[id] = s; store.set('ot11_stats', stats); }
+  /* dạng con của câu hỏi: cùng cấu trúc dữ liệu kiểm tra và cùng các nhãn kiểu bài */
+  const FORMK = ['kind', 't', 'ask', 'j', 'p', 'thales', 'ops'];
+  const formV = (q, k, v) => typeof v === 'boolean' || (typeof v === 'string' && v.length <= 12) || (typeof v === 'number' && (k === 't' || k === 'j' || (k === 'p' && q.id === 'p3_3')));
+  const formOf = q => { const c = q.check || {}; return q.id + '|' + Object.keys(c).sort().join(',') + '|' + FORMK.map(k => k in c && formV(q, k, c[k]) ? String(c[k]) : '').join(','); };
   function renderList() {
     let h = '', sel = '';
     for (const p of OT.PARTS) {
       h += `<h3>${p.name}: ${p.sub}</h3>`; sel += `<optgroup label="${p.name}: ${p.sub}">`;
       for (const d of OT.DANG.filter(x => x.part === p.id)) {
-        h += `<button type="button" data-id="${d.id}" aria-current="${d.id === P.id}"><span class="no">Câu ${d.no}</span><span class="nm">${d.name}</span><span class="st">${statTxt(d.id)}</span></button>`;
+        h += `<button type="button" data-id="${d.id}" aria-current="${d.id === P.id}"${vung(d.id) ? ' class="vung"' : ''}><span class="no">Câu ${d.no}</span><span class="nm">${d.name}</span><span class="st">${statTxt(d.id)}</span></button>`;
         sel += `<option value="${d.id}"${d.id === P.id ? ' selected' : ''}>${p.name.replace('Phần ', 'P.')} câu ${d.no}: ${d.name}</option>`;
       }
       sel += '</optgroup>';
@@ -2380,38 +2538,83 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const cur = $('#dlist button[aria-current="true"]'); if (cur) { const L = $('#dlist'); const r = cur.getBoundingClientRect(), b = L.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) cur.scrollIntoView({ block: 'nearest' }); }
   }
   function nextId(id) { const i = OT.DANG.findIndex(d => d.id === id); return OT.DANG[(i + 1) % OT.DANG.length].id; }
-  function newPractice(id, keepScroll) {
+  function newPractice(id, keepScroll, form) {
     P.id = id; store.set('ot11_dang', id);
-    P.q = make(id, R.newSeed());
-    P.st = { sel: null, tf: [null, null, null, null], sa: ['', '', '', ''], done: false };
+    /* câu tương tự: tìm số liệu mới cho cùng dạng con (thử trên bản chưa định dạng cho nhanh) */
+    let seed = R.newSeed(), hit = false;
+    if (form) for (let t = 0; t < 80; t++) { const raw = OT.make(id, seed, lvOf(id)); if (formOf(raw) === form && raw.seed !== P.seed0) { hit = true; break; } seed = R.newSeed(); }
+    P.q = make(id, seed); P.seed0 = seed; P.sim = hit;
+    P.st = { sel: null, tf: [null, null, null, null], sa: ['', '', '', ''], done: false, h: 0, k: 0 };
     renderList(); renderPractice();
     if (!keepScroll) { const el = $('#pq'); const r = el.getBoundingClientRect(); if (r.top < 0) el.scrollIntoView({ block: 'start' }); }
   }
+  /* nhận xét theo lỗi sai: phương án nhiễu (trắc nghiệm) hoặc đáp số sai thường gặp (trả lời ngắn) */
+  const fbBox = (txt, lab) => txt ? `<div class="fbk"><b class="fbh">${lab}</b> ${txt}</div>` : '';
+  const mcqFb = (q, sel) => (sel !== null && sel !== undefined && sel !== q.answer && q.fb) ? fbBox(q.fb[sel], `Vì sao phương án ${LET[sel]} chưa đúng?`) : '';
+  const saFbOf = (q, x) => { if (x === undefined || !q.saFb) return ''; const f = q.saFb.find(f => Math.abs(f.v - x) < 1e-9); return f ? fbBox(f.fb, 'Có thể em đã nhầm ở đây:') : ''; };
+  function isRight(q, st) {
+    if (q.kind === 'mcq') return st.sel === q.answer;
+    if (q.kind === 'tf') return q.items.every((it, j) => st.tf[j] === it.truth);
+    if (q.kind === 'sa') { const r = saRead(st.sa); return r.x !== undefined && Math.abs(r.x - q.answer) < 1e-9; }
+    return true;
+  }
+  function streakNote(id, ok) {
+    const s = stats[id]; if (!s || DMAP[id].part === 4) return '';
+    if (!ok) return '<p class="streak">Bấm "Thử câu tương tự" để làm lại kiểu bài này với số liệu khác.</p>';
+    if (s.st === 1) return '<p class="streak">Làm đúng thêm 1 câu dạng này nữa là đạt mức <b>đã vững</b>.</p>';
+    if (s.st === 2) return '<p class="streak good">Em đã làm đúng 2 câu liên tiếp, dạng này <b>đã vững</b>.</p>';
+    return '';
+  }
   function verdictHTML(q, st) {
-    if (q.kind === 'mcq') return st.sel === q.answer ? '<div class="verdict good" role="status">Chính xác!</div>' : `<div class="verdict bad" role="status">Chưa đúng. Đáp án đúng là ${LET[q.answer]}.</div>`;
+    if (q.kind === 'mcq') return st.sel === q.answer ? '<div class="verdict good" role="status">Chính xác!</div>' : `<div class="verdict bad" role="status">Chưa đúng. Đáp án đúng là ${LET[q.answer]}.</div>` + mcqFb(q, st.sel);
     if (q.kind === 'tf') { const k = q.items.filter((it, j) => st.tf[j] === it.truth).length; return `<div class="verdict ${k === 4 ? 'good' : 'bad'}" role="status">Bạn đúng ${k}/4 ý, được ${pts(OT.tfScore(k))} điểm. Xem giải thích dưới từng ý.</div>`; }
     if (q.kind === 'sa') {
       const r = saRead(st.sa); const ok = r.x !== undefined && Math.abs(r.x - q.answer) < 1e-9;
-      return ok ? `<div class="verdict good" role="status">Chính xác! Đáp số ${q.answerStr.replace('-', '−')}.</div>` : `<div class="verdict bad" role="status">Chưa đúng. Đáp số đúng là ${q.answerStr.replace('-', '−')}. Các ô viền xanh trên phiếu là cách tô đúng.</div>`;
+      return ok ? `<div class="verdict good" role="status">Chính xác! Đáp số ${q.answerStr.replace('-', '−')}.</div>` : `<div class="verdict bad" role="status">Chưa đúng. Đáp số đúng là ${q.answerStr.replace('-', '−')}. Các ô viền xanh trên phiếu là cách tô đúng.</div>` + saFbOf(q, r.x);
     }
     return q.short ? `<div class="verdict good" role="status">Kết quả: ${q.short}</div>` : '';
   }
-  function renderPractice(scrollTo) {
+  /* khung gấp mở: lỗi thường gặp và cách tự kiểm tra (chuẩn hóa công thức một lần) */
+  const tipsCache = {};
+  function tipsHTML(id) {
+    const t = OT.TIPS && OT.TIPS[id]; if (!t) return '';
+    if (!tipsCache[id]) {
+      const ul = a => '<ul>' + a.map(x => '<li>' + wrapHTML(x) + '</li>').join('') + '</ul>';
+      tipsCache[id] = '<details class="tips"><summary>Lỗi thường gặp và cách tự kiểm tra</summary><h5>Lỗi thường gặp</h5>' + ul(t.loi) + (t.may ? '<h5>Tự kiểm tra bằng máy tính cầm tay</h5>' + ul(t.may) : '') + (t.kt ? '<h5>Tự kiểm tra</h5>' + ul(t.kt) : '') + '</details>';
+    }
+    return tipsCache[id];
+  }
+  function showNew(sel) {
+    const el = $('#pq ' + sel), bt = $('#pq .acts'); if (!el) return;
+    const r = el.getBoundingClientRect(), b = bt ? bt.getBoundingClientRect() : r;
+    if (b.bottom > innerHeight - 8) window.scrollBy(0, Math.min(b.bottom - innerHeight + 16, r.top - 70));
+  }
+  function renderPractice(scrollTo, showSel) {
     const q = P.q, st = P.st, d = DMAP[P.id];
-    let h = `<div class="qh"><b>Phần ${ROMAN[d.part]}, Câu ${d.no}</b><span>${d.name}</span><span class="cnt">${statTxt(d.id)}</span></div>`;
+    let h = `<div class="qh"><b>Phần ${ROMAN[d.part]}, Câu ${d.no}</b><span>${d.name}</span>${P.sim ? '<span class="simtag">Câu tương tự</span>' : ''}<span class="cnt">${statTxt(d.id)}</span></div>`;
     h += `<div class="stem">${q.stem}</div>` + (q.fig ? `<div class="fig">${q.fig}</div>` : '');
     if (q.figBtn) h += `<div class="figt"><button class="btn alt figb" type="button" data-act="fig" aria-expanded="${!!st.figOn}">${st.figOn ? 'Ẩn hình vẽ' : 'Xem hình vẽ'}</button><div class="fig"${st.figOn ? '' : ' hidden'}>${q.figBtn}</div></div>`;
     if (q.kind === 'mcq') h += optsHTML(q, { sel: st.sel, reveal: st.done });
     if (q.kind === 'tf') h += tfHTML(q, st.tf, st.done);
     if (q.kind === 'sa') h += saHTML(st.sa, st.done, q.answerStr) + saReadHTML(st.sa) + (st.done ? '' : '<p class="howto">Tô mỗi cột một kí hiệu, bắt đầu từ cột bên trái và bỏ trống các cột thừa bên phải. Dấu trừ chỉ có ở cột 1, dấu phẩy ở cột 2 hoặc 3. Chạm lại vào ô đã tô để xóa.</p>');
-    if (q.kind === 'essay' && !st.done) h += '<p class="howto">Hãy làm bài ra giấy trước, sau đó bấm "Xem đáp án" để đối chiếu từng bước.</p>';
-    if (st.done) h += verdictHTML(q, st) + (q.kind === 'tf' ? (q.solution ? `<div class="sol"><h4>Ghi chú</h4>${q.solution}</div>` : '') : solHTML(q));
+    if (q.kind === 'essay' && !st.done && !st.k) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì mở gợi ý, hoặc bấm "Xem từng bước" để đối chiếu dần từng dòng.</p>';
+    /* gợi ý theo bậc (chỉ khi chưa xem lời giải) */
+    if (!st.done && st.h) h += '<div class="hints">' + q.hints.slice(0, st.h).map((x, i) => `<div class="hint"><b class="fbh">Gợi ý ${i + 1}</b>${x}</div>`).join('') + (st.h < q.hints.length ? '<p class="streak">Thử làm thêm một bước trước khi mở gợi ý tiếp theo.</p>' : '') + '</div>';
+    /* lời giải hiện dần từng bước (tự luận) */
+    if (!st.done && st.k) h += '<div class="sol steps"><h4>Lời giải từng bước</h4>' + q.steps.slice(0, st.k).map(x => `<div class="stp">${x}</div>`).join('') + `<p class="streak">Đã xem ${st.k}/${q.steps.length} bước. Đoán bước tiếp theo rồi mới bấm.</p></div>`;
+    const right = st.done && isRight(q, st);
+    if (st.done) h += verdictHTML(q, st) + streakNote(d.id, right) + (q.kind === 'tf' ? (q.solution ? `<div class="sol"><h4>Ghi chú</h4>${q.solution}</div>` : '') : solHTML(q));
     h += '<div class="acts">';
     if (!st.done && (q.kind === 'tf' || q.kind === 'sa')) h += '<button class="btn" type="button" data-act="check">Kiểm tra</button>';
-    if (!st.done && q.kind === 'essay') h += '<button class="btn" type="button" data-act="check">Xem đáp án</button>';
-    h += `<button class="btn${st.done ? '' : ' alt'}" type="button" data-act="next">Câu khác</button><button class="btn alt" type="button" data-act="nextd">Dạng sau ›</button></div>`;
+    if (!st.done && q.hints && st.h < q.hints.length) h += `<button class="btn alt" type="button" data-act="hint">Gợi ý ${st.h + 1}</button>`;
+    if (!st.done && q.kind === 'essay' && q.steps) h += st.k ? '<button class="btn" type="button" data-act="step">Bước tiếp theo</button>' : '<button class="btn" type="button" data-act="step">Xem từng bước</button>';
+    if (!st.done && q.kind === 'essay') h += `<button class="btn${q.steps ? ' alt' : ''}" type="button" data-act="check">Xem cả lời giải</button>`;
+    if (st.done && !right) h += '<button class="btn" type="button" data-act="sim">Thử câu tương tự</button>';
+    h += `<button class="btn${st.done && right ? '' : ' alt'}" type="button" data-act="next">Câu khác</button><button class="btn alt" type="button" data-act="nextd">Dạng sau ›</button></div>`;
+    h += tipsHTML(d.id);
     if (fine()) h += '<div class="navkeys">Phím tắt: ' + (q.kind === 'mcq' ? '<kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> chọn đáp án, ' : '') + '<kbd>Enter</kbd> câu khác (sau khi làm xong), <kbd>→</kbd> dạng sau.</div>';
-    setHTML($('#pq'), h).then(() => { if (scrollTo) intoView($('#pq .verdict'), 'start'); });
+    closePop();
+    setHTML($('#pq'), h).then(() => { addRotBars(); if (scrollTo) intoView($('#pq .verdict'), 'start'); else if (showSel) showNew(showSel); });
   }
   function answerMCQ(i) { const q = P.q, st = P.st; if (q.kind !== 'mcq' || st.done) return; st.sel = i; st.done = true; bump(P.id, i === q.answer); renderList(); renderPractice(true); }
   function checkPractice() {
@@ -2421,14 +2624,62 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     else bump(P.id, true);
     renderList(); renderPractice(true);
   }
+  /* ---------- Tô hình theo dòng lời giải, xoay hình ---------- */
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, at) { const el = document.createElementNS(SVGNS, tag); for (const k in at) el.setAttribute(k, at[k]); return el; }
+  function paintFig(svg, row) {
+    [].slice.call(svg.querySelectorAll('g.hlg')).forEach(g => g.parentNode.removeChild(g));
+    if (!row) return;
+    const P = {}; (svg.getAttribute('data-p') || '').split(';').forEach(t => { const i = t.lastIndexOf(':'); if (i > 0) P[t.slice(0, i)] = t.slice(i + 1).split(',').map(Number); });
+    const names = a => (a || '').split('~').filter(Boolean), ok = ns => ns.length && ns.every(n => P[n]);
+    const back = svgEl('g', { class: 'hlg' }), front = svgEl('g', { class: 'hlg' });
+    const poly = (ns, fill, op, stroke) => { if (!ok(ns)) return; back.appendChild(svgEl('polygon', { points: ns.map(n => P[n].join(',')).join(' '), fill, 'fill-opacity': op, stroke: stroke || 'none', 'stroke-width': 1.5, 'stroke-dasharray': stroke ? '5 4' : '' })); };
+    poly(names(row.getAttribute('data-pl')), '#f2b705', 0.25);
+    poly(names(row.getAttribute('data-tri')), '#2e9e5b', 0.2, '#2e9e5b');
+    (row.getAttribute('data-hl') || '').split('|').forEach((sg, k) => { const ns = names(sg); if (ns.length === 2 && ok(ns)) front.appendChild(svgEl('line', { x1: P[ns[0]][0], y1: P[ns[0]][1], x2: P[ns[1]][0], y2: P[ns[1]][1], stroke: k ? '#1d6fd8' : '#d62828', 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-opacity': 0.85 })); });
+    const pt = row.getAttribute('data-pt'); if (pt && P[pt]) front.appendChild(svgEl('circle', { cx: P[pt][0], cy: P[pt][1], r: 5, fill: '#f08c00' }));
+    svg.insertBefore(back, svg.firstChild); svg.appendChild(front);
+  }
+  function closePop() { const p = $('#figpop'); if (p) p.parentNode.removeChild(p); }
+  function hlRow(row, keep) {
+    const box = $('#pq'), was = row.classList.contains('on') && !keep;
+    [].slice.call(box.querySelectorAll('.he-r>span.on')).forEach(x => x.classList.remove('on'));
+    const figs = [].slice.call(box.querySelectorAll('svg.fg[data-p]')).filter(s => s.getBoundingClientRect().width > 0);
+    figs.forEach(s => paintFig(s, was ? null : row)); closePop();
+    if (was || !figs.length) return;
+    row.classList.add('on');
+    /* hình nằm ngoài màn hình thì hiện một bản nhỏ ở góc dưới */
+    const r = figs[figs.length - 1].getBoundingClientRect();
+    if (r.bottom < 60 || r.top > innerHeight - 60) {
+      const pop = document.createElement('div'); pop.id = 'figpop';
+      pop.innerHTML = '<button type="button" class="pclose" aria-label="Đóng hình">×</button>'; pop.appendChild(figs[figs.length - 1].cloneNode(true));
+      document.body.appendChild(pop); pop.querySelector('.pclose').addEventListener('click', closePop);
+    }
+  }
+  function addRotBars() {
+    [].slice.call($('#pq').querySelectorAll('.fig')).forEach(f => { const s = f.querySelector('svg.fg[data-id]'); if (!s || f.querySelector('.rotbar')) return; const b = document.createElement('div'); b.className = 'rotbar'; b.innerHTML = '<button type="button" data-act="rot" data-d="-25">⟲ Xoay</button><button type="button" data-act="rot" data-d="0">Ban đầu</button><button type="button" data-act="rot" data-d="25">Xoay ⟳</button>'; f.appendChild(b); });
+  }
+  function rotFig(btn) {
+    const f = btn.closest('.fig'), s = f && f.querySelector('svg.fg[data-id]'); if (!s) return;
+    const d = +btn.getAttribute('data-d'), rot = d ? Math.max(-75, Math.min(75, (+s.getAttribute('data-rot') || 0) + d)) : 0;
+    const lines = (s.getAttribute('data-lines') || '').split('|').filter(Boolean).map(x => x.split('~'));
+    const tmp = document.createElement('div'); tmp.innerHTML = OT.GEO.draw(OT.geoFig(s.getAttribute('data-id')), { lines, rot });
+    s.parentNode.replaceChild(tmp.firstChild, s);
+    const on = $('#pq .he-r>span.on'); if (on) hlRow(on, true);
+  }
   $('#pq').addEventListener('click', e => {
     const q = P.q, st = P.st, root = $('#pq');
+    const hr = e.target.closest('.he-r>span.hr'); if (hr) { hlRow(hr); return; }
     const op = e.target.closest('.opt'); if (op) { answerMCQ(+op.dataset.i); return; }
     const tb = e.target.closest('.tfb button'); if (tb && !st.done) { const k = +tb.dataset.k, v = tb.dataset.v === '1'; st.tf[k] = st.tf[k] === v ? null : v; setOn(root.querySelectorAll(`.tfb button[data-k="${k}"]`), b => st.tf[k] === (b.dataset.v === '1')); return; }
     const sb = e.target.closest('.sa .bub'); if (sb && !st.done) { saClick(st.sa, sb); refreshSA(root, st.sa); return; }
     const act = e.target.closest('[data-act]'); if (!act) return;
     if (act.dataset.act === 'check') checkPractice();
     else if (act.dataset.act === 'next') newPractice(P.id);
+    else if (act.dataset.act === 'sim') newPractice(P.id, false, formOf(P.q));
+    else if (act.dataset.act === 'rot') rotFig(act);
+    else if (act.dataset.act === 'hint') { st.h++; renderPractice(false, '.hint:last-child'); }
+    else if (act.dataset.act === 'step') { st.k++; if (st.k >= q.steps.length) checkPractice(); else { renderPractice(false, '.stp:last-of-type'); } }
     else if (act.dataset.act === 'nextd') newPractice(nextId(P.id));
     else if (act.dataset.act === 'fig') { st.figOn = !st.figOn; act.nextElementSibling.hidden = !st.figOn; act.setAttribute('aria-expanded', String(st.figOn)); act.textContent = st.figOn ? 'Ẩn hình vẽ' : 'Xem hình vẽ'; }
     void q;
@@ -2451,7 +2702,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     let E = store.get('ot11_exam', null), Q = null, timer = null;
   if (E) { delete E.name; delete E.cls; }
   const saveE = () => store.set('ot11_exam', E);
-  const buildQ = () => { Q = OT.EXAM.map((id, i) => make(id, E.seeds[i])); };
+  const buildQ = () => { Q = OT.EXAM.map((id, i) => make(id, E.seeds[i], (E.lv && E.lv[i]) || {})); };
   const qLabel = i => { const d = DMAP[OT.EXAM[i]]; return `Phần ${ROMAN[d.part]} câu ${d.no}`; };
   const qShort = i => { const d = DMAP[OT.EXAM[i]]; return `${ROMAN[d.part]}.${d.no}`; };
   function renderExam() { if (!E) renderIntro(); else if (E.done) renderResult(); else renderPaper(); }
@@ -2614,9 +2865,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const d = DMAP[OT.EXAM[i]], dt = g.det[i], a = E.ans[i];
       if (d.part !== lp) { lp = d.part; h += partTitle(d); }
       let body = '';
-      if (q.kind === 'mcq') body = optsHTML(q, { sel: a === undefined ? null : a, reveal: true }) + `<details class="solx"${dt.ok ? '' : ' open'}><summary>Lời giải</summary>${solBody(q)}</details>`;
+      if (q.kind === 'mcq') body = optsHTML(q, { sel: a === undefined ? null : a, reveal: true }) + mcqFb(q, a) + `<details class="solx"${dt.ok ? '' : ' open'}><summary>Lời giải</summary>${solBody(q)}</details>`;
       else if (q.kind === 'tf') body = tfHTML(q, a || [null, null, null, null], true) + (q.solution ? `<div class="sol">${q.solution}</div>` : '');
-      else { const v = a || ['', '', '', '']; body = saHTML(v, true, q.answerStr) + `<div class="sa-read">Bạn tô: <b>${dt.r.s ? dt.r.s.replace('-', '−') : 'chưa tô'}</b>. Đáp số đúng: <b>${q.answerStr.replace('-', '−')}</b>.</div><details class="solx"${dt.ok ? '' : ' open'}><summary>Lời giải</summary>${solBody(q)}</details>`; }
+      else { const v = a || ['', '', '', '']; body = saHTML(v, true, q.answerStr) + `<div class="sa-read">Bạn tô: <b>${dt.r.s ? dt.r.s.replace('-', '−') : 'chưa tô'}</b>. Đáp số đúng: <b>${q.answerStr.replace('-', '−')}</b>.</div>${dt.ok ? '' : saFbOf(q, dt.r.x)}<details class="solx"${dt.ok ? '' : ' open'}><summary>Lời giải</summary>${solBody(q)}</details>`; }
       const mk = q.kind === 'tf' ? `Đúng ${dt.k}/4 ý, ${pts(dt.pts)} điểm` : dt.ok ? `Đúng, +${pts(dt.pts)}` : (a === undefined || (dt.r && dt.r.empty) ? 'Bỏ trống' : 'Sai, 0 điểm');
       h += `<article class="sheet${dt.ok ? ' okq' : ''}" id="eq${i}"><div class="qh"><b>Câu ${d.no}</b><span>${d.name}</span><span class="mark ${dt.ok ? 'good' : 'bad'}">${mk}</span></div><div class="stem">${q.stem}</div>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}${body}</article>`;
     });
@@ -2624,7 +2875,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   }
   function unanswered() { const out = []; Q.forEach((q, i) => { if (!answered(i)) out.push(i); }); return out; }
   function startExam() {
-    E = { seeds: OT.EXAM.map(() => R.newSeed()), ans: {}, start: Date.now(), dur: DUR, done: false };
+    E = { seeds: OT.EXAM.map(() => R.newSeed()), lv: OT.EXAM.map(lvOf), ans: {}, start: Date.now(), dur: DUR, done: false };
     Q = null; saveE(); renderPaper(); $('#exam').scrollIntoView({ block: 'start' });
   }
   $('#exam').addEventListener('change', e => { if (e.target.id === 'onlybad') $('#rqs').classList.toggle('onlybad', e.target.checked); });
@@ -2689,11 +2940,24 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (E && !E.done) tick();
     window.__otOK = true;
   }
+  /* ---------- Dùng khi mất mạng: chỉ đăng kí trên trang thật (gochoctap), phạm vi hẹp đúng trang này ---------- */
+  function swNote(txt, cls) {
+    let n = $('#swnote'); if (!n) { n = document.createElement('div'); n.id = 'swnote'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    n.className = cls || ''; n.textContent = txt; setTimeout(() => { if (n.parentNode) n.parentNode.removeChild(n); }, 6000);
+  }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && /OnTap_HK1_Toan11/.test(location.pathname)) {
+    try {
+      navigator.serviceWorker.register('sw-ontap11.js', { scope: './OnTap_HK1_Toan11' }).then(() => navigator.serviceWorker.ready).then(() => {
+        if (!store.get('ot11_offline', false)) { store.set('ot11_offline', true); swNote('Trang đã được lưu trên máy. Lần sau mất mạng em vẫn mở được trang này.', 'ok'); }
+      }).catch(() => { /* trình duyệt không cho lưu thì trang vẫn dùng bình thường khi có mạng */ });
+    } catch (e) { /* bỏ qua */ }
+    if (navigator.onLine === false) swNote('Đang dùng khi không có mạng.', 'off');
+  }
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ exam: E, stats: stats }));
   if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
 }
 
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async onerror="window.__mjFail && window.__mjFail()"></script>
 </body>
 </html>
