@@ -454,6 +454,140 @@ table.sym tr.no td{background:#fff6f5;color:#5b1612}
 .sgb.hint{border-color:#2a78c2;background:#e6f0fb;box-shadow:0 0 0 4px rgba(42,120,194,.25)}
 @media(min-width:400px){.sgb{width:36px;height:36px;margin:-18px 0 0 -18px}}
 .mpick .gopts{margin-top:8px}
+/* ---------- Học vui: chương vectơ dạng vòng chơi ---------- */
+.vg{max-width:560px;margin:0 auto;position:relative;font-family:Nunito,system-ui,sans-serif}
+.vgbar{display:flex;justify-content:space-around;align-items:center;padding:4px 0 12px}
+.vgs{display:inline-flex;align-items:center;font:800 17px Nunito,sans-serif;color:#4b4b4b}
+.vgs svg{width:24px;height:24px;margin-right:5px}
+.vgs.fire svg{color:#ff9600}.vgs.bolt svg{color:#ffc800}.vgs.crown svg{color:#ce82ff}
+.vgunit{display:flex;align-items:center;justify-content:space-between;background:#58cc02;color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 4px 0 #46a302;margin-bottom:26px}
+.vgunit small{font:800 12.5px Nunito,sans-serif;letter-spacing:.05em;opacity:.92}
+.vgunit h3{margin:2px 0 4px;font:800 21px/1.2 Nunito,sans-serif;color:#fff}
+.vgunit p{margin:0;font:600 14.5px/1.45 Nunito,sans-serif}
+.vgm{width:92px;height:auto;flex:none;margin-left:10px}
+.vgpath{display:flex;flex-direction:column;align-items:center;padding:0 0 18px}
+.vgw{position:relative;display:flex;flex-direction:column;align-items:center;margin:34px 0 0}
+.vgn{width:72px;height:66px;border-radius:50%;border:0;padding:0;background:#58cc02;color:#fff;box-shadow:0 7px 0 #46a302;cursor:pointer;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
+.vgn svg{width:32px;height:32px}
+.vgn:active{-webkit-transform:translateY(5px);transform:translateY(5px);box-shadow:0 2px 0 #46a302}
+.vgn.k-practice{background:#ce82ff;box-shadow:0 7px 0 #a568cc}
+.vgn.k-chest{background:#ff9600;box-shadow:0 7px 0 #d17a00}
+.vgn.k-final{background:#ffc800;box-shadow:0 7px 0 #d9a900}
+.vgn.gold{background:#ffc800;box-shadow:0 7px 0 #d9a900}
+.vgn.lock{background:#e5e5e5;color:#afafaf;box-shadow:0 7px 0 #c4c4c4;cursor:not-allowed}
+.vgn.cur{-webkit-animation:vgpulse 1.8s infinite;animation:vgpulse 1.8s infinite}
+.vgtip{position:absolute;top:-38px;z-index:2;background:#fff;color:#58cc02;border:2px solid #e5e5e5;border-radius:10px;padding:4px 10px;font:800 13px Nunito,sans-serif;white-space:nowrap;-webkit-animation:vgbob 1.3s ease-in-out infinite;animation:vgbob 1.3s ease-in-out infinite}
+.vgl{margin-top:13px;font:800 14.5px/1.25 Nunito,sans-serif;color:#4b4b4b;text-align:center;max-width:160px}
+.vgd{display:block;text-align:center}.vgd i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e5e5e5;margin:5px 2px 0}.vgd i.on{background:#ffc800}
+.vgnote{text-align:center;color:#777;font:600 13.5px/1.45 Nunito,sans-serif;margin:6px 0}
+.vgtoast{position:fixed;left:50%;bottom:24px;z-index:40;-webkit-transform:translateX(-50%);transform:translateX(-50%);max-width:92vw;background:#1cb0f6;color:#fff;font:800 15px Nunito,sans-serif;padding:10px 16px;border-radius:12px;box-shadow:0 4px 0 #1899d6;text-align:center;-webkit-animation:vgfade 3.2s forwards;animation:vgfade 3.2s forwards}
+.shake{-webkit-animation:vgshake .4s;animation:vgshake .4s}
+html.vg-lock,html.vg-lock body{overflow:hidden}
+#vgov{position:fixed;top:0;right:0;bottom:0;left:0;z-index:70;background:#fff;display:none;-webkit-flex-direction:column;flex-direction:column;font-family:Nunito,system-ui,sans-serif;color:#3c3c3c}
+.vgtop{display:flex;align-items:center;width:100%;max-width:640px;margin:0 auto;padding:12px 14px 8px}
+.vgx{flex:none;width:40px;height:40px;border:0;background:none;color:#afafaf;padding:6px;cursor:pointer}.vgx svg{width:26px;height:26px}
+.vgpb{flex:1;height:16px;background:#e5e5e5;border-radius:10px;margin:0 12px;overflow:hidden}
+.vgpb i{display:block;height:100%;background:#58cc02;border-radius:10px;-webkit-transition:width .45s;transition:width .45s;background-image:linear-gradient(rgba(255,255,255,.35) 0,rgba(255,255,255,.35) 30%,transparent 30%)}
+.vgh{flex:none;display:flex;align-items:center;color:#ff4b4b;font:800 18px Nunito,sans-serif}.vgh svg{width:25px;height:25px;margin-right:4px}
+.vgh.hurt{-webkit-animation:vgshake .45s;animation:vgshake .45s}
+.vgbody{-webkit-flex:1;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.vgin{max-width:600px;margin:0 auto;padding:6px 18px 24px;position:relative}
+.vglab{font:800 19px/1.3 Nunito,sans-serif;color:#3c3c3c;margin:4px 0 12px}
+.vgq{font:18px/1.6 Merriweather,Georgia,serif;color:#3c3c3c;margin-bottom:12px}
+.vgfig{margin:4px 0 14px;text-align:center}.vgfig svg{max-width:100% !important;height:auto}
+.vgopts{display:grid;grid-gap:10px;gap:10px}
+.vgtf{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px;gap:12px}
+.vgo{display:flex;align-items:center;text-align:left;width:100%;min-height:56px;padding:10px 14px;border:2px solid #e5e5e5;border-radius:14px;background:#fff;box-shadow:0 4px 0 #e5e5e5;font:17px/1.4 Merriweather,Georgia,serif;color:#4b4b4b;cursor:pointer;touch-action:manipulation}
+.vgo.sel{border-color:#84d8ff;background:#ddf4ff;box-shadow:0 4px 0 #84d8ff;color:#1899d6}
+.vgo.right{border-color:#58cc02;background:#d7ffb8;box-shadow:0 4px 0 #58cc02;color:#3c7d00}
+.vgo.wrong{border-color:#ff4b4b;background:#ffdfe0;box-shadow:0 4px 0 #ff4b4b;color:#c0272d}
+.vgo[disabled]{cursor:default}
+.vgk{flex:none;width:28px;height:28px;border:2px solid #e5e5e5;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:800 14px Nunito,sans-serif;color:#afafaf;margin-right:12px}
+.vgsent{line-height:2.5}
+.vgb{display:inline-block;min-width:90px;min-height:40px;vertical-align:middle;border:0;border-bottom:2px solid #afafaf;border-radius:0;background:none;margin:2px 4px;padding:0 8px;font:17px Merriweather,Georgia,serif;color:#4b4b4b;cursor:pointer}
+.vgb.on{border:2px solid #e5e5e5;border-radius:12px;box-shadow:0 3px 0 #e5e5e5;background:#fff}
+.vgbank{display:flex;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.vgc{margin:5px;min-height:46px;padding:6px 14px;border:2px solid #e5e5e5;border-radius:12px;box-shadow:0 3px 0 #e5e5e5;background:#fff;font:17px Merriweather,Georgia,serif;color:#4b4b4b;cursor:pointer;touch-action:manipulation}
+.vgc.used{background:#e5e5e5;color:transparent;box-shadow:none;cursor:default}
+.vgmt{display:flex}.vgmt>div{-webkit-flex:1;flex:1;display:flex;-webkit-flex-direction:column;flex-direction:column;min-width:0}.vgmt>div:first-child{margin-right:10px}
+.vgt{min-height:60px;margin-bottom:10px;padding:8px 10px;border:2px solid #e5e5e5;border-radius:14px;box-shadow:0 4px 0 #e5e5e5;background:#fff;font:16px/1.35 Merriweather,Georgia,serif;color:#4b4b4b;cursor:pointer;touch-action:manipulation}
+.vgt.sel{border-color:#84d8ff;background:#ddf4ff;box-shadow:0 4px 0 #84d8ff}
+.vgt.ok{border-color:#e5e5e5;background:#f7f7f7;color:#c4c4c4;box-shadow:none;cursor:default}
+.vgt.bad{border-color:#ff4b4b;background:#ffdfe0;box-shadow:0 4px 0 #ff4b4b;-webkit-animation:vgshake .4s;animation:vgshake .4s}
+.vgfoot{flex:none;border-top:2px solid #e5e5e5;padding:14px 18px 18px;background:#fff}
+.vgfoot>*{max-width:600px;margin-left:auto;margin-right:auto}
+.vgbtn{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:#58cc02;box-shadow:0 5px 0 #46a302;color:#fff;font:800 17px Nunito,sans-serif;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}
+.vgbtn:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 2px 0 #46a302}
+.vgbtn[disabled]{background:#e5e5e5;box-shadow:0 5px 0 #c4c4c4;color:#afafaf;cursor:default;-webkit-transform:none;transform:none}
+.vgbtn.red{background:#ff4b4b;box-shadow:0 5px 0 #ea2b2b}
+.vgbtn.alt{background:#fff;color:#1cb0f6;border:2px solid #e5e5e5;box-shadow:0 4px 0 #e5e5e5;margin-top:12px}
+.vgbtn.alt.red{color:#ff4b4b}
+.vgfb.ok{background:#d7ffb8;border-top-color:#d7ffb8}.vgfb.no{background:#ffdfe0;border-top-color:#ffdfe0}
+.vgfbt{display:flex;align-items:center;flex-wrap:wrap;font:800 21px Nunito,sans-serif;margin-bottom:6px}
+.vgfb.ok .vgfbt{color:#58a700}.vgfb.no .vgfbt{color:#ea2b2b}
+.vgfbt svg{width:32px;height:32px;margin-right:8px;background:#fff;border-radius:50%;padding:5px}
+.vgans,.vgex{font:16px/1.55 Merriweather,Georgia,serif;color:#3c3c3c;margin-bottom:10px}
+.vgfb.ok .vgex{color:#3c7d00}.vgfb.no .vgans,.vgfb.no .vgex{color:#a1272b}
+.vgcombo{display:inline-block;margin-left:8px;font:800 13px Nunito,sans-serif;color:#ff9600;background:#fff;border-radius:8px;padding:2px 8px}
+.vgend{text-align:center;padding-top:28px;overflow:hidden}
+.vgend h2{font:800 28px Nunito,sans-serif;color:#ffb100;margin:12px 0 6px}
+.vgend p{font:600 16px/1.5 Nunito,sans-serif;color:#4b4b4b;margin:0 0 18px}
+.vgend .vgm{width:130px;margin:0}
+.vgcards{display:flex;justify-content:center;margin-bottom:10px}
+.vgcard{-webkit-flex:1;flex:1;max-width:130px;margin:0 5px;border:2px solid #ffc800;border-radius:14px;overflow:hidden;background:#fff}
+.vgcard small{display:block;padding:4px 2px;background:#ffc800;color:#fff;font:800 11.5px Nunito,sans-serif;letter-spacing:.03em}
+.vgcard b{display:block;padding:12px 4px;font:800 20px Nunito,sans-serif;color:#ffc800}
+.vgcard.acc{border-color:#58cc02}.vgcard.acc small{background:#58cc02}.vgcard.acc b{color:#58cc02}
+.vgcard.time{border-color:#1cb0f6}.vgcard.time small{background:#1cb0f6}.vgcard.time b{color:#1cb0f6}
+.vgtrophy svg{width:110px;height:110px;color:#ffc800}
+.vgbroken svg{width:92px;height:92px;color:#ff4b4b}
+.vgconf{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none}
+.vgconf i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;-webkit-animation:vgfall 1.7s ease-in forwards;animation:vgfall 1.7s ease-in forwards}
+.vgask{position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}
+.vgaskb{background:#fff;width:100%;padding:20px 18px 24px;border-radius:18px 18px 0 0;text-align:center}
+.vgaskb p{font:700 17px/1.45 Nunito,sans-serif;color:#3c3c3c;margin:0 0 16px}
+@-webkit-keyframes vgpulse{0%,100%{box-shadow:0 7px 0 #46a302,0 0 0 0 rgba(88,204,2,.45)}60%{box-shadow:0 7px 0 #46a302,0 0 0 12px rgba(88,204,2,0)}}
+@keyframes vgpulse{0%,100%{box-shadow:0 7px 0 #46a302,0 0 0 0 rgba(88,204,2,.45)}60%{box-shadow:0 7px 0 #46a302,0 0 0 12px rgba(88,204,2,0)}}
+@-webkit-keyframes vgbob{0%,100%{-webkit-transform:translateY(0)}50%{-webkit-transform:translateY(-4px)}}
+@keyframes vgbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@-webkit-keyframes vgshake{0%,100%{-webkit-transform:translateX(0)}25%{-webkit-transform:translateX(-6px)}75%{-webkit-transform:translateX(6px)}}
+@keyframes vgshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@-webkit-keyframes vgfade{0%,80%{opacity:1}100%{opacity:0}}
+@keyframes vgfade{0%,80%{opacity:1}100%{opacity:0}}
+@-webkit-keyframes vgfall{to{-webkit-transform:translateY(440px) rotate(540deg);opacity:0}}
+@keyframes vgfall{to{transform:translateY(440px) rotate(540deg);opacity:0}}
+.vgunit.u2{background:#1cb0f6;box-shadow:0 4px 0 #1899d6}
+.vgunit.u2 .vgm path:first-child{stroke:#1482b8}
+.vgpath+.vgunit{margin-top:34px}
+.vgunit.u2,.vgunit.u3{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.vgunit.u3{background:#ce82ff;box-shadow:0 4px 0 #a568cc}
+.vgunit.u4{background:#ff9600;box-shadow:0 4px 0 #d17a00}
+.vgunit.u4 .vgm path:first-child{stroke:#c46f00}
+.vgunit.u3 .vgm path:first-child{stroke:#9a55c9}
+.vgunit.u3 .vgjump{color:#9a55c9}
+.vgunit>div{-webkit-flex:1 1 0%;flex:1 1 0%}
+.vgjump{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;width:100%;white-space:nowrap;margin-top:12px;min-height:42px;padding:6px 14px;border:0;border-radius:12px;background:#fff;color:#1899d6;font:800 14px Nunito,sans-serif;letter-spacing:.03em;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer;touch-action:manipulation}
+.vgjump svg{-webkit-flex:none;flex:none;width:20px;height:20px;margin-right:7px}
+.vgjump:active{-webkit-transform:translateY(3px);transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.vgcnt{-webkit-flex:none;flex:none;font:800 14px Nunito,sans-serif;color:#58a700;margin-right:8px}
+.vgh3{-webkit-flex:none;flex:none;display:flex}
+.vgh3 i{display:block;width:23px;height:23px;margin-left:2px;color:#ff4b4b}
+.vgh3 i.off{color:#e5e5e5}
+.vgh3 svg{display:block;width:23px;height:23px}
+.vgh3.hurt{-webkit-animation:vgshake .45s;animation:vgshake .45s}
+.vgkey svg{width:92px;height:92px;color:#1cb0f6}
+.vgintro h2{color:#1cb0f6}
+.vgrules{text-align:left;max-width:440px;margin:0 auto 10px;padding:0 0 0 22px;font:600 16px/1.5 Nunito,sans-serif;color:#4b4b4b}
+.vgrules li{margin-bottom:8px}
+.vgbtn.blue{background:#1cb0f6;box-shadow:0 5px 0 #1899d6}
+.vgcombo.warn{color:#ea2b2b}
+.vgxy{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.vgpk.bad circle,.vgpk.bad text{fill:#ea2b2b}
+@media(prefers-reduced-motion:reduce){.vgn.cur,.vgtip,.vgconf i,.shake,.vgh.hurt,.vgh3.hurt,.vgt.bad{-webkit-animation:none;animation:none}}
+@media(max-width:360px){.tabs a{padding:0 6px;font-size:13.5px}.vgunit p{font-size:13.5px}.vgm{width:72px}}
+@media(max-width:430px){.tabs{flex-wrap:nowrap}.tabs a{-webkit-flex:1 1 0%;flex:1 1 0%;justify-content:center;padding:0 4px;font-size:14px;white-space:nowrap;min-width:0}}
+@media(max-width:350px){.tabs a{font-size:13px;padding:0 2px}}
+#vgroot{padding-top:14px}
 
 </style>
 <script>
@@ -469,7 +603,7 @@ window.MathJax = {
 <header class="top">
   <h1>Ôn tập kiểm tra học kì I, Toán 10</h1>
   <p>Luyện từng dạng bài của đề cương năm học 2026–2027 với số liệu mới sau mỗi lần bấm, hoặc làm thử phần trắc nghiệm 7 điểm trong 40 phút.</p>
-  <nav class="tabs" aria-label="Chọn trang"><a href="#luyen-dang" id="tab-dang"><span class="tfull">Luyện theo dạng</span><span class="tshort">Theo dạng</span></a><a href="#luyen-de" id="tab-de"><span class="tfull">Luyện đề 7 điểm</span><span class="tshort">Luyện đề</span></a><a href="#bam-may" id="tab-may"><span class="tfull">Bấm máy tính</span><span class="tshort">Bấm máy</span></a></nav>
+  <nav class="tabs" aria-label="Chọn trang"><a href="#luyen-dang" id="tab-dang"><span class="tfull">Luyện theo dạng</span><span class="tshort">Theo dạng</span></a><a href="#luyen-de" id="tab-de"><span class="tfull">Luyện đề 7 điểm</span><span class="tshort">Luyện đề</span></a><a href="#bam-may" id="tab-may"><span class="tfull">Bấm máy tính</span><span class="tshort">Bấm máy</span></a><a href="#hoc-vui" id="tab-vui"><span class="tfull">Học vui</span><span class="tshort">Học vui</span></a></nav>
 </header>
 <main class="wrap">
   <section id="v-dang" class="view" aria-label="Luyện theo dạng">
@@ -592,6 +726,7 @@ Q₃     =      22.5</pre></div><span>Trang 3, bấm tiếp ▼ để xem max(x)
     </div>
 
   </section>
+  <section id="v-vui" class="view" aria-label="Học vui"><div class="exam" id="vgroot"></div></section>
   <p class="foot">Số liệu mỗi câu được tạo ngẫu nhiên theo đúng dạng của đề cương. Mọi đáp án đã được kiểm tra lại bằng tính toán, đáp số Phần III luôn tô được trên phiếu 4 ô.</p>
 </main>
 <div class="scrim" id="scrim"></div>
@@ -3251,8 +3386,10 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   /* ---------- Điều hướng ---------- */
   let examShown = false, mayShown = false;
   function route() {
-    const v = location.hash === '#luyen-de' ? 'de' : location.hash === '#bam-may' ? 'may' : 'dang';
-    $('#v-dang').classList.toggle('on', v === 'dang'); $('#v-de').classList.toggle('on', v === 'de'); $('#v-may').classList.toggle('on', v === 'may');
+    const v = location.hash === '#luyen-de' ? 'de' : location.hash === '#bam-may' ? 'may' : location.hash === '#hoc-vui' ? 'vui' : 'dang';
+    $('#v-dang').classList.toggle('on', v === 'dang'); $('#v-de').classList.toggle('on', v === 'de'); $('#v-may').classList.toggle('on', v === 'may'); $('#v-vui').classList.toggle('on', v === 'vui');
+    $('#tab-vui').setAttribute('aria-current', v === 'vui' ? 'page' : 'false');
+    if (v === 'vui' && OT.vuiShow) OT.vuiShow();
     $('#tab-dang').setAttribute('aria-current', v === 'dang' ? 'page' : 'false'); $('#tab-de').setAttribute('aria-current', v === 'de' ? 'page' : 'false'); $('#tab-may').setAttribute('aria-current', v === 'may' ? 'page' : 'false');
     if (v !== 'de') closeSheet();
     if (v === 'de' && !examShown) { examShown = true; renderExam(); }
@@ -3260,6 +3397,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   }
   window.addEventListener('hashchange', route);
 
+  OT.ui = { setHTML, typeset, wrapHTML, store };   /* cho phần Học vui (vui.js) dùng chung */
   function start(data) {
     if (data && data.exam !== undefined && E === null) E = data.exam;
     if (data && data.stats && !Object.keys(stats).length) stats = data.stats;
@@ -3284,6 +3422,1034 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ exam: E, stats: stats }));
   if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
 }
+
+/* ===== vui_c2.js : Học vui — chương 2 "Tọa độ của vectơ" (nạp trước vui.js, dùng chung các kiểu câu) ===== */
+(function (G) {
+  const OT = G.OT;
+  OT.VUI2 = function (H) {
+    const { rnd, pick, mc, tf, fill, match } = H, S = OT.S, abs = Math.abs;
+    const ri = (a, b) => a + rnd(b - a + 1);
+    const nz = (a, b) => { for (;;) { const x = ri(a, b); if (x) return x; } };
+    const R = f => () => { let e; for (let t = 0; t < 200; t++) { try { return f(); } catch (x) { e = x; } } throw e; };   // chọn lại số liệu khi chưa đạt điều kiện
+    const no = () => { throw new Error('chọn lại'); };
+    const P = (x, y) => '(' + x + ';' + y + ')';
+    const Pm = (x, y) => '$' + P(x, y) + '$';
+    const pn = x => x < 0 ? '(' + x + ')' : '' + x;
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], cross = (a, b) => a[0] * b[1] - a[1] * b[0], d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+    const wrongs = (cor, cands) => { const out = []; cands.forEach(c => { if (c !== cor && out.indexOf(c) < 0) out.push(c); }); if (out.length < 3) no(); return out.slice(0, 3); };
+    const lin = t => { let s = ''; t.forEach(([k, v]) => { if (!k) return; const c = (abs(k) === 1 ? '' : abs(k)) + v; s += s ? (k < 0 ? '-' : '+') + c : (k < 0 ? '-' : '') + c; }); return s || '0'; };
+    const rad = N => { let a = 1, b = N; for (let k = 2; k * k <= b; k++) while (b % (k * k) === 0) { b /= k * k; a *= k; } return b === 1 ? '' + a : (a === 1 ? '' : a) + '\\sqrt{' + b + '}'; };
+    const gcd = (a, b) => b ? gcd(b, a % b) : a;
+    const fr = (p, q) => { if (q < 0) { p = -p; q = -q; } const g = gcd(abs(p), q); p /= g; q /= g; return q === 1 ? '' + p : (p < 0 ? '-' : '') + '\\dfrac{' + abs(p) + '}{' + q + '}'; };
+    const mv = (a, b) => [a ? (a > 0 ? 'sang phải ' : 'sang trái ') + abs(a) + ' ô' : '', b ? (b > 0 ? 'lên ' : 'xuống ') + abs(b) + ' ô' : ''].filter(Boolean).join(', ');
+    const V = (q, o) => Object.assign(q, { v: o });
+
+    /* ---------- mặt phẳng tọa độ: lưới, trục, điểm, vectơ; có thể chạm để chọn điểm ---------- */
+    const XR = [-3, 4], YR = [-3, 3], CS = 30, MG = 0.85;
+    const GRID = { xr: XR, yr: YR, c: CS, m: MG, w: (XR[1] - XR[0] + 2 * MG) * CS, h: (YR[1] - YR[0] + 2 * MG) * CS };
+    const X = x => (x - XR[0] + MG) * CS, Y = y => (YR[1] - y + MG) * CS;
+    const inR = p => p[0] >= XR[0] && p[0] <= XR[1] && p[1] >= YR[0] && p[1] <= YR[1];
+    const lab = (x, y, t, c) => S.text(x, y, t, { size: 16, fill: c || S.ink, halo: true });
+    function oxy(o) {
+      o = o || {};
+      let s = `<rect width="${GRID.w}" height="${GRID.h}" fill="#fff"/>`;
+      for (let x = XR[0]; x <= XR[1]; x++) s += S.line(X(x), Y(YR[1]) - 12, X(x), Y(YR[0]) + 12, { stroke: '#dfe3e9', w: 1 });
+      for (let y = YR[0]; y <= YR[1]; y++) s += S.line(X(XR[0]) - 12, Y(y), X(XR[1]) + 12, Y(y), { stroke: '#dfe3e9', w: 1 });
+      s += S.arrow(X(XR[0]) - 16, Y(0), X(XR[1]) + 22, Y(0), { w: 1.3, head: 8 }) + S.arrow(X(0), Y(YR[0]) + 16, X(0), Y(YR[1]) - 22, { w: 1.3, head: 8 });
+      s += S.text(X(XR[1]) + 18, Y(0) + 12, 'x', { size: 15 }) + S.text(X(0) + 11, Y(YR[1]) - 14, 'y', { size: 15 }) + S.text(X(0) - 9, Y(0) + 11, 'O', { size: 14 });
+      for (let x = XR[0]; x <= XR[1]; x++) if (x) s += S.text(X(x), Y(0) + 11, String(x).replace('-', '−'), { size: 11, italic: false, fill: '#6b7280', halo: true });
+      for (let y = YR[0]; y <= YR[1]; y++) if (y) s += S.text(X(0) - 9, Y(y), String(y).replace('-', '−'), { size: 11, italic: false, fill: '#6b7280', halo: true });
+      (o.guide || []).forEach(p => { s += S.line(X(p[0]), Y(p[1]), X(p[0]), Y(0), { stroke: '#8a94a3', w: 1.1, dash: '4 3' }) + S.line(X(p[0]), Y(p[1]), X(0), Y(p[1]), { stroke: '#8a94a3', w: 1.1, dash: '4 3' }); });
+      (o.seg || []).forEach(p => { s += S.line(X(p[0][0]), Y(p[0][1]), X(p[1][0]), Y(p[1][1]), { stroke: '#4b5563', w: 1.5 }); });
+      if (o.ij) s += S.arrow(X(0), Y(0), X(1), Y(0), { stroke: '#e0463c', w: 2.6, head: 10 }) + S.arrow(X(0), Y(0), X(0), Y(1), { stroke: '#e0463c', w: 2.6, head: 10 }) + S.vecLabel(X(0.55), Y(0) + 15, 'i', { fill: '#e0463c' }) + S.vecLabel(X(0) - 12, Y(0.55), 'j', { fill: '#e0463c' });
+      (o.vec || []).forEach(v => {
+        const x1 = X(v.a[0]), y1 = Y(v.a[1]), x2 = X(v.b[0]), y2 = Y(v.b[1]), L = Math.hypot(x2 - x1, y2 - y1);
+        s += S.arrow(x1, y1, x2, y2, { stroke: S.blue, w: 2.4, head: 12 }) + S.dot(x1, y1, 2.6, S.blue) + S.vecLabel((x1 + x2) / 2 - (y2 - y1) / L * 13, (y1 + y2) / 2 + (x2 - x1) / L * 13, v.l, { fill: S.blue });
+      });
+      (o.pts || []).forEach(p => { s += S.dot(X(p[1]), Y(p[2]), 3.8) + lab(X(p[1]) + 10, Y(p[2]) - 11, p[0]); });
+      if (o.tap) {
+        const mk = (cls, col) => `<g class="${cls}" style="display:none"><circle r="11" fill="${col}" fill-opacity=".22"/><circle r="5.5" fill="${col}"/>${lab(11, -12, o.tap, col)}</g>`;
+        s += mk('vgok', '#58a700') + mk('vgpk', '#1899d6') + `<rect data-v="tap" width="${GRID.w}" height="${GRID.h}" fill="#fff" fill-opacity="0" style="cursor:pointer"/>`;
+      }
+      return `<svg class="fg vgxy" viewBox="0 0 ${GRID.w} ${GRID.h}" width="360" style="max-width:100%" xmlns="http://www.w3.org/2000/svg" role="img">${s}</svg>`;
+    }
+    /* câu chạm điểm: q đề, a đáp án [x, y], lab tên điểm cần chọn */
+    const tap = (q, a, ex, o, lb, v) => ({ t: 'tap', q, a, ex, lab: lb, fig: oxy(Object.assign({ tap: lb }, o)), grid: GRID, v });
+    OT.vuiGrid = GRID;
+    H.c2 = { ri, nz, R, no, P, Pm, pn, sub, cross, d2, wrongs, lin, rad, gcd, fr, inR, oxy, tap, mv };   /* dùng lại cho chương 3 */
+
+    /* ---------- 6 bài của chương 2 ---------- */
+    return [
+      { id: 't1', title: 'Mặt phẳng tọa độ', T: [
+        [0, () => mc('Trong mặt phẳng tọa độ $Oxy$, trục $Ox$ được gọi là', 'trục hoành', ['trục tung', 'gốc tọa độ', 'trục đối xứng'], 'Trục $Ox$ nằm ngang gọi là trục hoành. Trục $Oy$ thẳng đứng gọi là trục tung. Điểm $O$ là gốc tọa độ.', oxy())],
+        [0, () => fill(['Trong mặt phẳng $Oxy$, trục $Ox$ gọi là trục ', 0, ', trục $Oy$ gọi là trục ', 1, '.'], ['hoành', 'tung', 'gốc', 'chéo'], ['hoành', 'tung'], 'Trục nằm ngang $Ox$ là trục hoành, trục thẳng đứng $Oy$ là trục tung.')],
+        [0, R(() => { const x = nz(-3, 4), y = nz(-3, 3); if (x === y) no(); const M = pick(['M', 'N', 'A', 'B', 'E']);
+          return V(mc(`Tọa độ của điểm $${M}$ trong hình là`, Pm(x, y), [Pm(y, x), Pm(-x, y), Pm(x, -y)], `Từ $${M}$ kẻ vuông góc xuống trục $Ox$ được hoành độ $${x}$, kẻ vuông góc sang trục $Oy$ được tung độ $${y}$. Hoành độ viết trước: $${M}${P(x, y)}$.`, oxy({ pts: [[M, x, y]], guide: [[x, y]] })), { k: 'pt', p: [x, y] }); })],
+        [0, R(() => { const x = ri(-3, 4), y = ri(-3, 3); if (!x && !y) no(); const M = pick(['M', 'N', 'K', 'H']);
+          return tap(`Chạm vào điểm $${M}${P(x, y)}$ trên mặt phẳng tọa độ.`, [x, y], `Đi từ $O$ dọc trục $Ox$ đến hoành độ $${x}$, rồi đi song song với trục $Oy$ đến tung độ $${y}$.`, {}, M, { k: 'tapPt', p: [x, y] }); })],
+        [0, () => mc('Hai vectơ $\\vv{i}$ và $\\vv{j}$ trong hình là', 'các vectơ đơn vị trên trục $Ox$ và trục $Oy$', ['hai vectơ cùng phương', 'hai vectơ có độ dài bằng $2$', 'hai vectơ ngược hướng'], '$\\vv{i}$ nằm trên trục $Ox$, $\\vv{j}$ nằm trên trục $Oy$, cả hai có độ dài bằng $1$. Ta gọi chúng là các vectơ đơn vị.', oxy({ ij: 1 }))],
+        [1, R(() => { const t = rnd(2), a = nz(-6, 6), p = t ? [a, 0] : [0, a];
+          return V(mc(`Điểm $M${P(p[0], p[1])}$ nằm trên`, t ? 'trục hoành' : 'trục tung', [t ? 'trục tung' : 'trục hoành', 'đường phân giác của góc $xOy$', 'không nằm trên trục tọa độ nào'], t ? 'Tung độ bằng $0$ nên $M$ nằm trên trục hoành $Ox$.' : 'Hoành độ bằng $0$ nên $M$ nằm trên trục tung $Oy$.'), { k: 'axis', p }); })],
+        [1, R(() => { const x = nz(-9, 9), y = nz(-9, 9); if (x === y) no(); const hx = rnd(2), val = rnd(2) ? (hx ? x : y) : (hx ? y : x);
+          return V(tf(`Điểm $A${P(x, y)}$ có ${hx ? 'hoành độ' : 'tung độ'} bằng $${val}$.`, (hx ? x : y) === val, `Trong $A${P(x, y)}$, số viết trước là hoành độ $${x}$, số viết sau là tung độ $${y}$.`), { k: 'tfCoord', p: [x, y], hx, val }); })],
+        [1, R(() => { const x = nz(-3, 4), y = nz(-3, 3), N = pick(['N', 'P', 'Q']);
+          return tap(`Chạm vào điểm $${N}$ có hoành độ bằng $${x}$ và tung độ bằng $${y}$.`, [x, y], `Hoành độ đọc trên trục $Ox$, tung độ đọc trên trục $Oy$, nên $${N}${P(x, y)}$.`, {}, N, { k: 'tapPt', p: [x, y] }); })],
+        [1, R(() => { const a = nz(-6, 6), oy = rnd(2);
+          return V(mc(`Điểm nào sau đây nằm trên trục ${oy ? 'tung' : 'hoành'}?`, oy ? Pm(0, a) : Pm(a, 0), oy ? [Pm(a, 0), Pm(a, a), Pm(a, -a)] : [Pm(0, a), Pm(a, a), Pm(-a, a)], oy ? 'Điểm nằm trên trục tung có hoành độ bằng $0$.' : 'Điểm nằm trên trục hoành có tung độ bằng $0$.'), { k: 'onAxis', oy }); })],
+        [2, R(() => { const x = nz(-8, 8), y = nz(-8, 8); if (x === y) no(); const ox = rnd(2);
+          return V(mc(`Hình chiếu vuông góc của điểm $M${P(x, y)}$ trên trục $O${ox ? 'x' : 'y'}$ là điểm có tọa độ`, ox ? Pm(x, 0) : Pm(0, y), ox ? [Pm(0, y), Pm(y, 0), Pm(0, x)] : [Pm(x, 0), Pm(0, x), Pm(y, 0)], ox ? `Hạ vuông góc từ $M$ xuống trục $Ox$: giữ nguyên hoành độ $${x}$, tung độ bằng $0$.` : `Hạ vuông góc từ $M$ xuống trục $Oy$: hoành độ bằng $0$, giữ nguyên tung độ $${y}$.`), { k: 'proj', p: [x, y], ox }); })],
+        [2, R(() => { const x = nz(-8, 8), y = nz(-8, 8); if (abs(x) === abs(y)) no(); const ax = pick(['O', 'Ox', 'Oy']), c = ax === 'O' ? [-x, -y] : ax === 'Ox' ? [x, -y] : [-x, y];
+          const name = ax === 'O' ? 'gốc tọa độ $O$' : `trục $${ax}$`, why = ax === 'O' ? 'đổi dấu cả hoành độ và tung độ' : ax === 'Ox' ? 'giữ nguyên hoành độ, đổi dấu tung độ' : 'đổi dấu hoành độ, giữ nguyên tung độ';
+          return V(mc(`Điểm đối xứng với $A${P(x, y)}$ qua ${name} có tọa độ là`, Pm(c[0], c[1]), [[-x, -y], [x, -y], [-x, y], [y, x]].map(p => Pm(p[0], p[1])).filter(s => s !== Pm(c[0], c[1])), `Đối xứng qua ${name} thì ${why}: được $${P(c[0], c[1])}$.`), { k: 'sym', p: [x, y], ax }); })],
+        [2, R(() => { const x = nz(-3, 3), y = nz(-3, 3), ax = pick(['O', 'Ox', 'Oy']), c = ax === 'O' ? [-x, -y] : ax === 'Ox' ? [x, -y] : [-x, y];
+          return tap(`Chạm vào điểm $B$ đối xứng với điểm $A$ qua ${ax === 'O' ? 'gốc tọa độ $O$' : `trục $${ax}$`}.`, c, `$A${P(x, y)}$ nên điểm đối xứng là $B${P(c[0], c[1])}$.`, { pts: [['A', x, y]] }, 'B', { k: 'tapSym', p: [x, y], ax }); })]
+      ] },
+      { id: 't2', title: 'Tọa độ của vectơ', T: [
+        [0, R(() => { const a = nz(-6, 6), b = nz(-6, 6); if (abs(a) === abs(b)) no();
+          return V(mc(`Cho $\\vv{u}=${lin([[a, '\\vv{i}'], [b, '\\vv{j}']])}$. Tọa độ của $\\vv{u}$ là`, Pm(a, b), [Pm(b, a), Pm(a, -b), Pm(-a, b)], `$\\vv{u}=x\\vv{i}+y\\vv{j}$ thì $\\vv{u}=(x;y)$. Ở đây $x=${a}$ và $y=${b}$.`), { k: 'pt', p: [a, b] }); })],
+        [0, () => { const j = rnd(2); return mc(`Tọa độ của vectơ $\\vv{${j ? 'j' : 'i'}}$ là`, j ? '$(0;1)$' : '$(1;0)$', [j ? '$(1;0)$' : '$(0;1)$', '$(1;1)$', '$(0;0)$'], j ? '$\\vv{j}=0\\vv{i}+1\\vv{j}$ nên $\\vv{j}=(0;1)$.' : '$\\vv{i}=1\\vv{i}+0\\vv{j}$ nên $\\vv{i}=(1;0)$.', oxy({ ij: 1 })); }],
+        [0, R(() => { const a = nz(-4, 4), b = nz(-3, 3); if (abs(a) === abs(b)) no(); const sx = ri(Math.max(XR[0], XR[0] - a), Math.min(XR[1], XR[1] - a)), sy = ri(Math.max(YR[0], YR[0] - b), Math.min(YR[1], YR[1] - b)), e = [sx + a, sy + b];
+          return V(mc('Tọa độ của vectơ $\\vv{u}$ trong hình là', Pm(a, b), wrongs(Pm(a, b), [Pm(b, a), Pm(-a, -b), Pm(e[0], e[1]), Pm(sx, sy), Pm(a, -b), Pm(-a, b)]), `Từ điểm đầu đến điểm cuối, $\\vv{u}$ đi ${mv(a, b)}, nên $\\vv{u}=${P(a, b)}$.`, oxy({ vec: [{ a: [sx, sy], b: e, l: 'u' }] })), { k: 'pt', p: [a, b] }); })],
+        [0, R(() => { const x = nz(-7, 7), y = nz(-7, 7); if (abs(x) === abs(y)) no(); const M = pick(['M', 'N', 'E']);
+          return V(mc(`Cho điểm $${M}${P(x, y)}$. Tọa độ của vectơ $\\vv{O${M}}$ là`, Pm(x, y), [Pm(-x, -y), Pm(y, x), Pm(x, -y)], `Tọa độ của vectơ $\\vv{O${M}}$ chính là tọa độ của điểm $${M}$.`), { k: 'pt', p: [x, y] }); })],
+        [0, R(() => { const a = nz(-6, 6), b = nz(-6, 6); if (abs(a) === abs(b)) no();
+          return V(fill([`Cho $\\vv{u}=${P(a, b)}$. Viết $\\vv{u}=x\\vv{i}+y\\vv{j}$ thì $x=$ `, 0, ' và $y=$ ', 1, '.'], [`$${a}$`, `$${b}$`, `$${-a}$`, `$${-b}$`], [`$${a}$`, `$${b}$`], `$\\vv{u}=${lin([[a, '\\vv{i}'], [b, '\\vv{j}']])}$.`), { k: 'coefOf', u: [a, b] }); })],
+        [1, R(() => { const A = [ri(-6, 6), ri(-6, 6)], B = [ri(-6, 6), ri(-6, 6)], d = sub(B, A); if (!d[0] || !d[1]) no(); const c = Pm(...d);
+          return V(mc(`Cho $A${P(...A)}$ và $B${P(...B)}$. Tọa độ của vectơ $\\vv{AB}$ là`, c, wrongs(c, [Pm(-d[0], -d[1]), Pm(A[0] + B[0], A[1] + B[1]), Pm(d[0], -d[1]), Pm(-d[0], d[1])]), `$\\vv{AB}=(x_B-x_A;y_B-y_A)=(${B[0]}-${pn(A[0])};${B[1]}-${pn(A[1])})=${P(...d)}$.`), { k: 'ab', A, B }); })],
+        [1, R(() => { const A = [ri(-3, 4), ri(-3, 3)], u = [nz(-4, 4), nz(-3, 3)], Bp = [A[0] + u[0], A[1] + u[1]]; if (!inR(Bp)) no();
+          return tap(`Cho $\\vv{u}=${P(...u)}$. Chạm vào điểm $B$ sao cho $\\vv{AB}=\\vv{u}$.`, Bp, `Từ $A$ đi ${mv(...u)} thì đến $B${P(...Bp)}$.`, { pts: [['A', ...A]] }, 'B', { k: 'tapAdd', A, u }); })],
+        [1, R(() => { const A = [ri(-6, 6), ri(-6, 6)], B = [ri(-6, 6), ri(-6, 6)], d = sub(B, A); if (!d[0] || !d[1] || abs(d[0]) === abs(d[1])) no();
+          return V(fill([`Cho $A${P(...A)}$, $B${P(...B)}$. Vectơ $\\vv{AB}$ có hoành độ `, 0, ' và tung độ ', 1, '.'], [`$${d[0]}$`, `$${d[1]}$`, `$${-d[0]}$`, `$${-d[1]}$`], [`$${d[0]}$`, `$${d[1]}$`], `$\\vv{AB}=(${B[0]}-${pn(A[0])};${B[1]}-${pn(A[1])})=${P(...d)}$.`), { k: 'fillab', A, B }); })],
+        [1, () => { const t = rnd(2); return tf(`Với hai điểm $A(x_A;y_A)$, $B(x_B;y_B)$ thì $\\vv{AB}=${t ? '(x_B-x_A;y_B-y_A)' : '(x_A-x_B;y_A-y_B)'}$.`, !!t, 'Lấy tọa độ điểm cuối trừ tọa độ điểm đầu: $\\vv{AB}=(x_B-x_A;y_B-y_A)$.'); }],
+        [1, R(() => { const a = nz(-7, 7), b = nz(-7, 7); if (abs(a) === abs(b)) no();
+          return V(mc(`Cho $\\vv{OM}=${lin([[a, '\\vv{i}'], [b, '\\vv{j}']])}$. Tọa độ của điểm $M$ là`, Pm(a, b), [Pm(b, a), Pm(-a, -b), Pm(a, -b)], `$\\vv{OM}=${P(a, b)}$, và tọa độ của $M$ chính là tọa độ của $\\vv{OM}$.`), { k: 'pt', p: [a, b] }); })],
+        [2, R(() => { const A = [ri(-6, 6), ri(-6, 6)], u = [nz(-6, 6), nz(-6, 6)], B = [A[0] + u[0], A[1] + u[1]], c = Pm(...B);
+          return V(mc(`Cho điểm $A${P(...A)}$ và $\\vv{AB}=${P(...u)}$. Tọa độ của điểm $B$ là`, c, wrongs(c, [Pm(A[0] - u[0], A[1] - u[1]), Pm(u[0] - A[0], u[1] - A[1]), Pm(...u), Pm(A[0] + u[1], A[1] + u[0])]), `$x_B-x_A=${u[0]}$ nên $x_B=${A[0]}+${pn(u[0])}=${B[0]}$. Tương tự $y_B=${A[1]}+${pn(u[1])}=${B[1]}$.`), { k: 'bFromAB', A, u }); })],
+        [2, () => match([['$\\vv{i}$', '$(1;0)$'], ['$\\vv{j}$', '$(0;1)$'], ['$\\vv{0}$', '$(0;0)$'], ['$-\\vv{j}$', '$(0;-1)$']])],
+        [2, () => { const t = rnd(2); return tf(t ? 'Tọa độ của vectơ $\\vv{OM}$ chính là tọa độ của điểm $M$.' : 'Với mọi điểm $A$, $B$, tọa độ của vectơ $\\vv{AB}$ chính là tọa độ của điểm $B$.', !!t, t ? 'Đúng, vì $\\vv{OM}=(x_M-0;y_M-0)=(x_M;y_M)$.' : 'Sai. $\\vv{AB}=(x_B-x_A;y_B-y_A)$, chỉ bằng tọa độ của $B$ khi $A$ trùng gốc $O$.'); }]
+      ] },
+      { id: 't3', title: 'Vectơ bằng nhau, độ dài', T: [
+        [0, () => mc('Cho $\\vv{u}=(x;y)$ và $\\vv{v}=(x\';y\')$. Ta có $\\vv{u}=\\vv{v}$ khi và chỉ khi', '$x=x\'$ và $y=y\'$', ['$x=y\'$ và $y=x\'$', '$x+y=x\'+y\'$', '$x=-x\'$ và $y=-y\'$'], 'Hai vectơ bằng nhau khi hoành độ bằng nhau và tung độ bằng nhau.')],
+        [0, () => mc('Độ dài của vectơ $\\vv{u}=(x;y)$ là', '$|\\vv{u}|=\\sqrt{x^2+y^2}$', ['$|\\vv{u}|=x^2+y^2$', '$|\\vv{u}|=\\sqrt{x+y}$', '$|\\vv{u}|=|x|+|y|$'], 'Theo định lí Pythagore: $|\\vv{u}|=\\sqrt{x^2+y^2}$.')],
+        [0, R(() => { const tr = pick([[3, 4], [4, 3], [6, 8], [8, 6], [5, 12], [12, 5], [1, 2], [2, 3], [1, 3], [2, 5]]), x = tr[0] * pick([1, -1]), y = tr[1] * pick([1, -1]), N = x * x + y * y;
+          return V(mc(`Cho $\\vv{u}=${P(x, y)}$. Độ dài của $\\vv{u}$ bằng`, '$' + rad(N) + '$', [`$${N}$`, `$${abs(x) + abs(y)}$`, '$' + rad(abs(x * x - y * y)) + '$'], `$|\\vv{u}|=\\sqrt{${pn(x)}^2+${pn(y)}^2}=\\sqrt{${N}}${rad(N) === '\\sqrt{' + N + '}' ? '' : '=' + rad(N)}$.`), { k: 'len', u: [x, y] }); })],
+        [0, () => fill(['Hai vectơ bằng nhau khi chúng có cùng ', 0, ' và cùng ', 1, '.'], ['hoành độ', 'tung độ', 'điểm đầu', 'giá'], ['hoành độ', 'tung độ'], '$\\vv{u}=\\vv{v}$ khi hoành độ bằng nhau và tung độ bằng nhau.', true)],
+        [1, R(() => { const p = nz(-5, 5), s = nz(-5, 5), r = ri(-6, 6), q = ri(-6, 6), m = r - p, n = q - s, sh = (v, k) => v + (k > 0 ? '+' + k : '' + k), o = (a, b) => `$m=${a}$ và $n=${b}$`;
+          return V(mc(`Cho $\\vv{u}=(${sh('m', p)};${q})$ và $\\vv{v}=(${r};${sh('n', s)})$. Ta có $\\vv{u}=\\vv{v}$ khi`, o(m, n), [o(r + p, n), o(m, q + s), o(r + p, q + s)], `Hoành độ bằng nhau: $${sh('m', p)}=${r}$ nên $m=${m}$. Tung độ bằng nhau: $${q}=${sh('n', s)}$ nên $n=${n}$.`), { k: 'eqmn', p, q, r, s }); })],
+        [1, R(() => { const tr = rnd(2) ? pick([[3, 4], [4, 3], [6, 8], [8, 6]]) : [nz(1, 6), nz(1, 6)], d = [tr[0] * pick([1, -1]), tr[1] * pick([1, -1])]; if (abs(d[0]) === abs(d[1])) no(); const A = [ri(-5, 5), ri(-5, 5)], B = [A[0] + d[0], A[1] + d[1]]; if (abs(B[0]) > 9 || abs(B[1]) > 9) no(); const N = d[0] * d[0] + d[1] * d[1];
+          return V(mc(`Cho $A${P(...A)}$ và $B${P(...B)}$. Độ dài đoạn thẳng $AB$ bằng`, '$' + rad(N) + '$', [`$${N}$`, `$${abs(d[0]) + abs(d[1])}$`, '$' + rad(abs(d[0] * d[0] - d[1] * d[1])) + '$'], `$\\vv{AB}=${P(...d)}$ nên $AB=\\sqrt{${pn(d[0])}^2+${pn(d[1])}^2}=${rad(N)}$.`), { k: 'lenAB', A, B }); })],
+        [1, R(() => { const a = nz(-6, 6), b = nz(-6, 6); if (abs(a) === abs(b)) no(); const w = pick([[a, b], [b, a], [-a, -b], [a, -b]]), eq = w[0] === a && w[1] === b;
+          return V(tf(`Cho $\\vv{u}=${P(a, b)}$ và $\\vv{v}=${P(...w)}$. Khi đó $\\vv{u}=\\vv{v}$.`, eq, eq ? 'Hoành độ bằng nhau và tung độ bằng nhau nên hai vectơ bằng nhau.' : 'Hai vectơ bằng nhau phải có hoành độ bằng nhau và tung độ bằng nhau. Ở đây điều đó không xảy ra.'), { k: 'tfeq', u: [a, b], w }); })],
+        [1, R(() => { const A = [ri(-3, 4), ri(-3, 3)], B = [ri(-3, 4), ri(-3, 3)], C = [ri(-3, 4), ri(-3, 3)], D = [A[0] + C[0] - B[0], A[1] + C[1] - B[1]];
+          if (!inR(D) || abs(cross(sub(B, A), sub(C, A))) < 3 || d2(A, B) < 4 || d2(B, C) < 4) no();
+          return tap('Cho ba điểm $A$, $B$, $C$ như hình. Chạm vào điểm $D$ sao cho $ABCD$ là hình bình hành.', D, `$ABCD$ là hình bình hành khi $\\vv{AD}=\\vv{BC}$. Từ $B$ đến $C$ đi ${mv(C[0] - B[0], C[1] - B[1])}, nên từ $A$ cũng đi như vậy để đến $D${P(...D)}$.`, { pts: [['A', ...A], ['B', ...B], ['C', ...C]], seg: [[A, B], [B, C]] }, 'D', { k: 'tapPara', A, B, C }); })],
+        [2, R(() => { const A = [ri(-5, 5), ri(-5, 5)], B = [ri(-5, 5), ri(-5, 5)], C = [ri(-5, 5), ri(-5, 5)]; if (!cross(sub(B, A), sub(C, A))) no(); const D = [A[0] + C[0] - B[0], A[1] + C[1] - B[1]], c = Pm(...D);
+          return V(mc(`Cho $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$. Tọa độ điểm $D$ để $ABCD$ là hình bình hành là`, c, wrongs(c, [Pm(B[0] + C[0] - A[0], B[1] + C[1] - A[1]), Pm(A[0] + B[0] - C[0], A[1] + B[1] - C[1]), Pm(D[1], D[0]), Pm(-D[0], -D[1])]), `$ABCD$ là hình bình hành khi $\\vv{AD}=\\vv{BC}$, tức là $x_D-${pn(A[0])}=${C[0]}-${pn(B[0])}$ và $y_D-${pn(A[1])}=${C[1]}-${pn(B[1])}$. Vậy $D${P(...D)}$.`), { k: 'para', A, B, C }); })],
+        [2, () => { const [a, b, c] = pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]]), bb = b * pick([1, -1]), o = k => `$m=${k}$ hoặc $m=-${k}$`, w = rad(c * c + b * b);
+          return V(mc(`Cho $\\vv{u}=(m;${bb})$. Tìm $m$ để $|\\vv{u}|=${c}$.`, o(a), [`$m=${a}$`, o(c - b), `$m=${w}$ hoặc $m=-${w}$`], `$\\sqrt{m^2+${pn(bb)}^2}=${c}$ nên $m^2=${c * c}-${b * b}=${a * a}$, suy ra $m=${a}$ hoặc $m=-${a}$.`), { k: 'mlen', b: bb, c }); }],
+        [2, R(() => { const a = nz(-6, 6), b = nz(-6, 6); if (abs(a) === abs(b)) no(); const w = rnd(2) ? pick([[-b, a], [b, -a], [b, a], [-a, b]]) : pick([[a + 1, b], [a, b + 2], [a + b, b]]);
+          const L = p => p[0] * p[0] + p[1] * p[1], eq = L([a, b]) === L(w);
+          return V(tf(`Cho $\\vv{u}=${P(a, b)}$ và $\\vv{v}=${P(...w)}$. Khi đó $|\\vv{u}|=|\\vv{v}|$.`, eq, `$|\\vv{u}|=\\sqrt{${L([a, b])}}$ và $|\\vv{v}|=\\sqrt{${L(w)}}$, ${eq ? 'hai độ dài bằng nhau' : 'hai độ dài khác nhau'}.`), { k: 'tflen', u: [a, b], w }); })]
+      ] },
+      { id: 't4', title: 'Tổng, hiệu, tích với một số', T: [
+        [0, () => mc('Cho $\\vv{u}=(x;y)$ và $\\vv{v}=(x\';y\')$. Tọa độ của $\\vv{u}+\\vv{v}$ là', '$(x+x\';y+y\')$', ['$(x+y;x\'+y\')$', '$(xx\';yy\')$', '$(x-x\';y-y\')$'], 'Cộng hoành độ với hoành độ, tung độ với tung độ.')],
+        [0, () => mc('Cho $\\vv{u}=(x;y)$ và số thực $k$. Tọa độ của $k\\vv{u}$ là', '$(kx;ky)$', ['$(kx;y)$', '$(k+x;k+y)$', '$(x;ky)$'], 'Nhân $k$ vào cả hoành độ và tung độ.')],
+        [0, R(() => { const u = [ri(-6, 6), ri(-6, 6)], w = [ri(-6, 6), ri(-6, 6)], r = [u[0] + w[0], u[1] + w[1]], c = Pm(...r);
+          return V(mc(`Cho $\\vv{u}=${P(...u)}$ và $\\vv{v}=${P(...w)}$. Tọa độ của $\\vv{u}+\\vv{v}$ là`, c, wrongs(c, [Pm(u[0] - w[0], u[1] - w[1]), Pm(w[0] - u[0], w[1] - u[1]), Pm(u[0] + u[1], w[0] + w[1]), Pm(u[0] + w[0], u[1] - w[1]), Pm(u[0] - w[0], u[1] + w[1])]), `$\\vv{u}+\\vv{v}=(${u[0]}+${pn(w[0])};${u[1]}+${pn(w[1])})=${P(...r)}$.`), { k: 'sum', u, w }); })],
+        [0, R(() => { const k = pick([2, 3, -1, -2, -3]), u = [nz(-5, 5), nz(-5, 5)], c = Pm(k * u[0], k * u[1]), e = lin([[k, '\\vv{u}']]);
+          return V(mc(`Cho $\\vv{u}=${P(...u)}$. Tọa độ của $${e}$ là`, c, wrongs(c, [Pm(k * u[0], u[1]), Pm(u[0], k * u[1]), Pm(k + u[0], k + u[1]), Pm(-k * u[0], -k * u[1])]), `$${e}=(${k}\\cdot${pn(u[0])};${k}\\cdot${pn(u[1])})=${P(k * u[0], k * u[1])}$.`), { k: 'scale', m: k, u }); })],
+        [0, R(() => { const u = [ri(-6, 6), ri(-6, 6)], w = [ri(-6, 6), ri(-6, 6)], s = [u[0] + w[0], u[1] + w[1]], bank = [s[0], s[1], u[0] - w[0], u[1] - w[1]].map(x => `$${x}$`); if (new Set(bank).size < 4) no();
+          return V(fill([`Cho $\\vv{u}=${P(...u)}$, $\\vv{v}=${P(...w)}$. Vectơ $\\vv{u}+\\vv{v}$ có hoành độ `, 0, ' và tung độ ', 1, '.'], bank, [bank[0], bank[1]], `$\\vv{u}+\\vv{v}=(${u[0]}+${pn(w[0])};${u[1]}+${pn(w[1])})=${P(...s)}$.`), { k: 'fillsum', u, w }); })],
+        [1, R(() => { const u = [ri(-6, 6), ri(-6, 6)], w = [ri(-6, 6), ri(-6, 6)], r = [u[0] - w[0], u[1] - w[1]], c = Pm(...r);
+          return V(mc(`Cho $\\vv{u}=${P(...u)}$ và $\\vv{v}=${P(...w)}$. Tọa độ của $\\vv{u}-\\vv{v}$ là`, c, wrongs(c, [Pm(u[0] + w[0], u[1] + w[1]), Pm(w[0] - u[0], w[1] - u[1]), Pm(u[0] - w[0], w[1] - u[1]), Pm(w[0] - u[0], u[1] - w[1])]), `$\\vv{u}-\\vv{v}=(${u[0]}-${pn(w[0])};${u[1]}-${pn(w[1])})=${P(...r)}$.`), { k: 'diff', u, w }); })],
+        [1, R(() => { const m = pick([2, 3, -2, 1, -1]), n = pick([2, -1, -2, 3, 1]); if (m === 1 && n === 1) no(); const u = [ri(-4, 4), ri(-4, 4)], w = [ri(-4, 4), ri(-4, 4)], r = [m * u[0] + n * w[0], m * u[1] + n * w[1]], c = Pm(...r), e = lin([[m, '\\vv{u}'], [n, '\\vv{v}']]);
+          return V(mc(`Cho $\\vv{u}=${P(...u)}$ và $\\vv{v}=${P(...w)}$. Tọa độ của vectơ $${e}$ là`, c, wrongs(c, [Pm(u[0] + n * w[0], u[1] + n * w[1]), Pm(m * u[0] + w[0], m * u[1] + w[1]), Pm(m * u[0] - n * w[0], m * u[1] - n * w[1]), Pm(m * (u[0] + w[0]), m * (u[1] + w[1]))]), `Hoành độ: $${m}\\cdot${pn(u[0])}+${pn(n)}\\cdot${pn(w[0])}=${r[0]}$. Tung độ: $${m}\\cdot${pn(u[1])}+${pn(n)}\\cdot${pn(w[1])}=${r[1]}$. Vậy $${e}=${P(...r)}$.`), { k: 'comb', m, n, u, w }); })],
+        [1, R(() => { const u = [nz(-7, 7), nz(-7, 7)], t = rnd(2), w = t ? [-u[0], -u[1]] : pick([[-u[0], u[1]], [u[0], -u[1]], [u[1], u[0]]]), ok = w[0] === -u[0] && w[1] === -u[1]; if (!t && ok) no();
+          return V(tf(`Cho $\\vv{u}=${P(...u)}$. Khi đó $-\\vv{u}=${P(...w)}$.`, ok, `$-\\vv{u}=(-1)\\cdot\\vv{u}$: đổi dấu cả hai tọa độ, được $-\\vv{u}=${P(-u[0], -u[1])}$.`), { k: 'tfneg', u, w }); })],
+        [1, R(() => { const u = [ri(-4, 4), ri(-3, 3)], w = [ri(-4, 4), ri(-3, 3)], r = [u[0] + w[0], u[1] + w[1]]; if (!inR(r) || !r[0] && !r[1]) no();
+          return tap(`Cho $\\vv{u}=${P(...u)}$ và $\\vv{v}=${P(...w)}$. Chạm vào điểm $M$ sao cho $\\vv{OM}=\\vv{u}+\\vv{v}$.`, r, `$\\vv{u}+\\vv{v}=(${u[0]}+${pn(w[0])};${u[1]}+${pn(w[1])})=${P(...r)}$ nên $M${P(...r)}$.`, {}, 'M', { k: 'tapSum', u, w }); })],
+        [2, R(() => { const m = pick([2, 3, -2, -1]), a = [ri(-4, 4), ri(-4, 4)], b = [ri(-6, 6), ri(-6, 6)], r = [b[0] - m * a[0], b[1] - m * a[1]], c = Pm(...r);
+          return V(mc(`Cho $\\vv{a}=${P(...a)}$, $\\vv{b}=${P(...b)}$. Vectơ $\\vv{c}$ thỏa mãn $${lin([[1, '\\vv{c}'], [m, '\\vv{a}']])}=\\vv{b}$ có tọa độ là`, c, wrongs(c, [Pm(b[0] + m * a[0], b[1] + m * a[1]), Pm(m * a[0] - b[0], m * a[1] - b[1]), Pm(b[0] - a[0], b[1] - a[1]), Pm(b[0] - m * a[0], b[1] + m * a[1])]), `$\\vv{c}=${lin([[1, '\\vv{b}'], [-m, '\\vv{a}']])}=${P(...r)}$.`), { k: 'solveC', m, a, b }); })],
+        [2, R(() => { const a = [ri(-3, 3), ri(-3, 3)], b = [ri(-3, 3), ri(-3, 3)]; if (!cross(a, b)) no(); const m = nz(-3, 3), n = nz(-3, 3); if (m === n) no(); const c = [m * a[0] + n * b[0], m * a[1] + n * b[1]]; if (abs(c[0]) > 12 || abs(c[1]) > 12) no();
+          const f = (x, y) => `$\\vv{c}=${lin([[x, '\\vv{a}'], [y, '\\vv{b}']])}$`;
+          return V(mc(`Cho $\\vv{a}=${P(...a)}$, $\\vv{b}=${P(...b)}$, $\\vv{c}=${P(...c)}$. Khẳng định nào đúng?`, f(m, n), [f(n, m), f(m, -n), f(-m, n)], `Đặt $\\vv{c}=h\\vv{a}+k\\vv{b}$ thì $\\begin{cases}${lin([[a[0], 'h'], [b[0], 'k']])}=${c[0]}\\\\${lin([[a[1], 'h'], [b[1], 'k']])}=${c[1]}\\end{cases}$, giải ra $h=${m}$, $k=${n}$.`), { k: 'decomp', a, b, c }); })],
+        [2, R(() => { const u = [ri(-4, 4), ri(-4, 4)], w = [ri(-4, 4), ri(-4, 4)], R4 = [[u[0] + w[0], u[1] + w[1]], [u[0] - w[0], u[1] - w[1]], [2 * u[0], 2 * u[1]], [-w[0], -w[1]]].map(p => Pm(...p)); if (new Set(R4).size < 4) no();
+          return V(match([['$\\vv{u}+\\vv{v}$', R4[0]], ['$\\vv{u}-\\vv{v}$', R4[1]], ['$2\\vv{u}$', R4[2]], ['$-\\vv{v}$', R4[3]]], '', `Cho $\\vv{u}=${P(...u)}$ và $\\vv{v}=${P(...w)}$.`), { k: 'matchVec', u, w }); })]
+      ] },
+      { id: 't5', title: 'Trung điểm, trọng tâm', T: [
+        [0, () => mc('Cho $A(x_A;y_A)$, $B(x_B;y_B)$ và $I(x_I;y_I)$ là trung điểm của $AB$. Khi đó $x_I$ bằng', '$\\dfrac{x_A+x_B}{2}$', ['$\\dfrac{x_B-x_A}{2}$', '$x_A+x_B$', '$\\dfrac{x_A+y_A}{2}$'], 'Hoành độ trung điểm là trung bình cộng hai hoành độ: $x_I=\\dfrac{x_A+x_B}{2}$. Tung độ tính tương tự.')],
+        [0, () => mc('Gọi $G(x_G;y_G)$ là trọng tâm tam giác $ABC$. Khi đó $x_G$ bằng', '$\\dfrac{x_A+x_B+x_C}{3}$', ['$\\dfrac{x_A+x_B+x_C}{2}$', '$x_A+x_B+x_C$', '$\\dfrac{x_A+x_B}{3}$'], 'Hoành độ trọng tâm là trung bình cộng ba hoành độ: $x_G=\\dfrac{x_A+x_B+x_C}{3}$. Tung độ tính tương tự.')],
+        [0, R(() => { const A = [ri(-6, 6), ri(-6, 6)], B = [ri(-6, 6), ri(-6, 6)]; if ((A[0] - B[0]) % 2 || (A[1] - B[1]) % 2 || d2(A, B) === 0) no(); const I = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], c = Pm(...I);
+          return V(mc(`Cho $A${P(...A)}$ và $B${P(...B)}$. Tọa độ trung điểm $I$ của đoạn $AB$ là`, c, wrongs(c, [Pm(A[0] + B[0], A[1] + B[1]), Pm((B[0] - A[0]) / 2, (B[1] - A[1]) / 2), Pm(I[1], I[0]), Pm(-I[0], -I[1]), Pm(I[0] + 1, I[1])]), `$x_I=\\dfrac{${A[0]}+${pn(B[0])}}{2}=${I[0]}$, $y_I=\\dfrac{${A[1]}+${pn(B[1])}}{2}=${I[1]}$.`), { k: 'mid', A, B }); })],
+        [0, R(() => { const A = [ri(-3, 4), ri(-3, 3)], B = [ri(-3, 4), ri(-3, 3)]; if ((A[0] - B[0]) % 2 || (A[1] - B[1]) % 2 || d2(A, B) < 8) no(); const I = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2];
+          return tap('Chạm vào trung điểm $I$ của đoạn thẳng $AB$.', I, `$A${P(...A)}$, $B${P(...B)}$ nên $x_I=\\dfrac{${A[0]}+${pn(B[0])}}{2}=${I[0]}$, $y_I=\\dfrac{${A[1]}+${pn(B[1])}}{2}=${I[1]}$.`, { pts: [['A', ...A], ['B', ...B]], seg: [[A, B]] }, 'I', { k: 'tapMid', A, B }); })],
+        [1, R(() => { const g = [ri(-3, 3), ri(-3, 3)], A = [ri(-6, 6), ri(-6, 6)], B = [ri(-6, 6), ri(-6, 6)], C = [3 * g[0] - A[0] - B[0], 3 * g[1] - A[1] - B[1]]; if (abs(C[0]) > 8 || abs(C[1]) > 8 || !cross(sub(B, A), sub(C, A))) no(); const c = Pm(...g);
+          return V(mc(`Cho tam giác $ABC$ có $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$. Tọa độ trọng tâm $G$ là`, c, wrongs(c, [Pm(3 * g[0], 3 * g[1]), Pm(g[1], g[0]), Pm(-g[0], -g[1]), Pm(g[0] + 1, g[1]), Pm(g[0], g[1] - 1)]), `$x_G=\\dfrac{${A[0]}+${pn(B[0])}+${pn(C[0])}}{3}=${g[0]}$, $y_G=\\dfrac{${A[1]}+${pn(B[1])}+${pn(C[1])}}{3}=${g[1]}$.`), { k: 'cen', A, B, C }); })],
+        [1, R(() => { const A = [ri(-6, 6), ri(-6, 6)], I = [ri(-5, 5), ri(-5, 5)], B = [2 * I[0] - A[0], 2 * I[1] - A[1]]; if (abs(B[0]) > 9 || abs(B[1]) > 9 || d2(A, I) === 0) no(); const c = Pm(...B);
+          return V(mc(`Cho $A${P(...A)}$. Biết $I${P(...I)}$ là trung điểm của đoạn $AB$. Tọa độ điểm $B$ là`, c, wrongs(c, [Pm(2 * A[0] - I[0], 2 * A[1] - I[1]), Pm(I[0] - A[0], I[1] - A[1]), Pm(A[0] + I[0], A[1] + I[1]), Pm(B[1], B[0])]), `$x_B=2x_I-x_A=2\\cdot${pn(I[0])}-${pn(A[0])}=${B[0]}$, $y_B=2y_I-y_A=2\\cdot${pn(I[1])}-${pn(A[1])}=${B[1]}$.`), { k: 'endFromMid', A, I }); })],
+        [1, R(() => { const A = [ri(-6, 6), ri(-6, 6)], B = [ri(-6, 6), ri(-6, 6)]; if ((A[0] - B[0]) % 2 || (A[1] - B[1]) % 2 || d2(A, B) === 0) no(); const I = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], t = rnd(2), J = t ? I : pick([[I[1], I[0]], [A[0] + B[0], A[1] + B[1]], [I[0], -I[1]]]), ok = J[0] === I[0] && J[1] === I[1]; if (!t && ok) no();
+          return V(tf(`Cho $A${P(...A)}$, $B${P(...B)}$. Trung điểm của đoạn $AB$ là điểm $${P(...J)}$.`, ok, `Trung điểm của $AB$ là $\\left(\\dfrac{${A[0]}+${pn(B[0])}}{2};\\dfrac{${A[1]}+${pn(B[1])}}{2}\\right)=${P(...I)}$.`), { k: 'tfmid', A, B, J }); })],
+        [1, () => fill(['Tọa độ trung điểm bằng tổng tọa độ hai đầu mút chia cho ', 0, '. Tọa độ trọng tâm tam giác bằng tổng tọa độ ba đỉnh chia cho ', 1, '.'], ['$2$', '$3$', '$4$', '$6$'], ['$2$', '$3$'], 'Trung điểm là trung bình cộng của $2$ đầu mút, trọng tâm là trung bình cộng của $3$ đỉnh.')],
+        [2, R(() => { const g = [ri(-2, 3), ri(-2, 2)], A = [ri(-3, 4), ri(-3, 3)], B = [ri(-3, 4), ri(-3, 3)], C = [3 * g[0] - A[0] - B[0], 3 * g[1] - A[1] - B[1]];
+          if (!inR(C) || abs(cross(sub(B, A), sub(C, A))) < 6 || d2(A, B) < 5 || d2(B, C) < 5 || d2(A, C) < 5) no();
+          return tap('Chạm vào trọng tâm $G$ của tam giác $ABC$.', g, `$x_G=\\dfrac{${A[0]}+${pn(B[0])}+${pn(C[0])}}{3}=${g[0]}$, $y_G=\\dfrac{${A[1]}+${pn(B[1])}+${pn(C[1])}}{3}=${g[1]}$.`, { pts: [['A', ...A], ['B', ...B], ['C', ...C]], seg: [[A, B], [B, C], [C, A]] }, 'G', { k: 'tapCen', A, B, C }); })],
+        [2, R(() => { const A = [ri(-6, 6), ri(-6, 6)], B = [ri(-6, 6), ri(-6, 6)], g = [ri(-3, 3), ri(-3, 3)], C = [3 * g[0] - A[0] - B[0], 3 * g[1] - A[1] - B[1]]; if (abs(C[0]) > 9 || abs(C[1]) > 9 || !cross(sub(B, A), sub(C, A))) no(); const c = Pm(...C);
+          return V(mc(`Tam giác $ABC$ có $A${P(...A)}$, $B${P(...B)}$ và trọng tâm $G${P(...g)}$. Tọa độ đỉnh $C$ là`, c, wrongs(c, [Pm(3 * g[0] - A[0] + B[0], 3 * g[1] - A[1] + B[1]), Pm(A[0] + B[0] - 3 * g[0], A[1] + B[1] - 3 * g[1]), Pm(2 * g[0] - A[0] - B[0], 2 * g[1] - A[1] - B[1]), Pm(A[0] + B[0] + g[0], A[1] + B[1] + g[1])]), `$x_C=3x_G-x_A-x_B=3\\cdot${pn(g[0])}-${pn(A[0])}-${pn(B[0])}=${C[0]}$, $y_C=3\\cdot${pn(g[1])}-${pn(A[1])}-${pn(B[1])}=${C[1]}$.`), { k: 'cFromG', A, B, G: g }); })],
+        [2, () => { const t = rnd(2); return tf(t ? 'Cho tam giác $ABC$ và $M$, $N$, $P$ lần lượt là trung điểm của $BC$, $CA$, $AB$. Trọng tâm của tam giác $ABC$ cũng là trọng tâm của tam giác $MNP$.' : 'Cho tam giác $ABC$ có $M$ là trung điểm của $BC$. Trọng tâm của tam giác $ABC$ là trung điểm của đoạn thẳng $AM$.', !!t, t ? 'Cộng tọa độ của $M$, $N$, $P$ được đúng tổng tọa độ của $A$, $B$, $C$, nên hai trọng tâm trùng nhau.' : 'Trọng tâm $G$ nằm trên $AM$ với $AG=\\dfrac{2}{3}AM$, nên $G$ không phải trung điểm của $AM$.'); }],
+        [2, R(() => { const A = [ri(-5, 5), ri(-5, 5)], I = [ri(-3, 3), ri(-3, 3)], g = [ri(-3, 3), ri(-3, 3)], B = [2 * I[0] - A[0], 2 * I[1] - A[1]], C = [3 * g[0] - A[0] - B[0], 3 * g[1] - A[1] - B[1]]; if ([B, C].some(p => abs(p[0]) > 7 || abs(p[1]) > 7) || !cross(sub(B, A), sub(C, A))) no();   /* trung điểm I và trọng tâm g có tọa độ nguyên */
+          const R4 = [[(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], [(A[0] + B[0] + C[0]) / 3, (A[1] + B[1] + C[1]) / 3], sub(B, A), sub(A, B)].map(p => Pm(...p)); if (new Set(R4).size < 4) no();
+          return V(match([['trung điểm của $AB$', R4[0]], ['trọng tâm tam giác $ABC$', R4[1]], ['$\\vv{AB}$', R4[2]], ['$\\vv{BA}$', R4[3]]], '', `Cho $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$.`), { k: 'matchMid', A, B, C }); })]
+      ] },
+      { id: 't6', title: 'Cùng phương, thẳng hàng', T: [
+        [0, () => mc('Cho hai vectơ $\\vv{u}$ và $\\vv{v}\\ne\\vv{0}$. Hai vectơ $\\vv{u}$, $\\vv{v}$ cùng phương khi và chỉ khi', 'có số $k$ sao cho $\\vv{u}=k\\vv{v}$', ['$|\\vv{u}|=|\\vv{v}|$', '$\\vv{u}$ và $\\vv{v}$ có chung điểm đầu', 'có số $k$ sao cho $|\\vv{u}|=k+|\\vv{v}|$'], 'Hai vectơ cùng phương khi vectơ này bằng $k$ lần vectơ kia.')],
+        [0, R(() => { const u = [nz(-4, 4), nz(-4, 4)]; if (abs(u[0]) === abs(u[1])) no(); const k = pick([2, -1, -2, 3]), c = Pm(k * u[0], k * u[1]);
+          const cand = [[u[1], u[0]], [k * u[0], u[1]], [-u[1], u[0]], [u[0] + k, u[1] + k], [k * u[0], -k * u[1]], [u[0], -u[1]]].filter(p => cross(p, u) !== 0).map(p => Pm(...p));
+          return V(mc(`Vectơ nào sau đây cùng phương với $\\vv{u}=${P(...u)}$?`, c, wrongs(c, cand), `$${P(k * u[0], k * u[1])}=${lin([[k, '\\vv{u}']])}$ nên vectơ này cùng phương với $\\vv{u}$.`), { k: 'par', u }); })],
+        [0, R(() => { const u = [nz(-5, 5), nz(-5, 5)], t = rnd(2), k = pick([2, -2, 3, -1]), w = t ? [k * u[0], k * u[1]] : pick([[k * u[0], k * u[1] + 1], [u[1], u[0]], [k * u[0], u[1]]]), ok = cross(u, w) === 0; if (ok !== !!t) no();
+          return V(tf(`Hai vectơ $\\vv{u}=${P(...u)}$ và $\\vv{v}=${P(...w)}$ cùng phương.`, ok, ok ? `$\\vv{v}=${lin([[k, '\\vv{u}']])}$ nên hai vectơ cùng phương.` : `Không có số $k$ nào để $\\vv{v}=k\\vv{u}$, vì $\\dfrac{${w[0]}}{${u[0]}}\\ne\\dfrac{${w[1]}}{${u[1]}}$.`), { k: 'tfpar', u, w }); })],
+        [0, R(() => { const v = [nz(-4, 4), nz(-4, 4)], k = pick([2, 3, -2, -3]), u = [k * v[0], k * v[1]];
+          return V(fill([`Cho $\\vv{u}=${P(...u)}$ và $\\vv{v}=${P(...v)}$. Ta có $\\vv{u}=k\\vv{v}$ với $k=$ `, 0, '.'], [`$${k}$`, `$${-k}$`, '$' + fr(1, k) + '$', `$${k + 1}$`], [`$${k}$`], `$${u[0]}=${k}\\cdot${pn(v[0])}$ và $${u[1]}=${k}\\cdot${pn(v[1])}$ nên $k=${k}$.`), { k: 'fillk', u, w: v }); })],
+        [1, R(() => { const a = nz(-5, 5), b = nz(-5, 5); if (abs(a) === abs(b)) no(); const k = pick([2, 3, -2, -1, -3]), c = k * b, m = k * a;
+          return V(mc(`Tìm $m$ để hai vectơ $\\vv{u}=${P(a, b)}$ và $\\vv{v}=(m;${c})$ cùng phương.`, `$${m}$`, wrongs(`$${m}$`, [`$${-m}$`, '$' + fr(b * c, a) + '$', `$${a + c - b}$`, `$${m + 2}$`, `$${m - 2}$`]), `Cần $\\vv{v}=k\\vv{u}$. So tung độ: $k=\\dfrac{${c}}{${b}}=${k}$. Vậy $m=${k}\\cdot${pn(a)}=${m}$.`), { k: 'parm', a, b, c }); })],
+        [1, R(() => { const A = [ri(-5, 5), ri(-5, 5)], d = [nz(-3, 3), nz(-3, 3)], B = [A[0] + d[0], A[1] + d[1]], s = pick([2, -1, 3, -2]), t = rnd(2); let C = [A[0] + s * d[0], A[1] + s * d[1]]; if (!t) C = pick([[C[0] + 1, C[1]], [C[0], C[1] - 1], [C[0] - 1, C[1] + 1]]);
+          if (abs(C[0]) > 9 || abs(C[1]) > 9) no(); const ok = cross(sub(B, A), sub(C, A)) === 0; if (ok !== !!t) no();
+          return V(tf(`Ba điểm $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$ thẳng hàng.`, ok, `$\\vv{AB}=${P(...sub(B, A))}$, $\\vv{AC}=${P(...sub(C, A))}$. ` + (ok ? `$\\vv{AC}=${lin([[s, '\\vv{AB}']])}$ nên hai vectơ cùng phương, ba điểm thẳng hàng.` : 'Hai vectơ này không cùng phương nên ba điểm không thẳng hàng.')), { k: 'tfcol', A, B, C }); })],
+        [1, R(() => { const u = [nz(-4, 4), nz(-4, 4)]; if (abs(u[0]) === abs(u[1])) no(); const k = pick([2, 3]), c = Pm(k * u[0], k * u[1]);
+          return V(mc(`Vectơ nào sau đây cùng hướng với $\\vv{u}=${P(...u)}$?`, c, [Pm(-k * u[0], -k * u[1]), Pm(u[1], u[0]), Pm(k * u[0], -k * u[1])], `$${P(k * u[0], k * u[1])}=${k}\\vv{u}$ với $${k}\\gt 0$ nên cùng hướng với $\\vv{u}$. Còn $${P(-k * u[0], -k * u[1])}=-${k}\\vv{u}$ thì ngược hướng.`), { k: 'samedir', u }); })],
+        [1, () => fill(['Với $x\'$, $y\'$ khác $0$, hai vectơ $\\vv{u}=(x;y)$ và $\\vv{v}=(x\';y\')$ cùng phương khi $\\dfrac{x}{x\'}=$ ', 0, '.'], ['$\\dfrac{y}{y\'}$', '$\\dfrac{y\'}{y}$', '$\\dfrac{x\'}{x}$', '$-\\dfrac{y}{y\'}$'], ['$\\dfrac{y}{y\'}$'], 'Cùng phương thì $\\vv{u}=k\\vv{v}$, nên $\\dfrac{x}{x\'}=\\dfrac{y}{y\'}=k$.')],
+        [2, R(() => { const A = [ri(-5, 5), ri(-5, 5)], d = [nz(-3, 3), nz(-3, 3)]; if (abs(d[0]) === abs(d[1])) no(); const B = [A[0] + d[0], A[1] + d[1]], s = pick([2, 3, -1, -2]), C = [A[0] + s * d[0], A[1] + s * d[1]]; if (abs(C[0]) > 9 || abs(C[1]) > 9) no(); const m = C[0], c = `$${m}$`;
+          return V(mc(`Cho $A${P(...A)}$, $B${P(...B)}$, $C(m;${C[1]})$. Tìm $m$ để ba điểm $A$, $B$, $C$ thẳng hàng.`, c, wrongs(c, [`$${-m}$`, `$${s * d[0]}$`, `$${A[0] - s * d[0]}$`, `$${m + 1}$`, `$${m - 1}$`]), `$\\vv{AB}=${P(...d)}$, $\\vv{AC}=(m-${pn(A[0])};${C[1] - A[1]})$. Thẳng hàng khi $\\vv{AC}=k\\vv{AB}$. So tung độ: $k=\\dfrac{${C[1] - A[1]}}{${d[1]}}=${s}$, nên $m-${pn(A[0])}=${s}\\cdot${pn(d[0])}$, tức là $m=${m}$.`), { k: 'colm', A, B, yC: C[1] }); })],
+        [2, R(() => { const c0 = ri(-3, 4), d = [nz(-2, 2), nz(-2, 2)], s = nz(-3, 3), t = nz(-3, 3); if (s === t) no(); const A = [c0 + s * d[0], s * d[1]], B = [c0 + t * d[0], t * d[1]]; if (!inR(A) || !inR(B) || d2(A, B) < 5) no();
+          return tap('Chạm vào điểm $C$ nằm trên trục hoành sao cho ba điểm $A$, $B$, $C$ thẳng hàng.', [c0, 0], `Với $C${P(c0, 0)}$ thì $\\vv{AB}=${P(...sub(B, A))}$ và $\\vv{AC}=${P(...sub([c0, 0], A))}$ cùng phương, nên $A$, $B$, $C$ thẳng hàng.`, { pts: [['A', ...A], ['B', ...B]] }, 'C', { k: 'tapCol', A, B }); })],
+        [2, () => { const t = rnd(2); return tf(`Nếu $\\vv{u}=k\\vv{v}$ với $\\vv{v}\\ne\\vv{0}$ và $k\\lt 0$ thì $\\vv{u}$ và $\\vv{v}$ ${t ? 'ngược hướng' : 'cùng hướng'}.`, !!t, 'Khi $k\\gt 0$ thì $k\\vv{v}$ cùng hướng với $\\vv{v}$. Khi $k\\lt 0$ thì $k\\vv{v}$ ngược hướng với $\\vv{v}$.'); }],
+        [2, R(() => { const A = [ri(-5, 5), ri(-5, 5)], d = [nz(-3, 3), nz(-3, 3)], B = [A[0] + d[0], A[1] + d[1]], s = pick([2, 3, -1, -2]), C = [A[0] + s * d[0], A[1] + s * d[1]]; if (abs(C[0]) > 9 || abs(C[1]) > 9) no();
+          const c = Pm(...C), cand = [[C[0] + 1, C[1]], [C[0], C[1] + 1], [C[0] - 1, C[1]], [C[0], C[1] - 1], [C[1], C[0]]].filter(p => cross(d, sub(p, A)) !== 0).map(p => Pm(...p));
+          return V(mc(`Cho $A${P(...A)}$ và $B${P(...B)}$. Điểm nào sau đây thẳng hàng với $A$ và $B$?`, c, wrongs(c, cand), `$\\vv{AB}=${P(...d)}$. Gọi $C${P(...C)}$ thì $\\vv{AC}=${P(s * d[0], s * d[1])}=${lin([[s, '\\vv{AB}']])}$, nên $A$, $B$, $C$ thẳng hàng.`), { k: 'colpick', A, B }); })]
+      ] }
+    ];
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== vui_c3.js : Học vui — chương 3 "Tích vô hướng của hai vectơ" (nạp trước vui.js, dùng chung công cụ của chương 2) ===== */
+(function (G) {
+  const OT = G.OT;
+  OT.VUI3 = function (H) {
+    const { rnd, pick, shuffle, mc, tf, fill, match } = H, { ri, nz, R, no, P, Pm, pn, sub, cross, d2, wrongs, lin, rad, gcd, fr, inR, oxy, tap } = H.c2, S = OT.S, abs = Math.abs;
+    const V = s => '\\vv{' + s + '}', Vm = s => '$\\vv{' + s + '}$', dg = t => '$' + t + '^\\circ$';
+    const dot = (a, b) => a[0] * b[0] + a[1] * b[1], N2 = a => a[0] * a[0] + a[1] * a[1];
+    const VV = (q, o) => Object.assign(q, { v: o });
+    /* số dạng (p/q)·√s, s không có ước chính phương */
+    const surd = (p, q, s) => { if (!p) return '0'; if (q < 0) { p = -p; q = -q; } const g = gcd(abs(p), q); p /= g; q /= g; const a = abs(p), num = s === 1 ? '' + a : (a === 1 ? '' : a) + '\\sqrt{' + s + '}'; return (p < 0 ? '-' : '') + (q === 1 ? num : '\\dfrac{' + num + '}{' + q + '}'); };
+    const ANG = [0, 30, 45, 60, 90, 120, 135, 150, 180];
+    const CS = { 0: [1, 1, 1], 30: [1, 2, 3], 45: [1, 2, 2], 60: [1, 2, 1], 90: [0, 1, 1], 120: [-1, 2, 1], 135: [-1, 2, 2], 150: [-1, 2, 3], 180: [-1, 1, 1] };   // cos = (p/q)√s
+    const SN = { 0: [0, 1, 1], 30: [1, 2, 1], 45: [1, 2, 2], 60: [1, 2, 3], 90: [1, 1, 1], 120: [1, 2, 3], 135: [1, 2, 2], 150: [1, 2, 1], 180: [0, 1, 1] };
+    const cosT = t => surd(CS[t][0], CS[t][1], CS[t][2]), cosP = t => CS[t][0] < 0 ? '\\left(' + cosT(t) + '\\right)' : cosT(t);
+    const mulCS = (m, T, t) => surd(m * T[t][0], T[t][1], T[t][2]);   // m·cos t hoặc m·sin t
+    const angW = (t, fam) => { const out = []; [180 - t].concat(shuffle(fam)).forEach(x => { if (x !== t && out.indexOf(x) < 0) out.push(x); }); return out.slice(0, 3).map(dg); };
+    const angOf = (u, w) => { const t = Math.atan2(Math.abs(cross(u, w)), dot(u, w)) * 180 / Math.PI, r = Math.round(t); return Math.abs(t - r) < 1e-6 ? r : null; };
+    /* quay vectơ nguyên một góc 45°, 90°, 135° (có nhân thêm hệ số, rồi rút gọn) */
+    const rot = (u, t, s) => { const [x, y] = u, r = t === 45 ? [x - y, x + y] : t === 90 ? [-y, x] : t === 135 ? [-x - y, x - y] : t === 180 ? [-x, -y] : [x, y]; return s < 0 ? (t === 45 ? [x + y, y - x] : t === 90 ? [y, -x] : t === 135 ? [y - x, -x - y] : r) : r; };
+    const red = (v, k) => { const g = gcd(abs(v[0]), abs(v[1])) || 1; return [v[0] / g * k, v[1] / g * k]; };
+
+    /* ---------- hình: góc AOB có đánh dấu số đo ---------- */
+    function figAng(al) {
+      const r0 = (5 + rnd(20)) * Math.PI / 180, r1 = r0 + al * Math.PI / 180, O = [130, 122], L = 112, pt = r => [O[0] + L * Math.cos(r), O[1] - L * Math.sin(r)], A = pt(r0), B = pt(r1);
+      const ar = (rr, r) => [O[0] + rr * Math.cos(r), O[1] - rr * Math.sin(r)], a1 = ar(24, r0), a2 = ar(24, r1), lb = ar(44, (r0 + r1) / 2);
+      let s = '<rect width="260" height="150" fill="#fff"/>' + S.arrow(O[0], O[1], A[0], A[1], { stroke: S.blue, w: 2.2, head: 11 }) + S.arrow(O[0], O[1], B[0], B[1], { stroke: S.blue, w: 2.2, head: 11 });
+      s += `<path d="M${a1[0].toFixed(1)} ${a1[1].toFixed(1)} A24 24 0 0 0 ${a2[0].toFixed(1)} ${a2[1].toFixed(1)}" fill="none" stroke="#e0463c" stroke-width="1.6"/>` + S.text(lb[0], lb[1], al + '°', { size: 14, italic: false, fill: '#e0463c', halo: true });
+      s += S.dot(O[0], O[1], 3) + S.text(O[0] - 4, O[1] + 15, 'O', { size: 16 }) + S.vlabel(A, O, 'A', 13) + S.vlabel(B, O, 'B', 13);
+      return S.wrap(260, 150, s, 260);
+    }
+    /* ---------- các hình quen thuộc (cạnh bằng 1), dùng cả để vẽ lẫn để tính góc ---------- */
+    const r3 = Math.sqrt(3);
+    const SH = {
+      deu: { pts: { A: [0.5, r3 / 2], B: [0, 0], C: [1, 0], H: [0.5, 0] }, poly: 'ABC', ex: { H: { seg: [['A', 'H']], t: ', $H$ là trung điểm của $BC$' } }, nm: a => 'tam giác đều $ABC$' + (a ? ' cạnh $a$' : ''), fam: [30, 60, 90, 120, 150] },
+      vuong: { pts: { A: [0, 0], B: [1, 0], C: [1, 1], D: [0, 1], O: [0.5, 0.5] }, poly: 'ABCD', ex: { O: { seg: [['A', 'C'], ['B', 'D']], t: ' tâm $O$' } }, nm: a => 'hình vuông $ABCD$' + (a ? ' cạnh $a$' : ''), fam: [45, 90, 135, 60] },
+      hex: { pts: { A: [-1, 0], B: [-0.5, r3 / 2], C: [0.5, r3 / 2], D: [1, 0], E: [0.5, -r3 / 2], F: [-0.5, -r3 / 2], O: [0, 0] }, poly: 'ABCDEF', ex: { O: { seg: [['A', 'D'], ['B', 'E'], ['C', 'F']], t: ' tâm $O$' } }, nm: a => 'lục giác đều $ABCDEF$' + (a ? ' cạnh $a$' : ''), fam: [30, 60, 90, 120, 150] },
+      t30: { pts: { A: [0, 0], B: [r3, 0], C: [0, 1] }, poly: 'ABC', ex: {}, nm: () => 'tam giác $ABC$ vuông tại $A$ có $\\widehat{B}=30^\\circ$', fam: [30, 60, 90, 120, 150] }
+    };
+    const vec = (k, s) => sub(SH[k].pts[s[1]], SH[k].pts[s[0]]);
+    function figShape(k, ex) {
+      const s = SH[k], ns = Object.keys(s.pts).filter(n => s.poly.indexOf(n) >= 0 || ex.indexOf(n) >= 0), xs = ns.map(n => s.pts[n][0]), ys = ns.map(n => s.pts[n][1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), sc = Math.min(200 / (x1 - x0), 150 / (y1 - y0)), W = (x1 - x0) * sc + 64, Hh = (y1 - y0) * sc + 58;
+      const g = n => [32 + (s.pts[n][0] - x0) * sc, 29 + (y1 - s.pts[n][1]) * sc], pp = s.poly.split('').map(g), cen = [pp.reduce((a, p) => a + p[0], 0) / pp.length, pp.reduce((a, p) => a + p[1], 0) / pp.length];
+      let o = `<rect width="${W.toFixed(0)}" height="${Hh.toFixed(0)}" fill="#fff"/>` + S.poly(pp);
+      ex.forEach(n => (s.ex[n].seg || []).forEach(([p, q]) => { o += S.line(...g(p), ...g(q), { w: 1.1 }); }));
+      ns.forEach(n => { const p = g(n); if (s.poly.indexOf(n) < 0) o += S.dot(p[0], p[1], 2.8); o += Math.hypot(p[0] - cen[0], p[1] - cen[1]) < 4 ? S.text(p[0] + 11, p[1] + 14, n) : S.vlabel(p, cen, n, 14); });
+      return S.wrap(+W.toFixed(0), +Hh.toFixed(0), o, Math.min(W, 290));
+    }
+    const extrasOf = (k, ...vs) => Object.keys(SH[k].ex).filter(n => vs.some(v => v.indexOf(n) >= 0));
+    const shapeText = (k, a, ex) => SH[k].nm(a) + ex.map(n => SH[k].ex[n].t).join('');
+    /* chọn hai vectơ trong hình theo kiểu: chung điểm đầu / có điểm chung / tùy ý */
+    function pair(k, mode) {
+      const ns = Object.keys(SH[k].pts), vs = []; ns.forEach(a => ns.forEach(b => { if (a !== b) vs.push(a + b); }));
+      const u = pick(vs), w = pick(vs); if (u === w) no();
+      const [X, Y] = u, [Z, W] = w, rel = Y === W || Y === Z || W === X;
+      if (mode === 'start' && X !== Z || mode === 'rel' && (X === Z || !rel) || mode === 'free' && (X === Z || rel)) no();
+      const t = angOf(vec(k, u), vec(k, w)); if (t === null || ANG.indexOf(t) < 0) no();
+      return { u, w, t, X, Y, Z, W };
+    }
+    const findP = (k, X, v) => Object.keys(SH[k].pts).find(n => { const d = sub(SH[k].pts[n], SH[k].pts[X]); return n !== X && Math.abs(d[0] - v[0]) < 1e-9 && Math.abs(d[1] - v[1]) < 1e-9; });
+    function angEx(k, p) {
+      const { u, w, t, X, Y, Z, W } = p, uw = `(${V(u)},${V(w)})`;
+      if (t === 0) return `$${V(u)}$ và $${V(w)}$ cùng hướng nên góc giữa chúng bằng $0^\\circ$.`;
+      if (t === 180) return `$${V(u)}$ và $${V(w)}$ ngược hướng nên góc giữa chúng bằng $180^\\circ$.`;
+      if (X === Z) return `Hai vectơ chung điểm đầu $${X}$ nên $${uw}=\\widehat{${Y}${X}${W}}=${t}^\\circ$.`;
+      if (Y === W) return `Hai vectơ chung điểm cuối $${Y}$ nên $${uw}=(${V(Y + X)},${V(Y + Z)})=\\widehat{${X}${Y}${Z}}=${t}^\\circ$.`;
+      if (Y === Z) return `Điểm cuối của $${V(u)}$ là điểm đầu của $${V(w)}$ nên $${uw}=180^\\circ-\\widehat{${X}${Y}${W}}=180^\\circ-${180 - t}^\\circ=${t}^\\circ$.`;
+      if (W === X) return `Điểm cuối của $${V(w)}$ là điểm đầu của $${V(u)}$ nên $${uw}=180^\\circ-\\widehat{${Y}${X}${Z}}=180^\\circ-${180 - t}^\\circ=${t}^\\circ$.`;
+      const q = findP(k, X, vec(k, w)); if (q && q !== Y) return `Vì $${V(w)}=${V(X + q)}$ nên $${uw}=(${V(u)},${V(X + q)})=\\widehat{${Y}${X}${q}}=${t}^\\circ$.`;
+      const r = findP(k, Z, vec(k, u)); if (r && r !== W) return `Vì $${V(u)}=${V(Z + r)}$ nên $${uw}=(${V(Z + r)},${V(w)})=\\widehat{${r}${Z}${W}}=${t}^\\circ$.`;
+      return null;
+    }
+    function angQ(k, mode) {
+      const p = pair(k, mode), ex = angEx(k, p); if (!ex) no(); const e = extrasOf(k, p.u, p.w);
+      return VV(mc(`Cho ${shapeText(k, false, e)}. Góc giữa hai vectơ $${V(p.u)}$ và $${V(p.w)}$ bằng`, dg(p.t), angW(p.t, SH[k].fam.concat([0, 180])), ex, figShape(k, e)), { k: 'angShape', sh: k, u: p.u, w: p.w });
+    }
+    /* tích vô hướng trong hình, kết quả là k·a² */
+    const ka2 = q4 => { if (!q4) return '0'; let p = q4, q = 4; const g = gcd(abs(p), q); p /= g; q /= g; const a = abs(p), num = (a === 1 ? '' : a) + 'a^2'; return (p < 0 ? '-' : '') + (q === 1 ? num : '\\dfrac{' + num + '}{' + q + '}'); };
+    const lenA = v => { const L4 = Math.round(4 * N2(v)); let r = 1, s = L4; for (let j = 2; j * j <= s; j++) while (s % (j * j) === 0) { s /= j * j; r *= j; } const tail = 'a' + (s > 1 ? '\\sqrt{' + s + '}' : ''); return r % 2 === 0 ? (r / 2 === 1 ? '' : r / 2) + tail : '\\dfrac{' + (r === 1 ? '' : r) + tail + '}{2}'; };
+    function dotQ(k, mode) {
+      const p = pair(k, mode), a = vec(k, p.u), b = vec(k, p.w), d = dot(a, b), q4 = Math.round(4 * d); if (Math.abs(4 * d - q4) > 1e-9) no();
+      const e = extrasOf(k, p.u, p.w), c = '$' + ka2(q4) + '$', cand = [-q4, 2 * q4, q4 % 2 ? 99 : q4 / 2, 4, -4, 2, -2, 0].filter(x => x !== 99).map(x => '$' + ka2(x) + '$');
+      return VV(mc(`Cho ${shapeText(k, true, e)}. Tích vô hướng $${V(p.u)}\\cdot${V(p.w)}$ bằng`, c, wrongs(c, cand), `Góc giữa hai vectơ bằng $${p.t}^\\circ$ nên $${V(p.u)}\\cdot${V(p.w)}=${lenA(a)}\\cdot ${lenA(b)}\\cdot\\cos ${p.t}^\\circ=${ka2(q4)}$.`, figShape(k, e)), { k: 'dotShape', sh: k, u: p.u, w: p.w });
+    }
+
+    return [
+      { id: 's1', title: 'Góc giữa hai vectơ', T: [
+        [0, () => mc('Góc giữa hai vectơ khác $\\vv{0}$ có số đo trong khoảng nào?', 'từ $0^\\circ$ đến $180^\\circ$', ['từ $0^\\circ$ đến $90^\\circ$', 'từ $0^\\circ$ đến $360^\\circ$', 'từ $-90^\\circ$ đến $90^\\circ$'], 'Góc giữa hai vectơ luôn thỏa $0^\\circ\\le(\\vv{a},\\vv{b})\\le 180^\\circ$.')],
+        [0, () => { const t = rnd(2); return mc(`Hai vectơ khác $\\vv{0}$ ${t ? 'cùng hướng' : 'ngược hướng'} thì góc giữa chúng bằng`, t ? '$0^\\circ$' : '$180^\\circ$', [t ? '$180^\\circ$' : '$0^\\circ$', '$90^\\circ$', '$360^\\circ$'], t ? 'Cùng hướng: góc bằng $0^\\circ$. Ngược hướng: góc bằng $180^\\circ$.' : 'Ngược hướng: góc bằng $180^\\circ$. Cùng hướng: góc bằng $0^\\circ$.'); }],
+        [0, () => fill(['Muốn tìm góc giữa hai vectơ, ta vẽ hai vectơ bằng chúng có chung ', 0, '. Góc giữa hai vectơ cùng hướng bằng ', 1, '.'], ['điểm đầu', 'điểm cuối', '$0^\\circ$', '$180^\\circ$'], ['điểm đầu', '$0^\\circ$'], 'Đưa hai vectơ về chung điểm đầu $O$: $\\vv{OA}=\\vv{a}$, $\\vv{OB}=\\vv{b}$, khi đó $(\\vv{a},\\vv{b})=\\widehat{AOB}$.')],
+        [0, () => { const al = pick([30, 40, 50, 70, 80, 100, 110, 130, 140, 150]); return VV(mc('Góc giữa hai vectơ $\\vv{OA}$ và $\\vv{OB}$ trong hình bằng', dg(al), wrongs(dg(al), [180 - al, 360 - al, al + 90 > 180 ? al - 90 : al + 90, al / 2].map(dg)), `Hai vectơ chung điểm đầu $O$ nên $(\\vv{OA},\\vv{OB})=\\widehat{AOB}=${al}^\\circ$.`, figAng(al)), { k: 'figAng', a: al, opp: 0 }); }],
+        [0, () => mc('Nếu $(\\vv{a},\\vv{b})=90^\\circ$ thì ta viết', '$\\vv{a}\\perp\\vv{b}$', ['$\\vv{a}=\\vv{b}$', '$\\vv{a}=-\\vv{b}$', '$|\\vv{a}|=|\\vv{b}|$'], 'Góc giữa hai vectơ bằng $90^\\circ$ thì hai vectơ vuông góc: $\\vv{a}\\perp\\vv{b}$.')],
+        [1, () => { const al = pick([30, 40, 50, 60, 70, 110, 120, 130, 140]); return VV(mc('Góc giữa hai vectơ $\\vv{OA}$ và $\\vv{BO}$ trong hình bằng', dg(180 - al), wrongs(dg(180 - al), [al, 360 - al, 90].map(dg)), `$\\vv{BO}$ ngược hướng với $\\vv{OB}$ nên $(\\vv{OA},\\vv{BO})=180^\\circ-(\\vv{OA},\\vv{OB})=180^\\circ-${al}^\\circ=${180 - al}^\\circ$.`, figAng(al)), { k: 'figAng', a: al, opp: 1 }); }],
+        [1, () => { const t = rnd(2); return tf(`Nếu $(\\vv{a},\\vv{b})=\\alpha$ thì $(\\vv{a},-\\vv{b})=${t ? '180^\\circ-\\alpha' : '\\alpha'}$.`, !!t, '$-\\vv{b}$ ngược hướng với $\\vv{b}$ nên $(\\vv{a},-\\vv{b})=180^\\circ-\\alpha$.'); }],
+        [1, () => match([['hai vectơ cùng hướng', '$0^\\circ$'], ['hai vectơ vuông góc', '$90^\\circ$'], ['hai vectơ ngược hướng', '$180^\\circ$']], 'Góc giữa hai vectơ cho biết hai vectơ lệch hướng nhau bao nhiêu.')],
+        [1, () => tf('Với hai vectơ khác $\\vv{0}$ bất kì, $(\\vv{a},\\vv{b})=(\\vv{b},\\vv{a})$.', true, 'Đổi thứ tự hai vectơ thì góc giữa chúng không đổi.')],
+        [2, R(() => { const al = pick([30, 45, 60, 120, 135, 150]), k1 = pick([1, 2, 3, -1, -2]), k2 = pick([1, 2, 3, -1, -3]), t = k1 * k2 > 0 ? al : 180 - al;
+          return VV(mc(`Cho $(\\vv{a},\\vv{b})=${al}^\\circ$. Góc $(${lin([[k1, '\\vv{a}']])},${lin([[k2, '\\vv{b}']])})$ bằng`, dg(t), wrongs(dg(t), [180 - t, 90, k1 * k2 > 0 ? 180 : 0, 360 - t].map(dg)), `Nhân với số dương thì giữ hướng, nhân với số âm thì đổi sang hướng ngược lại. ${k1 * k2 > 0 ? 'Hai vectơ mới cùng giữ hoặc cùng đổi hướng' : 'Chỉ một vectơ bị đổi hướng'}, nên góc bằng $${t}^\\circ$.`), { k: 'angScal', t: al, k1, k2 }); })],
+        [2, () => { const al = pick([40, 50, 70, 80, 100, 110]), [X, Y, Z] = pick([['A', 'B', 'C'], ['B', 'C', 'A'], ['C', 'A', 'B']]);
+          return VV(mc(`Cho tam giác $ABC$ có $\\widehat{${X}}=${al}^\\circ$. Góc giữa hai vectơ $\\vv{${X}${Y}}$ và $\\vv{${Z}${X}}$ bằng`, dg(180 - al), [al, 90 + al / 2, 90].map(dg), `Điểm cuối của $\\vv{${Z}${X}}$ là điểm đầu của $\\vv{${X}${Y}}$. Dời $\\vv{${Z}${X}}$ về điểm đầu $${X}$ thì được vectơ ngược hướng với $\\vv{${X}${Z}}$, nên góc bằng $180^\\circ-\\widehat{${X}}=${180 - al}^\\circ$.`), { k: 'triA', a: al }); }],
+        [2, () => { const t = rnd(2); return tf(t ? 'Góc giữa hai vectơ khác $\\vv{0}$ có thể bằng $200^\\circ$.' : 'Góc giữa hai vectơ khác $\\vv{0}$ có thể bằng $180^\\circ$.', !t, t ? 'Sai. Góc giữa hai vectơ không vượt quá $180^\\circ$.' : 'Đúng. Hai vectơ ngược hướng thì góc giữa chúng bằng $180^\\circ$.'); }]
+      ] },
+      { id: 's2', title: 'Góc trong hình', T: [
+        [0, R(() => angQ('deu', 'start'))],
+        [0, R(() => angQ('vuong', 'start'))],
+        [0, () => Object.assign(fill(['Trong tam giác đều $ABC$: $(\\vv{AB},\\vv{AC})=$ ', 0, ' và $(\\vv{AB},\\vv{BC})=$ ', 1, '.'], ['$60^\\circ$', '$120^\\circ$', '$90^\\circ$', '$30^\\circ$'], ['$60^\\circ$', '$120^\\circ$'], '$\\vv{AB}$, $\\vv{AC}$ chung điểm đầu nên góc bằng $\\widehat{BAC}=60^\\circ$. Còn $\\vv{BC}$ bắt đầu ở điểm cuối của $\\vv{AB}$ nên $(\\vv{AB},\\vv{BC})=180^\\circ-\\widehat{ABC}=120^\\circ$.'), { fig: figShape('deu', []) })],
+        [1, R(() => angQ('deu', 'rel'))],
+        [1, R(() => angQ('vuong', 'rel'))],
+        [1, () => { const t = rnd(2); return tf(`Cho tam giác đều $ABC$. Khi đó $(\\vv{AB},\\vv{BC})=${t ? 120 : 60}^\\circ$.`, !!t, 'Điểm cuối của $\\vv{AB}$ là điểm đầu của $\\vv{BC}$, nên $(\\vv{AB},\\vv{BC})=180^\\circ-\\widehat{ABC}=180^\\circ-60^\\circ=120^\\circ$.', figShape('deu', [])); }],
+        [2, R(() => angQ('hex', pick(['rel', 'free'])))],
+        [2, R(() => angQ('t30', pick(['start', 'rel'])))],
+        [2, R(() => angQ('vuong', 'free'))],
+        [2, () => tf('Với mọi tam giác $ABC$, $(\\vv{AB},\\vv{BC})=180^\\circ-\\widehat{ABC}$.', true, 'Dời $\\vv{AB}$ thành $\\vv{BD}$ (với $D$ nằm trên tia đối của tia $BA$) thì $(\\vv{AB},\\vv{BC})=\\widehat{DBC}=180^\\circ-\\widehat{ABC}$.')]
+      ] },
+      { id: 's3', title: 'Tích vô hướng', T: [
+        [0, () => mc('Tích vô hướng của hai vectơ $\\vv{a}$, $\\vv{b}$ khác $\\vv{0}$ là', '$|\\vv{a}|\\cdot|\\vv{b}|\\cdot\\cos(\\vv{a},\\vv{b})$', ['$|\\vv{a}|\\cdot|\\vv{b}|\\cdot\\sin(\\vv{a},\\vv{b})$', '$|\\vv{a}|\\cdot|\\vv{b}|$', '$|\\vv{a}|+|\\vv{b}|$'], 'Định nghĩa: $\\vv{a}\\cdot\\vv{b}=|\\vv{a}|\\cdot|\\vv{b}|\\cdot\\cos(\\vv{a},\\vv{b})$.')],
+        [0, () => mc('Tích vô hướng của hai vectơ là', 'một số thực', ['một vectơ', 'một góc', 'một đoạn thẳng'], 'Tích vô hướng là tích của hai độ dài với một giá trị côsin, nên là một số thực.')],
+        [0, R(() => { const p = ri(2, 6), q = ri(2, 6), t = pick(ANG), c = '$' + mulCS(p * q, CS, t) + '$';
+          return VV(mc(`Cho $|\\vv{a}|=${p}$, $|\\vv{b}|=${q}$ và $(\\vv{a},\\vv{b})=${t}^\\circ$. Tích vô hướng $\\vv{a}\\cdot\\vv{b}$ bằng`, c, wrongs(c, ['$' + (p * q) + '$', '$' + mulCS(-p * q, CS, t) + '$', '$' + mulCS(p * q, SN, t) + '$', '$' + fr(p * q, 2) + '$', '$0$', '$' + (p + q) + '$']), `$\\vv{a}\\cdot\\vv{b}=${p}\\cdot ${q}\\cdot\\cos ${t}^\\circ=${p * q}\\cdot ${cosP(t)}=${mulCS(p * q, CS, t)}$.`), { k: 'dotPQT', p, q, t }); })],
+        [0, () => { const t = rnd(2); return tf(t ? 'Nếu $\\vv{a}\\perp\\vv{b}$ thì $\\vv{a}\\cdot\\vv{b}=0$.' : 'Nếu $\\vv{a}\\perp\\vv{b}$ thì $\\vv{a}\\cdot\\vv{b}=|\\vv{a}|\\cdot|\\vv{b}|$.', !!t, 'Vuông góc thì $\\cos 90^\\circ=0$, nên $\\vv{a}\\cdot\\vv{b}=0$.'); }],
+        [1, R(() => dotQ(pick(['deu', 'vuong']), pick(['start', 'rel'])))],
+        [1, R(() => { const p = ri(2, 6), q = ri(2, 6), t = pick(ANG), dT = mulCS(p * q, CS, t);
+          return VV(mc(`Cho $|\\vv{a}|=${p}$, $|\\vv{b}|=${q}$ và $\\vv{a}\\cdot\\vv{b}=${dT}$. Góc giữa $\\vv{a}$ và $\\vv{b}$ bằng`, dg(t), angW(t, [0, 30, 45, 60, 90, 120, 135, 150, 180]), `$\\cos(\\vv{a},\\vv{b})=\\dfrac{\\vv{a}\\cdot\\vv{b}}{|\\vv{a}|\\cdot|\\vv{b}|}$. Lấy $${dT}$ chia cho $${p}\\cdot ${q}=${p * q}$ được $${cosT(t)}$, nên góc bằng $${t}^\\circ$.`), { k: 'angFromDot', p, q, t }); })],
+        [1, () => { const t = rnd(2); return tf(`Nếu $\\vv{a}\\cdot\\vv{b}\\lt 0$ thì góc giữa hai vectơ ${t ? 'lớn hơn' : 'nhỏ hơn'} $90^\\circ$.`, !!t, 'Độ dài luôn dương, nên $\\vv{a}\\cdot\\vv{b}$ cùng dấu với $\\cos(\\vv{a},\\vv{b})$. Tích âm thì côsin âm, góc lớn hơn $90^\\circ$.'); }],
+        [2, R(() => dotQ('hex', pick(['rel', 'free', 'start'])))],
+        [2, R(() => { const [c, b, a] = pick([[3, 4, 5], [4, 3, 5], [6, 8, 10], [8, 6, 10], [5, 12, 13], [12, 5, 13]]);
+          const ask = pick([['BA', 'BC', c, 1], ['CA', 'CB', b, 1], ['AB', 'BC', c, -1], ['AC', 'CB', b, -1]]), [u, w, s, sg] = ask, val = sg * s * s, C = '$' + val + '$';
+          const ang = u[0] === 'B' || u === 'AB' ? 'B' : 'C';
+          return VV(mc(`Cho tam giác $ABC$ vuông tại $A$ có $AB=${c}$, $AC=${b}$. Tích vô hướng $${V(u)}\\cdot${V(w)}$ bằng`, C, wrongs(C, ['$' + (-val) + '$', '$' + (s * a) + '$', '$' + (sg * (s === c ? b : c) ** 2) + '$', '$' + (b * c) + '$', '$0$']), `$BC=${a}$, $\\cos ${ang}=\\dfrac{${s}}{${a}}$. ${sg > 0 ? `$${V(u)}\\cdot${V(w)}=${s}\\cdot ${a}\\cdot\\dfrac{${s}}{${a}}=${val}$.` : `Góc giữa hai vectơ bằng $180^\\circ-${ang}$ nên $${V(u)}\\cdot${V(w)}=-${s}\\cdot ${a}\\cdot\\dfrac{${s}}{${a}}=${val}$.`}`), { k: 'rtProj', c, b, u, w }); })],
+        [2, () => match([['$\\vv{AB}\\cdot\\vv{AC}$', '$\\dfrac{a^2}{2}$'], ['$\\vv{AB}\\cdot\\vv{BC}$', '$-\\dfrac{a^2}{2}$'], ['$\\vv{AB}\\cdot\\vv{AB}$', '$a^2$'], ['$\\vv{AB}\\cdot\\vv{CM}$', '$0$']], '$(\\vv{AB},\\vv{AC})=60^\\circ$, $(\\vv{AB},\\vv{BC})=120^\\circ$, $\\vv{AB}\\cdot\\vv{AB}=AB^2$, còn $CM\\perp AB$ vì trung tuyến cũng là đường cao.', 'Cho tam giác đều $ABC$ cạnh $a$, $M$ là trung điểm của $AB$.')]
+      ] },
+      { id: 's4', title: 'Tính chất tích vô hướng', T: [
+        [0, () => mc('Bình phương vô hướng $\\vv{a}^2$ bằng', '$|\\vv{a}|^2$', ['$2|\\vv{a}|$', '$|\\vv{a}|$', '$\\vv{0}$'], '$\\vv{a}^2=\\vv{a}\\cdot\\vv{a}=|\\vv{a}|\\cdot|\\vv{a}|\\cdot\\cos 0^\\circ=|\\vv{a}|^2$.')],
+        [0, () => mc('Hai vectơ $\\vv{a}$, $\\vv{b}$ khác $\\vv{0}$ vuông góc với nhau khi và chỉ khi', '$\\vv{a}\\cdot\\vv{b}=0$', ['$\\vv{a}\\cdot\\vv{b}=1$', '$|\\vv{a}|=|\\vv{b}|$', '$\\vv{a}+\\vv{b}=\\vv{0}$'], 'Vuông góc thì côsin bằng $0$, và ngược lại.')],
+        [0, () => { const t = rnd(2); return tf(t ? 'Với mọi $\\vv{a}$, $\\vv{b}$: $\\vv{a}\\cdot\\vv{b}=\\vv{b}\\cdot\\vv{a}$.' : 'Với mọi $\\vv{a}$, $\\vv{b}$: $(\\vv{a}\\cdot\\vv{b})^2=\\vv{a}^2\\cdot\\vv{b}^2$.', !!t, t ? 'Tích vô hướng có tính chất giao hoán.' : 'Sai. $(\\vv{a}\\cdot\\vv{b})^2=\\vv{a}^2\\cdot\\vv{b}^2\\cdot\\cos^2(\\vv{a},\\vv{b})$, chỉ bằng $\\vv{a}^2\\cdot\\vv{b}^2$ khi hai vectơ cùng phương.'); }],
+        [0, () => fill(['$(\\vv{a}+\\vv{b})^2=\\vv{a}^2+$ ', 0, ' $+\\vv{b}^2$.'], ['$2\\vv{a}\\cdot\\vv{b}$', '$\\vv{a}\\cdot\\vv{b}$', '$2|\\vv{a}|$', '$0$'], ['$2\\vv{a}\\cdot\\vv{b}$'], 'Khai triển như hằng đẳng thức: $(\\vv{a}+\\vv{b})^2=\\vv{a}^2+2\\vv{a}\\cdot\\vv{b}+\\vv{b}^2$.')],
+        [1, R(() => { const p = ri(1, 6), q = ri(1, 6), d = ri(-p * q, p * q), sg = pick([1, -1]), N = p * p + q * q + 2 * sg * d; if (N <= 0) no(); const s = sg > 0 ? '+' : '-', c = '$' + rad(N) + '$';
+          return VV(mc(`Cho $|\\vv{a}|=${p}$, $|\\vv{b}|=${q}$ và $\\vv{a}\\cdot\\vv{b}=${d}$. Khi đó $|\\vv{a}${s}\\vv{b}|$ bằng`, c, wrongs(c, ['$' + rad(p * p + q * q) + '$', '$' + (p + q) + '$', ...(N - sg * d > 0 ? ['$' + rad(N - sg * d) + '$'] : []), ...(p * p + q * q - 2 * sg * d > 0 ? ['$' + rad(p * p + q * q - 2 * sg * d) + '$'] : []), '$' + N + '$']), `$|\\vv{a}${s}\\vv{b}|^2=\\vv{a}^2${s}2\\vv{a}\\cdot\\vv{b}+\\vv{b}^2=${p * p}${s}2\\cdot${pn(d)}+${q * q}=${N}$ nên $|\\vv{a}${s}\\vv{b}|=${rad(N)}$.`), { k: 'normSum', p, q, d, sg }); })],
+        [1, R(() => { const p = ri(1, 7), q = ri(1, 7); if (p === q) no(); const c = '$' + (p * p - q * q) + '$';
+          return VV(mc(`Cho $|\\vv{a}|=${p}$, $|\\vv{b}|=${q}$. Khi đó $(\\vv{a}+\\vv{b})\\cdot(\\vv{a}-\\vv{b})$ bằng`, c, wrongs(c, ['$' + (p * p + q * q) + '$', '$' + (p - q) ** 2 + '$', '$' + (p - q) + '$', '$' + (q * q - p * p) + '$']), `$(\\vv{a}+\\vv{b})\\cdot(\\vv{a}-\\vv{b})=\\vv{a}^2-\\vv{b}^2=${p}^2-${q}^2=${p * p - q * q}$.`), { k: 'diffSq', p, q }); })],
+        [1, R(() => { const p = ri(1, 6), q = ri(1, 6), t = pick([0, 60, 90, 120, 180]); if ((t === 60 || t === 120) && (p * q) % 2) no(); const ab = p * q * CS[t][0] / CS[t][1], c = '$' + (p * p + ab) + '$';
+          return VV(mc(`Cho $|\\vv{a}|=${p}$, $|\\vv{b}|=${q}$ và $(\\vv{a},\\vv{b})=${t}^\\circ$. Khi đó $\\vv{a}\\cdot(\\vv{a}+\\vv{b})$ bằng`, c, wrongs(c, ['$' + p * p + '$', '$' + ab + '$', '$' + (p * p - ab) + '$', '$' + (p * p + p * q) + '$', '$' + (p + ab) + '$']), `$\\vv{a}\\cdot(\\vv{a}+\\vv{b})=\\vv{a}^2+\\vv{a}\\cdot\\vv{b}=${p * p}+${p}\\cdot ${q}\\cdot ${cosP(t)}=${p * p + ab}$.`), { k: 'aDotSum', p, q, t }); })],
+        [1, () => { const t = rnd(2); return tf(t ? 'Với mọi $\\vv{a}$, $\\vv{b}$: $\\vv{a}\\cdot\\vv{b}\\le|\\vv{a}|\\cdot|\\vv{b}|$.' : 'Với mọi $\\vv{a}$, $\\vv{b}$: $\\vv{a}\\cdot\\vv{b}=|\\vv{a}|\\cdot|\\vv{b}|$.', !!t, 'Vì $\\cos(\\vv{a},\\vv{b})\\le 1$ nên $\\vv{a}\\cdot\\vv{b}\\le|\\vv{a}|\\cdot|\\vv{b}|$. Dấu bằng chỉ xảy ra khi hai vectơ cùng hướng (hoặc có vectơ bằng $\\vv{0}$).'); }],
+        [2, R(() => { const p = ri(1, 6), q = ri(1, 6), t = pick([60, 90, 120]), sg = pick([1, -1]), N = p * p + q * q + sg * 2 * p * q * CS[t][0] / CS[t][1], s = sg > 0 ? '+' : '-', c = '$' + rad(N) + '$';
+          return VV(mc(`Cho $|\\vv{a}|=${p}$, $|\\vv{b}|=${q}$ và $(\\vv{a},\\vv{b})=${t}^\\circ$. Khi đó $|\\vv{a}${s}\\vv{b}|$ bằng`, c, wrongs(c, ['$' + (p + q) + '$', '$' + rad(p * p + q * q) + '$', '$' + rad(2 * (p * p + q * q) - N) + '$', '$' + abs(p - q) + '$', '$' + N + '$', '$' + rad(p * p + q * q + p * q) + '$']), `$|\\vv{a}${s}\\vv{b}|^2=${p}^2+${q}^2${s}2\\cdot ${p}\\cdot ${q}\\cdot ${cosP(t)}=${N}$ nên $|\\vv{a}${s}\\vv{b}|=${rad(N)}$.`), { k: 'normAng', p, q, t, sg }); })],
+        [2, R(() => { const p = ri(1, 6), q = ri(1, 6), t = pick([60, 120]); if ((p * q) % 2) no(); const ab = p * q * CS[t][0] / 2, c = '$m=' + fr(-p * p, ab) + '$', o = x => '$m=' + x + '$';
+          return VV(mc(`Cho $|\\vv{a}|=${p}$, $|\\vv{b}|=${q}$ và $(\\vv{a},\\vv{b})=${t}^\\circ$. Tìm $m$ để $\\vv{a}\\perp(\\vv{a}+m\\vv{b})$.`, c, wrongs(c, [o(fr(p * p, ab)), o(fr(-ab, p * p)), o(fr(-q * q, ab)), o(fr(-p, ab)), o('0')]), `$\\vv{a}\\cdot\\vv{b}=${p}\\cdot ${q}\\cdot ${cosP(t)}=${ab}$. Cần $\\vv{a}\\cdot(\\vv{a}+m\\vv{b})=\\vv{a}^2+m\\,\\vv{a}\\cdot\\vv{b}=${p * p}${ab < 0 ? '' : '+'}${ab}m=0$, nên $m=${fr(-p * p, ab)}$.`), { k: 'perpM', p, q, t }); })],
+        [2, () => tf('Nếu $\\vv{a}\\cdot\\vv{b}=\\vv{a}\\cdot\\vv{c}$ và $\\vv{a}\\ne\\vv{0}$ thì $\\vv{b}=\\vv{c}$.', false, 'Sai. Ta chỉ suy ra $\\vv{a}\\cdot(\\vv{b}-\\vv{c})=0$, tức là $\\vv{a}\\perp(\\vv{b}-\\vv{c})$. Ví dụ $\\vv{a}=(1;0)$, $\\vv{b}=(0;1)$, $\\vv{c}=(0;2)$.')]
+      ] },
+      { id: 's5', title: 'Tích vô hướng theo tọa độ', T: [
+        [0, () => mc('Cho $\\vv{a}=(x;y)$ và $\\vv{b}=(x\';y\')$. Khi đó $\\vv{a}\\cdot\\vv{b}$ bằng', '$xx\'+yy\'$', ['$xy\'+x\'y$', '$xx\'-yy\'$', '$(xx\';yy\')$'], 'Nhân hoành độ với hoành độ, tung độ với tung độ rồi cộng lại. Kết quả là một số, không phải một vectơ.')],
+        [0, R(() => { const u = [nz(-6, 6), nz(-6, 6)], w = [nz(-6, 6), nz(-6, 6)], d = dot(u, w), c = '$' + d + '$';
+          return VV(mc(`Cho $\\vv{a}=${P(...u)}$ và $\\vv{b}=${P(...w)}$. Tích vô hướng $\\vv{a}\\cdot\\vv{b}$ bằng`, c, wrongs(c, ['$' + (u[0] * w[1] + u[1] * w[0]) + '$', '$' + (u[0] * w[0] - u[1] * w[1]) + '$', Pm(u[0] * w[0], u[1] * w[1]), '$' + (-d) + '$']), `$\\vv{a}\\cdot\\vv{b}=${u[0]}\\cdot${pn(w[0])}+${pn(u[1])}\\cdot${pn(w[1])}=${d}$.`), { k: 'dotxy', u, w }); })],
+        [0, () => fill(['Hai vectơ $\\vv{a}=(x;y)$ và $\\vv{b}=(x\';y\')$ vuông góc khi và chỉ khi ', 0, '.'], ['$xx\'+yy\'=0$', '$xy\'-x\'y=0$', '$xx\'-yy\'=0$', '$x=x\'$'], ['$xx\'+yy\'=0$'], 'Vuông góc khi tích vô hướng bằng $0$: $xx\'+yy\'=0$. Còn $xy\'-x\'y=0$ là điều kiện cùng phương.')],
+        [0, R(() => { const u = [nz(-5, 5), nz(-5, 5)], k = pick([1, 2, -1, -2]), t = rnd(2), w = t ? [-k * u[1], k * u[0]] : pick([[k * u[1], k * u[0]], [-k * u[1] + 1, k * u[0]], [k * u[0], k * u[1]]]), d = dot(u, w); if ((d === 0) !== !!t) no();
+          return VV(tf(`Hai vectơ $\\vv{a}=${P(...u)}$ và $\\vv{b}=${P(...w)}$ vuông góc với nhau.`, d === 0, `$\\vv{a}\\cdot\\vv{b}=${u[0]}\\cdot${pn(w[0])}+${pn(u[1])}\\cdot${pn(w[1])}=${d}$${d === 0 ? ' nên hai vectơ vuông góc' : ', khác $0$ nên hai vectơ không vuông góc'}.`), { k: 'tfperp', u, w }); })],
+        [1, R(() => { const A = [ri(-5, 5), ri(-5, 5)], B = [ri(-5, 5), ri(-5, 5)], C = [ri(-5, 5), ri(-5, 5)], ab = sub(B, A), ac = sub(C, A); if (!N2(ab) || !N2(ac)) no(); const d = dot(ab, ac), c = '$' + d + '$';
+          return VV(mc(`Cho $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$. Tích vô hướng $\\vv{AB}\\cdot\\vv{AC}$ bằng`, c, wrongs(c, ['$' + dot(ab, sub(C, B)) + '$', '$' + (-d) + '$', '$' + (ab[0] * ac[0] - ab[1] * ac[1]) + '$', Pm(ab[0] * ac[0], ab[1] * ac[1]), '$' + dot(B, C) + '$']), `$\\vv{AB}=${P(...ab)}$, $\\vv{AC}=${P(...ac)}$ nên $\\vv{AB}\\cdot\\vv{AC}=${ab[0]}\\cdot${pn(ac[0])}+${pn(ab[1])}\\cdot${pn(ac[1])}=${d}$.`), { k: 'dotABAC', A, B, C }); })],
+        [1, R(() => { const m = nz(-6, 6), p = nz(-5, 5), k = pick([1, 2, -1, -2]), q = k * p, r = -k * m, c = '$m=' + m + '$', o = x => '$m=' + x + '$';
+          return VV(mc(`Tìm $m$ để hai vectơ $\\vv{a}=(m;${p})$ và $\\vv{b}=(${q};${r})$ vuông góc.`, c, wrongs(c, [o(-m), o(k * k * m), o(fr(-p * p, m)), o(m + 1), o(m - 1)]), `$\\vv{a}\\perp\\vv{b}\\Leftrightarrow ${lin([[q, 'm']])}+${pn(p)}\\cdot${pn(r)}=0\\Leftrightarrow ${lin([[q, 'm']])}${p * r < 0 ? '' : '+'}${p * r}=0\\Leftrightarrow m=${m}$.`), { k: 'perpm', p, q, r }); })],
+        [1, R(() => { const x = nz(-7, 7), y = nz(-7, 7); if (abs(x) === abs(y)) no(); const N = x * x + y * y, c = '$' + N + '$';
+          return VV(mc(`Cho $\\vv{a}=${P(x, y)}$. Bình phương vô hướng $\\vv{a}^2$ bằng`, c, wrongs(c, ['$' + rad(N) + '$', '$' + (x + y) ** 2 + '$', '$' + (x * x - y * y) + '$', '$' + (x * x + y) + '$']), `$\\vv{a}^2=|\\vv{a}|^2=${pn(x)}^2+${pn(y)}^2=${N}$.`), { k: 'sqv', u: [x, y] }); })],
+        [1, R(() => { const A = [nz(-3, 4), ri(-3, 3)], c = ri(-3, 3), C = [0, c], ac = sub(C, A), pp = [-ac[1], ac[0]], g = gcd(abs(pp[0]), abs(pp[1])) || 1, t = pick([1, -1, 2, -2]), B = [A[0] + t * pp[0] / g, A[1] + t * pp[1] / g]; if (!inR(B) || d2(A, B) < 2 || B[0] === 0 && B[1] === c) no(); const ab = sub(B, A);
+          return tap('Chạm vào điểm $C$ nằm trên trục tung sao cho tam giác $ABC$ vuông tại $A$.', C, `Với $C${P(...C)}$: $\\vv{AB}=${P(...ab)}$, $\\vv{AC}=${P(...ac)}$ và $\\vv{AB}\\cdot\\vv{AC}=${ab[0]}\\cdot${pn(ac[0])}+${pn(ab[1])}\\cdot${pn(ac[1])}=0$.`, { pts: [['A', ...A], ['B', ...B]], seg: [[A, B]] }, 'C', { k: 'tapRightA', A, B }); })],
+        [2, R(() => { const want = pick(['A', 'B', 'C', '-']); let A, B, C;
+          if (want === '-') { A = [ri(-6, 6), ri(-6, 6)]; B = [ri(-6, 6), ri(-6, 6)]; C = [ri(-6, 6), ri(-6, 6)]; }
+          else { const O = [ri(-4, 4), ri(-4, 4)], u = [nz(-3, 3), ri(-3, 3)], w = red(rot(u, 90, 1), pick([1, 2, -1, -2])), X = [O[0] + u[0], O[1] + u[1]], Y = [O[0] + w[0], O[1] + w[1]], [P1, P2] = rnd(2) ? [X, Y] : [Y, X]; [A, B, C] = { A: [O, P1, P2], B: [P1, O, P2], C: [P1, P2, O] }[want]; }
+          if (!cross(sub(B, A), sub(C, A))) no(); const dA = dot(sub(B, A), sub(C, A)), dB = dot(sub(A, B), sub(C, B)), dC = dot(sub(A, C), sub(B, C)), got = !dA ? 'A' : !dB ? 'B' : !dC ? 'C' : '-'; if (got !== want) no();
+          const lab = x => x === '-' ? 'không phải tam giác vuông' : 'vuông tại $' + x + '$';
+          return VV(mc(`Cho $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$. Tam giác $ABC$`, lab(want), ['A', 'B', 'C', '-'].filter(x => x !== want).map(lab), `$\\vv{AB}\\cdot\\vv{AC}=${dA}$, $\\vv{BA}\\cdot\\vv{BC}=${dB}$, $\\vv{CA}\\cdot\\vv{CB}=${dC}$. ${want === '-' ? 'Không có tích nào bằng $0$ nên tam giác không vuông.' : `Tích tại đỉnh $${want}$ bằng $0$ nên tam giác vuông tại $${want}$.`}`), { k: 'rightAt', A, B, C }); })],
+        [2, R(() => { const u = [ri(-4, 4), ri(-4, 4)], w = [ri(-4, 4), ri(-4, 4)], d = dot(u, w), R4 = [d, N2(u), N2(w), N2(u) - d].map(x => '$' + x + '$'); if (new Set(R4).size < 4) no();
+          return VV(match([['$\\vv{a}\\cdot\\vv{b}$', R4[0]], ['$\\vv{a}^2$', R4[1]], ['$\\vv{b}^2$', R4[2]], ['$(\\vv{a}-\\vv{b})\\cdot\\vv{a}$', R4[3]]], '$(\\vv{a}-\\vv{b})\\cdot\\vv{a}=\\vv{a}^2-\\vv{a}\\cdot\\vv{b}$.', `Cho $\\vv{a}=${P(...u)}$ và $\\vv{b}=${P(...w)}$.`), { k: 'matchDot', u, w }); })],
+        [2, R(() => { const t = rnd(2), O = [ri(-4, 4), ri(-4, 4)], u = [nz(-3, 3), ri(-3, 3)], w = t ? red(rot(u, 90, pick([1, -1])), pick([1, 2])) : [ri(-4, 4), ri(-4, 4)], A = O, B = [O[0] + u[0], O[1] + u[1]], C = [O[0] + w[0], O[1] + w[1]]; if (!cross(u, w)) no(); const d = dot(u, w); if ((d === 0) !== !!t) no();
+          return VV(tf(`Tam giác $ABC$ với $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$ vuông tại $A$.`, d === 0, `$\\vv{AB}=${P(...u)}$, $\\vv{AC}=${P(...w)}$, $\\vv{AB}\\cdot\\vv{AC}=${d}$${d === 0 ? ' nên tam giác vuông tại $A$' : ', khác $0$ nên góc $A$ không vuông'}.`), { k: 'tfRight', A, B, C }); })]
+      ] },
+      { id: 's6', title: 'Góc theo tọa độ', T: [
+        [0, () => mc('Với $\\vv{a}$, $\\vv{b}$ khác $\\vv{0}$, $\\cos(\\vv{a},\\vv{b})$ bằng', '$\\dfrac{\\vv{a}\\cdot\\vv{b}}{|\\vv{a}|\\cdot|\\vv{b}|}$', ['$\\dfrac{|\\vv{a}|\\cdot|\\vv{b}|}{\\vv{a}\\cdot\\vv{b}}$', '$\\dfrac{\\vv{a}\\cdot\\vv{b}}{|\\vv{a}|+|\\vv{b}|}$', '$\\vv{a}\\cdot\\vv{b}$'], 'Từ $\\vv{a}\\cdot\\vv{b}=|\\vv{a}|\\cdot|\\vv{b}|\\cdot\\cos(\\vv{a},\\vv{b})$ suy ra công thức.')],
+        [0, R(() => { const u = [nz(-5, 5), nz(-5, 5)], w = [nz(-5, 5), nz(-5, 5)], d = dot(u, w); if (!d || !cross(u, w)) no(); const want = rnd(2); if ((d < 0) !== !!want) no();
+          return VV(tf(`Góc giữa hai vectơ $\\vv{a}=${P(...u)}$ và $\\vv{b}=${P(...w)}$ là góc tù.`, d < 0, `$\\vv{a}\\cdot\\vv{b}=${d}${d < 0 ? '\\lt' : '\\gt'} 0$ nên côsin của góc ${d < 0 ? 'âm, góc tù' : 'dương, góc nhọn'}.`), { k: 'tfObtuse', u, w }); })],
+        [0, R(() => { const u = [nz(-5, 5), nz(-5, 5)], w = [nz(-5, 5), nz(-5, 5)], d = dot(u, w), bank = ['$' + d + '$', '$' + rad(N2(u) * N2(w)) + '$', '$' + (N2(u) + N2(w)) + '$', '$' + (-d) + '$']; if (new Set(bank).size < 4) no();
+          return VV(fill([`Cho $\\vv{a}=${P(...u)}$, $\\vv{b}=${P(...w)}$. Ta có $\\vv{a}\\cdot\\vv{b}=$ `, 0, ' và $|\\vv{a}|\\cdot|\\vv{b}|=$ ', 1, '.'], bank, [bank[0], bank[1]], `$\\vv{a}\\cdot\\vv{b}=${u[0]}\\cdot${pn(w[0])}+${pn(u[1])}\\cdot${pn(w[1])}=${d}$, $|\\vv{a}|\\cdot|\\vv{b}|=\\sqrt{${N2(u)}}\\cdot\\sqrt{${N2(w)}}=${rad(N2(u) * N2(w))}$.`), { k: 'fillCos', u, w }); })],
+        [1, R(() => { const u = [ri(-3, 3), ri(-3, 3)]; if (!N2(u)) no(); const t = pick([45, 90, 135, 45, 135]), w = red(rot(u, t, pick([1, -1])), pick([1, 1, 2])); if (abs(w[0]) > 9 || abs(w[1]) > 9) no(); const d = dot(u, w);
+          return VV(mc(`Góc giữa hai vectơ $\\vv{a}=${P(...u)}$ và $\\vv{b}=${P(...w)}$ bằng`, dg(t), angW(t, [30, 60, 90, 120, 150, 45, 135]), `$\\cos(\\vv{a},\\vv{b})=\\dfrac{${d}}{\\sqrt{${N2(u)}}\\cdot\\sqrt{${N2(w)}}}=${cosT(t)}$ nên góc bằng $${t}^\\circ$.`), { k: 'angab', u, w }); })],
+        [1, R(() => { const A = [ri(-4, 4), ri(-4, 4)], u = red([ri(-3, 3), ri(-3, 3)], pick([1, 2])); if (!N2(u)) no(); const t = pick([45, 90, 135]), w = red(rot(u, t, pick([1, -1])), pick([1, 2])), B = [A[0] + u[0], A[1] + u[1]], C = [A[0] + w[0], A[1] + w[1]]; if ([B, C].some(p => abs(p[0]) > 9 || abs(p[1]) > 9)) no(); const d = dot(u, w);
+          return VV(mc(`Cho $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$. Số đo góc $\\widehat{BAC}$ bằng`, dg(t), angW(t, [30, 60, 90, 120, 150, 45, 135]), `$\\widehat{BAC}=(\\vv{AB},\\vv{AC})$ với $\\vv{AB}=${P(...u)}$, $\\vv{AC}=${P(...w)}$. $\\cos\\widehat{BAC}=\\dfrac{${d}}{\\sqrt{${N2(u)}}\\cdot\\sqrt{${N2(w)}}}=${cosT(t)}$ nên $\\widehat{BAC}=${t}^\\circ$.`), { k: 'angBAC', A, B, C }); })],
+        [1, R(() => { const u = [nz(-4, 4), nz(-4, 4)], w = [nz(-4, 4), nz(-4, 4)], d = dot(u, w); if (!d || !cross(u, w)) no(); const M = N2(u) * N2(w); let r = 1, s = M; for (let j = 2; j * j <= s; j++) while (s % (j * j) === 0) { s /= j * j; r *= j; }
+          const cs = '$' + surd(d, r * s, s) + '$';
+          return VV(mc(`Cho $\\vv{a}=${P(...u)}$ và $\\vv{b}=${P(...w)}$. Khi đó $\\cos(\\vv{a},\\vv{b})$ bằng`, cs, wrongs(cs, ['$' + surd(-d, r * s, s) + '$', '$' + surd(cross(u, w), r * s, s) + '$', '$' + fr(d, N2(u) + N2(w)) + '$', '$' + fr(d, M) + '$']), `$\\cos(\\vv{a},\\vv{b})=\\dfrac{${d}}{\\sqrt{${N2(u)}}\\cdot\\sqrt{${N2(w)}}}=${surd(d, r * s, s)}$.`), { k: 'cosab', u, w }); })],
+        [1, R(() => { const want = pick(['nhọn', 'vuông', 'tù']), A = [ri(-4, 4), ri(-4, 4)], u = [nz(-4, 4), ri(-4, 4)], w = want === 'vuông' ? red(rot(u, 90, pick([1, -1])), pick([1, 2])) : [ri(-5, 5), ri(-5, 5)], B = [A[0] + u[0], A[1] + u[1]], C = [A[0] + w[0], A[1] + w[1]]; if (!cross(u, w)) no(); const d = dot(u, w), got = d > 0 ? 'nhọn' : d < 0 ? 'tù' : 'vuông'; if (got !== want) no();
+          return VV(mc(`Cho tam giác $ABC$ với $A${P(...A)}$, $B${P(...B)}$, $C${P(...C)}$. Góc $A$ của tam giác là góc`, want, ['nhọn', 'vuông', 'tù', 'bẹt'].filter(x => x !== want), `$\\vv{AB}\\cdot\\vv{AC}=${u[0]}\\cdot${pn(w[0])}+${pn(u[1])}\\cdot${pn(w[1])}=${d}$${d > 0 ? ' dương nên góc $A$ nhọn' : d < 0 ? ' âm nên góc $A$ tù' : ' nên góc $A$ vuông'}.`), { k: 'angType', A, B, C }); })],
+        [2, R(() => { const u = [ri(-3, 3), ri(-3, 3)]; if (!N2(u)) no(); const s = pick([1, -1]), opts = [45, 135, 90, 180].map(t => red(rot(u, t, s), pick([1, 2]))); if (opts.some(p => abs(p[0]) > 9 || abs(p[1]) > 9)) no(); const c = Pm(...opts[0]);
+          return VV(mc(`Vectơ nào sau đây tạo với $\\vv{a}=${P(...u)}$ một góc $45^\\circ$?`, c, opts.slice(1).map(p => Pm(...p)), `Với $\\vv{b}=${P(...opts[0])}$: $\\cos(\\vv{a},\\vv{b})=\\dfrac{${dot(u, opts[0])}}{\\sqrt{${N2(u)}}\\cdot\\sqrt{${N2(opts[0])}}}=\\dfrac{\\sqrt{2}}{2}$, nên góc bằng $45^\\circ$.`), { k: 'pick45', u }); })],
+        [2, R(() => { const A = [ri(-3, 4), nz(-3, 3)], B = [ri(-3, 4), ri(-3, 3)], ab = sub(B, A); if (!ab[0] || d2(A, B) < 2) no(); const sols = []; for (let m = -3; m <= 4; m++) if (dot(ab, [m - A[0], -A[1]]) === 0) sols.push(m); if (sols.length !== 1) no(); const M = [sols[0], 0]; if (M[0] === B[0] && M[1] === B[1]) no(); const am = sub(M, A);
+          return tap('Chạm vào điểm $M$ nằm trên trục hoành sao cho $\\widehat{BAM}=90^\\circ$.', M, `Cần $\\vv{AB}\\cdot\\vv{AM}=0$. Với $M${P(...M)}$: $\\vv{AB}=${P(...ab)}$, $\\vv{AM}=${P(...am)}$ và $${ab[0]}\\cdot${pn(am[0])}+${pn(ab[1])}\\cdot${pn(am[1])}=0$.`, { pts: [['A', ...A], ['B', ...B]], seg: [[A, B]] }, 'M', { k: 'tapRightBAM', A, B }); })],
+        [2, R(() => { const u = [ri(-3, 3), ri(-3, 3)]; if (!N2(u)) no(); const s = () => pick([1, -1]), b = red(rot(u, 45, s()), pick([1, 2])), c = red(rot(u, 90, s()), pick([1, 2])), d = red(rot(u, 135, s()), pick([1, 2])); if ([b, c, d].some(p => abs(p[0]) > 9 || abs(p[1]) > 9)) no();
+          return VV(match([['$(\\vv{a},\\vv{b})$', '$45^\\circ$'], ['$(\\vv{a},\\vv{c})$', '$90^\\circ$'], ['$(\\vv{a},\\vv{d})$', '$135^\\circ$'], ['$(\\vv{a},-2\\vv{a})$', '$180^\\circ$']], 'Tính côsin của từng góc bằng công thức tọa độ. Riêng $-2\\vv{a}$ ngược hướng với $\\vv{a}$ nên góc bằng $180^\\circ$.', `Cho $\\vv{a}=${P(...u)}$, $\\vv{b}=${P(...b)}$, $\\vv{c}=${P(...c)}$, $\\vv{d}=${P(...d)}$.`), { k: 'matchAng', u, b, c, d }); })]
+      ] }
+    ];
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== vui_c4.js : Học vui — chương 4 "Thống kê": số gần đúng, quy tròn, các số đặc trưng (câu hỏi nhanh, gần như không tính) ===== */
+(function (G) {
+  const OT = G.OT;
+  OT.VUI4 = function (H) {
+    const { rnd, pick, shuffle, mc, tf, fill, match } = H, { ri, R, no, wrongs } = H.c2, S = OT.S, abs = Math.abs;
+    const VV = (q, o) => Object.assign(q, { v: o });
+    /* số N·10^(-k) viết kiểu Việt Nam: dấu phẩy thập phân, nhóm ba chữ số khi phần nguyên từ 5 chữ số */
+    const nf = (N, k) => { const s = String(abs(N)).padStart(k + 1, '0'), ip = s.slice(0, s.length - k), dp = s.slice(s.length - k); return (N < 0 ? '-' : '') + (ip.length >= 5 ? ip.replace(/\B(?=(\d{3})+(?!\d))/g, '\\,') : ip) + (k ? '{,}' + dp : ''); };
+    const trim = (N, k) => { while (k > 0 && N % 10 === 0) { N /= 10; k--; } return [N, k]; };
+    const nt = (N, k) => nf(...trim(N, k));
+    const $ = s => '$' + s + '$';
+    /* quy tròn a = N·10^(-k) đến hàng 10^p, trả về [M, số chữ số thập phân] */
+    const roundTo = (N, k, p) => { const U = 10 ** (p + k); let q = Math.floor(N / U); if (2 * (N - q * U) >= U) q++; return p >= 0 ? [q * 10 ** p, 0] : [q, -p]; };
+    const truncTo = (N, k, p) => { const q = Math.floor(N / 10 ** (p + k)); return p >= 0 ? [q * 10 ** p, 0] : [q, -p]; };
+    const PL = { 5: 'trăm nghìn', 4: 'chục nghìn', 3: 'nghìn', 2: 'trăm', 1: 'chục', 0: 'đơn vị', '-1': 'phần mười', '-2': 'phần trăm', '-3': 'phần nghìn', '-4': 'phần chục nghìn' };
+    const unitT = p => p >= 0 ? nf(10 ** p, 0) : nf(1, -p);
+    /* số gần đúng a và độ chính xác d; lv2 có d tròn đúng một đơn vị hoặc d có hai chữ số */
+    function rq(big, hard) {
+      let N, k, e;
+      if (big) { k = 0; N = ri(1000000, 99999999); e = ri(1, 3); } else { k = ri(3, 5); N = ri(10 ** k, 99 * 10 ** k); e = ri(-k, -1); if (N % 10 === 0) no(); }
+      const c = hard ? pick([1, 1, 12, 15, 25]) : ri(2, 9), D = c >= 10 ? c * 10 ** (e - 1) : c * 10 ** e;   // chữ số khác 0 đầu tiên của d ở hàng 10^e
+      const dT = D >= 1 && Number.isInteger(D) ? nf(D, 0) : c >= 10 ? nf(c, 1 - e) : nf(c, -e), p = e + 1;
+      if (PL[p] === undefined || PL[e] === undefined) no();
+      const [M, km] = roundTo(N, k, p); if ((p >= 0 ? M / 10 ** p : M) % 10 === 0) no();   // tránh kết quả tận cùng bằng 0 dễ gây lẫn
+      const ans = nf(M, km), val = x => x[0] / 10 ** x[1], seen = [val([M, km])], dis = [];
+      [roundTo(N, k, p - 1), truncTo(N, k, p), roundTo(N, k, p + 1), truncTo(N, k, p - 1), roundTo(N, k, p + 2)].forEach(x => { const v = val(x); if (!seen.some(w => Math.abs(w - v) < 1e-9)) { seen.push(v); dis.push($(nf(...x))); } });   /* bỏ phương án có cùng giá trị với đáp án (như 42 và 42,0) */
+      if (dis.length < 3) no();
+      return { N, k, e, p, dT, aT: nf(N, k), ans, dis, Dv: [c >= 10 ? c : c, c >= 10 ? e - 1 : e] };
+    }
+    const rex = r => `Hàng thấp nhất mà $d=${r.dT}$ nhỏ hơn một đơn vị của hàng đó là hàng ${PL[r.p]} (một đơn vị là $${unitT(r.p)}$). Quy tròn $a$ đến hàng ${PL[r.p]} được $${r.ans}$.`;
+    /* sai số: số đúng T và số gần đúng A (đơn vị 10^-k) */
+    function eq() { const k = ri(3, 4), T = ri(10 ** k, 20 * 10 ** k), kk = k - ri(1, 2), A = roundTo(T, k, -kk)[0] * 10 ** (k - kk), D = abs(A - T); if (!D || T % 10 === 0) no(); return { k, T, A, D }; }
+    const NICE = [20, 25, 40, 50, 80, 100, 125, 200, 250, 400, 500], TEN = [1, 2, 4, 5, 10, 20, 40, 50];   // δ = t/10 %
+    const pct = t => $(nt(t, 1) + '\\%');
+    /* biểu đồ chấm: mỗi dòng là một mẫu số liệu trên trục số 0..20 */
+    function figDots(rows) {
+      const x0 = 44, x1 = 286, X = v => x0 + v * (x1 - x0) / 20, RH = 72, Hh = rows.length * RH + 8;
+      let s = `<rect width="300" height="${Hh}" fill="#fff"/>`;
+      rows.forEach(([nm, vals], r) => {
+        const y = r * RH + 54; s += S.line(x0 - 6, y, x1 + 6, y, { w: 1.3 }) + S.text(16, y - 14, nm, { size: 18, italic: false, weight: 700 });
+        for (let v = 0; v <= 20; v += 2) s += S.line(X(v), y - 3, X(v), y + 3, { w: 1 }) + (v % 4 === 0 ? S.text(X(v), y + 13, String(v), { size: 10.5, italic: false, fill: '#666' }) : '');
+        const cnt = {}; vals.forEach(v => { cnt[v] = (cnt[v] || 0) + 1; s += S.dot(X(v), y - 8 - (cnt[v] - 1) * 10, 4.2, S.blue); });
+      });
+      return S.wrap(300, Hh, s, 300);
+    }
+    function spreadPair() { const c = ri(9, 11), tight = [-2, -1, 0, 0, 0, 1, 2].map(d => c + d), wide = [-8, -5, -2, 0, 2, 5, 8].map(d => c + d + pick([0, 0, 1, -1])); const wideIsA = rnd(2); return { A: wideIsA ? wide : tight, B: wideIsA ? tight : wide, w: wideIsA ? 'A' : 'B' }; }
+    const list = vs => $(vs.join(';\\ '));
+    const sorted = (n, lo, hi) => { const s = new Set(); while (s.size < n) s.add(ri(lo, hi)); return [...s].sort((a, b) => a - b); };
+    const dec1 = () => ri(5, 40);   // số có một chữ số thập phân, từ 0,5 đến 4,0
+
+    return [
+      { id: 'q1', title: 'Số gần đúng, sai số', T: [
+        [0, () => mc('Cho $a$ là số gần đúng của số đúng $\\bar a$. Sai số tuyệt đối của $a$ là', '$\\Delta_a=|a-\\bar a|$', ['$\\Delta_a=a-\\bar a$', '$\\Delta_a=\\dfrac{|a-\\bar a|}{|a|}$', '$\\Delta_a=|a+\\bar a|$'], 'Sai số tuyệt đối là khoảng cách giữa số gần đúng và số đúng: $\\Delta_a=|a-\\bar a|$.')],
+        [0, () => mc('Sai số tương đối của số gần đúng $a$ là', '$\\delta_a=\\dfrac{\\Delta_a}{|a|}$', ['$\\delta_a=\\Delta_a\\cdot|a|$', '$\\delta_a=\\dfrac{|a|}{\\Delta_a}$', '$\\delta_a=|a|-\\Delta_a$'], 'Sai số tương đối là tỉ số giữa sai số tuyệt đối và $|a|$: $\\delta_a=\\dfrac{\\Delta_a}{|a|}$.')],
+        [0, () => fill(['Sai số tuyệt đối $\\Delta_a=$ ', 0, ', sai số tương đối $\\delta_a=$ ', 1, '.'], ['$|a-\\bar a|$', '$\\dfrac{\\Delta_a}{|a|}$', '$a-\\bar a$', '$\\dfrac{|a|}{\\Delta_a}$'], ['$|a-\\bar a|$', '$\\dfrac{\\Delta_a}{|a|}$'], 'Hai công thức cần nhớ: $\\Delta_a=|a-\\bar a|$ và $\\delta_a=\\dfrac{\\Delta_a}{|a|}$.')],
+        [0, () => { const t = pick([0, 1, 2]); return tf(['Sai số tuyệt đối luôn là một số không âm.', 'Sai số tương đối thường được viết dưới dạng phần trăm.', 'Sai số tuyệt đối có thể là một số âm.'][t], t < 2, t < 2 ? (t ? 'Ví dụ $\\delta_a=0{,}02=2\\%$.' : 'Vì $\\Delta_a=|a-\\bar a|$ là một giá trị tuyệt đối.') : 'Sai. $\\Delta_a=|a-\\bar a|$ luôn không âm.'); }],
+        [0, () => { const [x, k] = pick([[235, 2], [1572, 1], [384, 1], [6371, 0]]), u = pick(['m', 'cm', 'kg', 'km']); return mc(`Đo một vật được kết quả $${nf(x, k)}$ ${u}. Số $${nf(x, k)}$ là`, 'số gần đúng', ['số đúng', 'sai số tuyệt đối', 'sai số tương đối'], 'Kết quả đo chỉ gần bằng giá trị thật, nên đó là số gần đúng.'); }],
+        [1, R(() => { const { k, T, A, D } = eq(), c = $(nt(D, k));
+          return VV(mc(`Biết số đúng $\\bar a=${nt(T, k)}$ và số gần đúng $a=${nt(A, k)}$. Sai số tuyệt đối $\\Delta_a$ bằng`, c, wrongs(c, [$(nt(10 * D, k)), $(nt(D, k + 1)), ...(A < T ? [$('-' + nt(D, k))] : []), $(nt(2 * D, k)), $(nt(A + T, k))]), `$\\Delta_a=|a-\\bar a|=|${nt(A, k)}-${nt(T, k)}|=${nt(D, k)}$.`), { k: 'errAbs', T, A, kk: k }); })],
+        [1, R(() => { const a = pick(NICE), t = pick(TEN), D3 = a * t, c = pct(t);
+          return VV(mc(`Số gần đúng $a=${a}$ có sai số tuyệt đối $\\Delta_a=${nt(D3, 3)}$. Sai số tương đối $\\delta_a$ bằng`, c, wrongs(c, [pct(10 * t), ...(t % 10 === 0 ? [pct(t / 10)] : []), pct(D3), pct(2 * t), pct(a * 10)]), `$\\delta_a=\\dfrac{\\Delta_a}{|a|}=\\dfrac{${nt(D3, 3)}}{${a}}=${nt(t, 3)}=${nt(t, 1)}\\%$.`), { k: 'errRel', a, D3 }); })],
+        [1, R(() => { const { k, T, A, D } = eq(), ok = rnd(2), claim = ok ? D : pick([10 * D, 2 * D, D + 1]);
+          return VV(tf(`Số đúng $\\bar a=${nt(T, k)}$, số gần đúng $a=${nt(A, k)}$ thì $\\Delta_a=${nt(claim, k)}$.`, claim === D, `$\\Delta_a=|${nt(A, k)}-${nt(T, k)}|=${nt(D, k)}$.`), { k: 'tfErr', T, A, kk: k, claim }); })],
+        [1, () => match([['$\\Delta_a$', '$|a-\\bar a|$'], ['$\\delta_a$', '$\\dfrac{\\Delta_a}{|a|}$'], ['$\\bar a$', 'số đúng'], ['$a$', 'số gần đúng']], 'Hai sai số và hai loại số cần phân biệt.')],
+        [2, () => mc('Muốn so sánh chất lượng của hai phép đo hai đại lượng khác nhau (ví dụ đo chiều dài cây cầu và đo bề dày quyển sách), ta nên so sánh', 'sai số tương đối của hai phép đo', ['sai số tuyệt đối của hai phép đo', 'hai số gần đúng thu được', 'số chữ số thập phân của hai kết quả'], 'Sai số tuyệt đối phụ thuộc vào độ lớn của đại lượng. Sai số tương đối là tỉ lệ nên so sánh được, sai số tương đối nhỏ hơn thì phép đo tốt hơn.')],
+        [2, R(() => { const a = pick(NICE), t = pick(TEN), D3 = a * t, T3 = a * 1000 + pick([1, -1]) * D3, c = pct(t);
+          return VV(mc(`Số đúng $\\bar a=${nt(T3, 3)}$ được làm tròn thành số gần đúng $a=${a}$. Sai số tương đối $\\delta_a$ bằng`, c, wrongs(c, [pct(10 * t), pct(a * t), pct(2 * t), pct(t + 5)]), `$\\Delta_a=|${a}-${nt(T3, 3)}|=${nt(D3, 3)}$, nên $\\delta_a=\\dfrac{${nt(D3, 3)}}{${a}}=${nt(t, 3)}=${nt(t, 1)}\\%$.`), { k: 'errRel2', a, T3 }); })],
+        [2, () => { const t = rnd(2); return tf(t ? 'Sai số tương đối của số gần đúng $a$ là $\\delta_a=\\dfrac{\\Delta_a}{|a|}$.' : 'Sai số tương đối của số gần đúng $a$ là $\\delta_a=\\Delta_a\\cdot|a|$.', !!t, 'Sai số tương đối bằng sai số tuyệt đối chia cho $|a|$.'); }]
+      ] },
+      { id: 'q2', title: 'Quy tròn số gần đúng', T: [
+        [0, () => mc('Cho số gần đúng $a$ với độ chính xác $d$. Khi được yêu cầu quy tròn $a$ mà không nói rõ hàng, ta quy tròn $a$ đến', 'hàng thấp nhất mà $d$ nhỏ hơn một đơn vị của hàng đó', ['hàng cao nhất mà $d$ nhỏ hơn một đơn vị của hàng đó', 'hàng của chữ số khác $0$ đầu tiên của $d$', 'hàng đơn vị'], 'Ví dụ $d=0{,}003$: hàng thấp nhất mà $d$ nhỏ hơn một đơn vị là hàng phần trăm ($0{,}01$), nên quy tròn $a$ đến hàng phần trăm.')],
+        [0, R(() => { const r = rq(rnd(3) === 0, false), o = p => 'hàng ' + PL[p];
+          return VV(mc(`Cho số gần đúng $a$ với độ chính xác $d=${r.dT}$. Ta quy tròn $a$ đến`, o(r.p), [r.p - 1, r.p + 1, r.p + 2, r.p - 2].filter(p => PL[p] !== undefined).slice(0, 3).map(o), `Chữ số khác $0$ đầu tiên của $d$ ở hàng ${PL[r.e]}, nên $d$ nhỏ hơn một đơn vị của hàng ${PL[r.p]} ($${unitT(r.p)}$). Quy tròn $a$ đến hàng ${PL[r.p]}.`), { k: 'place', Dv: r.Dv }); })],
+        [0, R(() => { const r = rq(false, false), c = $(r.ans);
+          return VV(mc(`Quy tròn số gần đúng $a=${r.aT}$ với độ chính xác $d=${r.dT}$, ta được`, c, wrongs(c, r.dis), rex(r)), { k: 'rnd', N: r.N, kk: r.k, Dv: r.Dv }); })],
+        [0, R(() => { const r = rq(rnd(2) === 0, false), ok = rnd(2), p = ok ? r.p : pick([r.p - 1, r.p + 1]); if (PL[p] === undefined) no();
+          return VV(tf(`Số gần đúng $a$ có độ chính xác $d=${r.dT}$ thì ta quy tròn $a$ đến hàng ${PL[p]}.`, p === r.p, `Hàng cần quy tròn là hàng ${PL[r.p]}, vì đó là hàng thấp nhất mà $d$ nhỏ hơn một đơn vị của hàng đó.`), { k: 'tfPlace', Dv: r.Dv, p }); })],
+        [1, R(() => { const r = rq(true, false), c = $(r.ans);
+          return VV(mc(`Quy tròn số gần đúng $a=${r.aT}$ với độ chính xác $d=${r.dT}$, ta được`, c, wrongs(c, r.dis), rex(r)), { k: 'rnd', N: r.N, kk: r.k, Dv: r.Dv }); })],
+        [1, R(() => { const r = rq(rnd(3) === 0, false), bank = ['hàng ' + PL[r.p], 'hàng ' + PL[r.e], $(r.ans), r.dis.find(x => x !== $(r.ans))]; if (new Set(bank).size < 4) no();
+          return VV(fill([`Số gần đúng $a=${r.aT}$ có độ chính xác $d=${r.dT}$. Ta quy tròn $a$ đến `, 0, ' và được ', 1, '.'], bank, [bank[0], bank[2]], rex(r)), { k: 'fillRnd', N: r.N, kk: r.k, Dv: r.Dv }); })],
+        [1, R(() => { const r = rq(rnd(2) === 0, false), ok = rnd(2), claim = ok ? $(r.ans) : r.dis.find(x => x !== $(r.ans));
+          return VV(tf(`Quy tròn số gần đúng $a=${r.aT}$ với độ chính xác $d=${r.dT}$ được ${claim}.`, claim === $(r.ans), rex(r)), { k: 'tfRnd', N: r.N, kk: r.k, Dv: r.Dv, claim }); })],
+        [2, R(() => { const r = rq(rnd(2) === 0, true), c = $(r.ans);
+          return VV(mc(`Quy tròn số gần đúng $a=${r.aT}$ với độ chính xác $d=${r.dT}$, ta được`, c, wrongs(c, r.dis), rex(r)), { k: 'rnd', N: r.N, kk: r.k, Dv: r.Dv }); })],
+        [2, R(() => { const r = rq(rnd(2) === 0, true), o = p => 'hàng ' + PL[p];
+          return VV(mc(`Cho số gần đúng $a$ với độ chính xác $d=${r.dT}$. Ta quy tròn $a$ đến`, o(r.p), [r.p - 1, r.p + 1, r.p + 2, r.p - 2].filter(p => PL[p] !== undefined).slice(0, 3).map(o), `$d=${r.dT}$ chưa nhỏ hơn một đơn vị của hàng ${PL[r.e]} nhưng nhỏ hơn một đơn vị của hàng ${PL[r.p]} ($${unitT(r.p)}$). Quy tròn $a$ đến hàng ${PL[r.p]}.`), { k: 'place', Dv: r.Dv }); })],
+        [2, () => match([['$d=0{,}003$', 'hàng phần trăm'], ['$d=0{,}02$', 'hàng phần mười'], ['$d=0{,}4$', 'hàng đơn vị'], ['$d=300$', 'hàng nghìn']], 'Quy tròn đến hàng ngay trên hàng của chữ số khác $0$ đầu tiên của $d$.')]
+      ] },
+      { id: 'q3', title: 'Số trung bình, trung vị', T: [
+        [0, () => mc('Số trung bình của mẫu số liệu $x_1,x_2,\\ldots,x_n$ là', '$\\bar x=\\dfrac{x_1+x_2+\\ldots+x_n}{n}$', ['$\\bar x=\\dfrac{x_1+x_n}{2}$', '$\\bar x=\\dfrac{x_1+x_2+\\ldots+x_n}{2}$', '$\\bar x=x_1\\cdot x_2\\cdots x_n$'], 'Số trung bình bằng tổng các giá trị chia cho số giá trị.')],
+        [0, () => mc('Mẫu số liệu đã sắp xếp theo thứ tự không giảm và có số giá trị lẻ. Trung vị là', 'giá trị đứng chính giữa', ['trung bình cộng của hai giá trị chính giữa', 'giá trị lớn nhất', 'giá trị xuất hiện nhiều nhất'], 'Số giá trị lẻ thì có đúng một giá trị đứng chính giữa, đó là trung vị.')],
+        [0, R(() => { const n = pick([5, 7]), v = sorted(n, 1, 30), m = v[(n - 1) / 2], c = $(m);
+          return VV(mc(`Trung vị của mẫu số liệu đã sắp xếp ${list(v)} là`, c, wrongs(c, [v[(n - 3) / 2], v[(n + 1) / 2], v[n - 1], v[0]].map($)), `Mẫu có ${n} giá trị, giá trị đứng chính giữa là giá trị thứ ${(n + 1) / 2}: $${m}$.`), { k: 'median', v }); })],
+        [0, () => { const t = rnd(2); return tf(t ? 'Số trung bình dễ bị ảnh hưởng bởi các giá trị quá lớn hoặc quá nhỏ.' : 'Trung vị dễ bị ảnh hưởng bởi các giá trị quá lớn hoặc quá nhỏ.', !!t, 'Số trung bình dùng mọi giá trị nên bị kéo theo giá trị bất thường. Trung vị chỉ phụ thuộc vào vị trí ở giữa nên ít bị ảnh hưởng.'); }],
+        [1, () => mc('Mẫu số liệu có một vài giá trị quá lớn so với các giá trị còn lại. Nên dùng số đặc trưng nào để đại diện cho mẫu?', 'trung vị', ['số trung bình', 'khoảng biến thiên', 'phương sai'], 'Trung vị ít bị ảnh hưởng bởi giá trị bất thường nên đại diện tốt hơn số trung bình.')],
+        [1, () => { const n = pick([6, 8, 10, 7, 9, 11]), ev = n % 2 === 0, c = ev ? `trung bình cộng của giá trị thứ ${n / 2} và thứ ${n / 2 + 1}` : `giá trị thứ ${(n + 1) / 2}`;
+          return VV(mc(`Mẫu số liệu đã sắp xếp có ${n} giá trị. Trung vị là`, c, ev ? [`giá trị thứ ${n / 2}`, `giá trị thứ ${n / 2 + 1}`, `trung bình cộng của giá trị thứ nhất và thứ ${n}`] : [`giá trị thứ ${(n - 1) / 2}`, `trung bình cộng của giá trị thứ ${(n - 1) / 2} và thứ ${(n + 1) / 2}`, `giá trị thứ ${(n + 3) / 2}`], ev ? 'Số giá trị chẵn thì có hai giá trị đứng giữa, trung vị là trung bình cộng của chúng.' : 'Số giá trị lẻ thì trung vị là giá trị đứng chính giữa.'), { k: 'medPos', n }); }],
+        [1, () => { const t = rnd(2); return tf(t ? 'Trung vị luôn là một giá trị của mẫu số liệu.' : 'Trung vị có thể không phải là một giá trị của mẫu số liệu.', !t, 'Khi số giá trị chẵn, trung vị là trung bình cộng của hai giá trị chính giữa, có thể không có mặt trong mẫu.'); }],
+        [1, () => { const c = pick([2, 3, 5, 10]); return mc(`Cộng thêm $${c}$ vào mỗi giá trị của mẫu số liệu. Số trung bình của mẫu mới`, `tăng thêm $${c}$`, ['không đổi', `gấp $${c}$ lần`, `tăng thêm $${2 * c}$`], `Mọi giá trị đều tăng $${c}$ nên trung bình cũng tăng $${c}$.`); }],
+        [2, R(() => { const v = sorted(4, 2, 9), big = ri(60, 120), all = v.concat([big]), c = 'trung vị, vì có giá trị ' + $(big) + ' quá lớn';
+          return mc(`Điểm số (hoặc số liệu) của một nhóm: ${list(all)}. Số đặc trưng nào đại diện tốt hơn cho nhóm này?`, c, ['số trung bình, vì dùng hết mọi giá trị', 'số trung bình, vì luôn chính xác hơn trung vị', 'cả hai như nhau'], `Giá trị $${big}$ kéo số trung bình lên cao. Trung vị $${v[2]}$ phản ánh đúng đa số giá trị hơn.`); })],
+        [2, () => mc('Thay giá trị lớn nhất của mẫu số liệu (có từ 3 giá trị trở lên) bằng một số còn lớn hơn nữa. Trung vị của mẫu', 'không đổi', ['tăng lên', 'giảm đi', 'tăng gấp đôi'], 'Thứ tự của các giá trị ở giữa không thay đổi nên trung vị không đổi. Còn số trung bình thì tăng.')],
+        [2, () => { const t = rnd(2), d = ri(1, 3), s = ri(1, 5), v = [0, 1, 2, 3, 4].map(i => s + i * d), w = t ? v : v.slice(0, 4).concat([s + 30]);
+          return VV(tf(`Với mẫu số liệu ${list(w)}, số trung bình bằng trung vị.`, !!t, t ? 'Các giá trị cách đều và đối xứng quanh giá trị giữa, nên số trung bình bằng trung vị.' : `Giá trị $${s + 30}$ quá lớn kéo số trung bình lên cao hơn trung vị.`), { k: 'tfMeanMed', w }); }]
+      ] },
+      { id: 'q4', title: 'Tứ phân vị, mốt', T: [
+        [0, () => mc('Mốt của mẫu số liệu là', 'giá trị có tần số lớn nhất', ['giá trị lớn nhất', 'giá trị đứng chính giữa', 'trung bình cộng các giá trị'], 'Mốt là giá trị xuất hiện nhiều lần nhất.')],
+        [0, R(() => { const vals = shuffle(sorted(4, 1, 15)), m = vals[0], data = shuffle([m, m, m, vals[1], vals[1], vals[2], vals[3]]), c = $(m);
+          return VV(mc(`Mốt của mẫu số liệu ${list(data)} là`, c, wrongs(c, [vals[1], Math.max(...data), vals[2], vals[3]].map($)), `Giá trị $${m}$ xuất hiện $3$ lần, nhiều nhất.`), { k: 'mode', v: data }); })],
+        [0, () => mc('Ba tứ phân vị $Q_1$, $Q_2$, $Q_3$ chia mẫu số liệu đã sắp xếp thành', 'bốn phần, mỗi phần chứa khoảng $25\\%$ số giá trị', ['ba phần, mỗi phần chứa khoảng $33\\%$ số giá trị', 'hai phần bằng nhau', 'bốn phần có tổng các giá trị bằng nhau'], 'Ba điểm chia tạo ra bốn phần, mỗi phần có khoảng một phần tư số giá trị.')],
+        [0, () => { const t = rnd(2); return tf(t ? 'Tứ phân vị thứ hai $Q_2$ chính là trung vị của mẫu số liệu.' : 'Tứ phân vị thứ hai $Q_2$ chính là số trung bình của mẫu số liệu.', !!t, '$Q_2$ là trung vị. $Q_1$, $Q_3$ là trung vị của nửa dưới và nửa trên.'); }],
+        [0, () => fill(['$Q_2$ là ', 0, ' của mẫu. $Q_1$ là trung vị của nửa ', 1, ' của mẫu đã sắp xếp.'], ['trung vị', 'số trung bình', 'dưới', 'trên'], ['trung vị', 'dưới'], '$Q_1$ là trung vị của nửa dưới, $Q_3$ là trung vị của nửa trên.')],
+        [1, R(() => { const xs = sorted(4, 4, 10), fs = shuffle([ri(8, 12), ri(1, 4), ri(3, 6), ri(1, 5)]), mi = fs.indexOf(Math.max(...fs)); if (fs.filter(f => f === fs[mi]).length > 1) no(); const c = $(xs[mi]);
+          const tab = `$\\begin{array}{|c|c|c|c|c|}\\hline \\text{Điểm}&${xs.join('&')}\\\\\\hline \\text{Số HS}&${fs.join('&')}\\\\\\hline\\end{array}$`;
+          return VV(mc(`Bảng điểm kiểm tra của một nhóm học sinh:<br>${tab}<br>Mốt của mẫu số liệu là`, c, wrongs(c, xs.filter(x => x !== xs[mi]).map($).concat([$(fs[mi])])), `Điểm $${xs[mi]}$ có nhiều học sinh nhất ($${fs[mi]}$ em), nên mốt là $${xs[mi]}$.`), { k: 'modeTab', xs, fs }); })],
+        [1, () => { const t = rnd(2); return tf(t ? 'Một mẫu số liệu có thể có nhiều mốt.' : 'Mỗi mẫu số liệu chỉ có đúng một mốt.', !!t, 'Có thể có nhiều giá trị cùng có tần số lớn nhất, khi đó mẫu có nhiều mốt.'); }],
+        [1, () => { const i = ri(1, 3); return mc(`Khoảng bao nhiêu phần trăm số giá trị của mẫu nhỏ hơn hoặc bằng $Q_${i}$?`, `$${25 * i}\\%$`, [1, 2, 3, 4].filter(j => j !== i).map(j => `$${25 * j}\\%$`), `$Q_1$, $Q_2$, $Q_3$ lần lượt ứng với khoảng $25\\%$, $50\\%$, $75\\%$ số giá trị đứng trước.`); }],
+        [1, () => mc('Cửa hàng giày muốn biết nên nhập nhiều cỡ giày nào nhất. Số đặc trưng nào hữu ích nhất?', 'mốt', ['số trung bình', 'trung vị', 'khoảng biến thiên'], 'Cỡ giày bán được nhiều nhất chính là mốt của mẫu số liệu.')],
+        [2, R(() => { const v = sorted(7, 1, 40), w = rnd(2) ? 1 : 3, ans = w === 1 ? v[1] : v[5], c = $(ans);
+          return VV(mc(`Mẫu số liệu đã sắp xếp ${list(v)}. Tứ phân vị $Q_${w}$ là`, c, wrongs(c, [v[3], w === 1 ? v[2] : v[4], w === 1 ? v[0] : v[6], w === 1 ? v[5] : v[1]].map($)), `$Q_2=${v[3]}$ là giá trị thứ $4$. Nửa ${w === 1 ? 'dưới' : 'trên'} gồm ${list(w === 1 ? v.slice(0, 3) : v.slice(4))}, trung vị của nửa này là $${ans}$.`), { k: 'quart', v, w }); })],
+        [2, () => match([['mốt', 'giá trị xuất hiện nhiều nhất'], ['trung vị', 'giá trị đứng giữa'], ['$Q_1$', 'trung vị của nửa dưới'], ['$Q_3$', 'trung vị của nửa trên']])],
+        [2, () => { const t = rnd(2); return tf(t ? 'Có thể tìm mốt cho dữ liệu không phải là số, ví dụ màu áo được chọn nhiều nhất.' : 'Có thể tìm số trung bình cho dữ liệu không phải là số, ví dụ màu áo.', !!t, 'Mốt chỉ cần đếm số lần xuất hiện nên dùng được cho dữ liệu không phải số. Số trung bình thì cần cộng các giá trị.'); }]
+      ] },
+      { id: 'q5', title: 'Khoảng biến thiên, tứ phân vị', T: [
+        [0, () => mc('Khoảng biến thiên $R$ của mẫu số liệu là', 'hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất', ['hiệu giữa $Q_3$ và $Q_1$', 'tổng của giá trị lớn nhất và giá trị nhỏ nhất', 'trung bình cộng của giá trị lớn nhất và nhỏ nhất'], '$R=x_{\\max}-x_{\\min}$.')],
+        [0, () => mc('Khoảng tứ phân vị $\\Delta_Q$ bằng', '$Q_3-Q_1$', ['$Q_3+Q_1$', '$Q_2-Q_1$', '$\\dfrac{Q_1+Q_3}{2}$'], '$\\Delta_Q=Q_3-Q_1$ là độ dài khoảng chứa khoảng $50\\%$ số liệu ở giữa.')],
+        [0, () => { const t = rnd(2); return tf(t ? 'Khoảng biến thiên càng lớn thì mẫu số liệu càng phân tán.' : 'Khoảng biến thiên càng lớn thì mẫu số liệu càng tập trung.', !!t, 'Khoảng biến thiên lớn nghĩa là các giá trị trải ra rộng, tức là phân tán.'); }],
+        [0, () => { const sp = spreadPair(); return VV(mc('Biểu đồ chấm của hai mẫu số liệu như hình. Mẫu nào phân tán hơn?', 'Mẫu ' + sp.w, ['Mẫu ' + (sp.w === 'A' ? 'B' : 'A'), 'Hai mẫu phân tán như nhau', 'Không so sánh được'], `Các chấm của mẫu ${sp.w} trải ra rộng hơn trên trục số nên mẫu ${sp.w} phân tán hơn.`, figDots([['A', sp.A], ['B', sp.B]])), { k: 'spread', A: sp.A, B: sp.B }); }],
+        [1, () => mc('Nhược điểm của khoảng biến thiên là', 'chỉ dùng giá trị lớn nhất và nhỏ nhất nên dễ bị ảnh hưởng bởi giá trị bất thường', ['phải dùng tất cả các giá trị nên tính lâu', 'luôn bằng $0$', 'không đo được độ phân tán'], 'Một giá trị bất thường làm khoảng biến thiên rất lớn dù đa số số liệu tập trung.')],
+        [1, () => mc('Khoảng tứ phân vị đo độ phân tán của khoảng bao nhiêu phần trăm số liệu nằm ở giữa mẫu?', '$50\\%$', ['$25\\%$', '$75\\%$', '$100\\%$'], 'Từ $Q_1$ đến $Q_3$ chứa khoảng $50\\%$ số liệu ở giữa.')],
+        [1, () => { const t = rnd(2); return tf(t ? 'Khoảng tứ phân vị ít bị ảnh hưởng bởi giá trị bất thường hơn khoảng biến thiên.' : 'Khoảng tứ phân vị bị ảnh hưởng bởi giá trị bất thường nhiều hơn khoảng biến thiên.', !!t, 'Khoảng tứ phân vị bỏ qua một phần tư số liệu ở mỗi đầu, nên ít chịu ảnh hưởng của giá trị bất thường.'); }],
+        [1, R(() => { const v = sorted(6, 10, 20), big = ri(45, 80), data = shuffle(v.concat([big])), c = $(big);
+          return VV(mc(`Trong mẫu số liệu ${list(data)}, giá trị nào có thể là giá trị ngoại lệ?`, c, wrongs(c, [v[5], v[0], v[3]].map($)), `$${big}$ lớn hơn hẳn các giá trị còn lại (chỉ từ $${v[0]}$ đến $${v[5]}$), nên đó là giá trị ngoại lệ.`), { k: 'outlier', v: data, x: big }); })],
+        [2, () => { const t = rnd(2); return tf(t ? 'Hai mẫu số liệu có cùng khoảng biến thiên thì có độ phân tán như nhau.' : 'Hai mẫu số liệu có cùng khoảng biến thiên vẫn có thể có độ phân tán khác nhau.', !t, 'Khoảng biến thiên chỉ dựa vào hai giá trị ở hai đầu. Các giá trị ở giữa có thể tập trung hay trải rộng rất khác nhau.'); }],
+        [2, () => { const c = pick([5, 10, 20]); return mc(`Cộng thêm $${c}$ vào mỗi giá trị của mẫu số liệu. Khoảng biến thiên của mẫu mới`, 'không đổi', [`tăng thêm $${c}$`, `tăng thêm $${2 * c}$`, `gấp $${c}$ lần`], 'Giá trị lớn nhất và nhỏ nhất cùng tăng như nhau nên hiệu của chúng không đổi.'); }],
+        [2, () => match([['$R$', 'lớn nhất trừ nhỏ nhất'], ['$\\Delta_Q$', '$Q_3-Q_1$'], ['$s^2$', 'phương sai'], ['$s$', 'độ lệch chuẩn']], 'Các số đặc trưng đo mức độ phân tán.')]
+      ] },
+      { id: 'q6', title: 'Phương sai, độ lệch chuẩn', T: [
+        [0, () => mc('Độ lệch chuẩn của mẫu số liệu là', 'căn bậc hai số học của phương sai', ['bình phương của phương sai', 'một nửa phương sai', 'hiệu giữa $Q_3$ và $Q_1$'], '$s=\\sqrt{s^2}$.')],
+        [0, () => mc('Phương sai cho biết điều gì về mẫu số liệu?', 'mức độ phân tán của số liệu quanh số trung bình', ['giá trị ở trung tâm của mẫu', 'giá trị xuất hiện nhiều nhất', 'giá trị đứng giữa mẫu'], 'Phương sai là trung bình của bình phương độ lệch so với số trung bình.')],
+        [0, () => { const t = rnd(2); return tf(t ? 'Độ lệch chuẩn có cùng đơn vị đo với số liệu.' : 'Phương sai có cùng đơn vị đo với số liệu.', !!t, 'Phương sai có đơn vị là bình phương đơn vị của số liệu. Lấy căn bậc hai thì độ lệch chuẩn trở về cùng đơn vị.'); }],
+        [0, () => fill(['Độ lệch chuẩn $s=$ ', 0, '. Phương sai càng ', 1, ' thì số liệu càng phân tán.'], ['$\\sqrt{s^2}$', '$\\left(s^2\\right)^2$', 'lớn', 'nhỏ'], ['$\\sqrt{s^2}$', 'lớn'], 'Phương sai và độ lệch chuẩn càng lớn thì số liệu càng phân tán.')],
+        [1, R(() => { const a = dec1(), b = dec1(); if (a === b) no(); const w = a > b ? 'A' : 'B';
+          return VV(mc(`Mẫu A có độ lệch chuẩn $s_A=${nt(a, 1)}$, mẫu B có $s_B=${nt(b, 1)}$. Mẫu nào phân tán hơn?`, 'Mẫu ' + w, ['Mẫu ' + (w === 'A' ? 'B' : 'A'), 'Hai mẫu như nhau', 'Không so sánh được'], `Độ lệch chuẩn lớn hơn thì phân tán hơn, nên mẫu ${w} phân tán hơn.`), { k: 'sCompare', a, b }); })],
+        [1, () => { const t = pick([0, 1, 2]); return tf(['Phương sai luôn là số không âm.', 'Phương sai bằng $0$ khi mọi giá trị của mẫu bằng nhau.', 'Phương sai có thể là một số âm.'][t], t < 2, 'Phương sai là trung bình của các bình phương nên không âm. Nó bằng $0$ khi mọi giá trị bằng số trung bình.'); }],
+        [1, () => mc('Nếu mọi giá trị của mẫu số liệu đều bằng nhau thì độ lệch chuẩn bằng', '$0$', ['$1$', 'giá trị chung đó', 'không xác định'], 'Không có giá trị nào lệch khỏi số trung bình nên $s=0$.')],
+        [1, () => { const u = pick(['cm', 'kg', 'm', 'giây']); return mc(`Số liệu đo bằng đơn vị ${u}. Đơn vị của phương sai là`, u === 'giây' ? 'giây bình phương' : `$\\text{${u}}^2$`, [u, 'không có đơn vị', u === 'giây' ? 'giây lập phương' : `$\\text{${u}}^3$`], 'Phương sai là trung bình của bình phương độ lệch, nên có đơn vị bình phương.'); }],
+        [2, () => { const c = pick([3, 5, 10]); return mc(`Cộng thêm $${c}$ vào mỗi giá trị của mẫu số liệu. Độ lệch chuẩn của mẫu mới`, 'không đổi', [`tăng thêm $${c}$`, `tăng thêm $${c * c}$`, `gấp $${c}$ lần`], 'Số trung bình cũng tăng thêm như vậy, nên độ lệch của từng giá trị không đổi.'); }],
+        [2, R(() => { const a = dec1(), b = dec1(), m = ri(60, 85); if (abs(a - b) < 5) no(); const w = a < b ? 'A' : 'B';
+          return VV(mc(`Hai lớp có cùng điểm trung bình $${nt(m, 1)}$. Độ lệch chuẩn của lớp A là $${nt(a, 1)}$, của lớp B là $${nt(b, 1)}$. Nhận xét nào đúng?`, `Điểm của lớp ${w} đồng đều hơn`, [`Điểm của lớp ${w === 'A' ? 'B' : 'A'} đồng đều hơn`, `Lớp ${w} học giỏi hơn`, `Lớp ${w === 'A' ? 'B' : 'A'} học giỏi hơn`], `Cùng điểm trung bình, lớp có độ lệch chuẩn nhỏ hơn thì điểm tập trung hơn. Độ lệch chuẩn không cho biết lớp nào giỏi hơn.`), { k: 'classS', a, b }); })],
+        [2, () => { const sp = spreadPair(); return VV(mc('Hai mẫu số liệu có cùng số trung bình, biểu đồ chấm như hình. Mẫu nào có độ lệch chuẩn lớn hơn?', 'Mẫu ' + sp.w, ['Mẫu ' + (sp.w === 'A' ? 'B' : 'A'), 'Bằng nhau vì cùng số trung bình', 'Không so sánh được'], `Các giá trị của mẫu ${sp.w} nằm xa số trung bình hơn nên độ lệch chuẩn lớn hơn.`, figDots([['A', sp.A], ['B', sp.B]])), { k: 'spread', A: sp.A, B: sp.B }); }],
+        [2, () => { const t = rnd(2); return tf(t ? 'Nhân mỗi giá trị của mẫu với $2$ thì độ lệch chuẩn tăng gấp $2$ lần.' : 'Nhân mỗi giá trị của mẫu với $2$ thì phương sai tăng gấp $2$ lần.', !!t, 'Mọi độ lệch đều gấp $2$ lần, nên độ lệch chuẩn gấp $2$ lần còn phương sai gấp $4$ lần.'); }]
+      ] }
+    ];
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== vui.js : Học vui — chương Vectơ (các khái niệm mở đầu) học theo vòng chơi ngắn ===== */
+(function (G) {
+  const OT = G.OT, D = typeof document !== 'undefined' ? document : null;
+  const S = OT.S;
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = a => a[rnd(a.length)];
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  const V = s => '$\\vv{' + s + '}$';
+  const pts2 = () => pick([['A', 'B'], ['M', 'N'], ['P', 'Q'], ['E', 'F'], ['C', 'D'], ['I', 'K'], ['H', 'K']]);
+  const pts3 = () => pick([['A', 'B', 'C'], ['M', 'N', 'P'], ['D', 'E', 'F'], ['I', 'J', 'K']]);
+
+  /* ---------- kiểu câu hỏi ---------- */
+  const mc = (q, cor, wr, ex, fig) => { const o = shuffle([cor].concat(wr.slice(0, 3))); return { t: 'mc', q, fig: fig || '', opts: o, a: o.indexOf(cor), ex }; };
+  const tf = (q, a, ex, fig) => ({ t: 'tf', q, a, ex, fig: fig || '' });
+  const fill = (q, bank, a, ex, any) => ({ t: 'fill', q, bank: shuffle(bank), a, ex, any: !!any });   // q: mảng gồm chữ và số thứ tự chỗ trống
+  const match = (pairs, ex, q) => ({ t: 'match', pairs, ex: ex || '', q: q || '' });   // q: lời dẫn hiện phía trên các thẻ (nếu có)
+
+  /* ---------- hình vẽ ---------- */
+  function fig1(P, Q) {   // một vectơ từ P đến Q
+    const a = pick([0, 18, -18, 32, -32, 180, 162, 198, 148, 212]) * Math.PI / 180, W = 260, H = 116, cx = 130, cy = 58, r = 84;
+    const x1 = cx - r * Math.cos(a), y1 = cy + r * Math.sin(a) * 0.62, x2 = cx + r * Math.cos(a), y2 = cy - r * Math.sin(a) * 0.62;
+    const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L;
+    let s = `<rect width="${W}" height="${H}" fill="#fff"/>` + S.arrow(x1, y1, x2, y2, { stroke: S.blue, w: 2.4, head: 13 }) + S.dot(x1, y1, 3.4);
+    s += S.text(x1 - ux * 16, y1 - uy * 16, P, { size: 18 }) + S.text(x2 + ux * 16, y2 + uy * 16, Q, { size: 18 });
+    return S.wrap(W, H, s, W);
+  }
+  function fig3(A, M, B) {   // ba điểm thẳng hàng, M là trung điểm AB
+    const W = 260, H = 70; let s = `<rect width="${W}" height="${H}" fill="#fff"/>` + S.line(30, 42, 230, 42, { w: 1.8 });
+    [[30, A], [130, M], [230, B]].forEach(p => { s += S.dot(p[0], 42, 3.6) + S.text(p[0], 20, p[1], { size: 18 }); });
+    s += S.line(78, 37, 78, 47, { w: 1.3 }) + S.line(182, 37, 182, 47, { w: 1.3 });
+    return S.wrap(W, H, s, W);
+  }
+  function figPara(center) {   // hình bình hành ABCD (tâm O)
+    const P = { A: [0, 0], B: [4, 0], D: [1.6, 2.6] }; P.C = [5.6, 2.6]; P.O = [2.8, 1.3];
+    const g = n => [30 + P[n][0] * 46, 28 + (3 - P[n][1]) * 46], c = g('O');
+    let s = '<rect width="310" height="190" fill="#fff"/>' + S.poly([g('A'), g('B'), g('C'), g('D')]);
+    if (center) s += S.line(...g('A'), ...g('C'), { w: 1.1 }) + S.line(...g('B'), ...g('D'), { w: 1.1 }) + S.dot(c[0], c[1], 2.8) + S.text(c[0], c[1] + 15, 'O');
+    ['A', 'B', 'C', 'D'].forEach(n => { s += S.vlabel(g(n), c, n, 13); });
+    return S.wrap(310, 190, s, 290);
+  }
+  const HEX = (() => { const P = { O: [0, 0] }; 'ABCDEF'.split('').forEach((n, i) => { const t = Math.PI - i * Math.PI / 3; P[n] = [Math.cos(t), Math.sin(t)]; }); return P; })();
+  function figHex() {
+    const g = n => [130 + HEX[n][0] * 92, 100 - HEX[n][1] * 92];
+    let s = '<rect width="260" height="200" fill="#fff"/>' + S.poly('ABCDEF'.split('').map(g));
+    s += S.line(...g('A'), ...g('D'), { w: 1 }) + S.line(...g('B'), ...g('E'), { w: 1 }) + S.line(...g('C'), ...g('F'), { w: 1 }) + S.dot(130, 100, 2.8) + S.text(140, 114, 'O');
+    'ABCDEF'.split('').forEach(n => { s += S.vlabel(g(n), [130, 100], n, 14); });
+    return S.wrap(260, 200, s, 250);
+  }
+  /* lưới ô vuông: vectơ u và bốn vectơ a, b, c, d */
+  const DIRS = [[1, 0], [0, 1], [1, 1], [1, -1], [2, 1], [1, 2], [2, -1], [1, -2], [3, 1], [1, 3]];
+  const fits = v => Math.abs(v[0]) <= 3 && Math.abs(v[1]) <= 4 && (v[0] || v[1]);
+  const cross = (a, b) => a[0] * b[1] - a[1] * b[0], dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+  const desc = v => [v[0] > 0 ? `sang phải ${v[0]} ô` : v[0] < 0 ? `sang trái ${-v[0]} ô` : '', v[1] > 0 ? `lên ${v[1]} ô` : v[1] < 0 ? `xuống ${-v[1]} ô` : ''].filter(Boolean).join(', ');
+  function nonPar(d, n) {
+    const c = shuffle([[-d[1], d[0]], [d[1], -d[0]], [-d[0], d[1]], [d[0], -d[1]], [d[1], d[0]], [d[0] + 1, d[1]], [d[0], d[1] + 1], [d[0] - 1, d[1]]]).filter(v => fits(v) && cross(v, d) !== 0);
+    const out = []; for (const v of c) { if (!out.some(o => cross(o, v) === 0 && dot(o, v) > 0)) out.push(v); if (out.length === n) break; }
+    if (out.length < n) throw 0; return out;
+  }
+  function gridQ(kind) {
+    for (let t = 0; t < 50; t++) {
+      try {
+        let d = pick(kind === 'bang' ? DIRS.slice(0, 6) : DIRS); if (rnd(2)) d = [-d[0], -d[1]];
+        const u = d, k2 = fits([2 * d[0], 2 * d[1]]); let cor, ds, what;
+        if (kind === 'phuong') { cor = pick([[-d[0], -d[1]]].concat(k2 ? [[2 * d[0], 2 * d[1]], [-2 * d[0], -2 * d[1]]] : [])); ds = nonPar(d, 3); what = 'cùng phương với'; }
+        else if (kind === 'huong') { cor = k2 && rnd(2) ? [2 * d[0], 2 * d[1]] : d; ds = [[-d[0], -d[1]]].concat(nonPar(d, 2)); what = 'cùng hướng với'; }
+        else if (kind === 'nguoc') { cor = k2 && rnd(2) ? [-2 * d[0], -2 * d[1]] : [-d[0], -d[1]]; ds = [k2 ? [2 * d[0], 2 * d[1]] : d].concat(nonPar(d, 2)); what = 'ngược hướng với'; }
+        else { cor = d; ds = [[2 * d[0], 2 * d[1]], [-d[0], -d[1]], [-d[1], d[0]]]; what = 'bằng'; }
+        const letters = shuffle(['a', 'b', 'c', 'd', 'm', 'n', 'v', 'w']).slice(0, 4).sort();
+        const items = shuffle([{ v: cor, ok: 1 }].concat(ds.map(v => ({ v })))); items.forEach((it, i) => { it.l = letters[i]; });
+        const slots = [{ v: u, l: 'u' }].concat(items);
+        const list = slots.map((sl, i) => { const r = Math.floor(i / 3), c = i % 3; return { x0: 5 * c + Math.floor((5 - sl.v[0]) / 2), y0: (1 - r) * 6 + Math.floor((6 - sl.v[1]) / 2), vx: sl.v[0], vy: sl.v[1], label: sl.l }; });
+        const fig = OT.gridVecFig(list, 15, 12, 19), ok = items.find(i => i.ok);
+        const why = kind === 'phuong' ? 'có giá song song với giá của $\\vv{u}$' : kind === 'huong' ? 'cùng phương và cùng chiều đi với $\\vv{u}$' : kind === 'nguoc' ? 'cùng phương nhưng đi theo chiều ngược lại' : 'cùng hướng và có cùng độ dài với $\\vv{u}$';
+        const q = mc(`Vectơ nào ${what} vectơ $\\vv{u}$?`, V(ok.l), items.filter(i => !i.ok).map(i => V(i.l)),
+          `$\\vv{u}$ đi ${desc(u)}. ${V(ok.l)} đi ${desc(ok.v)}, nên ${V(ok.l)} ${why}.`, fig);
+        q.chk = { kind, u, items: items.map(it => ({ v: it.v, l: it.l })) }; return q;
+      } catch (e) { /* thử lại */ }
+    }
+    throw new Error('grid');
+  }
+  /* đếm vectơ bằng / cùng hướng với một vectơ trong lục giác đều */
+  function hexCount(target, rel) {
+    const N = 'ABCDEFO'.split(''), v = (a, b) => [HEX[b][0] - HEX[a][0], HEX[b][1] - HEX[a][1]], t = v(target[0], target[1]);
+    const eq = (p, q) => Math.abs(p[0] - q[0]) < 1e-9 && Math.abs(p[1] - q[1]) < 1e-9, par = (p, q) => Math.abs(cross(p, q)) < 1e-9;
+    const res = [];
+    for (const a of N) for (const b of N) { if (a === b || a + b === target) continue; const w = v(a, b); if (rel === 'bang' ? eq(w, t) : par(w, t) && dot(w, t) > 0) res.push(a + b); }
+    return res;
+  }
+
+  /* ---------- nội dung: 6 bài, mỗi mẫu câu có mức 0 (nhớ), 1 (hiểu), 2 (vận dụng) ---------- */
+  const LESSONS = [
+    { id: 'l1', title: 'Vectơ là gì?', T: [
+      [0, () => mc('Vectơ là', 'một đoạn thẳng có hướng', ['một đoạn thẳng', 'một đường thẳng', 'một tia'], 'Vectơ là một đoạn thẳng có hướng: đã chỉ rõ điểm nào là điểm đầu, điểm nào là điểm cuối.')],
+      [0, () => { const [P, Q] = pts2(); return mc('Vectơ trong hình được kí hiệu là', V(P + Q), [V(Q + P), `$${P}${Q}$`, `$${Q}${P}$`], `Mũi tên đi từ $${P}$ đến $${Q}$ nên $${P}$ là điểm đầu, $${Q}$ là điểm cuối. Kí hiệu ${V(P + Q)}, điểm đầu viết trước. Còn $${P}${Q}$ không có mũi tên là đoạn thẳng.`, fig1(P, Q)); }],
+      [0, () => { const [P, Q] = pts2(); return mc(`Vectơ ${V(P + Q)} có điểm đầu là`, `điểm $${P}$`, [`điểm $${Q}$`, `đoạn thẳng $${P}${Q}$`, `trung điểm của $${P}${Q}$`], `Trong kí hiệu ${V(P + Q)}, chữ viết trước là điểm đầu, chữ viết sau là điểm cuối.`); }],
+      [0, () => { const [P, Q] = pts2(); return mc(`Vectơ ${V(P + Q)} có điểm cuối là`, `điểm $${Q}$`, [`điểm $${P}$`, `đường thẳng $${P}${Q}$`, `trung điểm của $${P}${Q}$`], `Trong kí hiệu ${V(P + Q)}, chữ viết sau là điểm cuối.`); }],
+      [0, () => { const [P, Q] = pts2(); return fill([`Vectơ ${V(P + Q)} có điểm `, 0, ` là $${P}$ và điểm `, 1, ` là $${Q}$.`], ['đầu', 'cuối', 'giữa'], ['đầu', 'cuối'], 'Điểm đầu viết trước, điểm cuối viết sau.'); }],
+      [1, () => { const [P, Q] = pts2(); return tf(`${V(P + Q)} và ${V(Q + P)} là cùng một vectơ.`, false, 'Đổi chỗ điểm đầu và điểm cuối thì được vectơ có hướng ngược lại, nên đây là hai vectơ khác nhau.'); }],
+      [1, () => { const [P, Q] = pts2(); return mc('Điểm cuối của vectơ trong hình là', `$${Q}$`, [`$${P}$`, `cả $${P}$ và $${Q}$`, 'không xác định được'], 'Điểm cuối là đầu có mũi tên. Điểm đầu là nơi mũi tên bắt đầu.', fig1(P, Q)); }],
+      [1, () => { const [A, B, C] = pts3(); return match([[V(A + B), `đầu $${A}$, cuối $${B}$`], [V(B + A), `đầu $${B}$, cuối $${A}$`], [V(A + C), `đầu $${A}$, cuối $${C}$`], [V(C + A), `đầu $${C}$, cuối $${A}$`]]); }],
+      [1, () => mc('Từ hai điểm phân biệt $A$, $B$ lập được bao nhiêu vectơ có điểm đầu khác điểm cuối?', '$2$', ['$1$', '$3$', '$4$'], 'Đó là $\\vv{AB}$ và $\\vv{BA}$.')],
+      [2, () => mc('Cho tam giác $ABC$. Có bao nhiêu vectơ có điểm đầu và điểm cuối là hai đỉnh khác nhau của tam giác?', '$6$', ['$3$', '$9$', '$4$'], 'Mỗi cặp đỉnh cho $2$ vectơ ngược chiều nhau: $\\vv{AB},\\vv{BA},\\vv{AC},\\vv{CA},\\vv{BC},\\vv{CB}$.')],
+      [2, () => tf('Với hai điểm phân biệt $A$, $B$, có đúng một vectơ có điểm đầu $A$ và điểm cuối $B$.', true, 'Biết điểm đầu và điểm cuối thì vectơ được xác định duy nhất, đó là $\\vv{AB}$.')],
+      [2, () => mc('Cho bốn điểm phân biệt $A$, $B$, $C$, $D$. Có bao nhiêu vectơ có điểm đầu là $A$ và điểm cuối là một trong các điểm còn lại?', '$3$', ['$4$', '$6$', '$12$'], 'Đó là $\\vv{AB}$, $\\vv{AC}$, $\\vv{AD}$.')]
+    ] },
+    { id: 'l2', title: 'Giá và độ dài', T: [
+      [0, () => mc('Giá của vectơ $\\vv{AB}$ là', 'đường thẳng $AB$', ['đoạn thẳng $AB$', 'tia $AB$', 'độ dài đoạn thẳng $AB$'], 'Giá của vectơ là đường thẳng đi qua điểm đầu và điểm cuối của vectơ.')],
+      [0, () => mc('Độ dài của vectơ $\\vv{AB}$ là', 'độ dài đoạn thẳng $AB$', ['đường thẳng $AB$', 'trung điểm của đoạn $AB$', 'tia $AB$'], 'Độ dài của vectơ là khoảng cách giữa điểm đầu và điểm cuối: $|\\vv{AB}|=AB$.')],
+      [0, () => mc('Độ dài của vectơ $\\vv{AB}$ được kí hiệu là', '$|\\vv{AB}|$', ['$\\vv{AB}$', '$AB^2$', '$-\\vv{AB}$'], 'Viết vectơ trong dấu giá trị tuyệt đối: $|\\vv{AB}|=AB$.')],
+      [0, () => fill(['Giá của vectơ là đường thẳng đi qua ', 0, ' và ', 1, ' của vectơ.'], ['điểm đầu', 'điểm cuối', 'trung điểm'], ['điểm đầu', 'điểm cuối'], 'Đường thẳng nối điểm đầu và điểm cuối gọi là giá của vectơ.', true)],
+      [1, () => { const a = 2 + rnd(8); return mc(`Cho đoạn thẳng $AB=${a}$ cm. Độ dài của vectơ $\\vv{BA}$ là`, `$${a}$ cm`, [`$-${a}$ cm`, '$0$ cm', `$${2 * a}$ cm`], '$|\\vv{BA}|=BA=AB$. Độ dài luôn không âm, đổi chiều vectơ không làm thay đổi độ dài.'); }],
+      [1, () => tf('$|\\vv{AB}|=|\\vv{BA}|$', true, 'Cả hai đều bằng độ dài đoạn thẳng $AB$.')],
+      [1, () => tf('Độ dài của một vectơ có thể là số âm.', false, 'Độ dài là khoảng cách giữa hai điểm nên luôn lớn hơn hoặc bằng $0$.')],
+      [1, () => { const a = 2 + rnd(8), v = pick(['AB', 'BC', 'CA', 'BA', 'CB', 'AC']); return mc(`Cho tam giác đều $ABC$ cạnh $${a}$. Độ dài của vectơ ${V(v)} bằng`, `$${a}$`, [`$${2 * a}$`, `$\\dfrac{${a}}{2}$`, `$${a}\\sqrt{3}$`], `$|${'\\vv{' + v + '}'}|=${v}=${a}$ vì tam giác đều có ba cạnh bằng nhau.`, OT.shapeFig('tgdeu')); }],
+      [2, () => { const a = 2 + rnd(7); return mc(`Cho hình vuông $ABCD$ cạnh $${a}$. Độ dài của vectơ $\\vv{AC}$ bằng`, `$${a}\\sqrt{2}$`, [`$${a}$`, `$${2 * a}$`, `$${a}\\sqrt{3}$`], `$AC$ là đường chéo: $AC=\\sqrt{${a}^2+${a}^2}=${a}\\sqrt{2}$.`, OT.rectFig(a, a, ['A', 'B', 'C', 'D'], true)); }],
+      [2, () => { const [a, b, c] = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10]]); return mc(`Cho hình chữ nhật $ABCD$ có $AB=${a}$, $AD=${b}$. Độ dài của vectơ $\\vv{BD}$ bằng`, `$${c}$`, [`$${a + b}$`, `$${Math.abs(a - b)}$`, `$${a * b}$`], `$BD$ là đường chéo: $BD=\\sqrt{${a}^2+${b}^2}=${c}$.`, OT.rectFig(a, b, ['A', 'B', 'C', 'D'], false)); }],
+      [2, () => match([['$|\\vv{AB}|$', 'độ dài đoạn thẳng $AB$'], ['giá của $\\vv{AB}$', 'đường thẳng $AB$'], ['điểm đầu của $\\vv{AB}$', 'điểm $A$'], ['điểm cuối của $\\vv{AB}$', 'điểm $B$']])]
+    ] },
+    { id: 'l3', title: 'Cùng phương', T: [
+      [0, () => mc('Hai vectơ được gọi là cùng phương nếu', 'giá của chúng song song hoặc trùng nhau', ['chúng có cùng độ dài', 'chúng có chung điểm đầu', 'giá của chúng cắt nhau'], 'Định nghĩa: hai vectơ cùng phương khi giá của chúng song song hoặc trùng nhau.')],
+      [0, () => fill(['Hai vectơ cùng phương nếu giá của chúng ', 0, ' hoặc ', 1, '.'], ['song song', 'trùng nhau', 'cắt nhau', 'vuông góc'], ['song song', 'trùng nhau'], 'Giá song song hoặc trùng nhau thì hai vectơ cùng phương.', true)],
+      [0, () => gridQ('phuong')],
+      [1, () => tf('Hai vectơ cùng phương thì cùng hướng.', false, 'Hai vectơ cùng phương có thể cùng hướng hoặc ngược hướng.')],
+      [1, () => mc('Cho hình bình hành $ABCD$. Vectơ nào cùng phương với $\\vv{AB}$?', pick([V('CD'), V('DC')]), [V('AD'), V('BC'), V('AC')], 'Trong hình bình hành, $AB$ song song với $CD$ nên $\\vv{AB}$ cùng phương với $\\vv{CD}$ và $\\vv{DC}$.', figPara(false))],
+      [1, () => gridQ('phuong')],
+      [2, () => tf('Ba điểm phân biệt $A$, $B$, $C$ thẳng hàng khi và chỉ khi hai vectơ $\\vv{AB}$ và $\\vv{AC}$ cùng phương.', true, 'Hai vectơ cùng điểm đầu $A$ cùng phương thì có chung giá đi qua $A$, nên $A$, $B$, $C$ cùng nằm trên một đường thẳng, và ngược lại.')],
+      [2, () => mc('Cho ba điểm phân biệt $A$, $B$, $C$ thẳng hàng. Khẳng định nào luôn đúng?', '$\\vv{AB}$ và $\\vv{BC}$ cùng phương', ['$\\vv{AB}$ và $\\vv{BC}$ cùng hướng', '$\\vv{AB}$ và $\\vv{AC}$ ngược hướng', '$\\vv{AB}$ và $\\vv{AC}$ có cùng độ dài'], 'Các vectơ đều nằm trên cùng một đường thẳng nên luôn cùng phương. Cùng hướng hay ngược hướng còn tùy thứ tự của ba điểm.')]
+    ] },
+    { id: 'l4', title: 'Cùng hướng, ngược hướng', T: [
+      [0, () => mc('Ta chỉ xét hai vectơ cùng hướng hay ngược hướng khi', 'hai vectơ đó cùng phương', ['hai vectơ đó có cùng độ dài', 'hai vectơ đó có chung điểm đầu', 'với hai vectơ bất kì'], 'Hướng chỉ được so sánh khi hai vectơ cùng phương.')],
+      [0, () => gridQ('huong')],
+      [0, () => gridQ('nguoc')],
+      [1, () => { const [A, M, B] = pick([['A', 'M', 'B'], ['C', 'I', 'D'], ['E', 'K', 'F']]); return mc(`Cho $${M}$ là trung điểm của đoạn $${A}${B}$. Hai vectơ ${V(M + A)} và ${V(M + B)}`, 'ngược hướng', ['cùng hướng', 'không cùng phương', 'bằng nhau'], `Hai vectơ cùng điểm đầu $${M}$, một vectơ chỉ về phía $${A}$, một vectơ chỉ về phía $${B}$, nên ngược hướng.`, fig3(A, M, B)); }],
+      [1, () => { const [A, M, B] = pick([['A', 'M', 'B'], ['C', 'I', 'D'], ['E', 'K', 'F']]); return mc(`Cho $${M}$ là trung điểm của đoạn $${A}${B}$. Hai vectơ ${V(A + M)} và ${V(A + B)}`, 'cùng hướng', ['ngược hướng', 'không cùng phương', 'bằng nhau'], `Cùng điểm đầu $${A}$ và cùng chỉ về phía $${B}$ nên cùng hướng. Hai vectơ không bằng nhau vì $${A}${M}=\\dfrac{1}{2}${A}${B}$.`, fig3(A, M, B)); }],
+      [1, () => mc('Cho hình bình hành $ABCD$. Hai vectơ $\\vv{AB}$ và $\\vv{CD}$', 'cùng phương, ngược hướng', ['cùng phương, cùng hướng', 'không cùng phương', 'bằng nhau'], '$AB$ song song $CD$ nên cùng phương. $\\vv{AB}$ đi từ trái sang phải, $\\vv{CD}$ đi từ phải sang trái, nên ngược hướng.', figPara(false))],
+      [1, () => tf('Hai vectơ cùng hướng thì cùng phương.', true, 'Muốn nói cùng hướng thì trước hết hai vectơ phải cùng phương.')],
+      [2, () => mc('Cho hình bình hành $ABCD$ tâm $O$. Vectơ nào ngược hướng với $\\vv{OA}$?', pick([V('OC'), V('AC'), V('AO')]), [pick([V('CO'), V('CA')]), V('OB'), V('OD')], '$\\vv{OA}$ chỉ về phía $A$. Các vectơ nằm trên đường thẳng $AC$ và chỉ về phía $C$ thì ngược hướng với $\\vv{OA}$.', figPara(true))],
+      [2, () => match([['$\\vv{AB}$ và $\\vv{DC}$', 'cùng hướng'], ['$\\vv{AB}$ và $\\vv{CD}$', 'ngược hướng'], ['$\\vv{AB}$ và $\\vv{AD}$', 'không cùng phương']], '$\\vv{DC}$ cùng hướng với $\\vv{AB}$, $\\vv{CD}$ ngược hướng với $\\vv{AB}$. Còn $AD$ cắt $AB$ nên $\\vv{AB}$ và $\\vv{AD}$ không cùng phương.', 'Cho hình bình hành $ABCD$.')]
+    ] },
+    { id: 'l5', title: 'Hai vectơ bằng nhau', T: [
+      [0, () => fill(['Hai vectơ bằng nhau nếu chúng ', 0, ' và ', 1, '.'], ['cùng hướng', 'có cùng độ dài', 'ngược hướng', 'chung điểm đầu'], ['cùng hướng', 'có cùng độ dài'], 'Hai vectơ bằng nhau khi cùng hướng và có cùng độ dài.', true)],
+      [0, () => tf('Hai vectơ có độ dài bằng nhau thì bằng nhau.', false, 'Còn phải cùng hướng nữa mới bằng nhau.')],
+      [0, () => gridQ('bang')],
+      [1, () => { const t = rnd(2); return t ? mc('Cho hình bình hành $ABCD$. Vectơ nào bằng $\\vv{AB}$?', V('DC'), [V('CD'), V('BA'), V('AD')], '$\\vv{DC}$ cùng hướng với $\\vv{AB}$ và $DC=AB$.', figPara(false)) : mc('Cho hình bình hành $ABCD$. Vectơ nào bằng $\\vv{AD}$?', V('BC'), [V('CB'), V('DA'), V('AB')], '$\\vv{BC}$ cùng hướng với $\\vv{AD}$ và $BC=AD$.', figPara(false)); }],
+      [1, () => { const [A, M, B] = pick([['A', 'M', 'B'], ['C', 'I', 'D'], ['E', 'K', 'F']]); return mc(`Cho $${M}$ là trung điểm của đoạn $${A}${B}$. Khẳng định nào đúng?`, `$\\vv{${A}${M}}=\\vv{${M}${B}}$`, [`$\\vv{${M}${A}}=\\vv{${M}${B}}$`, `$\\vv{${A}${M}}=\\vv{${B}${M}}$`, `$\\vv{${A}${M}}=\\vv{${A}${B}}$`], `${V(A + M)} và ${V(M + B)} cùng hướng và $${A}${M}=${M}${B}$ nên bằng nhau.`, fig3(A, M, B)); }],
+      [1, () => mc('Tứ giác $ABCD$ là hình bình hành khi và chỉ khi', '$\\vv{AB}=\\vv{DC}$', ['$\\vv{AB}=\\vv{CD}$', '$\\vv{AD}=\\vv{CB}$', '$\\vv{AC}=\\vv{BD}$'], 'Hình bình hành $ABCD$ có $AB$ song song và bằng $DC$, cùng hướng, nên $\\vv{AB}=\\vv{DC}$.')],
+      [2, () => { const tg = pick(['OA', 'OB', 'OC', 'AB', 'BC', 'FE']), eq = hexCount(tg, 'bang'), n = eq.length; return mc(`Cho lục giác đều $ABCDEF$ tâm $O$. Có bao nhiêu vectơ khác ${V(tg)}, bằng ${V(tg)}, có điểm đầu và điểm cuối là các điểm $A$, $B$, $C$, $D$, $E$, $F$, $O$?`, `$${n}$`, [`$${n + 1}$`, `$${n - 1}$`, `$${n + 3}$`], `Đó là ${eq.map(V).join(', ')}.`, figHex()); }],
+      [2, () => tf('Nếu $\\vv{AB}=\\vv{CD}$ thì $\\vv{AC}=\\vv{BD}$.', true, 'Nếu bốn điểm không thẳng hàng thì $ABDC$ là hình bình hành, nên $\\vv{AC}=\\vv{BD}$. Khi bốn điểm thẳng hàng, kết quả vẫn đúng.')],
+      [2, () => gridQ('bang')]
+    ] },
+    { id: 'l6', title: 'Vectơ-không', T: [
+      [0, () => mc('Vectơ-không là vectơ có', 'điểm đầu và điểm cuối trùng nhau', ['độ dài bằng $1$', 'điểm đầu là gốc tọa độ', 'hướng tùy ý và độ dài bất kì'], 'Vectơ có điểm đầu và điểm cuối trùng nhau gọi là vectơ-không, kí hiệu $\\vv{0}$.')],
+      [0, () => mc('Độ dài của vectơ-không bằng', '$0$', ['$1$', '$-1$', 'không xác định'], 'Điểm đầu trùng điểm cuối nên khoảng cách bằng $0$: $|\\vv{0}|=0$.')],
+      [0, () => { const [P, Q, R] = pts3(); return mc('Vectơ nào sau đây là vectơ-không?', V(P + P), [V(P + Q), V(Q + P), V(P + R)], `${V(P + P)} có điểm đầu và điểm cuối cùng là $${P}$.`); }],
+      [1, () => tf('Vectơ-không cùng phương, cùng hướng với mọi vectơ.', true, 'Đây là quy ước trong sách giáo khoa.')],
+      [1, () => tf('$\\vv{AA}=\\vv{BB}$', true, 'Cả hai đều là vectơ-không.')],
+      [1, () => mc('Cho $\\vv{AB}=\\vv{0}$. Khẳng định nào đúng?', '$A$ trùng $B$', ['$AB=1$', '$A$ và $B$ là hai điểm phân biệt', '$\\vv{BA}$ khác vectơ-không'], 'Vectơ $\\vv{AB}$ là vectơ-không khi điểm đầu $A$ trùng điểm cuối $B$.')],
+      [2, () => fill(['Vectơ-không có điểm đầu ', 0, ' điểm cuối và có độ dài bằng ', 1, '.'], ['trùng với', 'khác', '$0$', '$1$'], ['trùng với', '$0$'], 'Điểm đầu trùng điểm cuối nên độ dài bằng $0$.')],
+      [2, () => tf('$|\\vv{AB}|=0$ khi và chỉ khi $A$ trùng $B$.', true, 'Độ dài $AB=0$ khi và chỉ khi hai điểm trùng nhau.')],
+      [2, () => match([['$\\vv{MM}$', 'vectơ-không'], ['$|\\vv{0}|$', 'số $0$'], ['giá của $\\vv{AB}$', 'đường thẳng $AB$'], ['$|\\vv{AB}|$', 'độ dài đoạn $AB$']])]
+    ] }
+  ];
+  /* chương 2 (tọa độ) nằm ở vui_c2.js */
+  const HQ = { rnd, pick, shuffle, mc, tf, fill, match };
+  const ALL = LESSONS.concat(OT.VUI2 ? OT.VUI2(HQ) : [], OT.VUI3 && HQ.c2 ? OT.VUI3(HQ) : [], OT.VUI4 && HQ.c2 ? OT.VUI4(HQ) : []);   /* chương 3 (tích vô hướng) ở vui_c3.js, chương 4 (thống kê) ở vui_c4.js */
+  OT.VUI = ALL;
+  const LMAP = {}; ALL.forEach(l => { LMAP[l.id] = l; });
+  const UNITS = [
+    { no: 1, title: 'Các khái niệm mở đầu', ids: ['l1', 'l2', 'l3', 'l4', 'l5', 'l6'], p: 'Mỗi vòng chơi khoảng 8 câu ngắn. Mỗi bài chơi 3 vòng để đạt mức <b>đã vững</b>.' },
+    { no: 2, title: 'Vectơ trong mặt phẳng tọa độ', ids: ['t1', 't2', 't3', 't4', 't5', 't6'], p: 'Đọc tọa độ, tính toán bằng tọa độ và chạm để chọn điểm trên mặt phẳng tọa độ.' },
+    { no: 3, title: 'Tích vô hướng của hai vectơ', ids: ['s1', 's2', 's3', 's4', 's5', 's6'], p: 'Góc giữa hai vectơ, tích vô hướng trong hình học và tính bằng tọa độ.' },
+    { no: 4, title: 'Số gần đúng và các số đặc trưng', sub: 'THỐNG KÊ', free: true, ids: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'], p: 'Chương này mở sẵn, không cần học xong các chương vectơ. Câu hỏi nhanh về sai số, quy tròn và ý nghĩa các số đặc trưng.' }
+  ].filter(U => U.ids.every(id => LMAP[id]));
+  const PATH = [];
+  UNITS.forEach((U, u) => {
+    const [a, b, c, d, e, f] = U.ids, x = u ? '' + (2 * u + 1) : '1', y = u ? '' + (2 * u + 2) : '2';
+    PATH.push({ k: 'lesson', id: a, u, first: 1 }, { k: 'lesson', id: b, u }, { k: 'chest', id: 'c' + x, u }, { k: 'lesson', id: c, u }, { k: 'practice', id: 'p' + x, from: [a, b, c], title: 'Luyện tập 1', u },
+      { k: 'lesson', id: d, u }, { k: 'lesson', id: e, u }, { k: 'chest', id: 'c' + y, u }, { k: 'lesson', id: f, u }, { k: 'practice', id: 'p' + y, from: [d, e, f], title: 'Luyện tập 2', u },
+      { k: 'final', id: u ? 'f' + (u + 1) : 'f', from: U.ids, title: 'Tổng kết chương ' + U.no, u });
+  });
+  /* bài kiểm tra nhảy cóc: đúng PASS câu, sai không quá MAXBAD câu về chương liền trước */
+  const PASS = 25, MAXBAD = 3;
+  const JUMP = UNITS.map((U, u) => u ? { k: 'jump', id: 'j' + U.no, u, from: UNITS[u - 1].ids, title: 'Kiểm tra nhảy cóc' } : null);
+  const ROUNDS = 3;
+  OT.VUI_PATH = PATH; OT.VUI_UNITS = UNITS; OT.VUI_JUMP = { PASS, MAXBAD };
+  /* phần dưới đây cần trang web (không chạy khi kiểm tra bằng node) */
+  const UI = OT.ui, root = D && D.getElementById ? D.getElementById('vgroot') : null;
+  if (!root || !UI) return;
+
+  /* ---------- tiến độ: chỉ lưu trên máy học sinh ---------- */
+  const KEY = 'ot10_vui';
+  const ST = Object.assign({ xp: 0, lv: {}, done: {}, streak: 0, last: '', weak: {} }, UI.store.get(KEY, {}));
+  const save = () => UI.store.set(KEY, ST);
+  const day = d => { const x = d || new Date(); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); };
+  function streakNow() { const y = new Date(); y.setDate(y.getDate() - 1); return ST.last === day() || ST.last === day(y) ? ST.streak : 0; }
+  function bumpStreak() { if (ST.last === day()) return; const y = new Date(); y.setDate(y.getDate() - 1); ST.streak = ST.last === day(y) ? ST.streak + 1 : 1; ST.last = day(); }
+  const isDone = n => n.k === 'lesson' ? (ST.lv[n.id] || 0) > 0 : !!ST.done[n.id];
+  const unlocked = i => i === 0 || isDone(PATH[i - 1]) || !!(PATH[i].first && UNITS[PATH[i].u].free);   /* chương "free" mở sẵn */
+
+  /* ---------- biểu tượng ---------- */
+  const ic = (p, vb) => `<svg viewBox="${vb || '0 0 24 24'}" aria-hidden="true">${p}</svg>`;
+  const ICON = {
+    star: ic('<path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z" fill="currentColor"/>'),
+    dumb: ic('<path d="M3 9h2v6H3zM19 9h2v6h-2zM6 7h3v10H6zM15 7h3v10h-3zM9 11h6v2H9z" fill="currentColor"/>'),
+    chest: ic('<path d="M3 10h18v9a1 1 0 01-1 1H4a1 1 0 01-1-1z" fill="currentColor"/><path d="M4 9a4 4 0 014-4h8a4 4 0 014 4v1H4z" fill="currentColor" opacity=".75"/><rect x="10.5" y="9" width="3" height="4" rx="1" fill="#fff"/>'),
+    trophy: ic('<path d="M7 3h10v4a5 5 0 01-10 0zM5 4H3v2a4 4 0 004 4M19 4h2v2a4 4 0 01-4 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 3h10v4a5 5 0 01-10 0z" fill="currentColor"/><path d="M10 13h4v4h3v3H7v-3h3z" fill="currentColor"/>'),
+    lock: ic('<rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/>'),
+    check: ic('<path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>'),
+    fire: ic('<path d="M12 2c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-8.5z" fill="currentColor"/>'),
+    bolt: ic('<path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/>'),
+    heart: ic('<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.8-8 11-8 11z" fill="currentColor"/>'),
+    crown: ic('<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="currentColor"/>'),
+    key: ic('<circle cx="7.5" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M11.8 12H21.5M17.5 12v3.6M20.5 12v2.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'),
+    x: ic('<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>')
+  };
+  /* linh vật: một mũi tên có mắt (tự vẽ) */
+  const MASCOT = `<svg class="vgm" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 34h62V14l42 31-42 31V56H8z" fill="#fff" stroke="#3f9a00" stroke-width="4" stroke-linejoin="round"/><circle cx="45" cy="41" r="5.6" fill="#1b2230"/><circle cx="67" cy="41" r="5.6" fill="#1b2230"/><circle cx="46.8" cy="39.2" r="1.8" fill="#fff"/><circle cx="68.8" cy="39.2" r="1.8" fill="#fff"/><path d="M48 51q8 7 16 0" fill="none" stroke="#1b2230" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="50" r="3.2" fill="#ffb3b8"/><circle cx="75" cy="50" r="3.2" fill="#ffb3b8"/></svg>`;
+
+  /* ---------- màn hình chính: bản đồ các chương ---------- */
+  const OFF = [0, 52, 78, 52, 0, -52, -78, -52];
+  function nodeHTML(n, i, cur, j) {
+    const lock = !unlocked(i), lv = ST.lv[n.id] || 0, done = isDone(n), gold = n.k === 'lesson' ? lv >= ROUNDS : done;
+    const cls = lock ? 'lock' : i === cur ? 'cur' : gold ? 'gold' : done ? 'done' : 'open';
+    const icon = lock ? ICON.lock : n.k === 'chest' ? ICON.chest : n.k === 'practice' ? ICON.dumb : n.k === 'final' ? ICON.trophy : gold ? ICON.crown : done ? ICON.check : ICON.star;
+    const title = n.k === 'lesson' ? LMAP[n.id].title : n.k === 'chest' ? 'Rương thưởng' : n.title;
+    const sub = n.k === 'lesson' ? `<span class="vgd">${[0, 1, 2].map(k => `<i class="${k < lv ? 'on' : ''}"></i>`).join('')}</span>` : '';
+    const o = OFF[j % OFF.length];
+    return `<div class="vgw" style="-webkit-transform:translateX(${o}px);transform:translateX(${o}px)">${i === cur ? '<span class="vgtip">BẮT ĐẦU</span>' : ''}<button type="button" class="vgn ${cls} k-${n.k}" data-n="${i}" aria-label="${title}">${icon}</button><span class="vgl">${title}</span>${sub}</div>`;
+  }
+  function curIndex() { for (let i = 0; i < PATH.length; i++) if (unlocked(i) && !isDone(PATH[i])) return i; return -1; }
+  function renderHome(toast) {
+    const cur = curIndex(), gold = ALL.filter(l => (ST.lv[l.id] || 0) >= ROUNDS).length;
+    let h = '<div class="vg">';
+    h += `<div class="vgbar"><span class="vgs fire" title="Số ngày học liên tiếp">${ICON.fire}<b>${streakNow()}</b></span><span class="vgs bolt" title="Điểm kinh nghiệm">${ICON.bolt}<b>${ST.xp}</b></span><span class="vgs crown" title="Số bài đã vững">${ICON.crown}<b>${gold}/${ALL.length}</b></span></div>`;
+    UNITS.forEach((U, u) => {
+      const idx = []; PATH.forEach((n, i) => { if (n.u === u) idx.push(i); });
+      const locked = !unlocked(idx[0]), canJump = locked && !U.free && PATH.some((n, i) => n.u === u - 1 && unlocked(i));   /* chỉ nhảy cóc tới chương ngay sau chương đang mở */
+      const p = !locked ? U.p : canJump ? `Hoàn thành chương ${UNITS[u - 1].no} để mở, hoặc làm bài kiểm tra nhảy cóc: đúng ${PASS} câu, sai không quá ${MAXBAD} câu.` : `Mở chương ${UNITS[u - 1].no} trước, sau đó em có thể làm bài kiểm tra nhảy cóc để tới đây.`;
+      h += `<div class="vgunit u${U.no}"><div><small>CHƯƠNG ${U.no} · ${U.sub || 'VECTƠ'}</small><h3>${U.title}</h3><p>${p}</p></div>${MASCOT}${canJump ? `<button type="button" class="vgjump" data-u="${u}">${ICON.key}<span>NHẢY CÓC TỚI ĐÂY</span></button>` : ''}</div>`;
+      h += '<div class="vgpath">' + idx.map((i, j) => nodeHTML(PATH[i], i, cur, j)).join('') + '</div>';
+    });
+    h += '<p class="vgnote">Tiến độ chỉ lưu trên máy của em, không gửi đi đâu cả.</p>';
+    if (toast) h += `<div class="vgtoast">${toast}</div>`;
+    UI.setHTML(root, h + '</div>');
+  }
+  /* đưa nút đang học vào giữa màn hình (khi nút đó nằm xa phía dưới) */
+  function scrollCur() {
+    setTimeout(() => {
+      const c = root.querySelector('.vgn.cur'); if (!c || !c.scrollIntoView) return;
+      const r = c.getBoundingClientRect(), H = G.innerHeight || 640;
+      if (r.top < 70 || r.bottom > H - 30) c.scrollIntoView({ block: 'center' });
+    }, 60);
+  }
+  root.addEventListener('click', e => {
+    const jb = e.target.closest('.vgjump'); if (jb) { startSession(JUMP[+jb.getAttribute('data-u')]); return; }
+    const b = e.target.closest('.vgn'); if (!b) return;
+    const i = +b.getAttribute('data-n'), n = PATH[i];
+    if (!unlocked(i)) { b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
+    if (n.k === 'chest') { if (ST.done[n.id]) return; ST.done[n.id] = 1; ST.xp += 15; save(); renderHome('Mở rương: +15 điểm kinh nghiệm!'); return; }
+    startSession(n);
+  });
+
+  /* ---------- tạo câu hỏi cho một vòng ---------- */
+  function build(n) {
+    const out = [];
+    const take = (l, lvWant, k) => { const T = l.T.filter(t => t[0] === lvWant); for (let j = 0; j < k; j++) { const t = T.length ? T[j % T.length] : pick(l.T); out.push({ key: l.id + ':' + l.T.indexOf(t), g: t[1] }); } };
+    if (n.k === 'lesson') {
+      const l = LMAP[n.id], r = Math.min(ST.lv[n.id] || 0, ROUNDS - 1);
+      if (r === 0) take(l, 0, 8); else if (r === 1) { take(l, 0, 3); take(l, 1, 5); } else { take(l, 1, 4); take(l, 2, 4); }
+      return order(shuffle(out));   /* tránh hai câu cùng mẫu đứng liền nhau */
+    }
+    if (n.k === 'jump') {   /* lần lượt từng bài của chương trước, mỗi mẫu câu dùng một lần, bỏ câu nối cặp */
+      const per = n.from.map(id => shuffle(LMAP[id].T.map((t, ti) => ({ key: id + ':' + ti, g: t[1] }))));
+      for (let r = 0; out.length < PASS + MAXBAD && r < 600; r++) { const lst = per[r % per.length]; while (lst.length) { const q = gen(lst.shift()); if (q.t !== 'match') { out.push(q); break; } } }
+      return out;
+    }
+    const ids = n.from, weak = Object.keys(ST.weak).filter(k => ids.indexOf(k.split(':')[0]) >= 0 && ST.weak[k] > 0);
+    const N = n.k === 'final' ? 12 : 10;
+    shuffle(weak).slice(0, Math.floor(N / 2)).forEach(k => { const [lid, ti] = k.split(':'); if (LMAP[lid] && LMAP[lid].T[+ti]) out.push({ key: k, g: LMAP[lid].T[+ti][1] }); });
+    while (out.length < N) { const l = LMAP[pick(ids)], T = l.T.filter(t => n.k === 'final' ? t[0] >= 1 : true), t = pick(T); out.push({ key: l.id + ':' + l.T.indexOf(t), g: t[1] }); }
+    return order(shuffle(out));
+  }
+  function gen(x) { for (let t = 0; t < 5; t++) { try { const q = x.g(); q.key = x.key; return q; } catch (e) { /* thử lại */ } } const l = LMAP[x.key.split(':')[0]], q = l.T[0][1](); q.key = l.id + ':0'; return q; }
+  function order(a) { for (let k = 1; k < a.length; k++) if (a[k].key === a[k - 1].key) { const j = a.findIndex((x, m) => m > k && x.key !== a[k - 1].key); if (j > 0) { const t = a[k]; a[k] = a[j]; a[j] = t; } } return a.map(gen); }
+
+  /* ---------- màn chơi ---------- */
+  let ss = null, ov = null;
+  function startSession(n) {
+    ss = { n, qs: build(n), k: 0, hearts: n.k === 'final' ? 3 : 5, ok: 0, bad: 0, combo: 0, best: 0, t0: Date.now(), sel: null, fl: [], tp: null, mt: { l: null, r: null, done: [] }, checked: false, re: 0, intro: n.k === 'jump' };
+    if (!ov) { ov = D.createElement('div'); ov.id = 'vgov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); D.body.appendChild(ov); ov.addEventListener('click', onClick); }
+    D.documentElement.classList.add('vg-lock'); ov.style.display = 'flex';
+    if (ss.intro) renderIntro(); else renderQ();
+  }
+  function closeSession(toast) { if (ov) { ov.style.display = 'none'; ov.innerHTML = ''; } D.documentElement.classList.remove('vg-lock'); ss = null; renderHome(toast); scrollCur(); }
+  function renderIntro() {
+    const n = ss.n, U = UNITS[n.u], Pv = UNITS[n.u - 1];
+    ov.innerHTML = `<div class="vgtop"><button type="button" class="vgx" data-v="home" aria-label="Đóng">${ICON.x}</button></div><div class="vgbody"><div class="vgin vgend vgintro"><div class="vgkey">${ICON.key}</div><h2>Nhảy cóc tới chương ${U.no}?</h2><p>Bài kiểm tra gồm các câu hỏi của chương ${Pv.no}: <b>${Pv.title}</b>.</p><ul class="vgrules"><li>Trả lời đúng <b>${PASS} câu</b> thì qua.</li><li>Em có <b>${MAXBAD} trái tim</b>, tức là được sai tối đa ${MAXBAD} câu. Sai câu thứ ${MAXBAD + 1} thì bài kiểm tra dừng lại.</li><li>Qua bài kiểm tra thì chương ${U.no} mở ra ngay.</li></ul></div></div><div class="vgfoot"><button type="button" class="vgbtn blue" data-v="begin">BẮT ĐẦU</button><button type="button" class="vgbtn alt" data-v="home">ĐỂ SAU</button></div>`;
+  }
+  const LAB = { mc: 'Chọn đáp án đúng', tf: 'Đúng hay sai?', fill: 'Chạm vào các thẻ để điền vào chỗ trống', match: 'Chạm để nối các cặp tương ứng', tap: 'Chạm để chọn điểm' };
+  const isJ = () => ss.n.k === 'jump';
+  function topHTML() {
+    const x = `<button type="button" class="vgx" data-v="quit" aria-label="Thoát">${ICON.x}</button>`;
+    if (isJ()) { const left = MAXBAD - ss.bad; return `<div class="vgtop">${x}<div class="vgpb"><i style="width:${Math.round(100 * ss.ok / PASS)}%"></i></div><span class="vgcnt">${ss.ok}/${PASS}</span><span class="vgh3" aria-label="Còn được sai ${Math.max(0, left)} câu">${[0, 1, 2].map(j => `<i class="${j < left ? '' : 'off'}">${ICON.heart}</i>`).join('')}</span></div>`; }
+    return `<div class="vgtop">${x}<div class="vgpb"><i style="width:${Math.round(100 * ss.k / ss.qs.length)}%"></i></div><span class="vgh">${ICON.heart}<b>${ss.hearts}</b></span></div>`;
+  }
+  function bodyHTML(q) {
+    let h = `<p class="vglab">${LAB[q.t]}</p>`;
+    if (typeof q.q === 'string' && q.q) h += `<div class="vgq">${q.q}</div>`;
+    if (q.fig) h += `<div class="vgfig">${q.fig}</div>`;
+    if (q.t === 'mc') h += '<div class="vgopts">' + q.opts.map((o, j) => `<button type="button" class="vgo${ss.sel === j ? ' sel' : ''}" data-v="opt" data-j="${j}"><span class="vgk">${j + 1}</span><span>${o}</span></button>`).join('') + '</div>';
+    if (q.t === 'tf') h += '<div class="vgtf">' + [[true, 'Đúng'], [false, 'Sai']].map(([v, l], j) => `<button type="button" class="vgo${ss.sel === v ? ' sel' : ''}" data-v="tf" data-j="${j}"><span class="vgk">${j + 1}</span><span>${l}</span></button>`).join('') + '</div>';
+    if (q.t === 'fill') {
+      h += '<div class="vgq vgsent">' + q.q.map(p => { if (typeof p !== 'number') return p; const f = ss.fl[p]; return `<button type="button" class="vgb${f !== undefined ? ' on' : ''}" data-v="unfill" data-b="${p}">${f !== undefined ? q.bank[f] : '&nbsp;'}</button>`; }).join('') + '</div>';
+      h += '<div class="vgbank">' + q.bank.map((w, j) => `<button type="button" class="vgc${ss.fl.indexOf(j) >= 0 ? ' used' : ''}" data-v="fill" data-j="${j}"${ss.fl.indexOf(j) >= 0 ? ' disabled' : ''}>${w}</button>`).join('') + '</div>';
+    }
+    if (q.t === 'match') {
+      if (!q.L) { q.L = shuffle(q.pairs.map((p, j) => j)); q.R = shuffle(q.pairs.map((p, j) => j)); }
+      const tile = (side, j) => { const dn = ss.mt.done.indexOf(j) >= 0, sel = ss.mt[side] === j; return `<button type="button" class="vgt${dn ? ' ok' : ''}${sel ? ' sel' : ''}" data-v="mt" data-s="${side}" data-j="${j}"${dn ? ' disabled' : ''}>${q.pairs[j][side === 'l' ? 0 : 1]}</button>`; };
+      h += '<div class="vgmt"><div>' + q.L.map(j => tile('l', j)).join('') + '</div><div>' + q.R.map(j => tile('r', j)).join('') + '</div></div>';
+    }
+    return h;
+  }
+  const ready = q => q.t === 'mc' || q.t === 'tf' ? ss.sel !== null : q.t === 'fill' ? q.q.filter(p => typeof p === 'number').every(p => ss.fl[p] !== undefined) : q.t === 'tap' ? !!ss.tp : false;
+  function footHTML(q) { return q.t === 'match' ? '<div class="vgfoot"><p class="vgnote">Nối hết các cặp để đi tiếp.</p></div>' : `<div class="vgfoot"><button type="button" class="vgbtn" data-v="check"${ready(q) ? '' : ' disabled'}>KIỂM TRA</button></div>`; }
+  function renderQ() {
+    const q = ss.qs[ss.k]; ss.sel = null; ss.fl = []; ss.tp = null; ss.mt = { l: null, r: null, done: [] }; ss.checked = false; ss.mtWrong = 0;
+    ov.innerHTML = topHTML() + '<div class="vgbody"><div class="vgin"></div></div>' + footHTML(q);
+    UI.setHTML(ov.querySelector('.vgin'), UI.wrapHTML(bodyHTML(q)));
+    ov.querySelector('.vgbody').scrollTop = 0;
+  }
+  /* sau mỗi lần chạm chỉ đổi trạng thái nút, không vẽ lại câu hỏi (tránh nháy khi công thức hiển thị lại) */
+  function syncFoot() { const q = ss.qs[ss.k], b = ov.querySelector('.vgfoot [data-v="check"]'); if (b) b.disabled = !ready(q); }
+  /* câu chạm điểm: đổi tọa độ trên lưới sang vị trí trong hình */
+  const gpos = (g, p) => `translate(${((p[0] - g.xr[0] + g.m) * g.c).toFixed(1)},${((g.yr[1] - p[1] + g.m) * g.c).toFixed(1)})`;
+  function answerText(q) {
+    if (q.t === 'mc') return q.opts[q.a];
+    if (q.t === 'tf') return q.a ? 'Đúng' : 'Sai';
+    if (q.t === 'fill') return q.a.join(', ');
+    if (q.t === 'tap') return `$${q.lab}(${q.a[0]};${q.a[1]})$`;
+    return '';
+  }
+  function check() {
+    const q = ss.qs[ss.k]; if (ss.checked) return;
+    let ok;
+    if (q.t === 'mc' || q.t === 'tf') ok = ss.sel === q.a;
+    else if (q.t === 'fill') { const got = q.q.filter(p => typeof p === 'number').map(p => q.bank[ss.fl[p]]); ok = q.any ? got.slice().sort().join('|') === q.a.slice().sort().join('|') : got.join('|') === q.a.join('|'); }
+    else if (q.t === 'tap') ok = !!ss.tp && ss.tp[0] === q.a[0] && ss.tp[1] === q.a[1];
+    else ok = true;
+    feedback(ok, q);
+  }
+  function feedback(ok, q) {
+    ss.checked = true; const J = isJ();
+    if (ok) { ss.ok++; ss.combo++; ss.best = Math.max(ss.best, ss.combo); if (ST.weak[q.key]) ST.weak[q.key]--; }
+    else { ss.bad++; ss.combo = 0; ST.weak[q.key] = (ST.weak[q.key] || 0) + 1; if (!J) { ss.hearts--; if (!q.re && ss.re < 4) { const c = Object.assign({}, q, { re: 1 }); ss.qs.push(c); ss.re++; } } }
+    if (J) {
+      const left = MAXBAD - ss.bad; [].slice.call(ov.querySelectorAll('.vgh3 i')).forEach((x, j) => { x.className = j < left ? '' : 'off'; });
+      const c = ov.querySelector('.vgcnt'); if (c) c.textContent = ss.ok + '/' + PASS;
+      const pb = ov.querySelector('.vgpb i'); if (pb) pb.style.width = Math.round(100 * ss.ok / PASS) + '%';
+      if (!ok) { const h = ov.querySelector('.vgh3'); h.classList.remove('hurt'); void h.offsetWidth; h.classList.add('hurt'); }
+    } else { const hb = ov.querySelector('.vgh b'); if (hb) { hb.textContent = ss.hearts; if (!ok) { const h = ov.querySelector('.vgh'); h.classList.remove('hurt'); void h.offsetWidth; h.classList.add('hurt'); } } }
+    const cheer = ss.combo === 3 || ss.combo === 5 || ss.combo === 8 || J && ss.combo === 12 ? ` <span class="vgcombo">${ss.combo} câu đúng liên tiếp!</span>` : '';
+    const warn = J && !ok && ss.bad === MAXBAD ? ' <span class="vgcombo warn">Không còn được sai nữa!</span>' : '';
+    const title = ok ? pick(['Chính xác!', 'Tuyệt vời!', 'Giỏi quá!', 'Đúng rồi!']) + cheer : 'Chưa đúng' + warn;
+    const ans = ok || q.t === 'match' ? '' : `<div class="vgans">Đáp án đúng: <b>${answerText(q)}</b></div>`;
+    const t = D.createElement('div');
+    t.innerHTML = `<div class="vgfoot vgfb ${ok ? 'ok' : 'no'}" role="status"><div class="vgfbt">${ok ? ICON.check : ICON.x}<span>${title}</span></div>${ans}${q.ex ? `<div class="vgex">${q.ex}</div>` : ''}<button type="button" class="vgbtn ${ok ? '' : 'red'}" data-v="next">TIẾP TỤC</button></div>`;
+    const f = ov.querySelector('.vgfoot'), fb = t.firstChild; f.parentNode.replaceChild(fb, f);
+    fb.innerHTML = UI.wrapHTML(fb.innerHTML); UI.typeset(fb);
+    [].slice.call(ov.querySelectorAll('.vgo,.vgc,.vgb')).forEach(b => { b.disabled = true; });
+    if (q.t === 'mc') { const bs = ov.querySelectorAll('.vgo'); bs[q.a].classList.add('right'); if (!ok && ss.sel !== null) bs[ss.sel].classList.add('wrong'); }
+    if (q.t === 'tf') { const bs = ov.querySelectorAll('.vgo'); bs[q.a ? 0 : 1].classList.add('right'); if (!ok) bs[ss.sel ? 0 : 1].classList.add('wrong'); }
+    if (q.t === 'tap') {   /* hiện điểm đúng màu xanh, điểm em chọn sai màu đỏ */
+      const sv = ov.querySelector('.vgxy'), okm = sv && sv.querySelector('.vgok'), pk = sv && sv.querySelector('.vgpk');
+      if (okm) { okm.setAttribute('transform', gpos(q.grid, q.a)); okm.style.display = ''; }
+      if (pk) { if (ok) pk.style.display = 'none'; else pk.setAttribute('class', 'vgpk bad'); }
+    }
+    save();
+  }
+  function next() {
+    if (isJ()) { if (ss.bad > MAXBAD) return renderOut(); if (ss.ok >= PASS) return renderEnd(); ss.k++; return ss.k >= ss.qs.length ? renderOut() : renderQ(); }
+    if (ss.hearts <= 0) return renderOut();
+    ss.k++;
+    if (ss.k >= ss.qs.length) return renderEnd();
+    renderQ();
+  }
+  function confetti() { let s = '<div class="vgconf" aria-hidden="true">'; const C = ['#58cc02', '#1cb0f6', '#ffc800', '#ff4b4b', '#ce82ff']; for (let j = 0; j < 26; j++) s += `<i style="left:${rnd(100)}%;background:${C[j % 5]};-webkit-animation-delay:${(rnd(60) / 100).toFixed(2)}s;animation-delay:${(rnd(60) / 100).toFixed(2)}s"></i>`; return s + '</div>'; }
+  function renderEnd() {
+    const n = ss.n, J = n.k === 'jump', big = J || n.k === 'final', acc = Math.round(100 * ss.ok / Math.max(1, ss.ok + ss.bad)), sec = Math.round((Date.now() - ss.t0) / 1000), perfect = ss.bad === 0;
+    let xp = J ? 30 : n.k === 'final' ? 20 : 10; if (perfect) xp += big ? 10 : 5;
+    ST.xp += xp; bumpStreak();
+    let msg = '';
+    if (n.k === 'lesson') { const lv = Math.min(ROUNDS, (ST.lv[n.id] || 0) + 1); ST.lv[n.id] = lv; msg = lv >= ROUNDS ? 'Bài này em đã <b>vững</b>!' : `Đã xong vòng ${lv}/${ROUNDS} của bài này. Vòng sau sẽ khó hơn một chút.`; }
+    else if (J) {   /* qua bài kiểm tra: các bài của chương trước được tính là đã xong (vẫn chơi tiếp các vòng được) */
+      PATH.forEach(p => { if (p.u >= n.u) return; if (p.k === 'lesson') ST.lv[p.id] = Math.max(ST.lv[p.id] || 0, 1); else ST.done[p.id] = 1; });
+      msg = `Em đã vượt qua bài kiểm tra. Chương ${UNITS[n.u].no} <b>${UNITS[n.u].title}</b> đã mở!`;
+    } else { ST.done[n.id] = 1; msg = n.k === 'final' ? `Em đã chinh phục chương <b>${UNITS[n.u].title}</b>!` : 'Ôn tập xong, các câu em hay sai đã được luyện lại.'; }
+    save();
+    const card = (cls, lab, val) => `<div class="vgcard ${cls}"><small>${lab}</small><b>${val}</b></div>`;
+    ov.innerHTML = `<div class="vgbody"><div class="vgin vgend">${confetti()}${big ? `<div class="vgtrophy">${ICON.trophy}</div>` : MASCOT}<h2>${J ? 'Nhảy cóc thành công!' : n.k === 'final' ? 'Chinh phục chương!' : 'Hoàn thành!'}</h2><p>${msg}</p><div class="vgcards">${card('xp', 'ĐIỂM KN', '+' + xp)}${card('acc', 'ĐỘ CHÍNH XÁC', acc + '%')}${card('time', 'THỜI GIAN', Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2))}</div>${ss.best >= 3 ? `<p class="vgnote">Chuỗi đúng dài nhất: ${ss.best} câu.</p>` : ''}</div></div><div class="vgfoot"><button type="button" class="vgbtn" data-v="home">TIẾP TỤC</button></div>`;
+  }
+  function renderOut() {
+    const J = isJ(), Pv = J ? UNITS[ss.n.u - 1] : null;
+    const h = J ? `<h2>Chưa qua được!</h2><p>Em đúng ${ss.ok} câu và sai ${ss.bad} câu. Cần đúng ${PASS} câu, sai không quá ${MAXBAD} câu. Ôn lại các bài của chương ${Pv.no} rồi thử lại nhé.</p>` : `<h2>Hết tim rồi!</h2><p>Em đã trả lời sai ${ss.bad} câu. Đọc lại phần giải thích rồi thử lại nhé, lần sau sẽ tốt hơn.</p>`;
+    ov.innerHTML = `<div class="vgbody"><div class="vgin vgend"><div class="vgbroken">${ICON.heart}</div>${h}</div></div><div class="vgfoot"><button type="button" class="vgbtn" data-v="retry">THỬ LẠI</button><button type="button" class="vgbtn alt" data-v="home">VỀ BẢN ĐỒ</button></div>`;
+  }
+  function askQuit() {
+    if (ov.querySelector('.vgask')) return;
+    const d = D.createElement('div'); d.className = 'vgask';
+    d.innerHTML = `<div class="vgaskb"><p>${isJ() ? 'Thoát bài kiểm tra? Lần sau em sẽ làm lại từ đầu.' : 'Thoát vòng chơi này? Kết quả của vòng sẽ không được lưu.'}</p><button type="button" class="vgbtn" data-v="stay">Ở LẠI</button><button type="button" class="vgbtn alt red" data-v="leave">THOÁT</button></div>`;
+    ov.appendChild(d);
+  }
+  function onClick(e) {
+    const b = e.target.closest('[data-v]'), v = b && b.getAttribute('data-v'); if (!b || !ss && v !== 'home') return;
+    const q = ss && ss.qs[ss.k];
+    if (v === 'quit') askQuit();
+    else if (v === 'stay') { const a = ov.querySelector('.vgask'); if (a) a.parentNode.removeChild(a); }
+    else if (v === 'leave' || v === 'home') closeSession();
+    else if (v === 'retry') { const n = ss.n; closeSession(); startSession(n); }
+    else if (v === 'begin') { ss.intro = false; ss.t0 = Date.now(); renderQ(); }
+    else if (v === 'check') check();
+    else if (v === 'next') next();
+    else if (ss.checked || ss.intro) return;
+    else if (v === 'opt' || v === 'tf') {
+      ss.sel = v === 'tf' ? +b.dataset.j === 0 : +b.dataset.j;
+      [].slice.call(ov.querySelectorAll('.vgo')).forEach(x => x.classList.toggle('sel', x === b)); syncFoot();
+    } else if (v === 'tap') {   /* chạm ở đâu thì chọn giao điểm lưới gần nhất */
+      const sv = b.ownerSVGElement, g = q.grid, r = sv.getBoundingClientRect(); if (!r.width) return;
+      const vx = (e.clientX - r.left) * g.w / r.width, vy = (e.clientY - r.top) * g.h / r.height;
+      const x = Math.max(g.xr[0], Math.min(g.xr[1], Math.round(vx / g.c - g.m + g.xr[0]))), y = Math.max(g.yr[0], Math.min(g.yr[1], Math.round(g.yr[1] + g.m - vy / g.c)));
+      ss.tp = [x, y]; const pk = sv.querySelector('.vgpk'); pk.setAttribute('transform', gpos(g, ss.tp)); pk.style.display = ''; syncFoot();
+    } else if (v === 'fill') {
+      const j = +b.dataset.j, free = q.q.filter(p => typeof p === 'number').find(p => ss.fl[p] === undefined); if (free === undefined) return;
+      ss.fl[free] = j; const bl = ov.querySelector(`.vgb[data-b="${free}"]`); bl.innerHTML = b.innerHTML; bl.classList.add('on'); b.classList.add('used'); b.disabled = true; syncFoot();
+    } else if (v === 'unfill') {
+      const p = +b.dataset.b, j = ss.fl[p]; if (j === undefined) return;
+      ss.fl[p] = undefined; b.innerHTML = '&nbsp;'; b.classList.remove('on'); const c = ov.querySelector(`.vgc[data-j="${j}"]`); if (c) { c.classList.remove('used'); c.disabled = false; } syncFoot();
+    } else if (v === 'mt') {
+      const sd = b.dataset.s, j = +b.dataset.j;
+      ss.mt[sd] = ss.mt[sd] === j ? null : j;
+      [].slice.call(ov.querySelectorAll(`.vgt[data-s="${sd}"]`)).forEach(x => x.classList.toggle('sel', +x.dataset.j === ss.mt[sd]));
+      if (ss.mt.l === null || ss.mt.r === null) return;
+      const L = ov.querySelector(`.vgt[data-s="l"][data-j="${ss.mt.l}"]`), Rt = ov.querySelector(`.vgt[data-s="r"][data-j="${ss.mt.r}"]`);
+      if (ss.mt.l === ss.mt.r) {
+        ss.mt.done.push(ss.mt.l); [L, Rt].forEach(x => { x.classList.remove('sel'); x.classList.add('ok'); x.disabled = true; }); ss.mt.l = ss.mt.r = null;
+        if (ss.mt.done.length === q.pairs.length) feedback(true, q);
+      } else {
+        ss.mtWrong++; [L, Rt].forEach(x => { x.classList.remove('sel'); x.classList.add('bad'); }); ss.mt.l = ss.mt.r = null;
+        setTimeout(() => { [L, Rt].forEach(x => x.classList.remove('bad')); }, 450);
+      }
+    }
+  }
+  D.addEventListener('keydown', e => {
+    if (!ss || !ov || ov.style.display === 'none') return;
+    const q = ss.qs[ss.k];
+    if (e.key === 'Escape') { e.preventDefault(); if (ss.intro) closeSession(); else askQuit(); return; }
+    if (e.key === 'Enter') { const btn = ov.querySelector('.vgfoot .vgbtn:not([disabled])'); if (btn) { e.preventDefault(); btn.click(); } return; }
+    if (q && !ss.checked && !ss.intro && /^[1-4]$/.test(e.key)) { const btn = ov.querySelectorAll('.vgo')[+e.key - 1]; if (btn) { e.preventDefault(); btn.click(); } }
+  });
+  OT.vuiShow = () => { if (!ss) { renderHome(); if (curIndex() > 3) scrollCur(); } };
+  if (location.hash === '#hoc-vui') renderHome();
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async onerror="window.__mjFail && window.__mjFail()"></script>
