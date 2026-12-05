@@ -2192,15 +2192,25 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     }
     const isB = a => a === O + U || a === O + Wb;
     const relA = a => RL[a[1]] && RL[a[1]].A === a[0] ? RL[a[1]] : null;
-    function rewrite(a) {
+    /* biến đổi tại chỗ: thay giả thiết, đổi chiều. Trả về 'ins' khi phải chèn điểm */
+    function local(a) {
       if (isB(a)) return null;
-      const r = relA(a); if (r) return [[r.k, r.A + r.R]];                      // giả thiết
+      const r = relA(a); if (r) return [r.k, r.A + r.R];                         // giả thiết
       const rev = a[1] + a[0];
-      if (isB(rev) || relA(rev)) return [[F(-1), rev]];                          // đổi chiều
-      if (a[0] === O) { const q = RL[a[1]]; return [[F(1), O + q.A], [F(1), q.A + a[1]]]; } // chèn điểm mốc
-      if (a[1] === O) return [[F(-1), rev]];                                     // đổi chiều
-      return [[F(1), a[0] + O], [F(1), O + a[1]]];                               // chèn gốc O
+      if (isB(rev) || relA(rev) || a[1] === O) return [F(-1), rev];              // đổi chiều
+      return 'ins';
     }
+    /* chọn điểm chèn: điểm mốc chung của hai đầu (như EH = EA + AH), rồi điểm mốc của điểm cuối
+       (AM = AB + BM), của điểm đầu, cuối cùng là gốc (AC = AB + BC) */
+    function pivot(a) {
+      const aP = RL[a[0]] && RL[a[0]].A, aQ = RL[a[1]] && RL[a[1]].A;
+      if (aP && aQ && aP === aQ) return aP;
+      if (aQ && aQ !== a[0]) return aQ;
+      if (aP && aP !== a[1]) return aP;
+      return O;
+    }
+    const doLocal = (c, a) => { const r = local(a); return r && r !== 'ins' ? [c.mul(r[0]), r[1]] : [c, a]; };
+    const canLocal = a => { const r = local(a); return !!r && r !== 'ins'; };
     const term = (c, a, first) => { const t = OT.lin([[c, vv(a)]]); return first || t[0] === '-' ? t : '+' + t; };
     function render(items) {
       let out = '';
@@ -2216,19 +2226,26 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const outs = [];
     for (const T of prob.t) {
       const lines = []; const add = (tex, items) => { lines.push(tex); checks.push({ lhs: T, flat: flatten(items).map(t => [t.c, t.a]) }); };
-      let items;
-      if (T[0] !== O && T[1] !== O) items = [{ c: F(1), g: [[F(1), T[0] + O], [F(1), O + T[1]]] }];
-      else items = [{ c: F(1), a: T }];
-      if (items[0].g) add(`${vv(T)}=${render(items)}`, items);
+      /* Thứ tự mỗi bước: thay giả thiết và đổi chiều trước (cả trong ngoặc). Hết chỗ thay thì mới chèn điểm,
+         giữ nguyên ngoặc để thay tiếp bên trong, xong hết mới nhân phân phối. */
+      let items = [{ c: F(1), a: T }], done = false;
       for (let it = 0; it < 40; it++) {
         const fl = flatten(items);
-        if (fl.every(t => isB(t.a))) { items = fl; break; }
-        const nx = fl.map(t => { const rw = rewrite(t.a); if (!rw) return { c: t.c, a: t.a }; if (rw.length === 1) return { c: t.c.mul(rw[0][0]), a: rw[0][1] }; return { c: t.c, g: rw }; });
-        const tex = render(nx);
-        add(lines.length ? '=' + tex : `${vv(T)}=${tex}`, nx);
+        if (fl.every(t => isB(t.a))) { if (items.some(i => i.g)) add('=' + render(fl), fl); items = fl; done = true; break; }
+        let nx;
+        const insG = items.filter(i => i.g && i.g.some(([, a]) => local(a) === 'ins'));
+        if (insG.length) {   // trong ngoặc còn phải chèn điểm: phá ngoặc trước. Ngoặc chỉ có dấu trừ thì bỏ ngoặc và chèn điểm luôn trong cùng một dòng
+          nx = fl;
+          if (insG.every(i => i.c.abs().eq(1))) nx = fl.map(t => { if (local(t.a) !== 'ins') return t; const z = pivot(t.a); return { c: t.c, g: [[F(1), t.a[0] + z], [F(1), z + t.a[1]]] }; });
+        }
+        else if (items.some(i => i.g ? i.g.some(([, a]) => canLocal(a)) : canLocal(i.a)))
+          nx = items.map(i => { if (i.g) return { c: i.c, g: i.g.map(([k, a]) => doLocal(k, a)) }; const r = doLocal(i.c, i.a); return { c: r[0], a: r[1] }; });
+        else nx = items.map(i => { if (i.g || local(i.a) !== 'ins') return i; const z = pivot(i.a); return { c: i.c, g: [[F(1), i.a[0] + z], [F(1), z + i.a[1]]] }; });
+        nx = [].concat(...nx.map(i => i.g && i.c.eq(1) ? i.g.map(([k, a]) => ({ c: k, a })) : [i]));   // ngoặc có hệ số 1 thì bỏ ngay
+        add(lines.length ? '=' + render(nx) : `${vv(T)}=${render(nx)}`, nx);
         items = nx;
-        if (nx.some(i => i.g && !i.c.eq(1))) { const f2 = flatten(nx); add('=' + render(f2), f2); items = f2; }
       }
+      if (!done) throw new Error('phân tích không dừng ' + T);
       // nhóm hệ số và kết quả
       const res = { [U]: F(0), [Wb]: F(0) }; for (const t of items) res[t.a[1]] = res[t.a[1]].add(t.c);
       const cnt = B => items.filter(t => t.a === O + B).length;
