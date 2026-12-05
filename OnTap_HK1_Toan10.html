@@ -57,6 +57,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .stem{margin:0 0 10px}
 .stem b{color:#173a6e}
 .fig{margin:10px 0 12px;overflow-x:auto}
+.fig[hidden]{display:none}
+.figt{margin:12px 0 4px}.figt .figb{min-height:40px;padding:0 16px;font-size:15px}
 .fig svg{display:block;height:auto;width:100%}
 .tbwrap{overflow-x:auto;margin:8px 0}
 table.ft,table.dt{border-collapse:collapse;font-family:'Times New Roman',Times,serif;font-size:16.5px}
@@ -276,6 +278,88 @@ table.ft th{white-space:normal;min-width:5.5em;max-width:8.5em}
 @media(max-height:520px) and (orientation:landscape){.top{padding-top:10px}.top h1{font-size:22px}.top p{display:none}.tabs{margin-top:10px}.bar{padding:4px 10px;margin-bottom:8px}.bar .tm{font-size:20px}.bar .btn{min-height:38px}.sheet{scroll-snap-margin-top:60px;scroll-margin-top:60px}.phieu .pbody{--b:32px;--bh:30px;--g:4px}.phint{display:none}}
 @media(max-width:430px){.pgl{display:none}.bar{gap:8px}.bar .btn{padding:0 12px;min-height:40px}.bar .tm{font-size:21px}}
 .nrow{display:flex;flex-wrap:wrap;gap:2px 20px;margin:4px 0 8px;padding-left:4px;font:17px/1.6 'Times New Roman',Times,serif;font-variant-numeric:tabular-nums}
+/* ---------- công thức ---------- */
+.ct h2{font:700 22px/1.15 Merriweather,Georgia,serif;font:700 clamp(22px,2.8vw,30px)/1.15 Merriweather,Georgia,serif;color:#173a6e;margin:0 0 6px;letter-spacing:-.02em}
+.ctnav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.ctnav a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:9px;background:#eef2f8;color:#173a6e;font:800 14px Nunito,sans-serif;text-decoration:none}
+.ctnav a:hover{background:#dde6f3}
+.ctsec{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;scroll-margin-top:12px}
+.ctsec h3{font:800 18.5px/1.3 Nunito,sans-serif;color:#173a6e;margin:0 0 10px}
+.fbox{background:#f6f8fc;border-left:4px solid #173a6e;border-radius:0 10px 10px 0;padding:10px 14px;margin:0 0 10px;font-size:16.5px;line-height:1.75;overflow-x:auto;overflow-y:hidden}
+.dm{text-align:center;margin:6px 0 2px;overflow-x:auto;overflow-y:hidden}
+.fbox ul,.fbox ol{margin:4px 0 0;padding-left:1.3em}
+.fbox li+li{margin-top:2px}
+.vd,.tip{background:#fff8e8;border:1px dashed #d9a640;border-radius:10px;padding:10px 14px;margin:4px 0 0;font-size:16.5px;line-height:1.8;overflow-x:auto;overflow-y:hidden}
+.vd>b,.tip>b{color:#8a5a00}
+.tip{margin:8px 0;font-size:inherit;line-height:1.7}
+/* hệ ngoặc nhọn viết bằng HTML (Phần IV câu 2): lí do là chữ thường, tự xuống dòng trên màn hình hẹp */
+.hs{margin:4px 0 6px}
+.he{position:relative;display:inline-block;vertical-align:middle;padding-left:15px;margin:2px 6px 2px 2px;max-width:100%;box-sizing:border-box;text-align:left}
+.he-b{position:absolute;left:0;top:3px;bottom:3px;width:11px}
+.he-b svg{display:block;width:100%;height:100%;overflow:visible}
+.he-r{display:block}
+.he-r>span{display:block;line-height:1.7;padding:1px 0 1px 1em;text-indent:-1em}
+.he-c{display:inline-block;vertical-align:middle}
+table.gt tr.pos td{border:0;padding-top:2px;color:#2056b5;font-size:13.5px}
+table.gt tr.pos th{border:0;background:none}
+.opts.figs .oc{flex:1 1 auto;min-width:0}
+.opts.figs .oc svg{display:block;width:100%;height:auto}
+@media(max-width:600px){.dm{font-size:14px}.fbox,.vd{font-size:15.5px;padding:8px 10px}.ctnav a{min-height:38px;padding:0 10px;font-size:13.5px}}
+.sol .s1{margin:6px 0 12px}
+/* Trình duyệt cũ chưa có gap cho flexbox (iOS dưới 14.5, Chrome dưới 84): thay bằng lề */
+.nofg .tabs>*,.nofg .seg>*,.nofg .ctnav>*{margin-right:6px;margin-bottom:6px}.nofg .tabs{margin-bottom:-6px}.nofg .seg{padding-bottom:0}
+.nofg .qh>*{margin-right:14px;margin-bottom:6px}.nofg .qh{margin-bottom:4px}
+.nofg .opt>*+*{margin-left:10px}.nofg .tfb>*+*{margin-left:6px}
+.nofg .acts>*{margin-right:10px;margin-bottom:10px}.nofg .acts{margin-bottom:-10px}
+.nofg .scrs>*{margin-right:14px;margin-bottom:14px}.nofg .scrs{margin-bottom:-14px}
+.nofg .mlist>*{margin-right:8px;margin-bottom:8px}.nofg .mlist>p{margin-right:0}.nofg .mlist{margin-bottom:-2px}
+.nofg .nrow>*{margin-right:20px;margin-bottom:2px}.nofg .nrow{margin-bottom:6px}
+.nofg .bar>*{margin-right:10px;margin-bottom:8px}.nofg .bar{padding-bottom:2px}
+.nofg .lgd>*{margin-right:16px;margin-bottom:4px}.nofg .lgd span>i{margin-right:6px}
+.nofg .filt>input{margin-right:8px}
+.nofg .tabs>:last-child,.nofg .seg>:last-child,.nofg .qh>:last-child,.nofg .acts>:last-child,.nofg .scrs>:last-child,.nofg .mlist>:last-child,.nofg .bar>:last-child,.nofg .lgd>:last-child{margin-right:0}
+
+@media(max-width:430px){.dm.w{font-size:12.5px}}
+@media(max-width:340px){.stem mjx-container,.why mjx-container,.sol mjx-container,.dm mjx-container{font-size:90%}}
+/* Điện thoại hẹp: tên tab rút gọn để ba tab nằm trên một hàng, thanh đồng hồ gọn lại cho vừa một hàng */
+.tabs .tshort{display:none}
+@media(max-width:430px){.tabs .tfull{display:none}.tabs .tshort{display:inline}}
+@media(max-width:350px){.tabs{gap:4px}.tabs a{padding:0 8px;font-size:14px}.bar{gap:6px;padding:8px}.bar .tm{font-size:19px}.bar .pg{font-size:12.5px}.bar .btn{padding:0 10px;min-height:38px;font-size:14.5px}}
+.fbk{margin:10px 0 4px;padding:10px 14px;border-radius:10px;background:#fff4f2;border:1px solid #f1c1b9;line-height:1.65;overflow-x:auto;overflow-y:hidden}
+.fbk .fbh{display:block;color:#a3281b;margin-bottom:2px;font-family:Nunito,system-ui,sans-serif}
+.fbk .fig{margin:8px 0 2px}
+/* câu tương tự và mức đã vững */
+.qh .simtag{display:inline-block;padding:1px 8px;border-radius:999px;background:#e7f0fb;color:#1f4f8f;font:800 12.5px Nunito,system-ui,sans-serif}
+.streak{margin:8px 0 0;color:#4a5568;font-size:15px}
+.hints{margin:12px 0 4px}
+.hint{margin:0 0 8px;padding:10px 14px;border-radius:10px;background:#eef5ff;border:1px solid #c5daf3;line-height:1.65;overflow-x:auto;overflow-y:hidden}
+.hint .fbh{display:block;color:#1f4f8f;margin-bottom:2px;font-family:Nunito,system-ui,sans-serif}
+.steps .stp{padding:6px 0;border-bottom:1px dashed #d8dee8;overflow-x:auto;overflow-y:hidden}
+.steps .stp:last-of-type{border-bottom:0}
+.streak.good{color:#17663f}
+#dlist button.vung .st{color:#17663f;font-weight:800}
+/* dòng của hệ chạm được để tô hình, thanh xoay hình, hình nổi */
+.he-r>span.hr{cursor:pointer;border-radius:6px;margin-left:-4px;padding-left:calc(1em + 4px)}
+.he-r>span.hr:hover{background:#f2f6fc}
+.he-r>span.hr.on{background:#fff1bf}
+.rotbar{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.rotbar button{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #c8d3e3;background:#fff;color:#173a6e;font:800 14px Nunito,system-ui,sans-serif;cursor:pointer}
+.nofg .rotbar>*{margin:0 3px 6px}
+#figpop{position:fixed;right:10px;bottom:10px;z-index:40;background:#fff;border:1px solid #c8d3e3;border-radius:12px;box-shadow:0 6px 24px rgba(10,30,60,.25);padding:6px 6px 4px;width:230px;max-width:62vw}
+#figpop svg{display:block;width:100%;height:auto;max-width:none!important}
+#figpop .pclose{position:absolute;top:2px;right:4px;width:32px;height:32px;border:0;background:none;font-size:22px;line-height:1;color:#555;cursor:pointer}
+/* lỗi thường gặp và cách tự kiểm tra */
+.tips{margin:14px 0 2px;border:1px solid #d9e1ec;border-radius:10px;background:#fbfcfe}
+.tips summary{cursor:pointer;padding:10px 14px;font:800 15px Nunito,system-ui,sans-serif;color:#173a6e;min-height:44px;box-sizing:border-box}
+.tips h5{margin:6px 14px 2px;font:800 14px Nunito,system-ui,sans-serif;color:#a3281b}
+.tips h5:nth-of-type(n+2){color:#17663f}
+.tips ul{margin:2px 0 10px;padding:0 16px 0 34px;line-height:1.65;list-style:disc}
+.tips li{display:list-item;margin:3px 0}
+#mjnote{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;max-width:92vw;padding:9px 14px;border-radius:10px;background:#173a6e;color:#fff;font:700 14px/1.4 Nunito,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);text-align:center}
+#mjnote.bad{background:#a3281b}
+#swnote{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:50;max-width:92vw;padding:9px 14px;border-radius:10px;background:#17663f;color:#fff;font:700 14px/1.4 Nunito,system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25);text-align:center}
+#swnote.off{background:#5a6b86}
+
 /* ---------- bấm máy ---------- */
 .may h2{font:700 22px/1.15 Merriweather,Georgia,serif;font:700 clamp(22px,2.8vw,30px)/1.15 Merriweather,Georgia,serif;color:#173a6e;margin:0 0 6px;letter-spacing:-.02em}
 .mhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 24px;align-items:end;margin-bottom:12px}
@@ -284,9 +368,9 @@ table.ft th{white-space:normal;min-width:5.5em;max-width:8.5em}
 .seg button[aria-selected=true]{background:#173a6e;color:#fff}
 .exline{font:700 15px Nunito,sans-serif;color:#344054;margin:6px 0 0}
 .model{margin-top:8px}
-.steps{padding-left:1.4em;margin:10px 0 0;display:grid;gap:14px;font-size:16px;line-height:1.7}
-.steps>li{padding-left:4px}
-.steps>li::marker{font-weight:800;color:#173a6e}
+#v-may .steps{padding-left:1.4em;margin:10px 0 0;display:grid;gap:14px;font-size:16px;line-height:1.7}
+#v-may .steps>li{padding-left:4px}
+#v-may .steps>li::marker{font-weight:800;color:#173a6e}
 .kc{display:inline-block;min-width:2.1em;padding:1px 8px;margin:1px 1px;border-radius:7px;background:#2b2f36;color:#fff;font:800 13.5px/1.7 Nunito,sans-serif;text-align:center;box-shadow:0 2px 0 #0d0f12;vertical-align:1px;white-space:nowrap}
 .kc.n{background:#f3f4f6;color:#1b2230;border:1px solid #b9c0cc;box-shadow:0 2px 0 #9aa3b2}
 .scrs{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
@@ -316,32 +400,19 @@ table.sym tr.no td{background:#fff6f5;color:#5b1612}
 .lcd.big{font-size:15.5px;min-height:8em}
 .lcd .err{color:#9b1c13;font-family:Nunito,sans-serif;font-weight:700;white-space:normal}
 @media(max-width:700px){.mhead{grid-template-columns:minmax(0,1fr)}.sim{grid-template-columns:minmax(0,1fr)}.seg{justify-content:stretch}.seg button{flex:1 1 auto}}
-@media(max-width:420px){.lcd{min-width:0;font-size:13px;padding:6px 8px}.steps{padding-left:1.2em}}
+@media(max-width:420px){.lcd{min-width:0;font-size:13px;padding:6px 8px}#v-may .steps{padding-left:1.2em}}
 .lcd .dim{opacity:.5}
 #v-may .acts{margin-top:4px}
-.steps .scr{display:grid;width:fit-content;max-width:100%}
-.steps .scrs .scr{display:grid}
-.sol .s1{margin:6px 0 12px}
-/* Trình duyệt cũ chưa có gap cho flexbox (iOS dưới 14.5, Chrome dưới 84): thay bằng lề */
-.nofg .tabs>*,.nofg .seg>*{margin-right:6px;margin-bottom:6px}.nofg .tabs{margin-bottom:-6px}.nofg .seg{padding-bottom:0}
-.nofg .qh>*{margin-right:14px;margin-bottom:6px}.nofg .qh{margin-bottom:4px}
-.nofg .opt>*+*{margin-left:10px}.nofg .tfb>*+*{margin-left:6px}
-.nofg .acts>*{margin-right:10px;margin-bottom:10px}.nofg .acts{margin-bottom:-10px}
-.nofg .scrs>*{margin-right:14px;margin-bottom:14px}.nofg .scrs{margin-bottom:-14px}
-.nofg .mlist>*{margin-right:8px;margin-bottom:8px}.nofg .mlist>p{margin-right:0}.nofg .mlist{margin-bottom:-2px}
-.nofg .nrow>*{margin-right:20px;margin-bottom:2px}.nofg .nrow{margin-bottom:6px}
-.nofg .bar>*{margin-right:10px;margin-bottom:8px}.nofg .bar{padding-bottom:2px}
-.nofg .lgd>*{margin-right:16px;margin-bottom:4px}.nofg .lgd span>i{margin-right:6px}
-.nofg .filt>input{margin-right:8px}
-.nofg .tabs>:last-child,.nofg .seg>:last-child,.nofg .qh>:last-child,.nofg .acts>:last-child,.nofg .scrs>:last-child,.nofg .mlist>:last-child,.nofg .bar>:last-child,.nofg .lgd>:last-child{margin-right:0}
+#v-may .steps .scr{display:grid;width:fit-content;max-width:100%}
+#v-may .steps .scrs .scr{display:grid}
 
 </style>
 <script>
 window.MathJax = {
   tex: { inlineMath: [['$', '$']], displayMath: [], macros: { vv: ['\\overrightarrow{#1}', 1] } },
-  svg: { fontCache: 'global' },
+  svg: { fontCache: 'global', mtextInheritFont: true },
   options: { enableMenu: false },
-  startup: { typeset: false, ready() { MathJax.startup.defaultReady(); MathJax.startup.promise.then(() => { if (window.__mjReady) window.__mjReady(); }); } }
+  startup: { typeset: false, ready: function () { MathJax.startup.defaultReady(); MathJax.startup.promise.then(function () { if (window.__mjReady) window.__mjReady(); }); } }
 };
 </script>
 </head>
@@ -349,7 +420,7 @@ window.MathJax = {
 <header class="top">
   <h1>Ôn tập kiểm tra học kì I, Toán 10</h1>
   <p>Luyện từng dạng bài của đề cương năm học 2026–2027 với số liệu mới sau mỗi lần bấm, hoặc làm thử phần trắc nghiệm 7 điểm trong 40 phút.</p>
-  <nav class="tabs" aria-label="Chọn trang"><a href="#luyen-dang" id="tab-dang">Luyện theo dạng</a><a href="#luyen-de" id="tab-de">Luyện đề 7 điểm</a><a href="#bam-may" id="tab-may">Bấm máy tính</a></nav>
+  <nav class="tabs" aria-label="Chọn trang"><a href="#luyen-dang" id="tab-dang"><span class="tfull">Luyện theo dạng</span><span class="tshort">Theo dạng</span></a><a href="#luyen-de" id="tab-de"><span class="tfull">Luyện đề 7 điểm</span><span class="tshort">Luyện đề</span></a><a href="#bam-may" id="tab-may"><span class="tfull">Bấm máy tính</span><span class="tshort">Bấm máy</span></a></nav>
 </header>
 <main class="wrap">
   <section id="v-dang" class="view" aria-label="Luyện theo dạng">
@@ -470,6 +541,7 @@ Q₃     =      22.5</pre></div><span>Trang 3, bấm tiếp ▼ để xem max(x)
         <div class="simout"><div class="lcd big" id="simlcd" aria-live="polite"></div><div class="howto" id="simrq"></div></div>
       </div>
     </div>
+
   </section>
   <p class="foot">Số liệu mỗi câu được tạo ngẫu nhiên theo đúng dạng của đề cương. Mọi đáp án đã được kiểm tra lại bằng tính toán, đáp số Phần III luôn tô được trên phiếu 4 ô.</p>
 </main>
@@ -482,7 +554,8 @@ window.__otErr = function (m) {
   if (window.__otOK) return;
   var b = document.getElementById('oterr');
   if (!b) { b = document.createElement('div'); b.id = 'oterr'; b.className = 'oterr'; document.body.insertBefore(b, document.body.firstChild); }
-  b.innerHTML = '<b>Trang chưa chạy được trên trình duyệt này.</b> Hãy chụp màn hình này gửi thầy cô để sửa.<small></small>';
+  var inApp = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Messenger|Line\//i.test(navigator.userAgent);
+  b.innerHTML = '<b>Trang chưa chạy được trên trình duyệt này.</b> ' + (inApp ? 'Em đang mở trang bên trong ứng dụng nhắn tin. Hãy bấm nút ba chấm, chọn <b>Mở bằng trình duyệt</b> (Chrome hoặc Safari). ' : 'Hãy thử mở bằng Chrome hoặc Safari, hoặc cập nhật trình duyệt lên bản mới hơn. ') + 'Nếu vẫn không được, chụp màn hình này gửi thầy cô.<small></small>';
   b.lastChild.textContent = m + ' | ' + navigator.userAgent;
 };
 /* Nhận biết trình duyệt chưa có gap cho flexbox */
@@ -656,12 +729,15 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   };
 
   /* ---------- Trình tạo câu trắc nghiệm ---------- */
+  /* Phương án nhiễu có thể kèm lời nhận xét lỗi sai: OT.W(giá trị, nhận xét) */
+  OT.W = (v, fb) => ({ v, fb });
   OT.mcq = function (o) {
-    const seen = new Set([o.correct]); const ws = [];
-    for (const w of o.wrongs) { if (w == null || seen.has(w)) continue; seen.add(w); ws.push(w); if (ws.length === 3) break; }
+    const val = w => (w && typeof w === 'object') ? w.v : w;
+    const seen = new Set([o.correct]); const ws = [], fbOf = {};
+    for (const w of o.wrongs) { const v = val(w); if (v == null || seen.has(v)) continue; seen.add(v); ws.push(v); if (w && typeof w === 'object' && w.fb) fbOf[v] = w.fb; if (ws.length === 3) break; }
     if (ws.length < 3) throw new Error('thiếu phương án nhiễu');
     const opts = R.shuffle([o.correct].concat(ws));
-    return { kind: 'mcq', stem: o.stem, fig: o.fig || '', options: opts, answer: opts.indexOf(o.correct), solution: o.solution, check: o.check };
+    return { kind: 'mcq', stem: o.stem, fig: o.fig || '', options: opts, answer: opts.indexOf(o.correct), fb: opts.map(x => fbOf[x] || ''), solution: o.solution, check: o.check };
   };
 
   /* ---------- SVG: phong cách hình vẽ trong đề ---------- */
@@ -723,8 +799,11 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   OT.S = S;
 
   /* ---------- Đăng ký và tạo câu theo seed ---------- */
-  OT.make = function (id, seed) {
+  /* OT.lv: số câu học sinh đã làm (n) và làm đúng (ok) ở dạng này, để mở dần bài khó */
+  OT.lv = {};
+  OT.make = function (id, seed, lv) {
     const g = OT.gen[id]; if (!g) throw new Error('Không có dạng ' + id);
+    OT.lv = lv || {};
     let last;
     for (let t = 0; t < 400; t++) {
       R.seed((seed + Math.imul(t, 2654435761)) >>> 0);
@@ -765,7 +844,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
           L`Nếu $a$ là số gần đúng của số đúng $\overline{a}$ thì công thức tính sai số tuyệt đối $\Delta_a$ của số gần đúng $a$ là`]),
         correct: `$\\Delta_a=${ABS}$`,
         wrongs: [L`$\Delta_a=\overline{a}-a$`, `$\\Delta_a=\\dfrac{${ABS}}{|a|}$`, L`$\Delta_a=\left|\overline{a}+a\right|$`, L`$\Delta_a=a-\overline{a}$`, L`$\Delta_a=\overline{a}+a$`],
-        sol: `Sai số tuyệt đối là khoảng cách giữa số gần đúng $a$ và số đúng $\\overline{a}$ trên trục số, nên $\\Delta_a=${ABS}$.<br>${note}<br>Lưu ý: phải có dấu giá trị tuyệt đối vì khoảng cách không âm. Nếu chia thêm cho $|a|$ thì ta được sai số tương đối chứ không phải sai số tuyệt đối.`
+        fbs: ['Thiếu dấu giá trị tuyệt đối. Sai số tuyệt đối là khoảng cách trên trục số nên không âm.', L`Đây là công thức sai số tương đối (đã chia thêm cho $|a|$).`, 'Sai số là độ lệch giữa hai số nên phải lấy hiệu, không lấy tổng.', 'Thiếu dấu giá trị tuyệt đối. Sai số tuyệt đối là khoảng cách trên trục số nên không âm.', 'Phải lấy hiệu của hai số và đặt trong dấu giá trị tuyệt đối.'], sol: `Sai số tuyệt đối là khoảng cách giữa số gần đúng $a$ và số đúng $\\overline{a}$ trên trục số, nên $\\Delta_a=${ABS}$.<br>${note}<br>Lưu ý: phải có dấu giá trị tuyệt đối vì khoảng cách không âm. Nếu chia thêm cho $|a|$ thì ta được sai số tương đối chứ không phải sai số tuyệt đối.`
       }),
       () => ({
         stem: R.pick([
@@ -773,7 +852,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
           L`Sai số tương đối của số gần đúng $a$ (với $\Delta_a$ là sai số tuyệt đối của $a$) có công thức là`]),
         correct: L`$\delta_a=\dfrac{\Delta_a}{|a|}$`,
         wrongs: [L`$\delta_a=\Delta_a\cdot|a|$`, L`$\delta_a=\dfrac{|a|}{\Delta_a}$`, L`$\delta_a=\Delta_a-|a|$`, L`$\delta_a=\dfrac{\Delta_a}{a^2}$`, L`$\delta_a=\Delta_a+|a|$`],
-        sol: L`Sai số tương đối là tỉ số giữa sai số tuyệt đối và giá trị tuyệt đối của số gần đúng: $\delta_a=\dfrac{\Delta_a}{|a|}$.<br>Sai số tương đối cho biết sai số "chiếm bao nhiêu phần" so với độ lớn của số, thường viết dưới dạng phần trăm.`
+        fbs: [L`Phải chia cho $|a|$, không nhân.`, 'Tử số và mẫu số bị đổi chỗ cho nhau.', 'Sai số tương đối là một tỉ số, không phải một hiệu.', L`Mẫu số là $|a|$, không phải $a^2$.`, 'Sai số tương đối là một tỉ số, không phải một tổng.'], sol: L`Sai số tương đối là tỉ số giữa sai số tuyệt đối và giá trị tuyệt đối của số gần đúng: $\delta_a=\dfrac{\Delta_a}{|a|}$.<br>Sai số tương đối cho biết sai số "chiếm bao nhiêu phần" so với độ lớn của số, thường viết dưới dạng phần trăm.`
       }),
       () => ({
         stem: R.pick([
@@ -781,12 +860,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
           L`Nếu $a$ là số gần đúng của số đúng $\overline{a}$ thì sai số tương đối $\delta_a$ của số gần đúng $a$ là`]),
         correct: `$\\delta_a=\\dfrac{${ABS}}{|a|}$`,
         wrongs: [`$\\delta_a=${ABS}\\cdot|a|$`, `$\\delta_a=\\dfrac{|a|}{${ABS}}$`, `$\\delta_a=\\dfrac{${D}}{|a|}$`, L`$\delta_a=\dfrac{\left|\overline{a}+a\right|}{|a|}$`, `$\\delta_a=${ABS}$`],
-        sol: `Sai số tương đối $\\delta_a=\\dfrac{\\Delta_a}{|a|}$, mà sai số tuyệt đối $\\Delta_a=${ABS}$.<br>Do đó $\\delta_a=\\dfrac{${ABS}}{|a|}$. Chú ý tử số phải có dấu giá trị tuyệt đối, và ta chia (không nhân) cho $|a|$.<br>${note}`
+        fbs: [L`Phải chia cho $|a|$, không nhân.`, 'Tử số và mẫu số bị đổi chỗ cho nhau.', 'Tử số thiếu dấu giá trị tuyệt đối nên có thể âm.', 'Tử số phải là hiệu của hai số, không phải tổng.', L`Đây mới là sai số tuyệt đối $\Delta_a$, còn phải chia cho $|a|$.`], sol: `Sai số tương đối $\\delta_a=\\dfrac{\\Delta_a}{|a|}$, mà sai số tuyệt đối $\\Delta_a=${ABS}$.<br>Do đó $\\delta_a=\\dfrac{${ABS}}{|a|}$. Chú ý tử số phải có dấu giá trị tuyệt đối, và ta chia (không nhân) cho $|a|$.<br>${note}`
       }),
       () => FORMULA(R.chance() ? 'đúng' : 'sai')
     ];
     function FORMULA(ask) {
       const TRUE = [`$\\Delta_a=${ABS}$`, L`$\delta_a=\dfrac{\Delta_a}{|a|}$`, L`$\Delta_a=\delta_a\cdot|a|$`, `$\\delta_a=\\dfrac{${ABS}}{|a|}$`];
+      const TWHY = ['định nghĩa sai số tuyệt đối', 'định nghĩa sai số tương đối', L`suy ra từ $\delta_a=\dfrac{\Delta_a}{|a|}$`, L`thay $\Delta_a$ vào công thức sai số tương đối`];
       const FALSE = [
         [`$\\Delta_a=${D}$`, 'thiếu dấu giá trị tuyệt đối (sai số tuyệt đối không thể âm)'],
         [`$\\Delta_a=\\dfrac{${ABS}}{|a|}$`, 'đây là công thức của sai số tương đối, không phải sai số tuyệt đối'],
@@ -800,16 +880,16 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       if (ask === 'đúng') {
         const cor = R.pick(TRUE), ws = R.sample(FALSE, 3);
         return { stem: L`Cho $a$ là số gần đúng của số đúng $\overline{a}$, $\Delta_a$ và $\delta_a$ lần lượt là sai số tuyệt đối và sai số tương đối của $a$. Khẳng định nào sau đây <b>đúng</b>?`,
-          correct: cor, wrongs: ws.map(w => w[0]),
+          correct: cor, wrongs: ws.map(w => w[0]), fbs: ws.map(w => 'Công thức này sai vì ' + w[1] + '.'),
           sol: recap + ws.map(w => `${w[0]} sai vì ${w[1]}.`).join('<br>') + `<br>Vậy khẳng định đúng là ${cor}.` };
       }
       const bad = R.pick(FALSE), ts = R.sample(TRUE, 3);
       return { stem: L`Cho $a$ là số gần đúng của số đúng $\overline{a}$, $\Delta_a$ và $\delta_a$ lần lượt là sai số tuyệt đối và sai số tương đối của $a$. Công thức nào sau đây <b>sai</b>?`,
-        correct: bad[0], wrongs: ts,
+        correct: bad[0], wrongs: ts, fbs: ts.map(t => 'Công thức này đúng (' + TWHY[TRUE.indexOf(t)] + '). Đề hỏi công thức sai.'),
         sol: recap + `Ba công thức ${ts.join(', ')} đều đúng.<br>Công thức ${bad[0]} sai vì ${bad[1]}.` };
     }
-    const it = R.pick(items)();
-    return OT.mcq({ stem: it.stem, correct: it.correct, wrongs: R.shuffle(it.wrongs), solution: it.sol, check: { sgk } });
+    const ti = R.int(0, items.length - 1), it = items[ti](); it.t = ti;
+    return OT.mcq({ stem: it.stem, correct: it.correct, wrongs: R.shuffle(it.wrongs.map((w, i) => OT.W(w, it.fbs[i]))), solution: it.sol, check: { sgk, t: it.t } });
   };
 
   /* ---------- Câu 2: quy tròn số gần đúng ---------- */
@@ -837,7 +917,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const val = I => I / Math.pow(10, dec);
     const fm = I => '$' + OT.tn(val(I), dec, { group: isInt }) + '$';
     const finer = rh(A, U / 10), coarser = rh(A, U * 10), trunc = Math.floor(A / U) * U;
-    const wr = [fm(finer), trunc !== cor ? fm(trunc) : fm(cor + U), fm(coarser), fm(cor - U), fm(finer + U), fm(cor + 10 * U)];
+    const digit0 = Math.floor(A / (U / 10)) % 10, hT = HANG[e + 1];
+    const wr = [OT.W(fm(finer), `Làm tròn nhầm đến ${HANG[e]}. Chữ số khác $0$ đầu tiên của $d$ ở ${HANG[e]} nên phải làm tròn $a$ đến hàng lớn hơn liền kề là ${hT}.`),
+      trunc !== cor ? OT.W(fm(trunc), `Mới bỏ các chữ số phía sau ${hT} mà chưa xét chữ số bỏ đi đầu tiên. Chữ số đó là $${digit0}$ (lớn hơn hoặc bằng $5$) nên phải cộng thêm $1$ vào ${hT}.`) : OT.W(fm(cor + U), `Chữ số bỏ đi đầu tiên là $${digit0}$ (nhỏ hơn $5$) nên giữ nguyên chữ số ở ${hT}, không cộng thêm $1$.`),
+      OT.W(fm(coarser), `Làm tròn quá một hàng. Chỉ cần làm tròn đến ${hT}.`),
+      OT.W(fm(cor - U), `Khi làm tròn, chữ số ở ${hT} được giữ nguyên hoặc cộng thêm $1$, không bao giờ bị trừ đi.`),
+      OT.W(fm(finer + U), `Số này không phải là $a$ làm tròn đến ${hT}. Hãy xét chữ số ngay sau ${hT} của $a$ là $${digit0}$.`),
+      OT.W(fm(cor + 10 * U), `Các chữ số ở hàng cao hơn ${hT} phải giữ nguyên khi làm tròn.`)];
     const aT = OT.tn(val(A), dec, { group: isInt }), dT = OT.tn(val(dI), dec), uT = OT.tn(val(U), dec, { group: true });
     const digit = Math.floor(A / (U / 10)) % 10;
     const h = HANG[e + 1];
@@ -845,7 +931,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const stem = R.pick([
       `Cho số gần đúng $a=${aT}$ với độ chính xác $d=${dT}$. Hãy viết số quy tròn của số $a$.`,
       `Cho số gần đúng $a=${aT}$ với độ chính xác $d=${dT}$. Số quy tròn của số $a$ là`]);
-    return OT.mcq({ stem, correct: fm(cor), wrongs: wr.slice(0, 3).concat(R.shuffle(wr.slice(3))), solution: sol, check: { A, dec, dI, cor } });
+    return OT.mcq({ stem, correct: fm(cor), wrongs: wr.slice(0, 3).concat(R.shuffle(wr.slice(3))), solution: sol, check: { A, dec, dI, cor, t: isInt ? 'nguyen' : 'thapphan' } });
   };
 
   /* ---------- Câu 3: công thức các số đặc trưng ---------- */
@@ -860,34 +946,34 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const intro = `Cho mẫu số liệu $${xs}$ có số trung bình là $\\overline{x}$, phương sai $s^2$ và độ lệch chuẩn $s$.`;
     const items = [
       () => ({ stem: 'Phương sai của mẫu số liệu bằng', correct: 'Bình phương của độ lệch chuẩn.', wrongs: ['Hai lần độ lệch chuẩn.', 'Căn bậc hai của độ lệch chuẩn.', 'Nghịch đảo của độ lệch chuẩn.', 'Một nửa độ lệch chuẩn.'],
-        sol: L`Độ lệch chuẩn là căn bậc hai số học của phương sai: $s=\sqrt{s^2}$. Do đó phương sai bằng bình phương của độ lệch chuẩn.` }),
+        fbs: [L`Nhầm bình phương với nhân 2. Phương sai $s^2=s\cdot s$, không phải $2s$.`, L`Ngược lại: độ lệch chuẩn mới là căn bậc hai của phương sai, $s=\sqrt{s^2}$.`, L`Không có quan hệ nghịch đảo. Vì $s=\sqrt{s^2}$ nên $s^2$ là bình phương của $s$.`, 'Phương sai là bình phương của độ lệch chuẩn, không phải một nửa.'], sol: L`Độ lệch chuẩn là căn bậc hai số học của phương sai: $s=\sqrt{s^2}$. Do đó phương sai bằng bình phương của độ lệch chuẩn.` }),
       () => ({ stem: 'Độ lệch chuẩn của mẫu số liệu bằng', correct: 'Căn bậc hai số học của phương sai.', wrongs: ['Bình phương của phương sai.', 'Hai lần phương sai.', 'Một nửa phương sai.', 'Nghịch đảo của phương sai.'],
-        sol: L`Theo định nghĩa, độ lệch chuẩn $s=\sqrt{s^2}$ là căn bậc hai số học của phương sai.` }),
+        fbs: ['Ngược lại: phương sai mới là bình phương của độ lệch chuẩn.', L`Độ lệch chuẩn là căn bậc hai số học của phương sai, $s=\sqrt{s^2}$, không phải nhân 2.`, L`Độ lệch chuẩn là căn bậc hai số học của phương sai, $s=\sqrt{s^2}$, không phải chia 2.`, L`Không có quan hệ nghịch đảo. Độ lệch chuẩn $s=\sqrt{s^2}$.`], sol: L`Theo định nghĩa, độ lệch chuẩn $s=\sqrt{s^2}$ là căn bậc hai số học của phương sai.` }),
       () => {
         const sd = R.int(2, 9);
         if (R.chance()) return { stem: `Một mẫu số liệu có độ lệch chuẩn bằng $${sd}$. Phương sai của mẫu số liệu đó bằng`, correct: `$${sd * sd}$`, wrongs: [`$${2 * sd}$`, `$\\sqrt{${sd}}$`, `$${OT.tn(sd / 2, 1)}$`, `$${sd}$`],
-          sol: `Phương sai bằng bình phương của độ lệch chuẩn: $s^2=${sd}^2=${sd * sd}$.` };
+          fbs: ['Nhân 2 thay vì bình phương độ lệch chuẩn.', 'Lấy căn là đi từ phương sai về độ lệch chuẩn. Ở đây phải bình phương.', 'Chia 2 thay vì bình phương độ lệch chuẩn.', 'Đây là độ lệch chuẩn đề cho, còn phải bình phương lên.'], sol: `Phương sai bằng bình phương của độ lệch chuẩn: $s^2=${sd}^2=${sd * sd}$.` };
         return { stem: `Một mẫu số liệu có phương sai bằng $${sd * sd}$. Độ lệch chuẩn của mẫu số liệu đó bằng`, correct: `$${sd}$`, wrongs: [`$${sd * sd * sd * sd}$`, `$${OT.tn(sd * sd / 2, 1)}$`, `$${2 * sd * sd}$`, `$${sd * sd}$`],
-          sol: `Độ lệch chuẩn là căn bậc hai số học của phương sai: $s=\\sqrt{${sd * sd}}=${sd}$.` };
+          fbs: ['Bình phương phương sai là sai hướng. Độ lệch chuẩn là căn bậc hai của phương sai.', 'Chia 2 thay vì lấy căn bậc hai.', 'Nhân 2 thay vì lấy căn bậc hai.', 'Đây là phương sai đề cho, còn phải lấy căn bậc hai.'], sol: `Độ lệch chuẩn là căn bậc hai số học của phương sai: $s=\\sqrt{${sd * sd}}=${sd}$.` };
       },
       () => ({ stem: `${intro} Công thức nào dưới đây là <b>sai</b>?`, correct: `$${L`s^2=\dfrac{1}{n}\left(x_1^2+x_2^2+\ldots+x_n^2\right)-\overline{x}`}$`,
         wrongs: [`$${mean}$`, `$${L`s=\sqrt{s^2}`}$`, `$${varT}$`, `$${varT2}$`],
-        sol: L`Công thức thu gọn đúng của phương sai là $s^2=\dfrac{1}{n}\left(x_1^2+\ldots+x_n^2\right)-\overline{x}^2$ (trừ đi <b>bình phương</b> số trung bình).<br>Phương án có "$-\overline{x}$" thiếu bình phương nên là công thức sai. Các công thức còn lại đều đúng.` }),
+        fbs: ['Công thức này đúng (định nghĩa số trung bình). Đề hỏi công thức sai.', 'Công thức này đúng (độ lệch chuẩn là căn bậc hai của phương sai). Đề hỏi công thức sai.', 'Công thức này đúng (định nghĩa phương sai). Đề hỏi công thức sai.', 'Công thức này đúng (công thức thu gọn của phương sai). Đề hỏi công thức sai.'], sol: L`Công thức thu gọn đúng của phương sai là $s^2=\dfrac{1}{n}\left(x_1^2+\ldots+x_n^2\right)-\overline{x}^2$ (trừ đi <b>bình phương</b> số trung bình).<br>Phương án có "$-\overline{x}$" thiếu bình phương nên là công thức sai. Các công thức còn lại đều đúng.` }),
       () => ({ stem: `${intro} Công thức nào dưới đây là <b>đúng</b>?`, correct: `$${varT}$`,
         wrongs: [`$${L`\overline{x}=\dfrac{x_1+x_2+\ldots+x_n}{n-1}`}$`, `$${L`s^2=\dfrac{1}{n}\left[\left(x_1-\overline{x}\right)+\left(x_2-\overline{x}\right)+\ldots+\left(x_n-\overline{x}\right)\right]`}$`, `$${L`s=\dfrac{1}{n}\left[\left(x_1-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2\right]`}$`, `$${L`s^2=\sqrt{\dfrac{1}{n}\left[\left(x_1-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2\right]}`}$`],
-        sol: L`Phương sai là trung bình cộng của các bình phương độ lệch: $s^2=\dfrac{1}{n}\left[\left(x_1-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2\right]$.<br>Số trung bình chia cho $n$ (không phải $n-1$). Tổng các độ lệch không bình phương luôn bằng $0$. Biểu thức trong ngoặc vuông chia $n$ là $s^2$ chứ không phải $s$.` }),
+        fbs: [L`Số trung bình chia cho cỡ mẫu $n$, không phải $n-1$.`, 'Thiếu bình phương các độ lệch. Tổng các độ lệch không bình phương luôn bằng 0.', L`Biểu thức này là phương sai $s^2$. Độ lệch chuẩn còn phải lấy căn bậc hai.`, L`Vế phải có căn là độ lệch chuẩn $s$, không phải phương sai $s^2$.`], sol: L`Phương sai là trung bình cộng của các bình phương độ lệch: $s^2=\dfrac{1}{n}\left[\left(x_1-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2\right]$.<br>Số trung bình chia cho $n$ (không phải $n-1$). Tổng các độ lệch không bình phương luôn bằng $0$. Biểu thức trong ngoặc vuông chia $n$ là $s^2$ chứ không phải $s$.` }),
       () => ({ stem: `Số trung bình (số trung bình cộng) của mẫu số liệu $${L`x_1,x_2,\ldots,x_n`}$, kí hiệu là $\\overline{x}$, được tính bằng công thức nào sau đây?`, correct: `$${mean}$`,
         wrongs: [`$${L`\overline{x}=\dfrac{x_1+x_2+\ldots+x_n}{2}`}$`, `$${L`\overline{x}=x_1+x_2+\ldots+x_n`}$`, `$${L`\overline{x}=n\left(x_1+x_2+\ldots+x_n\right)`}$`, `$${L`\overline{x}=\dfrac{x_1+x_n}{2}`}$`],
-        sol: L`Số trung bình bằng tổng các giá trị chia cho số giá trị (cỡ mẫu): $\overline{x}=\dfrac{x_1+x_2+\ldots+x_n}{n}$.` }),
+        fbs: [L`Chia cho cỡ mẫu $n$, không phải chia cho 2.`, L`Thiếu bước chia cho cỡ mẫu $n$.`, L`Phải chia cho $n$, không nhân.`, 'Chỉ lấy giá trị đầu và cuối. Số trung bình phải cộng tất cả các giá trị rồi chia cho n.'], sol: L`Số trung bình bằng tổng các giá trị chia cho số giá trị (cỡ mẫu): $\overline{x}=\dfrac{x_1+x_2+\ldots+x_n}{n}$.` }),
       () => ({ stem: `${intro} Phương sai $s^2$ còn được tính theo công thức nào sau đây?`, correct: `$${varT2}$`,
         wrongs: [`$${L`s^2=\dfrac{1}{n}\left(x_1^2+x_2^2+\ldots+x_n^2\right)+\overline{x}^2`}$`, `$${L`s^2=\dfrac{1}{n}\left(x_1+x_2+\ldots+x_n\right)^2-\overline{x}^2`}$`, `$${L`s^2=\left(x_1^2+x_2^2+\ldots+x_n^2\right)-\overline{x}^2`}$`, `$${L`s^2=\dfrac{1}{n}\left(x_1^2+x_2^2+\ldots+x_n^2\right)-\overline{x}`}$`],
-        sol: L`Công thức thu gọn của phương sai: $s^2=\dfrac{1}{n}\left(x_1^2+x_2^2+\ldots+x_n^2\right)-\overline{x}^2$, tức là "trung bình của các bình phương trừ bình phương của số trung bình".` }),
+        fbs: [L`Phải trừ $\overline{x}^2$, không cộng.`, 'Phải bình phương từng giá trị rồi mới cộng, không bình phương cả tổng.', L`Thiếu hệ số $\dfrac{1}{n}$ trước tổng các bình phương.`, L`Thiếu bình phương ở $\overline{x}$.`], sol: L`Công thức thu gọn của phương sai: $s^2=\dfrac{1}{n}\left(x_1^2+x_2^2+\ldots+x_n^2\right)-\overline{x}^2$, tức là "trung bình của các bình phương trừ bình phương của số trung bình".` }),
       () => ({ stem: `${intro} Độ lệch chuẩn $s$ được tính theo công thức nào sau đây?`, correct: `$${sdT}$`,
         wrongs: [`$${L`s=\dfrac{1}{n}\left[` + SQ + L`\right]`}$`, `$${L`s=\sqrt{\dfrac{1}{n}\left[\left(x_1-\overline{x}\right)+\left(x_2-\overline{x}\right)+\ldots+\left(x_n-\overline{x}\right)\right]}`}$`, `$${L`s=\left[` + SQ + L`\right]^2`}$`, `$${L`s=\sqrt{\left(x_1-\overline{x}\right)^2+\left(x_2-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2}`}$`],
-        sol: L`Độ lệch chuẩn là căn bậc hai số học của phương sai: $s=\sqrt{s^2}=\sqrt{\dfrac{1}{n}\left[\left(x_1-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2\right]}$.` })
+        fbs: ['Đây là phương sai, còn phải lấy căn bậc hai.', 'Thiếu bình phương các độ lệch. Tổng các độ lệch không bình phương luôn bằng 0.', 'Phải lấy căn bậc hai, không bình phương. Cũng thiếu hệ số 1/n.', L`Thiếu hệ số $\dfrac{1}{n}$ dưới dấu căn.`], sol: L`Độ lệch chuẩn là căn bậc hai số học của phương sai: $s=\sqrt{s^2}=\sqrt{\dfrac{1}{n}\left[\left(x_1-\overline{x}\right)^2+\ldots+\left(x_n-\overline{x}\right)^2\right]}$.` })
     ];
-    const it = R.pick(items)();
-    return OT.mcq({ stem: it.stem, correct: it.correct, wrongs: R.shuffle(it.wrongs), solution: it.sol });
+    const ti = R.int(0, items.length - 1), it = items[ti](); it.t = ti;
+    return OT.mcq({ stem: it.stem, correct: it.correct, wrongs: R.shuffle(it.wrongs.map((w, i) => OT.W(w, it.fbs[i]))), solution: it.sol, check: { t: it.t } });
   };
 
   /* ---------- Câu 4: mốt của bảng tần số ---------- */
@@ -923,7 +1009,8 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const imin = ns.indexOf(Math.min(...ns));
     const fmt = v => c.money ? OT.vn(v, 0, { group: true, sep: '.' }) : String(v);
     const ft = v => '$' + (c.money ? OT.tn(v, 0, { group: true }).replace(/\\,/g, '.') : v) + '$';
-    const wr = [String(mx), c.xs[i2], c.xs[imin], c.xs[k - 1], c.xs[0], c.xs[Math.floor(k / 2)]].map((v, j) => j === 0 ? '$' + v + '$' : ft(v));
+    const MF = [`Đây là tần số lớn nhất. Mốt là <b>giá trị</b> có tần số lớn nhất.`, `Giá trị này có tần số $${sorted[1]}$, chưa phải tần số lớn nhất.`, `Giá trị này có tần số nhỏ nhất. Mốt ứng với tần số lớn nhất.`, 'Đây là giá trị lớn nhất trong bảng, không phải giá trị có tần số lớn nhất.', 'Đây là giá trị nhỏ nhất trong bảng, không phải giá trị có tần số lớn nhất.', 'Đây là giá trị ở giữa bảng, không phải giá trị có tần số lớn nhất.'];
+    const wr = [String(mx), c.xs[i2], c.xs[imin], c.xs[k - 1], c.xs[0], c.xs[Math.floor(k / 2)]].map((v, j) => OT.W(j === 0 ? '$' + v + '$' : ft(v), MF[j]));
     const stem = c.intro + OT.freqTable(c.h1, c.h2, c.xs.map(fmt), ns) + R.pick(['Mốt của mẫu số liệu trên là', 'Tìm mốt của bảng phân bố tần số trên.']);
     const sol = `Tần số lớn nhất trong bảng là $${mx}$, ứng với giá trị ${ft(c.xs[im])}.<br>Vậy mốt của mẫu số liệu là $M_o=$ ${ft(c.xs[im])}.<br><i>Chú ý:</i> mốt là <b>giá trị</b> có tần số lớn nhất, không phải bản thân tần số lớn nhất ($${mx}$).`;
     return OT.mcq({ stem, correct: ft(c.xs[im]), wrongs: [wr[0], wr[1]].concat(R.shuffle(wr.slice(2))), solution: sol, check: { xs: c.xs, ns, mode: c.xs[im] } });
@@ -1000,7 +1087,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         `${vv(corL)} đi ${desc(cor)}: cùng phương với ${vv(tl)} và ${ask === 'ngược hướng' ? 'hướng ngược lại' : 'cùng chiều đi'}, nên ${vv(corL)} ${ask} với ${vv(tl)}.<br>` +
         `${vv(oppL)} đi ${desc(opp)}: cùng phương nhưng ${ask === 'ngược hướng' ? 'cùng hướng' : 'ngược hướng'} với ${vv(tl)}. Còn ${notPar} không cùng phương với ${vv(tl)} (giá của chúng không song song với giá của ${vv(tl)}).<br>` +
         `Vậy đáp án là ${vv(corL)}.`;
-      return OT.mcq({ stem: `Cho các vectơ như hình vẽ bên dưới. Vectơ nào sau đây ${ask} với vectơ ${vv(tl)}?`, fig, correct: vv(corL), wrongs: items.filter(i => !i.ok).map(i => vv(i.label)), solution: sol, check: { u, items } });
+      return OT.mcq({ stem: `Cho các vectơ như hình vẽ bên dưới. Vectơ nào sau đây ${ask} với vectơ ${vv(tl)}?`, fig, correct: vv(corL), wrongs: items.filter(i => !i.ok).map(i => OT.W(vv(i.label), i.kind === 'opp' ? `${vv(i.label)} đi ${desc(i.v)}: cùng phương nhưng ${ask === 'ngược hướng' ? 'cùng hướng' : 'ngược hướng'} với ${vv(tl)}.` : `${vv(i.label)} đi ${desc(i.v)}: tỉ lệ số ô ngang và dọc khác ${vv(tl)} nên hai vectơ không cùng phương.`)), solution: sol, check: { u, items, t: 'luoi', ask } });
     }
     // Hình bình hành ABCD tâm O
     const P = { A: [0, 0], B: [4, 0], D: [1.6, 2.6] }; P.C = [P.B[0] + P.D[0], P.B[1] + P.D[1]]; P.O = [P.C[0] / 2, P.C[1] / 2];
@@ -1032,6 +1119,14 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     s += S.text(cxy[0], cxy[1] + 15, 'O');
     const fig = S.wrap(310, 190, s, 300);
     const vv = n => L`$\vv{` + n + '}$';
+    const fbP = n => {
+      const w = V(n);
+      if (!par(w, tv)) return `${vv(n)} không cùng phương với ${vv(tgt)} vì giá của hai vectơ không song song, không trùng nhau.`;
+      const same = dot(w, tv) > 0;
+      if (ask === 'đối') return same ? `${vv(n)} cùng hướng với ${vv(tgt)}. Vectơ đối phải ngược hướng.` : `${vv(n)} ngược hướng với ${vv(tgt)} nhưng độ dài khác nên không phải vectơ đối.`;
+      if (ask === 'bằng') return same ? `${vv(n)} cùng hướng với ${vv(tgt)} nhưng độ dài khác nên hai vectơ không bằng nhau.` : `${vv(n)} ngược hướng với ${vv(tgt)}. Hai vectơ bằng nhau phải cùng hướng.`;
+      return same ? `${vv(n)} cùng hướng với ${vv(tgt)}, còn đề hỏi vectơ ngược hướng.` : `${vv(n)} ngược hướng với ${vv(tgt)}, còn đề hỏi vectơ cùng hướng.`;
+    };
     const what = { 'đối': 'vectơ đối của', 'bằng': 'vectơ bằng', 'ngược hướng': 'vectơ ngược hướng với', 'cùng hướng': 'vectơ cùng hướng với' }[ask];
     const cv = V(cor);
     const lenEq = Math.abs(Math.hypot(...cv) - Math.hypot(...tv)) < 1e-9;
@@ -1040,7 +1135,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       (ask === 'đối' ? `Vectơ đối của ${vv(tgt)} là vectơ cùng độ dài và ngược hướng với nó, nên đáp án là ${vv(cor)}.` :
         ask === 'bằng' ? `Hai vectơ bằng nhau khi cùng hướng và cùng độ dài, nên ${vv(cor)} $=$ ${vv(tgt)}.` :
           `Vậy ${vv(cor)} là ${what} ${vv(tgt)}. Các phương án còn lại hoặc không cùng phương, hoặc sai hướng.`);
-    return OT.mcq({ stem: `Cho hình bình hành $ABCD$ tâm $O$ như hình vẽ bên dưới. Vectơ nào sau đây là ${what} vectơ ${vv(tgt)}?`, fig, correct: vv(cor), wrongs: wn.map(vv), solution: sol, check: { tgt, cor, ask } });
+    return OT.mcq({ stem: `Cho hình bình hành $ABCD$ tâm $O$ như hình vẽ bên dưới. Vectơ nào sau đây là ${what} vectơ ${vv(tgt)}?`, fig, correct: vv(cor), wrongs: wn.map(n => OT.W(vv(n), fbP(n))), solution: sol, check: { tgt, cor, ask, t: 'hbh' } });
   };
 
   /* ---------- Câu 6: độ dài vectơ tổng/hiệu trong hình chữ nhật, hình vuông ---------- */
@@ -1084,11 +1179,19 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       detail = `Suy ra $\\left|${expr}\\right|=${dname}=\\sqrt{${square ? `${a}^2+${a}^2` : `${a}^2+${b}^2`}}=${lenT}$ (độ dài đường chéo).`;
     }
     const wr = [];
-    const add = x => { if (x !== null) wr.push('$' + x + '$'); };
-    add(String(a + b)); if (a !== b) add(String(Math.abs(a - b))); add(String(L2)); add(OT.texSqrt(4 * L2)); add(String(2 * side === Math.sqrt(L2) ? a + b + 1 : 2 * side)); add(String(side)); add(OT.texSqrt(a * a + b * b)); add('0');
+    const add = (x, f) => { if (x !== null) wr.push(OT.W('$' + x + '$', f)); };
+    const RUT = 'Phải rút gọn biểu thức thành một vectơ rồi mới tính độ dài.';
+    add(String(a + b), 'Cộng độ dài hai cạnh. Độ dài của vectơ tổng không bằng tổng các độ dài. ' + RUT);
+    if (a !== b) add(String(Math.abs(a - b)), 'Lấy hiệu độ dài hai cạnh. ' + RUT);
+    add(String(L2), 'Đây là bình phương độ dài, còn phải lấy căn bậc hai.');
+    add(OT.texSqrt(4 * L2), 'Kết quả gấp đôi độ dài đúng. Xem lại bước rút gọn vectơ.');
+    if (2 * side === Math.sqrt(L2)) add(String(a + b + 1), 'Không có đoạn nào trong hình có độ dài này. ' + RUT); else add(String(2 * side), 'Đây là hai lần độ dài một cạnh, không phải độ dài của vectơ kết quả. ' + RUT);
+    add(String(side), 'Đây là độ dài một cạnh, chưa phải độ dài của vectơ kết quả. ' + RUT);
+    add(OT.texSqrt(a * a + b * b), 'Đây là độ dài đường chéo, nhưng biểu thức không rút gọn thành vectơ đường chéo. ' + RUT);
+    add('0', 'Vectơ kết quả khác vectơ-không nên độ dài khác $0$.');
     const intro = square ? `Cho hình vuông $ABCD$ có cạnh bằng $${a}$` : `Cho hình chữ nhật $ABCD$ có $AB=${a}$, $AD=${b}$`;
     const fig = OT.rectFig(a, b, N, R.chance(0.5));
-    return OT.mcq({ stem: `${intro} như hình vẽ bên. Độ dài của vectơ $${expr}$ ${R.pick(['là', 'bằng'])}`, fig, correct: '$' + lenT + '$', wrongs: R.shuffle(wr), solution: why + '<br>' + detail, check: { L2, expr } });
+    return OT.mcq({ stem: `${intro} như hình vẽ bên. Độ dài của vectơ $${expr}$ ${R.pick(['là', 'bằng'])}`, fig, correct: '$' + lenT + '$', wrongs: R.shuffle(wr), solution: why + '<br>' + detail, check: { L2, expr, t: T } });
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1155,11 +1258,18 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       if (o.c.sign() !== o.cTrue.sign()) return `${tx(o)} <b>sai</b> vì ${base}, nên hệ số phải ${same ? 'dương' : 'âm'}: $${vv(o.L)}=${OT.coef(o.cTrue)}${vv(o.R)}$.`;
       return `${tx(o)} <b>sai</b> vì ${base}, nên đúng phải là $${vv(o.L)}=${OT.coef(o.cTrue)}${vv(o.R)}$.`;
     };
+    const fb7 = o => {
+      const same = o.cTrue.sign() > 0;
+      const base = `$${vv(o.L)}$ và $${vv(o.R)}$ ${same ? 'cùng hướng' : 'ngược hướng'}, $${len(o.L)}=${OT.coef(o.cTrue.abs())}${len(o.R)}$`;
+      if (o.ok) return `Khẳng định này đúng vì ${base}. Đề hỏi khẳng định sai.`;
+      if (o.c.sign() !== o.cTrue.sign()) return `Sai dấu: ${base} nên hệ số phải ${same ? 'dương' : 'âm'}. Đúng là $${vv(o.L)}=${OT.coef(o.cTrue)}${vv(o.R)}$.`;
+      return `Sai tỉ số độ dài: ${base}. Đúng là $${vv(o.L)}=${OT.coef(o.cTrue)}${vv(o.R)}$.`;
+    };
     const sol = `Chia đoạn $AB$ thành $${q}$ phần bằng nhau (xem hình): $A${M}$ gồm $${p}$ phần, $${M}B$ gồm $${q - p}$ phần.<br>` +
       `Do đó $A${M}=\\dfrac{${p}}{${q}}AB$, $${M}B=\\dfrac{${q - p}}{${q}}AB$, $${M}A=${OT.coef(k1)}${M}B$. Điểm $${M}$ nằm giữa $A$ và $B$.<br>` +
       opts.map(why).join('<br>') + `<br>Vậy khẳng định ${ask} là ${tx(key)}.`;
     const stem = `Cho đoạn thẳng $AB$. Gọi $${M}$ là một điểm trên đoạn $AB$ sao cho ${given} như hình vẽ bên dưới. Khẳng định nào sau đây <b>${ask}</b>?`;
-    return OT.mcq({ stem, fig: OT.segFig(q, p, M), correct: tx(key), wrongs: opts.slice(1).map(tx), solution: sol, check: { t: [p, q], M, opts: opts.map(o => [o.L, o.R, o.c.n, o.c.d]), ask } });
+    return OT.mcq({ stem, fig: OT.segFig(q, p, M), correct: tx(key), wrongs: opts.slice(1).map(o => OT.W(tx(o), fb7(o))), solution: sol, check: { t: [p, q], M, opts: opts.map(o => [o.L, o.R, o.c.n, o.c.d]), ask } });
   };
 
   /* ---------- Câu 8: góc giữa hai vectơ ---------- */
@@ -1217,16 +1327,20 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         { t: L`Cho hai vectơ $\vv{a}$, $\vv{b}$ ngược hướng và đều khác vectơ-không. Khi đó góc giữa hai vectơ $\vv{a}$, $\vv{b}$ là`, v: 180, why: 'Hai vectơ ngược hướng thì góc giữa chúng bằng $180^\\circ$.' }
       ]);
       const pool = it.v === 0 ? [180, 90, 60, 45] : it.v === 180 ? [0, 90, 120, 360] : [0, 180, 45, 60];
-      return OT.mcq({ stem: it.t, correct: `$${it.v}^\\circ$`, wrongs: pool.map(x => `$${x}^\\circ$`), solution: it.why, check: { val: it.v } });
+      const why8 = x => x === 0 ? 'Góc $0^\\circ$ ứng với hai vectơ cùng hướng.' : x === 180 ? 'Góc $180^\\circ$ ứng với hai vectơ ngược hướng.' : x === 90 ? 'Góc $90^\\circ$ ứng với hai vectơ vuông góc.' : x === 360 ? 'Góc giữa hai vectơ chỉ nhận giá trị từ $0^\\circ$ đến $180^\\circ$.' : (it.v === 0 ? 'Hai vectơ cùng hướng thì góc giữa chúng bằng $0^\\circ$.' : 'Hai vectơ ngược hướng thì góc giữa chúng bằng $180^\\circ$.');
+      return OT.mcq({ stem: it.t, correct: `$${it.v}^\\circ$`, wrongs: pool.map(x => OT.W(`$${x}^\\circ$`, why8(x))), solution: it.why, check: { val: it.v, t: 'lt' } });
     }
     const key = R.pick(['tgdeu', 'tgdeu', 'hvuong', 'hvuong', 'tgvuong']);
     const pr = R.pick(anglePairs(key));
     const cor = pr[2].val;
     const first = [180 - cor].filter(x => x !== cor && x !== 90);
     const pool = key === 'hvuong' ? [45, 90, 135, 60, 30] : [30, 60, 90, 120, 150];
-    const wr = first.map(x => `$${x}^\\circ$`).concat(degOpts(cor, pool.filter(x => first.indexOf(x) < 0)));
+    const hat = `\\widehat{${pr[0][1]}${pr[0][0]}${pr[1][1]}}`;
+    const HINT8 = { tgdeu: 'Các góc của tam giác đều đều bằng $60^\\circ$.', hvuong: 'Hình vuông có các góc bằng $90^\\circ$, đường chéo tạo với cạnh góc $45^\\circ$.', tgvuong: 'Tam giác vuông tại $A$ có $\\widehat{B}=60^\\circ$ nên $\\widehat{C}=30^\\circ$.' }[key];
+    const wr = first.map(x => OT.W(`$${x}^\\circ$`, `Đây là $180^\\circ$ trừ góc đúng. Hai vectơ chung điểm đầu nên góc giữa chúng chính là góc $${hat}$ trong hình, không phải góc bù.`))
+      .concat(degOpts(cor, pool.filter(x => first.indexOf(x) < 0)).map(o => OT.W(o, `Hai vectơ chung điểm đầu $${pr[0][0]}$ nên góc giữa chúng là góc $${hat}$. ${HINT8}`)));
     const stem = `${SHAPES[key].intro} Góc giữa hai vectơ $${vv(pr[0])}$ và $${vv(pr[1])}$ bằng`;
-    return OT.mcq({ stem, fig: OT.shapeFig(key), correct: `$${cor}^\\circ$`, wrongs: wr, solution: pr[2].why, check: { key, a: pr[0], b: pr[1], val: cor } });
+    return OT.mcq({ stem, fig: OT.shapeFig(key), correct: `$${cor}^\\circ$`, wrongs: wr, solution: pr[2].why, check: { key, a: pr[0], b: pr[1], val: cor, t: key } });
   };
 
   /* ---------- Câu 9: tích vô hướng theo định nghĩa ---------- */
@@ -1243,8 +1357,8 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const val = m * m * Math.cos(info.val * Math.PI / 180);
       const cor = OT.texNum(val), neg = OT.texNum(-val);
       const sol = `${info.why}<br>Do đó $${vv(pr[0])}\\cdot${vv(pr[1])}=${pr[0]}\\cdot ${pr[1]}\\cdot\\cos(${vv(pr[0])},${vv(pr[1])})=${m}\\cdot${m}\\cdot\\cos${info.val}^\\circ=${m * m}\\cdot\\left(${cosTex(info.val)}\\right)=${cor}$.`;
-      const wr = [neg, String(m * m), OT.texNum(m * m * Math.sqrt(3) / 2), OT.texNum(-m * m * Math.sqrt(3) / 2), String(2 * m), '0'];
-      return OT.mcq({ stem: `Cho tam giác đều $ABC$ có cạnh bằng $${m}$. Tích vô hướng $${vv(pr[0])}\\cdot${vv(pr[1])}$ bằng`, correct: `$${cor}$`, wrongs: wr.map(x => `$${x}$`), solution: sol, check: { val, texCor: cor } });
+      const wr = [[neg, 'Sai dấu. Góc giữa hai vectơ chung điểm đầu là $60^\\circ$ nên $\\cos$ dương.'], [String(m * m), 'Quên nhân với $\\cos60^\\circ=\\dfrac{1}{2}$.'], [OT.texNum(m * m * Math.sqrt(3) / 2), 'Dùng nhầm $\\sin60^\\circ$ thay cho $\\cos60^\\circ$.'], [OT.texNum(-m * m * Math.sqrt(3) / 2), 'Dùng nhầm $\\sin60^\\circ$ và sai dấu.'], [String(2 * m), 'Cộng hai độ dài thay vì nhân, và thiếu $\\cos$ của góc.'], ['0', 'Hai vectơ không vuông góc nên tích vô hướng khác $0$.']];
+      return OT.mcq({ stem: `Cho tam giác đều $ABC$ có cạnh bằng $${m}$. Tích vô hướng $${vv(pr[0])}\\cdot${vv(pr[1])}$ bằng`, correct: `$${cor}$`, wrongs: wr.map(x => OT.W(`$${x[0]}$`, x[1])), solution: sol, check: { val, texCor: cor, t: 'tgdeu' } });
     }
     const d = R.pick([30, 45, 60, 120, 135, 150, 30, 60, 120]);
     const a = R.int(1, 8), b = R.int(1, 8), P = a * b;
@@ -1252,13 +1366,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const c = COS[d];
     const cor = OT.texCRad(F(c[0] * P, 2), c[1]);
     const val = P * Math.cos(d * Math.PI / 180);
-    const wr = [String(P), OT.texCRad(F(-c[0] * P, 2), c[1]), OT.texCRad(F(c[0] * P, 1), c[1]), OT.texCRad(F(P, 2), SIN[d]), String(a + b), OT.texCRad(F(-P, 2), SIN[d])];
+    const wr = [[String(P), `Quên nhân với $\\cos${d}^\\circ$.`], [OT.texCRad(F(-c[0] * P, 2), c[1]), d > 90 ? `Sai dấu. Góc $${d}^\\circ$ là góc tù nên $\\cos${d}^\\circ$ âm.` : `Sai dấu. Góc $${d}^\\circ$ là góc nhọn nên $\\cos${d}^\\circ$ dương.`], [OT.texCRad(F(c[0] * P, 1), c[1]), `Quên mẫu số $2$ trong giá trị $\\cos${d}^\\circ=${cosTex(d)}$.`], [OT.texCRad(F(P, 2), SIN[d]), `Dùng nhầm $\\sin${d}^\\circ$ thay cho $\\cos${d}^\\circ$.`], [String(a + b), 'Cộng hai độ dài thay vì nhân, và thiếu $\\cos$ của góc.'], [OT.texCRad(F(-P, 2), SIN[d]), `Dùng nhầm $\\sin${d}^\\circ$ và sai dấu.`]];
     const ab = R.pick([['a', 'b'], ['u', 'v'], ['a', 'b']]);
     const A = vv(ab[0]), B = vv(ab[1]);
     const stem = `Cho hai vectơ $${A}$, $${B}$ có $|${A}|=${a}$, $|${B}|=${b}$ và $(${A},${B})=${d}^\\circ$. ${R.pick([`Khi đó $${A}\\cdot${B}$ bằng`, `Tích vô hướng $${A}\\cdot${B}$ bằng`])}`;
     const sol = `Theo định nghĩa: $${A}\\cdot${B}=|${A}|\\cdot|${B}|\\cdot\\cos(${A},${B})=${a}\\cdot${b}\\cdot\\cos${d}^\\circ=${P}\\cdot\\left(${cosTex(d)}\\right)=${cor}$.` +
       (d > 90 ? '<br><i>Chú ý:</i> góc tù nên $\\cos$ âm, tích vô hướng âm.' : '');
-    return OT.mcq({ stem, correct: `$${cor}$`, wrongs: R.shuffle(wr.slice(0, 3)).concat(R.shuffle(wr.slice(3))).map(x => `$${x}$`), solution: sol, check: { val, texCor: cor } });
+    return OT.mcq({ stem, correct: `$${cor}$`, wrongs: R.shuffle(wr.slice(0, 3)).concat(R.shuffle(wr.slice(3))).map(x => OT.W(`$${x[0]}$`, x[1])), solution: sol, check: { val, texCor: cor, t: 'dn' } });
   };
 
   /* ---------- Câu 10: tọa độ vectơ / điểm ---------- */
@@ -1272,23 +1386,23 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (typ === 'u' || typ === 'M') {
       const nm = typ === 'u' ? vv(R.pick(['u', 'a', 'v'])) : vv('OM');
       stem = typ === 'u' ? `Trong mặt phẳng tọa độ $Oxy$, cho vectơ $${nm}=${ij(x, y)}$. Tọa độ của vectơ $${nm}$ là` : `Trong mặt phẳng tọa độ $Oxy$, cho điểm $M$ thỏa mãn $${nm}=${ij(x, y)}$. Tọa độ của điểm $M$ là`;
-      cor = P(x, y); wr = [P(y, x), P(-x, y), P(x, -y), P(-x, -y), P(-y, x)];
+      cor = P(x, y); wr = [[P(y, x), 'Đổi chỗ hoành độ và tung độ. Hệ số của $\\vv{i}$ là hoành độ, hệ số của $\\vv{j}$ là tung độ.'], [P(-x, y), 'Sai dấu hoành độ. Giữ nguyên dấu của hệ số trước $\\vv{i}$.'], [P(x, -y), 'Sai dấu tung độ. Giữ nguyên dấu của hệ số trước $\\vv{j}$.'], [P(-x, -y), 'Sai dấu cả hai tọa độ.'], [P(-y, x), 'Đổi chỗ hai tọa độ và sai dấu.']];
       sol = typ === 'u' ? `Ta có $\\vv{u}=x\\vv{i}+y\\vv{j}\\Leftrightarrow\\vv{u}=(x;y)$. Vậy $${nm}=${OT.pt(x, y)}$ (hệ số của $\\vv{i}$ là hoành độ, hệ số của $\\vv{j}$ là tung độ).`
         : `Tọa độ của điểm $M$ chính là tọa độ của vectơ $\\vv{OM}$. Vì $\\vv{OM}=${ij(x, y)}$ nên $M${OT.pt(x, y)}$.`;
     } else if (typ === 'AB') {
       const xa = R.int(-6, 6), ya = R.int(-6, 6), xb = xa + x, yb = ya + y;
       if (Math.abs(xb) > 9 || Math.abs(yb) > 9) throw 0;
       stem = `Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A${OT.pt(xa, ya)}$ và $B${OT.pt(xb, yb)}$. Tọa độ của vectơ $\\vv{AB}$ là`;
-      cor = P(x, y); wr = [P(-x, -y), P(xa + xb, ya + yb), P(y, x), P(x, -y), P(-x, y)];
+      cor = P(x, y); wr = [[P(-x, -y), 'Lấy tọa độ điểm đầu trừ điểm cuối. Phải lấy tọa độ điểm cuối $B$ trừ điểm đầu $A$.'], [P(xa + xb, ya + yb), 'Cộng tọa độ hai điểm. Phải lấy tọa độ điểm cuối trừ điểm đầu.'], [P(y, x), 'Đổi chỗ hoành độ và tung độ.'], [P(x, -y), 'Sai dấu khi trừ tung độ.'], [P(-x, y), 'Sai dấu khi trừ hoành độ.']];
       const pv = v => v < 0 ? '(' + v + ')' : String(v);
       sol = `$\\vv{AB}=\\left(x_B-x_A;\\,y_B-y_A\\right)=\\left(${xb}-${pv(xa)};\\,${yb}-${pv(ya)}\\right)=${OT.pt(x, y)}$.<br><i>Chú ý:</i> lấy tọa độ điểm <b>cuối</b> trừ điểm <b>đầu</b>.`;
     } else {
       const nm = vv(R.pick(['u', 'a']));
       stem = `Trong mặt phẳng tọa độ $Oxy$, cho $${nm}=${OT.pt(x, y)}$. Khẳng định nào sau đây đúng?`;
-      cor = `$${nm}=${ij(x, y)}$`; wr = [`$${nm}=${ij(y, x)}$`, `$${nm}=${ij(-x, y)}$`, `$${nm}=${ij(x, -y)}$`, `$${nm}=${ij(-x, -y)}$`];
+      cor = `$${nm}=${ij(x, y)}$`; wr = [[`$${nm}=${ij(y, x)}$`, 'Đổi chỗ hai hệ số. Hoành độ là hệ số của $\\vv{i}$, tung độ là hệ số của $\\vv{j}$.'], [`$${nm}=${ij(-x, y)}$`, 'Sai dấu hệ số của $\\vv{i}$.'], [`$${nm}=${ij(x, -y)}$`, 'Sai dấu hệ số của $\\vv{j}$.'], [`$${nm}=${ij(-x, -y)}$`, 'Sai dấu cả hai hệ số.']];
       sol = `Vectơ $${nm}=(x;y)$ khi và chỉ khi $${nm}=x\\vv{i}+y\\vv{j}$. Vậy $${nm}=${ij(x, y)}$.`;
     }
-    return OT.mcq({ stem, correct: cor, wrongs: R.shuffle(wr), solution: sol, check: { typ, x, y } });
+    return OT.mcq({ stem, correct: cor, wrongs: R.shuffle(wr.map(w => OT.W(w[0], w[1]))), solution: sol, check: { typ, x, y, t: typ } });
   };
 
   /* ---------- Câu 11: trung điểm, trọng tâm ---------- */
@@ -1301,9 +1415,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const nm = R.pick(['I', 'M']);
       const stem = `Trong mặt phẳng tọa độ $Oxy$, cho hai điểm $A${OT.pt(xa, ya)}$, $B${OT.pt(xb, yb)}$. Trung điểm $${nm}$ của đoạn thẳng $AB$ có tọa độ là`;
       const fx = (u, v) => F(u, v);
-      const wr = [P(xa + xb, ya + yb), P(fx(xb - xa, 2), fx(yb - ya, 2)), P(yi, xi), P(-xi, yi), P(xi, -yi), P(fx(xa - xb, 2), fx(ya - yb, 2))];
+      const wr = [[P(xa + xb, ya + yb), 'Quên chia cho $2$.'], [P(fx(xb - xa, 2), fx(yb - ya, 2)), 'Lấy hiệu tọa độ rồi chia $2$. Trung điểm dùng tổng tọa độ chia $2$.'], [P(yi, xi), 'Đổi chỗ hoành độ và tung độ.'], [P(-xi, yi), 'Sai dấu hoành độ.'], [P(xi, -yi), 'Sai dấu tung độ.'], [P(fx(xa - xb, 2), fx(ya - yb, 2)), 'Lấy hiệu tọa độ. Trung điểm dùng tổng tọa độ chia $2$.']];
       const sol = `Tọa độ trung điểm: $x_${nm}=\\dfrac{x_A+x_B}{2}=\\dfrac{${xa}+${xb < 0 ? '(' + xb + ')' : xb}}{2}=${xi}$, $y_${nm}=\\dfrac{y_A+y_B}{2}=\\dfrac{${ya}+${yb < 0 ? '(' + yb + ')' : yb}}{2}=${yi}$.<br>Vậy $${nm}${OT.pt(xi, yi)}$.`;
-      return OT.mcq({ stem, correct: `$${nm}${OT.pt(xi, yi)}$`, wrongs: wr.slice(0, 2).concat(R.shuffle(wr.slice(2))).map(w => '$' + nm + w.slice(1)), solution: sol, check: { pts: [[xa, ya], [xb, yb]], ans: [xi, yi] } });
+      return OT.mcq({ stem, correct: `$${nm}${OT.pt(xi, yi)}$`, wrongs: wr.slice(0, 2).concat(R.shuffle(wr.slice(2))).map(w => OT.W('$' + nm + w[0].slice(1), w[1])), solution: sol, check: { pts: [[xa, ya], [xb, yb]], ans: [xi, yi], t: 'trungdiem' } });
     }
     const xg = R.int(-4, 4), yg = R.int(-4, 4);
     const xa = R.int(-6, 6), ya = R.int(-6, 6), xb = R.int(-6, 6), yb = R.int(-6, 6);
@@ -1312,9 +1426,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const area2 = (xb - xa) * (yc - ya) - (xc - xa) * (yb - ya); if (area2 === 0) throw 0;
     const sx = xa + xb + xc, sy = ya + yb + yc;
     const stem = `Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A${OT.pt(xa, ya)}$, $B${OT.pt(xb, yb)}$, $C${OT.pt(xc, yc)}$. Trọng tâm $G$ của tam giác $ABC$ có tọa độ là`;
-    const wr = [P(sx, sy), P(F(sx, 2), F(sy, 2)), P(yg, xg), P(-xg, yg), P(xg, -yg), P(-xg, -yg)];
+    const wr = [[P(sx, sy), 'Quên chia cho $3$.'], [P(F(sx, 2), F(sy, 2)), 'Chia cho $2$ như trung điểm. Trọng tâm tam giác chia cho $3$.'], [P(yg, xg), 'Đổi chỗ hoành độ và tung độ.'], [P(-xg, yg), 'Sai dấu hoành độ.'], [P(xg, -yg), 'Sai dấu tung độ.'], [P(-xg, -yg), 'Sai dấu cả hai tọa độ.']];
     const sol = `$x_G=\\dfrac{x_A+x_B+x_C}{3}=\\dfrac{${sx}}{3}=${xg}$, $y_G=\\dfrac{y_A+y_B+y_C}{3}=\\dfrac{${sy}}{3}=${yg}$.<br>Vậy $G${OT.pt(xg, yg)}$.`;
-    return OT.mcq({ stem, correct: `$G${OT.pt(xg, yg)}$`, wrongs: wr.slice(0, 2).concat(R.shuffle(wr.slice(2))).map(w => '$G' + w.slice(1)), solution: sol, check: { pts: [[xa, ya], [xb, yb], [xc, yc]], ans: [xg, yg] } });
+    return OT.mcq({ stem, correct: `$G${OT.pt(xg, yg)}$`, wrongs: wr.slice(0, 2).concat(R.shuffle(wr.slice(2))).map(w => OT.W('$G' + w[0].slice(1), w[1])), solution: sol, check: { pts: [[xa, ya], [xb, yb], [xc, yc]], ans: [xg, yg], t: 'trongtam' } });
   };
 
   /* ---------- Câu 12: tọa độ của m·a + n·b ---------- */
@@ -1328,13 +1442,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const A = vv(nm[0]), B = vv(nm[1]);
     const ex = OT.lin([[m, A], [n, B]]);
     const P = (p, q) => '$' + OT.pt(p, q) + '$';
-    const wr = [P(m * a1 - n * b1, m * a2 - n * b2), P(r2, r1), P(a1 + b1, a2 + b2), P(m * a1 + n * b2, m * a2 + n * b1), P(-r1, -r2), P(m * a1 + n * b1, m * a2 - n * b2), P(r1, -r2)];
+    const wr = [[P(m * a1 - n * b1, m * a2 - n * b2), 'Sai dấu ở phần của vectơ thứ hai.'], [P(r2, r1), 'Đổi chỗ hoành độ và tung độ.'], [P(a1 + b1, a2 + b2), 'Quên nhân tọa độ với các hệ số trước vectơ.'], [P(m * a1 + n * b2, m * a2 + n * b1), 'Ghép nhầm hoành độ của vectơ này với tung độ của vectơ kia. Phải tính riêng từng tọa độ.'], [P(-r1, -r2), 'Sai dấu cả hai tọa độ.'], [P(m * a1 + n * b1, m * a2 - n * b2), 'Sai dấu khi tính tung độ.'], [P(r1, -r2), 'Sai dấu tung độ.']];
     const pv = v => v < 0 ? '(' + v + ')' : String(v);
     const t = (k, v) => k === 1 ? pv(v) : k === -1 ? '-' + pv(v) : `${k}\\cdot${pv(v)}`;
     const comb = (x, y) => `${t(m, x)}${n < 0 ? '-' : '+'}${t(Math.abs(n), y)}`;
     const sol = `Ta có $${ex}=\\left(${comb(a1, b1)};\\;${comb(a2, b2)}\\right)=${OT.pt(r1, r2)}$.`;
     const stem = `${R.pick(['Trong mặt phẳng tọa độ $Oxy$, cho', 'Cho'])} $${A}=${OT.pt(a1, a2)}$, $${B}=${OT.pt(b1, b2)}$. Tìm tọa độ của vectơ $${ex}$.`;
-    return OT.mcq({ stem, correct: P(r1, r2), wrongs: wr.slice(0, 2).concat(R.shuffle(wr.slice(2))), solution: sol, check: { a: [a1, a2], b: [b1, b2], m, n, ans: [r1, r2] } });
+    return OT.mcq({ stem, correct: P(r1, r2), wrongs: wr.slice(0, 2).concat(R.shuffle(wr.slice(2))).map(w => OT.W(w[0], w[1])), solution: sol, check: { a: [a1, a2], b: [b1, b2], m, n, ans: [r1, r2] } });
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1432,7 +1546,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     }
     const stem = c.intro + OT.dataTable(data, n <= 16 ? 8 : 10);
     const head = `Mẫu số liệu sắp xếp theo thứ tự không giảm: ${s.join('; ')}.`;
-    return { kind: 'tf', stem, items, solution: head, check: { data, q, vr, sd } };
+    const hints = ['Sắp xếp mẫu số liệu theo thứ tự không giảm rồi đếm cỡ mẫu $n$. Có thể dùng tab Bấm máy (chế độ thống kê) để đọc nhanh $\\overline{x}$, $\\sigma_x$, trung vị và các tứ phân vị.',
+      `Mẫu có $n=${n}$ giá trị. Trung vị là ${n % 2 ? `số ở vị trí thứ $${(n + 1) / 2}$` : `trung bình cộng của hai số ở vị trí thứ $${n / 2}$ và $${n / 2 + 1}$`} trong dãy đã sắp xếp. $Q_1$ là trung vị của nửa dưới, $Q_3$ là trung vị của nửa trên. Phương sai $s^2=\\dfrac{1}{n}\\left(x_1^2+\\ldots+x_n^2\\right)-\\overline{x}^2$, độ lệch chuẩn $s=\\sqrt{s^2}$ (trên máy là $\\sigma_x$, không dùng $s_x$).`];
+    return { kind: 'tf', stem, items, hints, solution: head, check: { data, q, vr, sd } };
   };
 
   /* ---------- Câu 2: tọa độ điểm, vectơ ---------- */
@@ -1559,7 +1675,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       items.push({ text, truth: ok, why: why + DS(ok) });
     }
     const stem = `Trong mặt phẳng $Oxy$, cho ba điểm $A${P(A[0], A[1])}$, $B${P(B[0], B[1])}$, $C${P(C[0], C[1])}$.`;
-    return { kind: 'tf', stem, items, solution: '', check: { A, B, C } };
+    const hints = ['Tọa độ vectơ bằng tọa độ điểm cuối trừ tọa độ điểm đầu. Độ dài $AB=\\sqrt{\\left(x_B-x_A\\right)^2+\\left(y_B-y_A\\right)^2}$.',
+      'Tích vô hướng $\\vv{u}\\cdot\\vv{v}=x_1x_2+y_1y_2$: dương thì góc nhọn, âm thì góc tù, bằng $0$ thì vuông góc. Điểm thỏa một đẳng thức vectơ: gọi tọa độ $(x;y)$, viết tọa độ hai vế rồi giải. Điểm nằm trên trục $Ox$ có tung độ bằng $0$, trên trục $Oy$ có hoành độ bằng $0$.'];
+    return { kind: 'tf', stem, items, hints, solution: '', check: { A, B, C } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1571,7 +1689,11 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   function sa(o) {
     const s = OT.ans(o.answer, o.k || 0);
     if (!OT.fillable(s)) throw new Error('không tô được: ' + s);
-    return { kind: 'sa', stem: o.stem, fig: o.fig || '', answer: OT.roundTo(o.answer, o.k || 0), answerStr: s, solution: o.solution, check: o.check };
+    const ans = OT.roundTo(o.answer, o.k || 0), seen = new Set([ans]);
+    /* đáp số sai thường gặp, làm tròn như đáp số đúng, kèm nhận xét */
+    const saFb = (o.fb || []).map(f => ({ v: OT.roundTo(f[0], o.k || 0), fb: f[1] })).filter(f => isFinite(f.v) && !seen.has(f.v) && seen.add(f.v));
+    if (o.fb && !saFb.length) throw new Error('chưa có đáp số sai khác đáp số đúng');
+    return { kind: 'sa', stem: o.stem, fig: o.fig || '', answer: ans, answerStr: s, saFb, hints: o.hints, solution: o.solution, check: o.check };
   }
   OT.sa = sa;
 
@@ -1599,8 +1721,17 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       why = `$MNPQ$ là hình bình hành $\\Leftrightarrow\\vv{MQ}=\\vv{NP}$.<br>$\\vv{MQ}=\\left(x-${pv(M[0])};\\,y-${pv(M[1])}\\right)$, $\\vv{NP}=${P(Pp[0] - N[0], Pp[1] - N[1])}$.<br>Suy ra $x=${M[0]}+${pv(Pp[0] - N[0])}=${X[0]}$, $y=${M[1]}+${pv(Pp[1] - N[1])}=${X[1]}$, tức $Q${P(X[0], X[1])}$.`;
     }
     const T = a * X[0] + b * X[1];
+    const Tv = Y => a * Y[0] + b * Y[1];
+    const NM = typ === 'D' ? ['A', 'B', 'C', 'D'] : typ === 'C' ? ['A', 'B', 'D', 'C'] : ['M', 'N', 'P', 'Q'];
+    const EQ = typ === 'D' ? `\\vv{AD}=\\vv{BC}` : typ === 'C' ? `\\vv{DC}=\\vv{AB}` : `\\vv{MQ}=\\vv{NP}`;
+    const add3 = (u, v, w) => [u[0] + v[0] - w[0], u[1] + v[1] - w[1]];
+    const fb = [[Tv(add3(p1, p2, p3)), `Sai thứ tự đỉnh. Hình bình hành $${typ === 'C' ? 'ABCD' : NM.join('')}$ có $${EQ}$, hãy viết đúng hai vectơ bằng nhau rồi mới tính.`],
+      [Tv(add3(p2, p3, p1)), `Đỉnh tìm được là đỉnh của một hình bình hành khác (sai thứ tự đỉnh). Với hình bình hành $${typ === 'C' ? 'ABCD' : NM.join('')}$ phải dùng $${EQ}$.`],
+      [a * X[1] + b * X[0], 'Đổi chỗ $x$ và $y$ khi thay vào biểu thức $T$.'], [a * X[0] - b * X[1], 'Sai dấu ở số hạng chứa $y$ khi tính $T$.']];
+    const hints = [`Tứ giác là hình bình hành khi hai cạnh đối song song, cùng hướng và bằng nhau. Ở đây dùng $${EQ}$ (đọc đúng thứ tự đỉnh).`,
+      'Gọi tọa độ điểm cần tìm là $(x;y)$, viết tọa độ hai vectơ rồi cho bằng nhau từng hoành độ, tung độ. Tìm được $x$, $y$ thì thay vào $T$.'];
     const comb = `${a === 1 ? '' : a + '\\cdot'}${pv(X[0])}${b < 0 ? '-' : '+'}${Math.abs(b) === 1 ? '' : Math.abs(b) + '\\cdot'}${pv(X[1])}`;
-    return sa({ stem, answer: T, solution: why + `<br>Vậy $T=${comb}=${T}$.`, check: { typ, p1, p2, p3, a, b, X } });
+    return sa({ stem, answer: T, fb, hints, solution: why + `<br>Vậy $T=${comb}=${T}$.`, check: { typ, p1, p2, p3, a, b, X, t: typ } });
   };
 
   /* ---------- Câu 2: phương sai / độ lệch chuẩn của bảng tần số ---------- */
@@ -1630,7 +1761,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       `Phương sai: $s^2=\\dfrac{${sum2T}}{${N}}-\\overline{x}^2=\\dfrac{${S2}}{${N}}-\\left(\\dfrac{${S1}}{${N}}\\right)^2\\approx${OT.tn(vr, 4)}$.` +
       (kind === 'sd' ? `<br>Độ lệch chuẩn: $s=\\sqrt{s^2}\\approx${OT.tn(sd, 4)}$.` : '') +
       `<br>Làm tròn đến ${hang}: ${nm} $\\approx${OT.tn(val, k)}$.`;
-    return sa({ stem, answer: val, k, solution: sol, check: { xs, ns, kind } });
+        const vs = vr * N / (N - 1);
+    const fb = kind === 'var' ? [[sd, 'Đây là độ lệch chuẩn. Đề hỏi phương sai $s^2$.'], [vs, 'Dùng $s_x^2$ của máy (chia cho $n-1$). Sách giáo khoa chia cho $n$, trên máy là $\\sigma_x^2$.'], [S2 / N, 'Quên trừ $\\overline{x}^2$ trong công thức $s^2=\\dfrac{1}{n}\\sum n_ix_i^2-\\overline{x}^2$.']]
+      : [[vr, 'Đây là phương sai, còn phải lấy căn bậc hai.'], [Math.sqrt(vs), 'Dùng $s_x$ của máy (chia cho $n-1$). Sách giáo khoa dùng $\\sigma_x$ (chia cho $n$).'], [Math.sqrt(S2 / N), 'Quên trừ $\\overline{x}^2$ trước khi lấy căn.']];
+    const hints = ['Tính số trung bình $\\overline{x}=\\dfrac{n_1x_1+\\ldots+n_kx_k}{n}$, rồi phương sai $s^2=\\dfrac{n_1x_1^2+\\ldots+n_kx_k^2}{n}-\\overline{x}^2$. Độ lệch chuẩn $s=\\sqrt{s^2}$.',
+      `Cỡ mẫu $n=${N}$. Trên máy tính: nhập các giá trị và tần số (bật cột Freq), đọc $\\sigma_x$, không dùng $s_x$. Chỉ làm tròn đến ${hang} ở bước cuối.`];
+    return sa({ stem, answer: val, k, fb, hints, solution: sol, check: { xs, ns, kind, t: kind } });
   };
 
   /* ---------- Câu 3: công của lực ---------- */
@@ -1675,7 +1811,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const stem = `${ctx.t}. Lực kéo $${vv('F')}$ có độ lớn $${Fm}$ N và hợp với hướng dịch chuyển một góc $${al}^\\circ$ như hình vẽ bên. Biết rằng khi một lực $${vv('F')}$ làm vật dịch chuyển theo vectơ $${vv('d')}$ thì công $A$ sinh bởi lực $${vv('F')}$ được tính theo công thức $A=${vv('F')}\\cdot${vv('d')}$ (trong đó $|${vv('F')}|$ tính bằng N, $|${vv('d')}|$ tính bằng m, $A$ tính bằng J). Tính công sinh bởi lực $${vv('F')}$ khi ${ctx.obj} dịch chuyển được $${d}$ m${rd}.`;
     const sol = `$A=${vv('F')}\\cdot${vv('d')}=|${vv('F')}|\\cdot|${vv('d')}|\\cdot\\cos(${vv('F')},${vv('d')})=${Fm}\\cdot${d}\\cdot\\cos${al}^\\circ${exact ? '=' + OT.tn(Aw, 0) : '\\approx' + OT.tn(Aw, 3)}$ (J).` +
       (exact ? '' : `<br>Làm tròn: $A\\approx${OT.tn(Aw, k)}$ J.`) + '<br><i>Nhắc:</i> bấm máy tính ở chế độ độ (D), không phải radian.';
-    return sa({ stem, fig: OT.forceFig(al, ctx.st), answer: Aw, k, solution: sol, check: { Fm, d, al } });
+        const fb = [[Fm * d, 'Quên nhân với $\\cos\\alpha$ của góc giữa lực và hướng dịch chuyển.'], [Fm * d * Math.sin(al * Math.PI / 180), 'Dùng nhầm $\\sin$ thay cho $\\cos$.'], [Fm * d * Math.cos(al), 'Máy tính đang ở chế độ radian. Hãy chuyển sang chế độ độ (D) rồi bấm lại.']];
+    const hints = ['Công của lực: $A=\\vv{F}\\cdot\\vv{d}=|\\vv{F}|\\cdot|\\vv{d}|\\cdot\\cos\\left(\\vv{F},\\vv{d}\\right)$.', `Ở đây $|\\vv{F}|=${Fm}$, $|\\vv{d}|=${d}$, góc bằng $${al}^\\circ$. Bấm máy ở chế độ độ (D) và chỉ làm tròn ở bước cuối.`];
+    return sa({ stem, fig: OT.forceFig(al, ctx.st), answer: Aw, k, fb, hints, solution: sol, check: { Fm, d, al, t: exact ? 'chan' : 'lamtron' } });
   };
 
   /* ---------- Câu 4: chuyển động thẳng đều trên mặt phẳng tọa độ ---------- */
@@ -1734,7 +1872,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         OT.ptStep('A', A, 'M', AM).replace('Vậy $M', 'Tức là $x=' + M[0] + '$, $y=' + M[1] + '$, $M') + '<br>' +
         `Vậy $${ex}=${a === 1 ? '' : a + '\\cdot'}${pv(M[0])}${b < 0 ? '-' : '+'}${Math.abs(b) === 1 ? '' : Math.abs(b) + '\\cdot'}${pv(M[1])}=${T0}$.`;
       const fig = OT.planeFig([{ n: 'A', x: A[0], y: A[1] }, { n: 'B', x: B[0], y: B[1] }, { n: 'M', x: M[0], y: M[1], c: S.blue }], [[0, 1, 'arrow']]);
-      return sa({ stem, fig, answer: T0, solution: sol, check: { typ, A, B, T, t, a, b } });
+            const Mr = [A[0] + (T - t) * v[0], A[1] + (T - t) * v[1]];
+      const fb = [[a * B[0] + b * B[1], `Dùng tọa độ điểm đến $B$. Phải tìm vị trí $M$ sau $${t}$ giờ.`], [a * Mr[0] + b * Mr[1], `Lấy nhầm phần quãng đường còn lại. Sau $${t}$ giờ máy bay đi được $\\dfrac{${t}}{${T}}$ quãng đường tính từ $A$.`], [a * M[1] + b * M[0], 'Đổi chỗ $x$ và $y$ khi thay vào biểu thức.']];
+      return sa({ stem, fig, answer: T0, fb, hints: ['Chuyển động thẳng đều nên sau thời gian $t$ vật đi được $\\dfrac{t}{T}$ quãng đường ($T$ là thời gian đi hết cả quãng): $\\vv{AM}=\\dfrac{t}{T}\\vv{AB}$.', 'Tính $\\vv{AB}$, rồi $\\vv{AM}$, suy ra tọa độ $M$ và thay vào biểu thức.'], solution: sol, check: { typ, A, B, T, t, a, b, ask: typ } });
     }
     if (typ === 'boats') {
       const T1 = R.pick([2, 3, 4, 5]), T2 = R.pick([2, 3, 4, 5]), t = R.int(1, Math.min(T1, T2) - 1 || 1);
@@ -1761,7 +1901,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         `Thay tọa độ: $${vv('MN')}=-${dfr(k1)}${P(AB[0], AB[1])}+${dfr(k2)}${P(AC[0], AC[1])}=${P(-AM[0], -AM[1])}+${P(AN[0], AN[1])}=\\left(${-AM[0]}+${pv(AN[0])};\\,${-AM[1]}+${pv(AN[1])}\\right)=${P(MN[0], MN[1])}$.<br>` +
         `Suy ra $MN=\\sqrt{${pv(MN[0])}^2+${pv(MN[1])}^2}\\approx${OT.tn(D, k)}$ (km).<br>Vậy sau $${t}$ giờ, hai thuyền cách nhau khoảng $${OT.tn(D, k)}$ km.`;
       const fig = OT.planeFig([{ n: 'A', x: A[0], y: A[1], dy: 12 }, { n: 'B', x: B[0], y: B[1] }, { n: 'C', x: C[0], y: C[1] }], [[0, 1, 'arrow'], [0, 2, 'arrow']]);
-      return sa({ stem, fig, answer: D, k, solution: sol, check: { typ, A, B, C, T1, T2, t } });
+            const R1 = [A[0] + (T1 - t) * v1[0], A[1] + (T1 - t) * v1[1]], R2 = [A[0] + (T2 - t) * v2[0], A[1] + (T2 - t) * v2[1]];
+      const fb = [[Math.hypot(C[0] - B[0], C[1] - B[1]), `Tính khoảng cách giữa hai điểm đến $B$, $C$. Phải dùng vị trí của hai thuyền sau $${t}$ giờ.`], [MN[0] * MN[0] + MN[1] * MN[1], 'Quên lấy căn bậc hai khi tính độ dài.'], [Math.hypot(R2[0] - R1[0], R2[1] - R1[1]), 'Lấy nhầm phần quãng đường còn lại của mỗi thuyền.']];
+      return sa({ stem, fig, answer: D, k, fb, hints: ['Chuyển động thẳng đều nên sau thời gian $t$ vật đi được $\\dfrac{t}{T}$ quãng đường ($T$ là thời gian đi hết cả quãng): $\\vv{AM}=\\dfrac{t}{T}\\vv{AB}$.', 'Tìm tọa độ $M$, $N$ là vị trí hai thuyền sau cùng một khoảng thời gian, rồi tính $MN=\\sqrt{\\left(x_N-x_M\\right)^2+\\left(y_N-y_M\\right)^2}$.'], solution: sol, check: { typ, A, B, C, T1, T2, t, ask: typ } });
     }
     if (typ === 'storm') {
       const sc = R.pick([10, 20]);
@@ -1777,7 +1919,8 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
         `Quãng đường thực tế: $${sc}\\cdot${abT}${sq[1] === 1 || sq[0] > 1 ? '=' + realT : ''}$ (km).<br>Thời gian di chuyển: $${h2}-${h1}=${h}$ (giờ).<br>` +
         `Vận tốc: $v=\\dfrac{${realT}}{${h}}\\approx${OT.tn(v, 3)}\\approx${OT.tn(v, 0)}$ (km/h).`;
       const fig = OT.planeFig([{ n: 'A', x: A[0], y: A[1] }, { n: 'B', x: B[0], y: B[1] }], [[0, 1, 'arrow']], { proj: true });
-      return sa({ stem, fig, answer: v, k: 0, solution: sol, check: { typ, A, B, sc, h } });
+            const fb = [[Math.hypot(dx, dy) / h, `Quên nhân với tỉ lệ bản đồ: mỗi đơn vị ứng với $${sc}$ km.`], [Math.hypot(dx, dy) * sc / h2, `Chia cho giờ đến $${h2}$ thay cho thời gian di chuyển $${h}$ giờ.`], [Math.hypot(dx, dy) * sc, 'Đây là quãng đường, còn phải chia cho thời gian.']];
+      return sa({ stem, fig, answer: v, k: 0, fb, hints: ['Vận tốc bằng quãng đường thực tế chia cho thời gian di chuyển.', `Tính $AB$ trên bản đồ, nhân với tỉ lệ $${sc}$ km, rồi chia cho số giờ giữa hai thời điểm.`], solution: sol, check: { typ, A, B, sc, h, ask: typ } });
     }
     // flycam
     const Ts = R.pick([120, 150, 180, 240]), ts = 30 * R.int(1, Ts / 30 - 1);
@@ -1799,7 +1942,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       `Khi đó $${vv('MC')}=\\left(x_C-x_M;\\,y_C-y_M\\right)=\\left(${C[0]}-${pv(M[0])};\\,${C[1]}-${pv(M[1])}\\right)=${P(MC[0], MC[1])}$.<br>` +
       OT.lenStep('MC', MC, 2, 'm', 0);
     const fig = OT.planeFig([{ n: 'A', x: A[0], y: A[1] }, { n: 'B', x: B[0], y: B[1] }, { n: 'C', x: C[0], y: C[1] }, { n: 'M', x: M[0], y: M[1], c: S.blue }], [[0, 1, 'arrow'], [3, 2]]);
-    return sa({ stem, fig, answer: D, k: 0, solution: sol, check: { typ, A, B, C, Ts, ts } });
+        const Mr = [B[0] - dv[0] * fr.n / fr.d, B[1] - dv[1] * fr.n / fr.d];
+    const fb = [[Math.hypot(C[0] - B[0], C[1] - B[1]), 'Dùng vị trí $B$ (điểm đến) thay cho vị trí $M$ của flycam lúc đang bay.'], [Math.hypot(C[0] - A[0], C[1] - A[1]), 'Dùng vị trí xuất phát $A$ thay cho vị trí $M$.'], [Math.hypot(C[0] - Mr[0], C[1] - Mr[1]), 'Lấy nhầm phần quãng đường còn lại. Phần đã bay tính từ $A$ là $\\dfrac{t}{T}$ quãng đường.']];
+    return sa({ stem, fig, answer: D, k: 0, fb, hints: ['Chuyển động thẳng đều nên sau thời gian $t$ vật đi được $\\dfrac{t}{T}$ quãng đường ($T$ là thời gian đi hết cả quãng): $\\vv{AM}=\\dfrac{t}{T}\\vv{AB}$.', 'Đổi thời gian ra giây, tìm tọa độ $M$, rồi tính $MC$.'], solution: sol, check: { typ, A, B, C, Ts, ts, ask: typ } });
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1835,7 +1980,15 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       `Vì $Q_3$ là trung vị của ${q.hi.join('; ')} nên<br>$Q_3=${half(q.hi)}.$<br>` +
       `<b>Khoảng tứ phân vị:</b> $\\Delta_Q=Q_3-Q_1=${T(q.Q3)}-${T(q.Q1)}=${T(iq)}.$`;
     const stem = ctx.t(n) + `<div class="nrow">${data.map(v => `<span>${OT.vn(v, 2)}</span>`).join('')}</div>` + 'Tìm khoảng biến thiên và khoảng tứ phân vị của mẫu số liệu trên.';
-    return { kind: 'essay', stem, solution: sol, short: `$R=${R0}$, $\\Delta_Q=${T(iq)}$`, check: { data, q } };
+    const steps = [`Sắp xếp theo thứ tự không giảm:<div class="nrow">${s.map(v => `<span>${OT.vn(v, 2)}</span>`).join('')}</div>`,
+      `Khoảng biến thiên: $R=x_{\\max}-x_{\\min}=${s[n - 1]}-${s[0]}=${R0}.$`,
+      q2t,
+      `Vì $Q_1$ là trung vị của ${q.lo.join('; ')} nên $Q_1=${half(q.lo)}.$`,
+      `Vì $Q_3$ là trung vị của ${q.hi.join('; ')} nên $Q_3=${half(q.hi)}.$`,
+      `Khoảng tứ phân vị: $\\Delta_Q=Q_3-Q_1=${T(q.Q3)}-${T(q.Q1)}=${T(iq)}.$`];
+    const hints = ['Sắp xếp mẫu số liệu theo thứ tự không giảm. Khoảng biến thiên $R=x_{\\max}-x_{\\min}$.',
+      `Mẫu có $n=${n}$ giá trị (${n % 2 ? 'lẻ' : 'chẵn'}). Tìm $Q_2$ trước, rồi $Q_1$ là trung vị của các số bên trái $Q_2$, $Q_3$ là trung vị của các số bên phải $Q_2$. Cuối cùng $\\Delta_Q=Q_3-Q_1$.`];
+    return { kind: 'essay', stem, solution: sol, steps, hints, short: `$R=${R0}$, $\\Delta_Q=${T(iq)}$`, check: { data, q, t: n % 2 ? 'le' : 'chan' } };
   };
 
   /* ---------- Câu 2: chứng minh đẳng thức vectơ 6 điểm ---------- */
@@ -1875,7 +2028,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       `$${vv(chain[0][0] + chain[1][1])}+${vv(chain[2])}${Z}$<br>` +
       `$${vv(p0 + p0)}${Z}.$<br>` +
       `Vậy $${de}.$`;
-    return { kind: 'essay', stem, solution: sol, short: 'Chèn điểm, hoặc chuyển vế rồi rút gọn về $\\vv{0}$', check: { lhs, rhs } };
+    const steps = [`Áp dụng quy tắc ba điểm, chèn điểm vào từng vectơ ở vế trái:<br>$VT=${ins.map(z => `(${vv(z[0])}+${vv(z[1])})`).join('+')}$`,
+      `Nhóm các vectơ của vế phải lại với nhau:<br>$VT=(${sum(rhs)})+(${sum(chain)})$`,
+      `Ba vectơ còn lại nối đuôi nhau khép kín:<br>$VT=VP+(${vv(chain[0][0] + chain[1][1])}+${vv(chain[2])})=VP+${vv(p0 + p0)}=VP+\\vv{0}=VP.$`,
+      `Vậy $${de}.$`];
+    const hints = ['Chèn điểm bằng quy tắc ba điểm $\\vv{XY}=\\vv{XZ}+\\vv{ZY}$, chọn $Z$ là điểm cuối của vectơ cùng điểm đầu ở vế phải.',
+      `Ví dụ $${vv(lhs[0])}=${vv(ins[0][0])}+${vv(ins[0][1])}$. Sau khi chèn đủ ba vectơ, các vectơ thừa nối đuôi nhau thành vòng khép kín nên có tổng bằng $\\vv{0}$.`];
+    return { kind: 'essay', stem, solution: sol, steps, hints, short: 'Chèn điểm, hoặc chuyển vế rồi rút gọn về $\\vv{0}$', check: { lhs, rhs } };
   };
 
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -2103,7 +2262,12 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     h += `<b>Bước 2. Phân tích.</b>`;
     for (const o of sv.outs) h += `<div class="s1">${o.lines.map(l => `$${l}$`).join('<br>')}</div>`;
     h += 'Vậy ' + sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(' và ') + '.';
-    return { kind: 'essay', stem, solution: h, short: sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(', '), check: { bank: i, checks: sv.checks.map(c => ({ lhs: c.lhs, flat: c.flat.map(([f, a]) => [f.n, f.d, a]) })), res: sv.outs.map(o => [o.T, o.res[U].n, o.res[U].d, o.res[Wb].n, o.res[Wb].d]), o: O, U, W: Wb } };
+    const steps = [`Biến đổi giả thiết để vẽ hình:` + sv.s1.map(L => `<div class="s1">${L.join('<br>')}</div>`).join('') + `<div class="fig">${fig43(prob)}</div>`]
+      .concat(sv.outs.map(o => `Phân tích $${vv(o.T)}$:<div class="s1">${o.lines.map(l => `$${l}$`).join('<br>')}</div>`))
+      .concat(['Vậy ' + sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(' và ') + '.']);
+    const hints = ['Biến đổi mỗi giả thiết về dạng vẽ được hình (ví dụ $\\vv{NA}=-3\\vv{NC}$: $NA$ gồm $3$ đoạn, $NC$ gồm $1$ đoạn, ngược hướng), rồi vẽ hình.',
+      `Chèn điểm bằng quy tắc ba điểm để đưa về các vectơ có điểm đầu $${O}$, đổi chiều bằng dấu trừ, thay giả thiết, nhân phân phối, rồi gom hệ số theo $${vv(O + U)}$ và $${vv(O + Wb)}$.`];
+    return { kind: 'essay', stem, solution: h, steps, hints, short: sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(', '), check: { bank: i, checks: sv.checks.map(c => ({ lhs: c.lhs, flat: c.flat.map(([f, a]) => [f.n, f.d, a]) })), res: sv.outs.map(o => [o.T, o.res[U].n, o.res[U].d, o.res[Wb].n, o.res[Wb].d]), o: O, U, W: Wb } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2141,6 +2305,56 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   ].map(r => ({ id: r[0], part: r[1], no: r[2], name: r[3] }));
   OT.EXAM = ['p1_1', 'p1_2', 'p1_3', 'p1_4', 'p1_5', 'p1_6', 'p1_7', 'p1_8', 'p1_9', 'p1_10', 'p1_11', 'p1_12', 'p2_1', 'p2_2', 'p3_1', 'p3_2', 'p3_3', 'p3_4'];
   OT.tfScore = k => [0, 0.1, 0.25, 0.5, 1][k];
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ===== tips.js : lỗi thường gặp và cách tự kiểm tra cho từng dạng ===== */
+(function (G) {
+  const OT = G.OT, L = OT.L;
+  /* loi: lỗi thường gặp. may: tự kiểm tra bằng máy tính cầm tay. kt: tự kiểm tra không cần máy */
+  OT.TIPS = {
+    p1_1: { loi: [L`Quên dấu giá trị tuyệt đối trong $\Delta_a=\left|a-\overline{a}\right|$.`, L`Nhầm sai số tuyệt đối với sai số tương đối. Sai số tương đối còn chia thêm cho $|a|$.`, L`Đổi chỗ tử và mẫu trong $\delta_a=\dfrac{\Delta_a}{|a|}$.`],
+      kt: [L`Nhớ hai câu: sai số tuyệt đối là khoảng cách giữa $a$ và $\overline{a}$ trên trục số, sai số tương đối là sai số tuyệt đối chia cho $|a|$ (thường đổi ra phần trăm).`] },
+    p1_2: { loi: [L`Làm tròn đến đúng hàng của chữ số khác $0$ đầu tiên của $d$. Phải làm tròn đến hàng lớn hơn liền kề.`, L`Chỉ bỏ các chữ số phía sau mà quên xét chữ số bỏ đi đầu tiên (lớn hơn hoặc bằng $5$ thì cộng thêm $1$).`, L`Với số nguyên, các chữ số bị bỏ phải thay bằng chữ số $0$, không được xóa đi.`],
+      kt: [L`Khoanh chữ số khác $0$ đầu tiên của $d$, rồi làm tròn $a$ đến hàng ngay bên trái hàng đó.`, 'Số quy tròn phải gần $a$: chênh lệch không quá nửa đơn vị của hàng làm tròn.'] },
+    p1_3: { loi: [L`Quên bình phương $\overline{x}$ trong $s^2=\dfrac{1}{n}\left(x_1^2+\ldots+x_n^2\right)-\overline{x}^2$.`, L`Nhầm phương sai với độ lệch chuẩn. Độ lệch chuẩn $s=\sqrt{s^2}$.`, L`Chia cho $n-1$ thay vì chia cho $n$.`],
+      may: [L`Thử với mẫu nhỏ, ví dụ $1;2;3$ có $\overline{x}=2$ và $s^2=\dfrac{2}{3}$. Nhập vào máy ở chế độ Thống kê, so $\sigma_x^2$ với công thức em chọn.`] },
+    p1_4: { loi: ['Trả lời tần số lớn nhất thay vì giá trị có tần số lớn nhất.', 'Đọc nhầm cột, lấy giá trị ở giữa bảng hoặc giá trị lớn nhất.'],
+      kt: ['Khoanh số lớn nhất ở hàng tần số, rồi đọc giá trị nằm cùng cột ở hàng trên. Đó là mốt.'] },
+    p1_5: { loi: ['Chỉ nhìn phương mà quên xét hướng. Cùng phương chưa chắc cùng hướng.', 'Cho rằng hai vectơ cùng hướng phải có cùng độ dài.', L`Trong hình bình hành $ABCD$: $\vv{AB}=\vv{DC}$, còn $\vv{AB}$ và $\vv{CD}$ là hai vectơ đối nhau.`],
+      kt: ['Trên lưới ô vuông, đếm số ô đi ngang và đi dọc của mỗi vectơ. Hai vectơ cùng phương khi hai cặp số tỉ lệ, cùng hướng khi tỉ số dương, ngược hướng khi tỉ số âm.'] },
+    p1_6: { loi: ['Cộng (hoặc trừ) độ dài hai vectơ thay vì tìm vectơ tổng (hiệu) rồi mới tính độ dài.', 'Quên lấy căn bậc hai khi tính độ dài đường chéo.', L`Dùng sai quy tắc hiệu: $\vv{AB}-\vv{AD}=\vv{DB}$, không phải $\vv{BD}$.`],
+      may: [L`Đặt hình vào hệ tọa độ: $A(0;0)$, $B(a;0)$, $D(0;b)$. Tính tọa độ vectơ kết quả rồi bấm $\sqrt{x^2+y^2}$ để so.`] },
+    p1_7: { loi: ['Sai dấu: hai vectơ ngược hướng thì hệ số phải âm.', 'Sai tỉ số: so sánh độ dài theo số phần bằng nhau của mỗi đoạn.'],
+      kt: [L`Với $\vv{XY}=k\vv{ZT}$: $|k|$ bằng tỉ số độ dài $XY:ZT$, $k>0$ khi hai vectơ cùng hướng, $k\lt 0$ khi ngược hướng.`] },
+    p1_8: { loi: ['Đọc góc trên hình khi hai vectơ chưa chung điểm đầu (phải dời về chung điểm đầu trước).', L`Nhầm góc cần tìm với góc bù $180^\circ-\alpha$.`, L`Quên hai trường hợp đặc biệt: cùng hướng là $0^\circ$, ngược hướng là $180^\circ$.`],
+      kt: [L`Kiểm tra hai vectơ đã chung điểm đầu chưa. Góc giữa hai vectơ luôn từ $0^\circ$ đến $180^\circ$.`] },
+    p1_9: { loi: [L`Quên nhân với $\cos$ của góc.`, L`Sai dấu với góc tù, ví dụ $\cos120^\circ=-\dfrac{1}{2}$.`, L`Dùng nhầm $\sin$ thay cho $\cos$.`],
+      may: [L`Để máy ở chế độ độ (D), bấm thẳng $|\vv{a}|\cdot|\vv{b}|\cdot\cos\alpha$ rồi so với đáp án (đổi phân số, căn thức ra số thập phân).`] },
+    p1_10: { loi: ['Đổi chỗ hoành độ và tung độ.', L`Tính $\vv{AB}$ bằng tọa độ $A$ trừ tọa độ $B$ (phải lấy $B$ trừ $A$).`],
+      kt: [L`Hệ số trước $\vv{i}$ là hoành độ, trước $\vv{j}$ là tung độ. Thử lại: tọa độ $A$ cộng tọa độ $\vv{AB}$ phải ra tọa độ $B$.`] },
+    p1_11: { loi: [L`Quên chia $2$ (trung điểm) hoặc chia $3$ (trọng tâm).`, 'Lấy hiệu tọa độ thay vì tổng tọa độ.'],
+      kt: [L`Trung điểm nằm giữa hai điểm nên hoành độ của nó phải nằm giữa hai hoành độ đã cho. Với trọng tâm, nhân tọa độ $G$ với $3$ phải ra tổng tọa độ ba đỉnh.`] },
+    p1_12: { loi: ['Quên nhân hệ số vào cả hai tọa độ.', 'Sai dấu khi hệ số âm.', 'Ghép nhầm hoành độ của vectơ này với tung độ của vectơ kia.'],
+      may: [L`Tính riêng từng tọa độ: hoành độ bằng $m\cdot x_a+n\cdot x_b$, tung độ bằng $m\cdot y_a+n\cdot y_b$. Có thể bấm máy từng biểu thức.`] },
+    p2_1: { loi: ['Chưa sắp xếp mẫu số liệu mà đã tìm trung vị, tứ phân vị.', L`Dùng $s_x$ của máy (chia cho $n-1$) thay cho $\sigma_x$.`, L`Khi $n$ lẻ, đưa cả trung vị vào hai nửa để tìm $Q_1$, $Q_3$.`],
+      may: [L`Dùng tab Bấm máy: nhập mẫu ở chế độ Thống kê, đọc $\overline{x}$, $\sigma_x$, Med, $Q_1$, $Q_3$. Bình phương $\sigma_x$ để được phương sai.`] },
+    p2_2: { loi: ['Tính tọa độ vectơ bằng điểm đầu trừ điểm cuối.', 'Kết luận góc nhọn, tù sai do sai dấu tích vô hướng.', 'Quên lấy căn bậc hai khi tính độ dài.'],
+      may: [L`Bấm $x_1x_2+y_1y_2$ để có tích vô hướng và $\sqrt{x^2+y^2}$ để có độ dài. Góc giữa hai vectơ: bấm $\cos^{-1}$ của tích vô hướng chia cho tích hai độ dài (máy ở chế độ độ).`] },
+    p3_1: { loi: ['Viết sai cặp vectơ bằng nhau do đọc sai thứ tự đỉnh.', 'Sai dấu khi chuyển vế tìm $x$, $y$.', L`Đổi chỗ $x$ và $y$ khi thay vào biểu thức $T$.`],
+      kt: [L`Thử lại: trung điểm của hai đường chéo phải trùng nhau. Ví dụ với $ABCD$, trung điểm $AC$ trùng trung điểm $BD$.`] },
+    p3_2: { loi: ['Quên nhân với tần số khi tính tổng.', L`Dùng $s_x$ (chia cho $n-1$) thay cho $\sigma_x$.`, 'Làm tròn sớm ở số trung bình làm lệch kết quả cuối.'],
+      may: [L`Dùng tab Bấm máy: bật cột tần số (Freq), nhập giá trị và tần số, đọc $\sigma_x$. Phương sai là $\sigma_x^2$.`] },
+    p3_3: { loi: [L`Quên nhân với $\cos$ của góc.`, 'Để máy ở chế độ radian.', L`Dùng nhầm $\sin$ thay cho $\cos$.`],
+      may: [L`Kiểm tra máy đang ở chế độ độ (chữ D trên màn hình). Bấm $F\cdot d\cdot\cos\alpha$ rồi mới làm tròn.`] },
+    p3_4: { loi: [L`Dùng vị trí điểm đến thay cho vị trí sau thời gian $t$.`, L`Lấy nhầm phần quãng đường còn lại $\dfrac{T-t}{T}$ thay cho phần đã đi $\dfrac{t}{T}$.`, 'Quên tỉ lệ bản đồ hoặc quên đổi đơn vị thời gian.'],
+      may: [L`Bấm lại độ dài bằng $\sqrt{\left(x_2-x_1\right)^2+\left(y_2-y_1\right)^2}$. Kiểm tra vị trí tìm được nằm trên đoạn đường đi, giữa điểm xuất phát và điểm đến.`] },
+    p4_1: { loi: ['Không sắp xếp trước khi tìm tứ phân vị.', L`Khi $n$ lẻ, đưa cả trung vị vào hai nửa để tìm $Q_1$, $Q_3$.`, 'Nhầm khoảng biến thiên với khoảng tứ phân vị.'],
+      may: [L`Dùng tab Bấm máy: nhập mẫu, đọc minX, maxX, $Q_1$, $Q_3$ để kiểm tra đáp số. Bài tự luận vẫn phải trình bày đủ các bước.`] },
+    p4_2: { loi: [L`Chèn điểm sai thứ tự. Đúng là $\vv{XY}=\vv{XZ}+\vv{ZY}$: điểm chèn là điểm cuối của vectơ đầu và điểm đầu của vectơ sau.`, 'Ghi đpcm ở cuối bài. Hãy kết luận bằng câu: Vậy (viết lại đẳng thức của đề).', L`Dùng dấu $\Leftrightarrow$ trong cách biến đổi tương đương.`],
+      kt: ['Ở mỗi vế, đếm mỗi điểm xuất hiện bao nhiêu lần làm điểm đầu và bao nhiêu lần làm điểm cuối. Hai vế bằng nhau khi các số đếm này khớp nhau.'] },
+    p4_3: { loi: ['Đổi chiều vectơ mà quên đổi dấu.', L`Đọc sai giả thiết: $\vv{NA}=-3\vv{NC}$ nghĩa là $NA$ gấp $3$ lần $NC$ và hai vectơ ngược hướng.`, 'Nhân phân phối thiếu một số hạng.'],
+      kt: [L`Thử lại bằng tọa độ: chọn $A(0;0)$, $B(1;0)$, $C(0;1)$, tính tọa độ các điểm theo giả thiết rồi kiểm tra đẳng thức vừa tìm.`] }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ===== app.js : giao diện ===== */
@@ -2183,7 +2397,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   const isRel = s => s === '=' || (s[0] === '\\' && RELS[s.slice(1)]);
   const isBin = (s, t, i) => { if (s !== '+' && s !== '-') return false; const prev = t.slice(0, i).replace(/\s+$/, ''); const pc = prev[prev.length - 1]; return !!pc && '=([{,;+-'.indexOf(pc) < 0 && !/\\(le|ge|lt|gt|approx|Leftrightarrow|Rightarrow|cdot)$/.test(prev); };
   function splitTex(t) {
-    if (t.length < 30) return null;
+    if (t.length < 30 || t.indexOf('\\displaystyle') === 0 || t.indexOf('\\begin') >= 0) return null;
     let parts = cutAt(t, isRel);
     parts = [].concat(...parts.map(p => p.length > 64 ? cutAt(p, isBin) : [p]));
     if (parts.length < 2) return null;
@@ -2194,10 +2408,15 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const p = splitTex(t) || [t], last = '$' + p[p.length - 1] + '$';
     return p.slice(0, -1).map(x => '$' + x + '$<wbr>').join('') + (pc ? '<span class="nw">' + last + pc + '</span>' : last);
   }) : h;
-  function make(id, seed) {
-    const q = OT.make(id, seed);
+  const lvOf = id => { const s = stats[id] || {}; return { n: s.n || 0, ok: s.ok || 0 }; };
+  function make(id, seed, lv) {
+    const q = OT.make(id, seed, lv || lvOf(id));
     q.stem = wrapHTML(q.stem); q.solution = wrapHTML(q.solution); q.short = wrapHTML(q.short);
     if (q.items) q.items.forEach(it => { it.text = wrapHTML(it.text); it.why = wrapHTML(it.why); });
+    if (q.fb) q.fb = q.fb.map(wrapHTML);
+    if (q.saFb) q.saFb.forEach(f => { f.fb = wrapHTML(f.fb); });
+    if (q.hints) q.hints = q.hints.map(wrapHTML);
+    if (q.steps) q.steps = q.steps.map(wrapHTML);
     return q;
   }
 
@@ -2209,9 +2428,18 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   }
   function typeset(el) {
     if (mjOn()) { mjq = mjq.then(() => MathJax.typesetPromise([el])).catch(e => console.warn(e)).then(() => { el.classList.remove('typing'); fixOpts(el); }); return mjq; }
-    return new Promise(res => { waiting.set(el, res); setTimeout(() => { el.classList.remove('typing'); }, 5000); });
+    return new Promise(res => { waiting.set(el, res); setTimeout(() => { el.classList.remove('typing'); }, 8000); });
   }
-  window.__mjReady = () => { const all = Array.from(waiting.entries()); waiting.clear(); all.forEach(([el, res]) => { if (document.contains(el)) typeset(el).then(res); else res(); }); };
+  /* thông báo nhỏ khi công thức đang tải chậm (mạng yếu) hoặc không tải được */
+  function mjNote(txt, bad) {
+    let n = $('#mjnote'); if (!txt) { if (n) n.parentNode.removeChild(n); return; }
+    if (!n) { n = document.createElement('div'); n.id = 'mjnote'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    n.className = bad ? 'bad' : ''; n.textContent = txt;
+  }
+  let mjFailed = false;
+  setTimeout(() => { if (!mjOn() && !mjFailed) mjNote('Đang tải công thức toán, mạng chậm có thể mất vài giây…'); }, 1200);
+  window.__mjFail = () => { mjFailed = true; mjNote('Không tải được phần hiển thị công thức. Hãy kiểm tra kết nối mạng rồi tải lại trang.', true); };
+  window.__mjReady = () => { mjNote(''); const all = Array.from(waiting.entries()); waiting.clear(); all.forEach(([el, res]) => { if (document.contains(el)) typeset(el).then(res); else res(); }); };
   function setHTML(el, h) {
     if (mjOn() && MathJax.typesetClear) { try { MathJax.typesetClear([el]); } catch (e) { /* bỏ qua */ } }
     el.classList.add('typing'); el.innerHTML = h; return typeset(el);
@@ -2219,7 +2447,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
 
   /* ---------- Thành phần câu hỏi ---------- */
   function optsHTML(q, st) {
-    return '<div class="opts">' + q.options.map((o, i) => {
+    return '<div class="opts' + (q.optFig ? ' figs' : '') + '">' + q.options.map((o, i) => {
       let c = 'opt'; if (st.sel === i) c += ' sel';
       if (st.reveal) { if (i === q.answer) c += ' right'; else if (st.sel === i) c += ' wrong'; }
       return `<button type="button" class="${c}" data-i="${i}"${st.reveal ? ' disabled' : ''} aria-pressed="${st.sel === i}"><span class="bb">${LET[i]}</span><span class="oc">${o}</span></button>`;
@@ -2283,14 +2511,20 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   let stats = store.get('ot10_stats', {});
   const P = { id: store.get('ot10_dang', 'p1_1'), q: null, st: null };
   if (!DMAP[P.id]) P.id = 'p1_1';
-  function statTxt(id) { const s = stats[id]; if (!s || !s.n) return ''; return DMAP[id].part === 4 ? `đã xem ${s.n}` : `đúng ${s.ok}/${s.n}`; }
-  function bump(id, ok) { const s = stats[id] || { n: 0, ok: 0 }; s.n++; if (ok) s.ok++; stats[id] = s; store.set('ot10_stats', stats); }
+  /* "đã vững": làm đúng 2 câu liên tiếp của dạng đó (chỉ lưu trên máy này) */
+  const vung = id => { const s = stats[id]; return !!s && DMAP[id].part !== 4 && (s.st || 0) >= 2; };
+  function statTxt(id) { const s = stats[id]; if (!s || !s.n) return ''; return DMAP[id].part === 4 ? `đã xem ${s.n}` : `đúng ${s.ok}/${s.n}` + (vung(id) ? ' · đã vững' : ''); }
+  function bump(id, ok) { const s = stats[id] || { n: 0, ok: 0 }; s.n++; if (ok) s.ok++; s.st = ok ? (s.st || 0) + 1 : 0; stats[id] = s; store.set('ot10_stats', stats); }
+  /* dạng con của câu hỏi: cùng cấu trúc dữ liệu kiểm tra và cùng các nhãn kiểu bài */
+  const FORMK = ['kind', 't', 'ask', 'j', 'p', 'thales', 'ops'];
+  const formV = (q, k, v) => typeof v === 'boolean' || (typeof v === 'string' && v.length <= 12) || (typeof v === 'number' && (k === 't' || k === 'j' || (k === 'p' && q.id === 'p3_3')));
+  const formOf = q => { const c = q.check || {}; return q.id + '|' + Object.keys(c).sort().join(',') + '|' + FORMK.map(k => k in c && formV(q, k, c[k]) ? String(c[k]) : '').join(','); };
   function renderList() {
     let h = '', sel = '';
     for (const p of OT.PARTS) {
       h += `<h3>${p.name}: ${p.sub}</h3>`; sel += `<optgroup label="${p.name}: ${p.sub}">`;
       for (const d of OT.DANG.filter(x => x.part === p.id)) {
-        h += `<button type="button" data-id="${d.id}" aria-current="${d.id === P.id}"><span class="no">Câu ${d.no}</span><span class="nm">${d.name}</span><span class="st">${statTxt(d.id)}</span></button>`;
+        h += `<button type="button" data-id="${d.id}" aria-current="${d.id === P.id}"${vung(d.id) ? ' class="vung"' : ''}><span class="no">Câu ${d.no}</span><span class="nm">${d.name}</span><span class="st">${statTxt(d.id)}</span></button>`;
         sel += `<option value="${d.id}"${d.id === P.id ? ' selected' : ''}>${p.name.replace('Phần ', 'P.')} câu ${d.no}: ${d.name}</option>`;
       }
       sel += '</optgroup>';
@@ -2299,37 +2533,83 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const cur = $('#dlist button[aria-current="true"]'); if (cur) { const L = $('#dlist'); const r = cur.getBoundingClientRect(), b = L.getBoundingClientRect(); if (r.top < b.top || r.bottom > b.bottom) cur.scrollIntoView({ block: 'nearest' }); }
   }
   function nextId(id) { const i = OT.DANG.findIndex(d => d.id === id); return OT.DANG[(i + 1) % OT.DANG.length].id; }
-  function newPractice(id, keepScroll) {
+  function newPractice(id, keepScroll, form) {
     P.id = id; store.set('ot10_dang', id);
-    P.q = make(id, R.newSeed());
-    P.st = { sel: null, tf: [null, null, null, null], sa: ['', '', '', ''], done: false };
+    /* câu tương tự: tìm số liệu mới cho cùng dạng con (thử trên bản chưa định dạng cho nhanh) */
+    let seed = R.newSeed(), hit = false;
+    if (form) for (let t = 0; t < 80; t++) { const raw = OT.make(id, seed, lvOf(id)); if (formOf(raw) === form && raw.seed !== P.seed0) { hit = true; break; } seed = R.newSeed(); }
+    P.q = make(id, seed); P.seed0 = seed; P.sim = hit;
+    P.st = { sel: null, tf: [null, null, null, null], sa: ['', '', '', ''], done: false, h: 0, k: 0 };
     renderList(); renderPractice();
     if (!keepScroll) { const el = $('#pq'); const r = el.getBoundingClientRect(); if (r.top < 0) el.scrollIntoView({ block: 'start' }); }
   }
+  /* nhận xét theo lỗi sai: phương án nhiễu (trắc nghiệm) hoặc đáp số sai thường gặp (trả lời ngắn) */
+  const fbBox = (txt, lab) => txt ? `<div class="fbk"><b class="fbh">${lab}</b> ${txt}</div>` : '';
+  const mcqFb = (q, sel) => (sel !== null && sel !== undefined && sel !== q.answer && q.fb) ? fbBox(q.fb[sel], `Vì sao phương án ${LET[sel]} chưa đúng?`) : '';
+  const saFbOf = (q, x) => { if (x === undefined || !q.saFb) return ''; const f = q.saFb.find(f => Math.abs(f.v - x) < 1e-9); return f ? fbBox(f.fb, 'Có thể em đã nhầm ở đây:') : ''; };
+  function isRight(q, st) {
+    if (q.kind === 'mcq') return st.sel === q.answer;
+    if (q.kind === 'tf') return q.items.every((it, j) => st.tf[j] === it.truth);
+    if (q.kind === 'sa') { const r = saRead(st.sa); return r.x !== undefined && Math.abs(r.x - q.answer) < 1e-9; }
+    return true;
+  }
+  function streakNote(id, ok) {
+    const s = stats[id]; if (!s || DMAP[id].part === 4) return '';
+    if (!ok) return '<p class="streak">Bấm "Thử câu tương tự" để làm lại kiểu bài này với số liệu khác.</p>';
+    if (s.st === 1) return '<p class="streak">Làm đúng thêm 1 câu dạng này nữa là đạt mức <b>đã vững</b>.</p>';
+    if (s.st === 2) return '<p class="streak good">Em đã làm đúng 2 câu liên tiếp, dạng này <b>đã vững</b>.</p>';
+    return '';
+  }
   function verdictHTML(q, st) {
-    if (q.kind === 'mcq') return st.sel === q.answer ? '<div class="verdict good" role="status">Chính xác!</div>' : `<div class="verdict bad" role="status">Chưa đúng. Đáp án đúng là ${LET[q.answer]}.</div>`;
+    if (q.kind === 'mcq') return st.sel === q.answer ? '<div class="verdict good" role="status">Chính xác!</div>' : `<div class="verdict bad" role="status">Chưa đúng. Đáp án đúng là ${LET[q.answer]}.</div>` + mcqFb(q, st.sel);
     if (q.kind === 'tf') { const k = q.items.filter((it, j) => st.tf[j] === it.truth).length; return `<div class="verdict ${k === 4 ? 'good' : 'bad'}" role="status">Bạn đúng ${k}/4 ý, được ${pts(OT.tfScore(k))} điểm. Xem giải thích dưới từng ý.</div>`; }
     if (q.kind === 'sa') {
       const r = saRead(st.sa); const ok = r.x !== undefined && Math.abs(r.x - q.answer) < 1e-9;
-      return ok ? `<div class="verdict good" role="status">Chính xác! Đáp số ${q.answerStr.replace('-', '−')}.</div>` : `<div class="verdict bad" role="status">Chưa đúng. Đáp số đúng là ${q.answerStr.replace('-', '−')}. Các ô viền xanh trên phiếu là cách tô đúng.</div>`;
+      return ok ? `<div class="verdict good" role="status">Chính xác! Đáp số ${q.answerStr.replace('-', '−')}.</div>` : `<div class="verdict bad" role="status">Chưa đúng. Đáp số đúng là ${q.answerStr.replace('-', '−')}. Các ô viền xanh trên phiếu là cách tô đúng.</div>` + saFbOf(q, r.x);
     }
     return q.short ? `<div class="verdict good" role="status">Kết quả: ${q.short}</div>` : '';
   }
-  function renderPractice(scrollTo) {
+  /* khung gấp mở: lỗi thường gặp và cách tự kiểm tra (chuẩn hóa công thức một lần) */
+  const tipsCache = {};
+  function tipsHTML(id) {
+    const t = OT.TIPS && OT.TIPS[id]; if (!t) return '';
+    if (!tipsCache[id]) {
+      const ul = a => '<ul>' + a.map(x => '<li>' + wrapHTML(x) + '</li>').join('') + '</ul>';
+      tipsCache[id] = '<details class="tips"><summary>Lỗi thường gặp và cách tự kiểm tra</summary><h5>Lỗi thường gặp</h5>' + ul(t.loi) + (t.may ? '<h5>Tự kiểm tra bằng máy tính cầm tay</h5>' + ul(t.may) : '') + (t.kt ? '<h5>Tự kiểm tra</h5>' + ul(t.kt) : '') + '</details>';
+    }
+    return tipsCache[id];
+  }
+  function showNew(sel) {
+    const el = $('#pq ' + sel), bt = $('#pq .acts'); if (!el) return;
+    const r = el.getBoundingClientRect(), b = bt ? bt.getBoundingClientRect() : r;
+    if (b.bottom > innerHeight - 8) window.scrollBy(0, Math.min(b.bottom - innerHeight + 16, r.top - 70));
+  }
+  function renderPractice(scrollTo, showSel) {
     const q = P.q, st = P.st, d = DMAP[P.id];
-    let h = `<div class="qh"><b>Phần ${ROMAN[d.part]}, Câu ${d.no}</b><span>${d.name}</span><span class="cnt">${statTxt(d.id)}</span></div>`;
+    let h = `<div class="qh"><b>Phần ${ROMAN[d.part]}, Câu ${d.no}</b><span>${d.name}</span>${P.sim ? '<span class="simtag">Câu tương tự</span>' : ''}<span class="cnt">${statTxt(d.id)}</span></div>`;
     h += `<div class="stem">${q.stem}</div>` + (q.fig ? `<div class="fig">${q.fig}</div>` : '');
+    if (q.figBtn) h += `<div class="figt"><button class="btn alt figb" type="button" data-act="fig" aria-expanded="${!!st.figOn}">${st.figOn ? 'Ẩn hình vẽ' : 'Xem hình vẽ'}</button><div class="fig"${st.figOn ? '' : ' hidden'}>${q.figBtn}</div></div>`;
     if (q.kind === 'mcq') h += optsHTML(q, { sel: st.sel, reveal: st.done });
     if (q.kind === 'tf') h += tfHTML(q, st.tf, st.done);
     if (q.kind === 'sa') h += saHTML(st.sa, st.done, q.answerStr) + saReadHTML(st.sa) + (st.done ? '' : '<p class="howto">Tô mỗi cột một kí hiệu, bắt đầu từ cột bên trái và bỏ trống các cột thừa bên phải. Dấu trừ chỉ có ở cột 1, dấu phẩy ở cột 2 hoặc 3. Chạm lại vào ô đã tô để xóa.</p>');
-    if (q.kind === 'essay' && !st.done) h += '<p class="howto">Hãy làm bài ra giấy trước, sau đó bấm "Xem đáp án" để đối chiếu từng bước.</p>';
-    if (st.done) h += verdictHTML(q, st) + (q.kind === 'tf' ? (q.solution ? `<div class="sol"><h4>Ghi chú</h4>${q.solution}</div>` : '') : solHTML(q));
+    if (q.kind === 'essay' && !st.done && !st.k) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì mở gợi ý, hoặc bấm "Xem từng bước" để đối chiếu dần từng dòng.</p>';
+    /* gợi ý theo bậc (chỉ khi chưa xem lời giải) */
+    if (!st.done && st.h) h += '<div class="hints">' + q.hints.slice(0, st.h).map((x, i) => `<div class="hint"><b class="fbh">Gợi ý ${i + 1}</b>${x}</div>`).join('') + (st.h < q.hints.length ? '<p class="streak">Thử làm thêm một bước trước khi mở gợi ý tiếp theo.</p>' : '') + '</div>';
+    /* lời giải hiện dần từng bước (tự luận) */
+    if (!st.done && st.k) h += '<div class="sol steps"><h4>Lời giải từng bước</h4>' + q.steps.slice(0, st.k).map(x => `<div class="stp">${x}</div>`).join('') + `<p class="streak">Đã xem ${st.k}/${q.steps.length} bước. Đoán bước tiếp theo rồi mới bấm.</p></div>`;
+    const right = st.done && isRight(q, st);
+    if (st.done) h += verdictHTML(q, st) + streakNote(d.id, right) + (q.kind === 'tf' ? (q.solution ? `<div class="sol"><h4>Ghi chú</h4>${q.solution}</div>` : '') : solHTML(q));
     h += '<div class="acts">';
     if (!st.done && (q.kind === 'tf' || q.kind === 'sa')) h += '<button class="btn" type="button" data-act="check">Kiểm tra</button>';
-    if (!st.done && q.kind === 'essay') h += '<button class="btn" type="button" data-act="check">Xem đáp án</button>';
-    h += `<button class="btn${st.done ? '' : ' alt'}" type="button" data-act="next">Câu khác</button><button class="btn alt" type="button" data-act="nextd">Dạng sau ›</button></div>`;
+    if (!st.done && q.hints && st.h < q.hints.length) h += `<button class="btn alt" type="button" data-act="hint">Gợi ý ${st.h + 1}</button>`;
+    if (!st.done && q.kind === 'essay' && q.steps) h += st.k ? '<button class="btn" type="button" data-act="step">Bước tiếp theo</button>' : '<button class="btn" type="button" data-act="step">Xem từng bước</button>';
+    if (!st.done && q.kind === 'essay') h += `<button class="btn${q.steps ? ' alt' : ''}" type="button" data-act="check">Xem cả lời giải</button>`;
+    if (st.done && !right) h += '<button class="btn" type="button" data-act="sim">Thử câu tương tự</button>';
+    h += `<button class="btn${st.done && right ? '' : ' alt'}" type="button" data-act="next">Câu khác</button><button class="btn alt" type="button" data-act="nextd">Dạng sau ›</button></div>`;
+    h += tipsHTML(d.id);
     if (fine()) h += '<div class="navkeys">Phím tắt: ' + (q.kind === 'mcq' ? '<kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> chọn đáp án, ' : '') + '<kbd>Enter</kbd> câu khác (sau khi làm xong), <kbd>→</kbd> dạng sau.</div>';
-    setHTML($('#pq'), h).then(() => { if (scrollTo) intoView($('#pq .verdict'), 'start'); });
+    closePop();
+    setHTML($('#pq'), h).then(() => { addRotBars(); if (scrollTo) intoView($('#pq .verdict'), 'start'); else if (showSel) showNew(showSel); });
   }
   function answerMCQ(i) { const q = P.q, st = P.st; if (q.kind !== 'mcq' || st.done) return; st.sel = i; st.done = true; bump(P.id, i === q.answer); renderList(); renderPractice(true); }
   function checkPractice() {
@@ -2339,15 +2619,64 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     else bump(P.id, true);
     renderList(); renderPractice(true);
   }
+  /* ---------- Tô hình theo dòng lời giải, xoay hình ---------- */
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, at) { const el = document.createElementNS(SVGNS, tag); for (const k in at) el.setAttribute(k, at[k]); return el; }
+  function paintFig(svg, row) {
+    [].slice.call(svg.querySelectorAll('g.hlg')).forEach(g => g.parentNode.removeChild(g));
+    if (!row) return;
+    const P = {}; (svg.getAttribute('data-p') || '').split(';').forEach(t => { const i = t.lastIndexOf(':'); if (i > 0) P[t.slice(0, i)] = t.slice(i + 1).split(',').map(Number); });
+    const names = a => (a || '').split('~').filter(Boolean), ok = ns => ns.length && ns.every(n => P[n]);
+    const back = svgEl('g', { class: 'hlg' }), front = svgEl('g', { class: 'hlg' });
+    const poly = (ns, fill, op, stroke) => { if (!ok(ns)) return; back.appendChild(svgEl('polygon', { points: ns.map(n => P[n].join(',')).join(' '), fill, 'fill-opacity': op, stroke: stroke || 'none', 'stroke-width': 1.5, 'stroke-dasharray': stroke ? '5 4' : '' })); };
+    poly(names(row.getAttribute('data-pl')), '#f2b705', 0.25);
+    poly(names(row.getAttribute('data-tri')), '#2e9e5b', 0.2, '#2e9e5b');
+    (row.getAttribute('data-hl') || '').split('|').forEach((sg, k) => { const ns = names(sg); if (ns.length === 2 && ok(ns)) front.appendChild(svgEl('line', { x1: P[ns[0]][0], y1: P[ns[0]][1], x2: P[ns[1]][0], y2: P[ns[1]][1], stroke: k ? '#1d6fd8' : '#d62828', 'stroke-width': 3.4, 'stroke-linecap': 'round', 'stroke-opacity': 0.85 })); });
+    const pt = row.getAttribute('data-pt'); if (pt && P[pt]) front.appendChild(svgEl('circle', { cx: P[pt][0], cy: P[pt][1], r: 5, fill: '#f08c00' }));
+    svg.insertBefore(back, svg.firstChild); svg.appendChild(front);
+  }
+  function closePop() { const p = $('#figpop'); if (p) p.parentNode.removeChild(p); }
+  function hlRow(row, keep) {
+    const box = $('#pq'), was = row.classList.contains('on') && !keep;
+    [].slice.call(box.querySelectorAll('.he-r>span.on')).forEach(x => x.classList.remove('on'));
+    const figs = [].slice.call(box.querySelectorAll('svg.fg[data-p]')).filter(s => s.getBoundingClientRect().width > 0);
+    figs.forEach(s => paintFig(s, was ? null : row)); closePop();
+    if (was || !figs.length) return;
+    row.classList.add('on');
+    /* hình nằm ngoài màn hình thì hiện một bản nhỏ ở góc dưới */
+    const r = figs[figs.length - 1].getBoundingClientRect();
+    if (r.bottom < 60 || r.top > innerHeight - 60) {
+      const pop = document.createElement('div'); pop.id = 'figpop';
+      pop.innerHTML = '<button type="button" class="pclose" aria-label="Đóng hình">×</button>'; pop.appendChild(figs[figs.length - 1].cloneNode(true));
+      document.body.appendChild(pop); pop.querySelector('.pclose').addEventListener('click', closePop);
+    }
+  }
+  function addRotBars() {
+    [].slice.call($('#pq').querySelectorAll('.fig')).forEach(f => { const s = f.querySelector('svg.fg[data-id]'); if (!s || f.querySelector('.rotbar')) return; const b = document.createElement('div'); b.className = 'rotbar'; b.innerHTML = '<button type="button" data-act="rot" data-d="-25">⟲ Xoay</button><button type="button" data-act="rot" data-d="0">Ban đầu</button><button type="button" data-act="rot" data-d="25">Xoay ⟳</button>'; f.appendChild(b); });
+  }
+  function rotFig(btn) {
+    const f = btn.closest('.fig'), s = f && f.querySelector('svg.fg[data-id]'); if (!s) return;
+    const d = +btn.getAttribute('data-d'), rot = d ? Math.max(-75, Math.min(75, (+s.getAttribute('data-rot') || 0) + d)) : 0;
+    const lines = (s.getAttribute('data-lines') || '').split('|').filter(Boolean).map(x => x.split('~'));
+    const tmp = document.createElement('div'); tmp.innerHTML = OT.GEO.draw(OT.geoFig(s.getAttribute('data-id')), { lines, rot });
+    s.parentNode.replaceChild(tmp.firstChild, s);
+    const on = $('#pq .he-r>span.on'); if (on) hlRow(on, true);
+  }
   $('#pq').addEventListener('click', e => {
     const q = P.q, st = P.st, root = $('#pq');
+    const hr = e.target.closest('.he-r>span.hr'); if (hr) { hlRow(hr); return; }
     const op = e.target.closest('.opt'); if (op) { answerMCQ(+op.dataset.i); return; }
     const tb = e.target.closest('.tfb button'); if (tb && !st.done) { const k = +tb.dataset.k, v = tb.dataset.v === '1'; st.tf[k] = st.tf[k] === v ? null : v; setOn(root.querySelectorAll(`.tfb button[data-k="${k}"]`), b => st.tf[k] === (b.dataset.v === '1')); return; }
     const sb = e.target.closest('.sa .bub'); if (sb && !st.done) { saClick(st.sa, sb); refreshSA(root, st.sa); return; }
     const act = e.target.closest('[data-act]'); if (!act) return;
     if (act.dataset.act === 'check') checkPractice();
     else if (act.dataset.act === 'next') newPractice(P.id);
+    else if (act.dataset.act === 'sim') newPractice(P.id, false, formOf(P.q));
+    else if (act.dataset.act === 'rot') rotFig(act);
+    else if (act.dataset.act === 'hint') { st.h++; renderPractice(false, '.hint:last-child'); }
+    else if (act.dataset.act === 'step') { st.k++; if (st.k >= q.steps.length) checkPractice(); else { renderPractice(false, '.stp:last-of-type'); } }
     else if (act.dataset.act === 'nextd') newPractice(nextId(P.id));
+    else if (act.dataset.act === 'fig') { st.figOn = !st.figOn; act.nextElementSibling.hidden = !st.figOn; act.setAttribute('aria-expanded', String(st.figOn)); act.textContent = st.figOn ? 'Ẩn hình vẽ' : 'Xem hình vẽ'; }
     void q;
   });
   $('#dlist').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) newPractice(b.dataset.id); });
@@ -2365,11 +2694,10 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
 
   /* ---------- Luyện đề ---------- */
   const DUR = 40 * 60;
-  try { localStorage.removeItem('ot10_name'); localStorage.removeItem('ot10_cls'); } catch (e) { /* bỏ qua */ }
-  let E = store.get('ot10_exam', null), Q = null, timer = null;
+    let E = store.get('ot10_exam2', null), Q = null, timer = null;
   if (E) { delete E.name; delete E.cls; }
-  const saveE = () => store.set('ot10_exam', E);
-  const buildQ = () => { Q = OT.EXAM.map((id, i) => make(id, E.seeds[i])); };
+  const saveE = () => store.set('ot10_exam2', E);
+  const buildQ = () => { Q = OT.EXAM.map((id, i) => make(id, E.seeds[i], (E.lv && E.lv[i]) || {})); };
   const qLabel = i => { const d = DMAP[OT.EXAM[i]]; return `Phần ${ROMAN[d.part]} câu ${d.no}`; };
   const qShort = i => { const d = DMAP[OT.EXAM[i]]; return `${ROMAN[d.part]}.${d.no}`; };
   function renderExam() { if (!E) renderIntro(); else if (E.done) renderResult(); else renderPaper(); }
@@ -2484,14 +2812,16 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     else if (q.kind === 'tf') setOn(art.querySelectorAll('.tfb button'), b => (a || [])[+b.dataset.k] === (b.dataset.v === '1'));
   }
   function changed(i) { saveE(); renderPhieu(); syncCard(i); }
+  /* tên tab Luyện đề: bản đầy đủ và bản rút gọn cho điện thoại hẹp */
+  const tabDe = (full, short) => { $('#tab-de').innerHTML = '<span class="tfull">' + full + '</span><span class="tshort">' + short + '</span>'; };
   function warn(msg) { const w = $('#warn'); if (!w) return; w.textContent = msg; setTimeout(() => { if (w.textContent === msg) w.textContent = ''; }, 8000); }
   function tick() {
     clearInterval(timer);
     const f = () => {
-      if (!E || E.done) { clearInterval(timer); $('#tab-de').textContent = 'Luyện đề 7 điểm'; return; }
+      if (!E || E.done) { clearInterval(timer); tabDe('Luyện đề 7 điểm', 'Luyện đề'); return; }
       const left = Math.max(0, Math.round((E.start + E.dur * 1000 - Date.now()) / 1000));
       const el = $('#tm'); if (el) { el.textContent = mmss(left); el.classList.toggle('warn', left <= 300); }
-      $('#tab-de').textContent = `Luyện đề, còn ${mmss(left)}`;
+      tabDe(`Luyện đề, còn ${mmss(left)}`, `Đề ${mmss(left)}`);
       if (left <= 300 && left > 60 && !E.w5) { E.w5 = true; saveE(); warn('Còn 5 phút!'); }
       if (left <= 60 && left > 0 && !E.w1) { E.w1 = true; saveE(); warn('Còn 1 phút, kiểm tra lại phiếu!'); }
       if (left <= 0) submit(true);
@@ -2512,7 +2842,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (!E || E.done) return;
     if (!Q) buildQ();
     closeSheet();
-    E.done = true; E.end = Math.min(Date.now(), E.start + E.dur * 1000); E.auto = !!auto; saveE(); clearInterval(timer); $('#tab-de').textContent = 'Luyện đề 7 điểm';
+    E.done = true; E.end = Math.min(Date.now(), E.start + E.dur * 1000); E.auto = !!auto; saveE(); clearInterval(timer); tabDe('Luyện đề 7 điểm', 'Luyện đề');
     renderResult(); const ex = $('#exam'); if (ex && location.hash === '#luyen-de') ex.scrollIntoView({ block: 'start' });
   }
   function renderResult() {
@@ -2530,9 +2860,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const d = DMAP[OT.EXAM[i]], dt = g.det[i], a = E.ans[i];
       if (d.part !== lp) { lp = d.part; h += partTitle(d); }
       let body = '';
-      if (q.kind === 'mcq') body = optsHTML(q, { sel: a === undefined ? null : a, reveal: true }) + `<details class="solx"${dt.ok ? '' : ' open'}><summary>Lời giải</summary>${solBody(q)}</details>`;
+      if (q.kind === 'mcq') body = optsHTML(q, { sel: a === undefined ? null : a, reveal: true }) + mcqFb(q, a) + `<details class="solx"${dt.ok ? '' : ' open'}><summary>Lời giải</summary>${solBody(q)}</details>`;
       else if (q.kind === 'tf') body = tfHTML(q, a || [null, null, null, null], true) + (q.solution ? `<div class="sol">${q.solution}</div>` : '');
-      else { const v = a || ['', '', '', '']; body = saHTML(v, true, q.answerStr) + `<div class="sa-read">Bạn tô: <b>${dt.r.s ? dt.r.s.replace('-', '−') : 'chưa tô'}</b>. Đáp số đúng: <b>${q.answerStr.replace('-', '−')}</b>.</div><details class="solx"${dt.ok ? '' : ' open'}><summary>Lời giải</summary>${solBody(q)}</details>`; }
+      else { const v = a || ['', '', '', '']; body = saHTML(v, true, q.answerStr) + `<div class="sa-read">Bạn tô: <b>${dt.r.s ? dt.r.s.replace('-', '−') : 'chưa tô'}</b>. Đáp số đúng: <b>${q.answerStr.replace('-', '−')}</b>.</div>${dt.ok ? '' : saFbOf(q, dt.r.x)}<details class="solx"${dt.ok ? '' : ' open'}><summary>Lời giải</summary>${solBody(q)}</details>`; }
       const mk = q.kind === 'tf' ? `Đúng ${dt.k}/4 ý, ${pts(dt.pts)} điểm` : dt.ok ? `Đúng, +${pts(dt.pts)}` : (a === undefined || (dt.r && dt.r.empty) ? 'Bỏ trống' : 'Sai, 0 điểm');
       h += `<article class="sheet${dt.ok ? ' okq' : ''}" id="eq${i}"><div class="qh"><b>Câu ${d.no}</b><span>${d.name}</span><span class="mark ${dt.ok ? 'good' : 'bad'}">${mk}</span></div><div class="stem">${q.stem}</div>${q.fig ? `<div class="fig">${q.fig}</div>` : ''}${body}</article>`;
     });
@@ -2540,7 +2870,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   }
   function unanswered() { const out = []; Q.forEach((q, i) => { if (!answered(i)) out.push(i); }); return out; }
   function startExam() {
-    E = { seeds: OT.EXAM.map(() => R.newSeed()), ans: {}, start: Date.now(), dur: DUR, done: false };
+    E = { seeds: OT.EXAM.map(() => R.newSeed()), lv: OT.EXAM.map(lvOf), ans: {}, start: Date.now(), dur: DUR, done: false };
     Q = null; saveE(); renderPaper(); $('#exam').scrollIntoView({ block: 'start' });
   }
   $('#exam').addEventListener('change', e => { if (e.target.id === 'onlybad') $('#rqs').classList.toggle('onlybad', e.target.checked); });
@@ -2642,11 +2972,24 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (E && !E.done) tick();
     window.__otOK = true;
   }
+  /* ---------- Dùng khi mất mạng: chỉ đăng kí trên trang thật (gochoctap), phạm vi hẹp đúng trang này ---------- */
+  function swNote(txt, cls) {
+    let n = $('#swnote'); if (!n) { n = document.createElement('div'); n.id = 'swnote'; n.setAttribute('role', 'status'); document.body.appendChild(n); }
+    n.className = cls || ''; n.textContent = txt; setTimeout(() => { if (n.parentNode) n.parentNode.removeChild(n); }, 6000);
+  }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost') && /OnTap_HK1_Toan10/.test(location.pathname)) {
+    try {
+      navigator.serviceWorker.register('sw-ontap10.js', { scope: './OnTap_HK1_Toan10' }).then(() => navigator.serviceWorker.ready).then(() => {
+        if (!store.get('ot10_offline', false)) { store.set('ot10_offline', true); swNote('Trang đã được lưu trên máy. Lần sau mất mạng em vẫn mở được trang này.', 'ok'); }
+      }).catch(() => { /* trình duyệt không cho lưu thì trang vẫn dùng bình thường khi có mạng */ });
+    } catch (e) { /* bỏ qua */ }
+    if (navigator.onLine === false) swNote('Đang dùng khi không có mạng.', 'off');
+  }
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ exam: E, stats: stats }));
   if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
 }
 
 </script>
-<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async onerror="window.__mjFail && window.__mjFail()"></script>
 </body>
 </html>
