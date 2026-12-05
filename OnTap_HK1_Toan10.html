@@ -589,6 +589,10 @@ html.vg-lock,html.vg-lock body{overflow:hidden}
 @media(max-width:350px){.tabs a{font-size:13px;padding:0 2px}}
 #vgroot{padding-top:14px}
 
+/* đang làm bài luyện đề: các mục khác bị khóa */
+.exam-lock .tabs a:not(#tab-de){opacity:.4;cursor:not-allowed}
+.howto.leave{color:#c62828;font-weight:700}
+
 </style>
 <script>
 window.MathJax = {
@@ -3273,7 +3277,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (!E || E.done) return;
     if (!Q) buildQ();
     closeSheet();
-    E.done = true; E.end = Math.min(Date.now(), E.start + E.dur * 1000); E.auto = !!auto; saveE(); clearInterval(timer); tabDe('Luyện đề 7 điểm', 'Luyện đề');
+    E.done = true; E.end = Math.min(Date.now(), E.start + E.dur * 1000); E.auto = !!auto; saveE(); clearInterval(timer); tabDe('Luyện đề 7 điểm', 'Luyện đề'); lockOff();
     renderResult(); const ex = $('#exam'); if (ex && location.hash === '#luyen-de') ex.scrollIntoView({ block: 'start' });
   }
   function renderResult() {
@@ -3282,7 +3286,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const nBad = g.det.filter(d => !d.ok).length;
     const row = (nm, v, mx) => `<div class="row"><span><b>${nm}</b></span><span class="tr"><i style="width:${Math.round(v / mx * 100)}%"></i></span><span class="v">${pts(v)}/${pts(mx)}</span></div>`;
     let h = `<div class="res"><div><div class="howto">Kết quả của bạn</div><div class="score">${pts(g.tot)}<small> / 7 điểm</small></div>` +
-      `<div class="howto">${E.auto ? 'Hết giờ, bài được nộp tự động.' : 'Thời gian làm bài: ' + mmss(Math.min(used, E.dur)) + '.'} Trên đề thật, phần trắc nghiệm nên xong trong 40 phút để còn 20 phút cho tự luận.</div></div>` +
+      `<div class="howto">${E.auto ? 'Hết giờ, bài được nộp tự động.' : 'Thời gian làm bài: ' + mmss(Math.min(used, E.dur)) + '.'} Trên đề thật, phần trắc nghiệm nên xong trong 40 phút để còn 20 phút cho tự luận.</div>${E.leave ? `<div class="howto leave">Trong lúc làm bài đã rời khỏi trang <b>${E.leave} lần</b>.</div>` : ''}</div>` +
       `<div class="parts">${row('Phần I', g.s1, 3)}${row('Phần II', g.s2, 2)}${row('Phần III', g.s3, 2)}<div class="acts"><button class="btn" type="button" data-act="new">Làm đề mới</button></div></div></div>` +
       `<section class="pgd" aria-label="Phiếu trả lời đã chấm"><h3>PHIẾU TRẢ LỜI ĐÃ CHẤM</h3><p class="lgd"><span><i class="bb on ok"></i> tô đúng</span><span><i class="bb on no"></i> tô sai</span><span><i class="bb key"></i> đáp án đúng chưa tô</span><span>Bấm số câu để xem lời giải câu đó.</span></p><div class="pbody">${phieuBody(g)}</div></section>` +
       (nBad ? `<label class="filt"><input type="checkbox" id="onlybad"> Chỉ xem ${nBad} câu chưa đạt điểm tối đa</label>` : '') + '<div class="qs" id="rqs">';
@@ -3302,7 +3306,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   function unanswered() { const out = []; Q.forEach((q, i) => { if (!answered(i)) out.push(i); }); return out; }
   function startExam() {
     E = { seeds: OT.EXAM.map(() => R.newSeed()), lv: OT.EXAM.map(lvOf), ans: {}, start: Date.now(), dur: DUR, done: false };
-    Q = null; saveE(); renderPaper(); $('#exam').scrollIntoView({ block: 'start' });
+    Q = null; saveE(); lockOn(true); renderPaper(); $('#exam').scrollIntoView({ block: 'start' });
   }
   $('#exam').addEventListener('change', e => { if (e.target.id === 'onlybad') $('#rqs').classList.toggle('onlybad', e.target.checked); });
   $('#exam').addEventListener('click', e => {
@@ -3383,9 +3387,57 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
   $('#simclr').addEventListener('click', () => { $('#simx').value = ''; $('#simf').value = ''; $('#simlcd').innerHTML = ''; $('#simrq').textContent = ''; $('#simx').focus(); });
   ['#simx', '#simf'].forEach(id => $(id).addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); simRun(); } }));
 
+  /* ---------- Khi đang làm bài luyện đề: khóa các mục khác, vào toàn màn hình, cảnh báo khi rời trang ---------- */
+  const running = () => !!(E && !E.done);
+  const DE = document.documentElement, fsOn = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const fsOK = !!((DE.requestFullscreen || DE.webkitRequestFullscreen) && (document.fullscreenEnabled || document.webkitFullscreenEnabled));   /* iPhone không hỗ trợ: vẫn khóa mục và cảnh báo */
+  let fsBlocked = false, fsAt = 0, away = false;
+  function fsEnter() {
+    if (!fsOK || fsBlocked || fsOn()) return;
+    fsAt = Date.now();
+    try { const p = (DE.requestFullscreen || DE.webkitRequestFullscreen).call(DE); if (p && p.catch) p.catch(() => { fsBlocked = true; }); } catch (e) { fsBlocked = true; }
+  }
+  function fsExit() { if (!fsOn()) return; try { const p = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (p && p.catch) p.catch(() => { /* bỏ qua */ }); } catch (e) { /* bỏ qua */ } }
+  function lockMsg(title, text, btn) {
+    let o = $('#lockov');
+    if (!o) {
+      o = document.createElement('div'); o.id = 'lockov'; o.className = 'modal';
+      o.innerHTML = '<div class="box" role="alertdialog" aria-modal="true" aria-labelledby="lkh"><h3 id="lkh"></h3><p id="lkp"></p><div class="acts"><button class="btn" type="button" id="lkok"></button></div></div>';
+      document.body.appendChild(o);
+      $('#lkok').addEventListener('click', () => { o.classList.remove('on'); if (running()) fsEnter(); });
+    }
+    $('#lkh').textContent = title; $('#lkp').textContent = text; $('#lkok').textContent = btn; o.classList.add('on'); $('#lkok').focus();
+  }
+  function lockOn(gesture) {
+    document.body.classList.add('exam-lock');
+    [].slice.call(document.querySelectorAll('.tabs a')).forEach(a => { if (a.id !== 'tab-de') a.setAttribute('aria-disabled', 'true'); });
+    if (gesture) fsEnter();
+    else if (fsOK) lockMsg('Tiếp tục làm bài', 'Em đang làm dở bài luyện đề. Bấm nút bên dưới để vào lại chế độ toàn màn hình và làm tiếp.', 'Tiếp tục làm bài');
+  }
+  function lockOff() {
+    document.body.classList.remove('exam-lock'); away = false;
+    [].slice.call(document.querySelectorAll('.tabs a')).forEach(a => a.removeAttribute('aria-disabled'));
+    const o = $('#lockov'); if (o) o.classList.remove('on');
+    fsExit();
+  }
+  const noSwitch = () => warn('Đang làm bài nên không chuyển được sang mục khác. Nộp bài xong các mục sẽ mở lại.');
+  $('.tabs').addEventListener('click', e => { const a = e.target.closest('a'); if (!a || a.id === 'tab-de' || !running()) return; e.preventDefault(); noSwitch(); });
+  /* rời trang: chuyển tab, chuyển ứng dụng hoặc bấm sang cửa sổ khác. Mỗi lần rời chỉ đếm một lần */
+  function leave() { if (running() && !away && Date.now() - fsAt > 1500) away = true; }
+  function back() {
+    if (!away) return; away = false; if (!running()) return;
+    E.leave = (E.leave || 0) + 1; saveE();
+    lockMsg('Cảnh báo: em vừa rời khỏi bài làm', `Đây là lần thứ ${E.leave} em chuyển sang tab hoặc ứng dụng khác trong lúc làm bài. Không được rời khỏi trang khi đang làm bài. Số lần rời trang sẽ hiện trong kết quả.`, 'Quay lại làm bài');
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') leave(); else back(); });
+  window.addEventListener('blur', leave); window.addEventListener('focus', back);
+  const fsChange = () => { if (running() && fsOK && !fsBlocked && !fsOn() && !away && Date.now() - fsAt > 800) lockMsg('Em đã thoát chế độ toàn màn hình', 'Bài làm cần ở chế độ toàn màn hình. Bấm nút bên dưới để quay lại.', 'Quay lại toàn màn hình'); };
+  document.addEventListener('fullscreenchange', fsChange); document.addEventListener('webkitfullscreenchange', fsChange);
+
   /* ---------- Điều hướng ---------- */
   let examShown = false, mayShown = false;
   function route() {
+    if (running() && location.hash !== '#luyen-de') { location.replace('#luyen-de'); noSwitch(); return; }   /* đang làm bài: luôn ở lại mục Luyện đề */
     const v = location.hash === '#luyen-de' ? 'de' : location.hash === '#bam-may' ? 'may' : location.hash === '#hoc-vui' ? 'vui' : 'dang';
     $('#v-dang').classList.toggle('on', v === 'dang'); $('#v-de').classList.toggle('on', v === 'de'); $('#v-may').classList.toggle('on', v === 'may'); $('#v-vui').classList.toggle('on', v === 'vui');
     $('#tab-vui').setAttribute('aria-current', v === 'vui' ? 'page' : 'false');
@@ -3403,7 +3455,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (data && data.stats && !Object.keys(stats).length) stats = data.stats;
     route();
     try { newPractice(P.id, true); } catch (e) { newPractice('p1_1', true); }
-    if (E && !E.done) tick();
+    if (E && !E.done) { tick(); lockOn(false); }
     window.__otOK = true;
   }
   /* ---------- Dùng khi mất mạng: chỉ đăng kí trên trang thật (gochoctap), phạm vi hẹp đúng trang này ---------- */
