@@ -453,6 +453,7 @@ table.sym tr.no td{background:#fff6f5;color:#5b1612}
 .sgb.no{border-color:#e3a19a;background:#fbe9e7;cursor:default}
 .sgb.hint{border-color:#2a78c2;background:#e6f0fb;box-shadow:0 0 0 4px rgba(42,120,194,.25)}
 @media(min-width:400px){.sgb{width:36px;height:36px;margin:-18px 0 0 -18px}}
+.mpick .gopts{margin-top:8px}
 
 </style>
 <script>
@@ -2062,28 +2063,43 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const stem = `Cho sáu điểm phân biệt $${set.join(',')}$. Chứng minh rằng: $${sum(lhs)}=${sum(rhs)}$.`;
     const de = `${sum(lhs)}=${sum(rhs)}`;
     const Z = '=\\vv{0}';
+    const SP = (a, b) => '$' + a + '$ ${}' + b + '$';   // cho phép xuống dòng trước dấu + hoặc − trên màn hình hẹp
+    const grp = ins.map(z => `(${vv(z[0])}+${vv(z[1])})`), prs = lhs.map((v, i) => `(${vv(v)}-${vv(rhs[i])})`);
+    const L_ins = SP(grp.slice(0, 2).join('+'), '+' + grp[2]), L_mv = SP(sum(lhs), '-' + rhs.map(vv).join('-') + Z), L_pr = SP(prs.slice(0, 2).join('+'), '+' + prs[2] + Z);
     const sameOrder = rem.every((r, i) => r === chain[i]);
     const sol = `<b>Cách 1 (chèn điểm).</b> Áp dụng quy tắc ba điểm:<br>` +
-      `$VT=${sum(lhs)}$<br>$=${ins.map(z => `(${vv(z[0])}+${vv(z[1])})`).join('+')}$<br>` +
-      `$=(${sum(rhs)})+(${sum(chain)})$<br>` +
+      `$VT=${sum(lhs)}$<br>$=$ ${L_ins}<br>` +
+      `${SP('=(' + sum(rhs) + ')', '+(' + sum(chain) + ')')}<br>` +
       `$=VP+(${vv(chain[0][0] + chain[1][1])}+${vv(chain[2])})$<br>$=VP+${vv(p0 + p0)}=VP+\\vv{0}=VP.$<br>` +
       `Vậy $${de}.$<br>` +
       `<b>Cách 2 (biến đổi tương đương).</b><br>Giả sử $${de}$<br>` +
-      `$${sum(lhs)}-${rhs.map(vv).join('-')}${Z}$<br>` +
-      `$${lhs.map((v, i) => `(${vv(v)}-${vv(rhs[i])})`).join('+')}${Z}$<br>` +
+      `${L_mv}<br>` +
+      `${L_pr}<br>` +
       `$${rem.map(vv).join('+')}${Z}$<br>` +
       (sameOrder ? '' : `$${sum(chain)}${Z}$<br>`) +
       `$${vv(chain[0][0] + chain[1][1])}+${vv(chain[2])}${Z}$<br>` +
       `$${vv(p0 + p0)}${Z}.$<br>` +
       `Vậy $${de}.$`;
-    const steps = [`Áp dụng quy tắc ba điểm, chèn điểm vào từng vectơ ở vế trái:<br>$VT=${ins.map(z => `(${vv(z[0])}+${vv(z[1])})`).join('+')}$`,
-      `Nhóm các vectơ của vế phải lại với nhau:<br>$VT=(${sum(rhs)})+(${sum(chain)})$`,
-      `Ba vectơ còn lại nối đuôi nhau khép kín:<br>$VT=VP+(${vv(chain[0][0] + chain[1][1])}+${vv(chain[2])})=VP+${vv(p0 + p0)}=VP+\\vv{0}=VP.$`,
-      `Vậy $${de}.$`];
-    /* gợi ý theo cách biến đổi tương đương (không ghi dấu tương đương): giả sử, chuyển vế, ghép cặp chung điểm đầu, rút gọn về vectơ không */
-    const hints = [`Dùng cách biến đổi tương đương: viết "Giả sử $${de}$", rồi chuyển các vectơ ở vế phải sang vế trái (nhớ đổi dấu), vế phải còn $\\vv{0}$. Mục tiêu là rút gọn vế trái về một vectơ có điểm đầu trùng điểm cuối.`,
-      `Chuyển vế được $${sum(lhs)}-${rhs.map(vv).join('-')}=\\vv{0}$. Ghép từng cặp vectơ có cùng điểm đầu rồi dùng quy tắc hiệu, ví dụ $${vv(lhs[0])}-${vv(rhs[0])}=${vv(rem[0])}$. Ba vectơ còn lại nối đuôi nhau khép kín nên có tổng bằng $\\vv{0}$.`];
-    return { kind: 'essay', stem, solution: sol, steps, hints, short: 'Chèn điểm, hoặc chuyển vế rồi rút gọn về $\\vv{0}$', check: { lhs, rhs } };
+    /* Hai cách giải: học sinh bấm Gợi ý, chọn một cách, rồi xem từng bước của đúng cách đó */
+    const m1 = {
+      name: 'Cách 1: Chèn điểm', short: 'Biến đổi vế trái thành vế phải bằng quy tắc ba điểm.',
+      hint: `Bắt đầu từ vế trái. Chèn điểm vào từng vectơ bằng quy tắc ba điểm $\\vv{XY}=\\vv{XZ}+\\vv{ZY}$, chọn $Z$ là điểm cuối của vectơ cùng điểm đầu ở vế phải, ví dụ $${vv(lhs[0])}=${vv(ins[0][0])}+${vv(ins[0][1])}$. Nhóm lại sẽ được vế phải cộng ba vectơ nối đuôi nhau khép kín, có tổng bằng $\\vv{0}$.`,
+      steps: [`Áp dụng quy tắc ba điểm, chèn điểm vào từng vectơ ở vế trái:<br>$VT=$ ${L_ins}`,
+        `Nhóm các vectơ của vế phải lại với nhau:<br>${SP('VT=(' + sum(rhs) + ')', '+(' + sum(chain) + ')')}`,
+        `Ba vectơ còn lại nối đuôi nhau khép kín:<br>$VT=VP+(${vv(chain[0][0] + chain[1][1])}+${vv(chain[2])})=VP+${vv(p0 + p0)}=VP+\\vv{0}=VP.$`,
+        `Vậy $${de}.$`]
+    };
+    const m2 = {
+      name: 'Cách 2: Biến đổi tương đương', short: 'Giả sử đẳng thức đúng, chuyển vế rồi rút gọn về vectơ-không.',
+      hint: `Viết "Giả sử $${de}$", rồi chuyển các vectơ ở vế phải sang vế trái (nhớ đổi dấu), vế phải còn $\\vv{0}$. Ghép từng cặp vectơ có cùng điểm đầu và dùng quy tắc hiệu, ví dụ $${vv(lhs[0])}-${vv(rhs[0])}=${vv(rem[0])}$. Rút gọn đến một vectơ có điểm đầu trùng điểm cuối, vectơ đó bằng $\\vv{0}$.`,
+      steps: [`Giả sử $${de}$`,
+        `Chuyển các vectơ ở vế phải sang vế trái:<br>${L_mv}`,
+        `Ghép từng cặp vectơ có cùng điểm đầu:<br>${L_pr}`,
+        `Dùng quy tắc hiệu:<br>$${rem.map(vv).join('+')}${Z}$` + (sameOrder ? '' : `<br>$${sum(chain)}${Z}$`),
+        `Các vectơ nối đuôi nhau:<br>$${vv(chain[0][0] + chain[1][1])}+${vv(chain[2])}${Z}$<br>$${vv(p0 + p0)}${Z}$ (luôn đúng).`,
+        `Vậy $${de}.$`]
+    };
+    return { kind: 'essay', stem, solution: sol, methods: [m1, m2], short: 'Chèn điểm, hoặc chuyển vế rồi rút gọn về $\\vv{0}$', check: { lhs, rhs } };
   };
 
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -2558,6 +2574,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (q.saFb) q.saFb.forEach(f => { f.fb = wrapHTML(f.fb); });
     if (q.hints) q.hints = q.hints.map(wrapHTML);
     if (q.steps) q.steps = q.steps.map(wrapHTML);
+    if (q.methods) q.methods.forEach(m => { m.hint = wrapHTML(m.hint); m.short = wrapHTML(m.short); m.steps = m.steps.map(wrapHTML); });
     if (q.guide) { const G = q.guide; G.pre = wrapHTML(G.pre); G.fin = wrapHTML(G.fin); (G.pts || []).forEach(p => { p.given = wrapHTML(p.given + '.'); p.s1 = p.s1.split('<br>').map(wrapHTML); p.rel = wrapHTML(p.rel); }); G.tg.forEach(t => t.steps.forEach(x => { x.html = x.tex.map(l => wrapHTML('$' + l + '$')); x.opts.forEach(o => { o.t = wrapHTML(o.t); o.fb = wrapHTML(o.fb); }); })); }
     return q;
   }
@@ -2681,7 +2698,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     let seed = R.newSeed(), hit = false;
     if (form) for (let t = 0; t < 80; t++) { const raw = OT.make(id, seed, lvOf(id)); if (formOf(raw) === form && raw.seed !== P.seed0) { hit = true; break; } seed = R.newSeed(); }
     P.q = make(id, seed); P.seed0 = seed; P.sim = hit;
-    P.st = { sel: null, tf: [null, null, null, null], sa: ['', '', '', ''], done: false, h: 0, k: 0, g: null, cf: [], cfA: null, att: 0, cfMsg: '', cfOk: false };
+    P.st = { sel: null, tf: [null, null, null, null], sa: ['', '', '', ''], done: false, h: 0, k: 0, g: null, cf: [], cfA: null, att: 0, cfMsg: '', cfOk: false, hm: false, m: null };
     renderList(); renderPractice();
     if (!keepScroll) { const el = $('#pq'); const r = el.getBoundingClientRect(); if (r.top < 0) el.scrollIntoView({ block: 'start' }); }
   }
@@ -2837,6 +2854,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const r = el.getBoundingClientRect(), b = bt ? bt.getBoundingClientRect() : r;
     if (b.bottom > innerHeight - 8) window.scrollBy(0, Math.min(b.bottom - innerHeight + 16, r.top - 70));
   }
+  /* câu có nhiều cách giải: bấm Gợi ý, chọn một cách, rồi mới xem từng bước của cách đó */
+  const stepsOf = (q, st) => q.methods ? (st.m === null ? [] : q.methods[st.m].steps) : (q.steps || []);
+  function methodsHTML(q, st) {
+    if (st.m === null) return '<div class="hints"><div class="hint mpick"><b class="fbh">Gợi ý: em muốn giải theo cách nào?</b><div class="gopts">' + q.methods.map((m, i) => `<button type="button" class="gopt" data-act="meth" data-m="${i}"><b>${m.name}</b><br>${m.short}</button>`).join('') + '</div></div></div>';
+    const m = q.methods[st.m];
+    return `<div class="hints"><div class="hint"><b class="fbh">Gợi ý: ${m.name}</b>${m.hint}</div></div>`;
+  }
   function renderPractice(scrollTo, showSel) {
     const q = P.q, st = P.st, d = DMAP[P.id];
     let h = `<div class="qh"><b>Phần ${ROMAN[d.part]}, Câu ${d.no}</b><span>${d.name}</span>${P.sim ? '<span class="simtag">Câu tương tự</span>' : ''}<span class="cnt">${statTxt(d.id)}</span></div>`;
@@ -2846,11 +2870,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (q.kind === 'tf') h += tfHTML(q, st.tf, st.done);
     if (q.kind === 'sa') h += saHTML(st.sa, st.done, q.answerStr) + saReadHTML(st.sa) + (st.done ? '' : '<p class="howto">Tô mỗi cột một kí hiệu, bắt đầu từ cột bên trái và bỏ trống các cột thừa bên phải. Dấu trừ chỉ có ở cột 1, dấu phẩy ở cột 2 hoặc 3. Chạm lại vào ô đã tô để xóa.</p>');
     if (q.coef && !st.done && !st.g) { const ok = (stats[d.id] || {}).ok || 0; h += `<p class="howto"><b>Bài mức ${q.level}/3.</b> ${ok < 2 ? `Làm đúng ${2 - ok} bài nữa để mở bài mức 2. ` : ok < 4 ? `Làm đúng ${4 - ok} bài nữa để mở bài mức 3. ` : ''}Làm ra giấy rồi nhập hệ số để kiểm tra. Chưa biết bắt đầu từ đâu thì bấm "Làm từng bước".</p>`; }
-    else if (q.kind === 'essay' && !q.coef && !st.done && !st.k) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì mở gợi ý, hoặc bấm "Xem từng bước" để đối chiếu dần từng dòng.</p>';
+    else if (q.methods && !st.done && !st.hm) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì bấm "Gợi ý" để chọn cách giải, rồi xem từng bước của cách đó.</p>';
+    else if (q.kind === 'essay' && !q.coef && !q.methods && !st.done && !st.k) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì mở gợi ý, hoặc bấm "Xem từng bước" để đối chiếu dần từng dòng.</p>';
     /* gợi ý theo bậc (chỉ khi chưa xem lời giải) */
     if (!st.done && st.h) h += '<div class="hints">' + q.hints.slice(0, st.h).map((x, i) => `<div class="hint"><b class="fbh">Gợi ý ${i + 1}</b>${x}</div>`).join('') + (st.h < q.hints.length ? '<p class="streak">Thử làm thêm một bước trước khi mở gợi ý tiếp theo.</p>' : '') + '</div>';
     /* lời giải hiện dần từng bước (tự luận) */
-    if (!st.done && st.k) h += '<div class="sol steps"><h4>Lời giải từng bước</h4>' + q.steps.slice(0, st.k).map(x => `<div class="stp">${x}</div>`).join('') + `<p class="streak">Đã xem ${st.k}/${q.steps.length} bước. Đoán bước tiếp theo rồi mới bấm.</p></div>`;
+    if (q.methods && st.hm && !st.done) h += methodsHTML(q, st);
+    if (!st.done && st.k) { const S = stepsOf(q, st); h += `<div class="sol steps"><h4>Lời giải từng bước${q.methods ? ' (' + q.methods[st.m].name + ')' : ''}</h4>` + S.slice(0, st.k).map(x => `<div class="stp">${x}</div>`).join('') + `<p class="streak">Đã xem ${st.k}/${S.length} bước. Đoán bước tiếp theo rồi mới bấm.</p></div>`; }
     if (q.guide && st.g && !st.done) h += guideHTML(q, st);
     if (q.coef && !st.done) h += coefHTML(q, st);
     const right = st.done && isRight(q, st);
@@ -2859,8 +2885,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (!st.done && (q.kind === 'tf' || q.kind === 'sa' || q.coef)) h += '<button class="btn" type="button" data-act="check">Kiểm tra</button>';
     if (!st.done && q.guide && !st.g) h += '<button class="btn alt" type="button" data-act="guide">Làm từng bước</button>';
     if (!st.done && q.hints && st.h < q.hints.length) h += `<button class="btn alt" type="button" data-act="hint">Gợi ý ${st.h + 1}</button>`;
-    if (!st.done && q.kind === 'essay' && q.steps) h += st.k ? '<button class="btn" type="button" data-act="step">Bước tiếp theo</button>' : '<button class="btn" type="button" data-act="step">Xem từng bước</button>';
-    if (!st.done && q.kind === 'essay') h += `<button class="btn${q.steps || q.coef ? ' alt' : ''}" type="button" data-act="${q.coef ? 'sol' : 'check'}">Xem cả lời giải</button>`;
+    if (!st.done && q.methods && !st.hm) h += '<button class="btn" type="button" data-act="mhint">Gợi ý</button>';
+    if (!st.done && q.kind === 'essay' && stepsOf(q, st).length) h += st.k ? '<button class="btn" type="button" data-act="step">Bước tiếp theo</button>' : '<button class="btn" type="button" data-act="step">Xem từng bước</button>';
+    if (!st.done && q.kind === 'essay') h += `<button class="btn${q.steps || q.coef || q.methods ? ' alt' : ''}" type="button" data-act="${q.coef ? 'sol' : 'check'}">Xem cả lời giải</button>`;
     if (st.done && !right) h += '<button class="btn" type="button" data-act="sim">Thử câu tương tự</button>';
     h += `<button class="btn${st.done && right ? '' : ' alt'}" type="button" data-act="next">Câu khác</button><button class="btn alt" type="button" data-act="nextd">Dạng sau ›</button></div>`;
     h += tipsHTML(d.id);
@@ -2937,7 +2964,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     else if (act.dataset.act === 'sim') newPractice(P.id, false, formOf(P.q));
     else if (act.dataset.act === 'rot') rotFig(act);
     else if (act.dataset.act === 'hint') { st.h++; renderPractice(false, '.hint:last-child'); }
-    else if (act.dataset.act === 'step') { st.k++; if (st.k >= q.steps.length) checkPractice(); else { renderPractice(false, '.stp:last-of-type'); } }
+    else if (act.dataset.act === 'step') { st.k++; if (st.k >= stepsOf(q, st).length) checkPractice(); else { renderPractice(false, '.stp:last-of-type'); } }
+    else if (act.dataset.act === 'mhint') { st.hm = true; renderPractice(false, '.mpick'); }
+    else if (act.dataset.act === 'meth') { st.m = +act.dataset.m; renderPractice(false, '.hint:last-child'); }
     else if (act.dataset.act === 'nextd') newPractice(nextId(P.id));
     else if (act.dataset.act === 'fig') { st.figOn = !st.figOn; act.nextElementSibling.hidden = !st.figOn; act.setAttribute('aria-expanded', String(st.figOn)); act.textContent = st.figOn ? 'Ẩn hình vẽ' : 'Xem hình vẽ'; }
     void q;
