@@ -406,6 +406,36 @@ table.sym tr.no td{background:#fff6f5;color:#5b1612}
 #v-may .steps .scr{display:grid;width:fit-content;max-width:100%}
 #v-may .steps .scrs .scr{display:grid}
 
+/* ---------- phân tích vectơ: làm từng bước, nhập hệ số ---------- */
+.guide .gl{padding:3px 0;overflow-x:auto;overflow-y:hidden}
+.guide .gt{margin-top:10px;padding-top:8px;border-top:1px dashed #d8dee8}
+.gq{font:800 15.5px/1.4 Nunito,sans-serif;color:#173a6e;margin:12px 0 8px}
+.gopts{display:grid;grid-gap:8px;gap:8px}
+.gopt{text-align:left;min-height:46px;padding:8px 12px;border:1.5px solid #9aa7bb;border-radius:10px;background:#fff;color:var(--txt);font:16px/1.45 Merriweather,Georgia,serif;cursor:pointer}
+.gopt:hover{border-color:#173a6e}
+.gopt.off{opacity:.5;text-decoration:line-through;cursor:default}
+.gfin{margin-top:12px;font-weight:700}
+.coef{margin:14px 0 6px;padding:12px;border:1.5px solid #d8dee8;border-radius:12px;background:#f8fafd}
+.cfr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-bottom:8px}
+.cfi{display:flex;align-items:center}
+.cfl{flex:none;font:20px 'Times New Roman',Times,serif;margin-right:6px;white-space:nowrap}
+.cfi>.cfb{flex:none;margin-right:14px}
+.cfi>.cfb:last-child{margin-right:0}
+.cfb{min-width:60px;min-height:50px;padding:2px 10px;border:2px solid #9aa7bb;border-radius:10px;background:#fff;color:#111;font:600 20px/1 'Times New Roman',Times,serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.cfb.on{border-color:#173a6e;box-shadow:0 0 0 3px rgba(23,58,110,.2)}
+.cfq{color:#9aa3b2}
+.cff{display:inline-flex;flex-direction:column;align-items:center;margin-left:2px;font-size:17px}
+.cff>span{padding:0 3px;line-height:1.15}
+.cff>span:first-child{border-bottom:1.6px solid #111}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:6px;gap:6px;margin:10px 0 4px;max-width:360px}
+.kp[hidden]{display:none}
+.kp button{min-height:46px;border:1px solid #b9c0cc;border-radius:10px;background:#fff;color:#1b2230;font:800 19px Nunito,sans-serif;box-shadow:0 2px 0 #c9cfd9;cursor:pointer;touch-action:manipulation}
+.kp button:active{transform:translateY(1px);box-shadow:none}
+.kp .fr{font-size:14px}
+.kp .w2{grid-column:span 2}
+.kp .nx{background:#173a6e;color:#fff;border-color:#173a6e;font-size:16px}
+.nofg .cfr>*{margin-right:18px;margin-bottom:8px}.nofg .cfr>.cfi{margin-right:0}
+
 </style>
 <script>
 window.MathJax = {
@@ -2069,7 +2099,15 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     { o: 'A', b: ['B', 'C'], defs: [{ n: 'M', t: 'mid', p: ['B', 'C'] }, { n: 'I', t: 'mid', p: ['A', 'M'] }, { n: 'K', t: 'lin', p: ['A', 'B'], c: [1, 2] }], t: ['IK'] },
     { o: 'A', b: ['B', 'C'], defs: [{ n: 'M', t: 'eqo', p: ['B', 'C'], m: 3 }, { n: 'N', t: 'mid', p: ['A', 'B'] }], t: ['MN'] },
     { o: 'A', b: ['B', 'C'], defs: [{ n: 'D', t: 'mul', p: ['A', 'B'], c: [2, 3] }, { n: 'E', t: 'midv', p: ['A', 'C'] }], t: ['DE', 'CD'] },
-    { o: 'B', b: ['A', 'C'], defs: [{ n: 'N', t: 'lin', p: ['B', 'C'], c: [1, 3] }, { n: 'M', t: 'mul', p: ['A', 'B'], c: [3, 2] }], t: ['MN'] }
+    { o: 'B', b: ['A', 'C'], defs: [{ n: 'N', t: 'lin', p: ['B', 'C'], c: [1, 3] }, { n: 'M', t: 'mul', p: ['A', 'B'], c: [3, 2] }], t: ['MN'] },
+    /* bổ sung bài dễ (mức 1) và bài vừa (mức 2) */
+    { o: 'A', b: ['B', 'C'], defs: [{ n: 'M', t: 'mid', p: ['A', 'B'] }, { n: 'N', t: 'mul', p: ['A', 'C'], c: [3, 2] }], t: ['MN'] },
+    { o: 'A', b: ['B', 'C'], defs: [{ n: 'M', t: 'eq', p: ['A', 'B'], m: 3 }, { n: 'N', t: 'midv', p: ['A', 'C'] }], t: ['NM'] },
+    { o: 'B', b: ['A', 'C'], defs: [{ n: 'E', t: 'mid', p: ['B', 'A'] }, { n: 'F', t: 'lin', p: ['B', 'C'], c: [2, 1] }], t: ['EF'] },
+    { o: 'C', b: ['A', 'B'], defs: [{ n: 'P', t: 'mul', p: ['C', 'A'], c: [4, 1] }, { n: 'Q', t: 'eq', p: ['C', 'B'], m: 2 }], t: ['PQ'] },
+    { o: 'B', b: ['A', 'C'], defs: [{ n: 'M', t: 'mid', p: ['B', 'C'] }, { n: 'N', t: 'mid', p: ['A', 'M'] }], t: ['BN'] },
+    { o: 'A', b: ['B', 'C'], defs: [{ n: 'K', t: 'mul', p: ['A', 'B'], c: [3, 1] }, { n: 'N', t: 'mid', p: ['C', 'K'] }], t: ['AN'] },
+    { o: 'C', b: ['A', 'B'], defs: [{ n: 'M', t: 'mid', p: ['C', 'A'] }, { n: 'G', t: 'eq', p: ['B', 'M'], m: 2 }], t: ['CG'] }
   ];
   OT.BANK43 = BANK;
 
@@ -2202,13 +2240,14 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     }
     /* chọn điểm chèn: điểm mốc chung của hai đầu (như EH = EA + AH), rồi điểm mốc của điểm cuối
        (AM = AB + BM), của điểm đầu, cuối cùng là gốc (AC = AB + BC) */
-    function pivot(a) {
+    function pivotW(a) {
       const aP = RL[a[0]] && RL[a[0]].A, aQ = RL[a[1]] && RL[a[1]].A;
-      if (aP && aQ && aP === aQ) return aP;
-      if (aQ && aQ !== a[0]) return aQ;
-      if (aP && aP !== a[1]) return aP;
-      return O;
+      if (aP && aQ && aP === aQ) return { z: aP, why: 'chung' };
+      if (aQ && aQ !== a[0]) return { z: aQ, why: 'Q' };
+      if (aP && aP !== a[1]) return { z: aP, why: 'P' };
+      return { z: O, why: 'goc' };
     }
+    const pivot = a => pivotW(a).z;
     const doLocal = (c, a) => { const r = local(a); return r && r !== 'ins' ? [c.mul(r[0]), r[1]] : [c, a]; };
     const canLocal = a => { const r = local(a); return !!r && r !== 'ins'; };
     const term = (c, a, first) => { const t = OT.lin([[c, vv(a)]]); return first || t[0] === '-' ? t : '+' + t; };
@@ -2225,24 +2264,31 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const flatten = items => [].concat(...items.map(it => it.g ? it.g.map(([c, a]) => ({ c: it.c.mul(c), a })) : [{ c: it.c, a: it.a }]));
     const outs = [];
     for (const T of prob.t) {
-      const lines = []; const add = (tex, items) => { lines.push(tex); checks.push({ lhs: T, flat: flatten(items).map(t => [t.c, t.a]) }); };
+      const lines = [], metas = []; const add = (tex, items, meta) => { lines.push(tex); metas.push(meta); checks.push({ lhs: T, flat: flatten(items).map(t => [t.c, t.a]) }); };
+      const insList = list => list.filter(i => !i.g && local(i.a) === 'ins').map(i => Object.assign({ a: i.a }, pivotW(i.a)));
       /* Thứ tự mỗi bước: thay giả thiết và đổi chiều trước (cả trong ngoặc). Hết chỗ thay thì mới chèn điểm,
          giữ nguyên ngoặc để thay tiếp bên trong, xong hết mới nhân phân phối. */
       let items = [{ c: F(1), a: T }], done = false;
       for (let it = 0; it < 40; it++) {
         const fl = flatten(items);
-        if (fl.every(t => isB(t.a))) { if (items.some(i => i.g)) add('=' + render(fl), fl); items = fl; done = true; break; }
-        let nx;
+        if (fl.every(t => isB(t.a))) { if (items.some(i => i.g)) add('=' + render(fl), fl, { k: 'flat', basis: true }); items = fl; done = true; break; }
+        let nx, meta;
         const insG = items.filter(i => i.g && i.g.some(([, a]) => local(a) === 'ins'));
         if (insG.length) {   // trong ngoặc còn phải chèn điểm: phá ngoặc trước. Ngoặc chỉ có dấu trừ thì bỏ ngoặc và chèn điểm luôn trong cùng một dòng
-          nx = fl;
-          if (insG.every(i => i.c.abs().eq(1))) nx = fl.map(t => { if (local(t.a) !== 'ins') return t; const z = pivot(t.a); return { c: t.c, g: [[F(1), t.a[0] + z], [F(1), z + t.a[1]]] }; });
+          nx = fl; meta = { k: 'flat', basis: false, inner: insG[0].g.filter(([, a]) => local(a) === 'ins').map(([, a]) => a) };
+          if (insG.every(i => i.c.abs().eq(1))) { meta = { k: 'flatins', ins: insList(fl) }; nx = fl.map(t => { if (local(t.a) !== 'ins') return t; const z = pivot(t.a); return { c: t.c, g: [[F(1), t.a[0] + z], [F(1), z + t.a[1]]] }; }); }
         }
-        else if (items.some(i => i.g ? i.g.some(([, a]) => canLocal(a)) : canLocal(i.a)))
+        else if (items.some(i => i.g ? i.g.some(([, a]) => canLocal(a)) : canLocal(i.a))) {
+          const acts = []; const note = a => { if (!canLocal(a)) return; const r = relA(a); acts.push(r ? { t: 'rel', a } : { t: 'rev', a }); };
+          items.forEach(i => { if (i.g) i.g.forEach(([, a]) => note(a)); else note(i.a); });
+          meta = { k: 'loc', acts, hasG: items.some(i => i.g) };
           nx = items.map(i => { if (i.g) return { c: i.c, g: i.g.map(([k, a]) => doLocal(k, a)) }; const r = doLocal(i.c, i.a); return { c: r[0], a: r[1] }; });
-        else nx = items.map(i => { if (i.g || local(i.a) !== 'ins') return i; const z = pivot(i.a); return { c: i.c, g: [[F(1), i.a[0] + z], [F(1), z + i.a[1]]] }; });
+        } else {
+          meta = { k: 'ins', ins: insList(items), hasG: items.some(i => i.g) };
+          nx = items.map(i => { if (i.g || local(i.a) !== 'ins') return i; const z = pivot(i.a); return { c: i.c, g: [[F(1), i.a[0] + z], [F(1), z + i.a[1]]] }; });
+        }
         nx = [].concat(...nx.map(i => i.g && i.c.eq(1) ? i.g.map(([k, a]) => ({ c: k, a })) : [i]));   // ngoặc có hệ số 1 thì bỏ ngay
-        add(lines.length ? '=' + render(nx) : `${vv(T)}=${render(nx)}`, nx);
+        add(lines.length ? '=' + render(nx) : `${vv(T)}=${render(nx)}`, nx, meta);
         items = nx;
       }
       if (!done) throw new Error('phân tích không dừng ' + T);
@@ -2252,24 +2298,80 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const resFlat = [[res[U], O + U], [res[Wb], O + Wb]];
       if (cnt(U) > 1 || cnt(Wb) > 1) {
         const grp = B => { const cs = items.filter(t => t.a === O + B).map(t => t.c); if (!cs.length) return null; if (cs.length === 1) return [cs[0], vv(O + B)]; return [F(1), `\\left(${cs.map((c, i) => (i && c.sign() >= 0 ? '+' : '') + c.tex()).join('')}\\right)${vv(O + B)}`]; };
-        lines.push('=' + OT.lin([grp(U), grp(Wb)].filter(Boolean))); checks.push({ lhs: T, flat: resFlat });
+        lines.push('=' + OT.lin([grp(U), grp(Wb)].filter(Boolean))); metas.push({ k: 'group' }); checks.push({ lhs: T, flat: resFlat });
       }
       const fin = OT.lin([[res[U], vv(O + U)], [res[Wb], vv(O + Wb)]]);
-      if (!lines.length) lines.push(`${vv(T)}=${fin}`); else if (lines[lines.length - 1] !== '=' + fin) lines.push('=' + fin);
+      if (!lines.length) { lines.push(`${vv(T)}=${fin}`); metas.push({ k: 'fin' }); } else if (lines[lines.length - 1] !== '=' + fin) { lines.push('=' + fin); metas.push({ k: 'fin' }); }
       checks.push({ lhs: T, flat: resFlat });
-      outs.push({ T, lines, res });
+      outs.push({ T, lines, metas, res });
     }
-    return { s1, outs, checks };
+    return { s1, outs, checks, RL };
   }
   OT.solve43 = solve;
 
+  /* Mức của từng bài theo độ dài lời giải: mức 1 chèn một điểm (tối đa 4 dòng), mức 2 chèn thêm gốc (tối đa 8 dòng), mức 3 dài hơn */
+  const LV43 = BANK.map(b => { const m = Math.max(...solve(b).outs.map(o => o.lines.length)); return m <= 4 ? 1 : m <= 8 ? 2 : 3; });
+  OT.LV43 = LV43;
+  /* Bậc thang: đúng dưới 2 bài thì chỉ ra mức 1, đúng 2–3 bài thì chủ yếu mức 2, từ 4 bài trở lên mới có mức 3 */
   let last = -1;
   OT.gen.p4_3 = function () {
-    let i = R.int(0, BANK.length - 1);
-    if (i === last) i = (i + 1) % BANK.length;
-    last = i;
+    const ok = (OT.lv && OT.lv.ok) || 0, r = R.rand();
+    const lvl = ok < 2 ? 1 : ok < 4 ? (r < 0.7 ? 2 : 1) : (r < 0.5 ? 3 : r < 0.8 ? 2 : 1);
+    const pool = BANK.map((b, i) => i).filter(i => LV43[i] === lvl && i !== last);
+    const i = R.pick(pool); last = i;
     return OT.make43(i);
   };
+
+  /* ---------- Làm từng bước: mỗi dòng của lời giải là một câu hỏi "bước tiếp theo là gì?" ---------- */
+  function guide43(prob, sv) {
+    const O = prob.o, [U, Wb] = prob.b, BAS = `$${vv(O + U)}$, $${vv(O + Wb)}$`;
+    const V = a => `$${vv(a)}$`, cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+    const isB = a => a === O + U || a === O + Wb;
+    const relT = P => { const r = sv.RL[P]; return `$${vv(r.A + P)}=${co(r.k)}${vv(r.A + r.R)}$`; };
+    const other = a => [O, 'A', 'B', 'C'].find(z => a.indexOf(z) < 0);
+    const whyIns = x => x.why === 'chung' ? `$${x.a[0]}$ và $${x.a[1]}$ đều gắn với $${x.z}$ trong giả thiết (${relT(x.a[0])}, ${relT(x.a[1])}), nên chèn $${x.z}$ thì thay được giả thiết ngay.`
+      : x.why === 'Q' ? `Điểm $${x.a[1]}$ gắn với $${x.z}$ trong giả thiết (${relT(x.a[1])}), nên chèn $${x.z}$ thì thay được ngay.`
+        : x.why === 'P' ? `Điểm $${x.a[0]}$ gắn với $${x.z}$ trong giả thiết (${relT(x.a[0])}), nên chèn $${x.z}$ thì thay được ngay.`
+          : `Hai đầu đều là đỉnh của tam giác, chèn $${O}$ để được các vectơ ${BAS}.`;
+    const insText = list => { const by = {}; list.forEach(x => { (by[x.z] = by[x.z] || []).push(V(x.a)); }); return Object.keys(by).map(z => `chèn điểm $${z}$ vào ${by[z].filter((v, i, a) => a.indexOf(v) === i).join(' và ')}`).join(', '); };
+    const W = (t, ok, fb) => ({ t, ok, fb: fb || '' });
+    const GOM = W(`Gom hệ số của ${BAS}`, 0, `Chưa gom được: vẫn còn vectơ chưa phải là ${BAS}.`);
+    function opts(m) {
+      let cor, d;
+      if (m.k === 'ins') {
+        const x = m.ins[0], alt = m.ins.find(y => y.z !== O && y.a.indexOf(O) < 0);
+        cor = W(cap(insText(m.ins)), 1);
+        const sub = W(`Thay ${V(x.a)} theo giả thiết`, 0, `Giả thiết không cho ${V(x.a)}. Phải chèn điểm trước để tách thành các vectơ có trong giả thiết.`);
+        const fl = W('Nhân phân phối, bỏ ngoặc', 0, m.hasG ? `Nên chèn điểm vào ${V(x.a)} trước, bỏ ngoặc sau một lần cho gọn.` : 'Chưa có ngoặc nào để bỏ.');
+        d = alt ? [W(`Chèn điểm $${O}$ vào ${V(alt.a)}`, 2, `Cách này cũng được nhưng lời giải dài hơn. ${whyIns(alt)}`), sub] : [sub, fl];
+      } else if (m.k === 'loc') {
+        const uniq = t => m.acts.filter(x => x.t === t).map(x => x.a).filter((v, i, a) => a.indexOf(v) === i);
+        const rv = uniq('rev'), rl = uniq('rel');
+        cor = W(cap([rv.length ? `đổi chiều ${rv.map(V).join(', ')}` : '', rl.length ? `thay ${rl.map(V).join(', ')} theo giả thiết` : ''].filter(Boolean).join(', ')), 1);
+        const a = rl[0] || rv[0], z = other(a);
+        const ins = W(`Chèn điểm $${z}$ vào ${V(a)}`, 0, rl[0] ? `Chưa cần chèn: ${V(a)} có sẵn trong giả thiết (${relT(a[1])}).` : `Chưa cần chèn: đổi chiều ${V(a)} thành ${V(a[1] + a[0])} là ${isB(a[1] + a[0]) ? 'được vectơ cơ sở' : 'dùng được giả thiết'}.`);
+        d = [ins, m.hasG ? W('Nhân phân phối, bỏ ngoặc', 0, 'Nên đổi chiều, thay giả thiết trong ngoặc trước rồi mới bỏ ngoặc, như vậy gọn hơn.') : GOM];
+      } else if (m.k === 'flat') {
+        cor = W('Nhân phân phối, bỏ ngoặc', 1);
+        d = m.basis ? [W('Chèn thêm điểm vào các vectơ trong ngoặc', 0, `Trong ngoặc đã toàn là ${BAS}, không cần chèn nữa.`), W(`Gom hệ số của ${BAS}`, 0, 'Phải bỏ ngoặc trước mới gom được hệ số.')]
+          : [W(`Chèn điểm ngay trong ngoặc vào ${V(m.inner[0])}`, 0, 'Chèn trong ngoặc sẽ thành ngoặc lồng nhau, dễ nhầm. Bỏ ngoặc trước rồi mới chèn.'), GOM];
+      } else if (m.k === 'flatins') {
+        const x = m.ins[0];
+        cor = W(cap('bỏ ngoặc, rồi ' + insText(m.ins)), 1);
+        d = [W(`Thay ${V(x.a)} theo giả thiết`, 0, `Giả thiết không cho ${V(x.a)}. Phải chèn điểm.`), GOM];
+      } else {
+        cor = W(m.k === 'group' ? `Gom hệ số của ${BAS}` : 'Viết gọn kết quả', 1);
+        d = [W('Chèn thêm điểm', 0, `Các vectơ đều đã là ${BAS}, không cần chèn nữa.`), W('Nhân phân phối, bỏ ngoặc', 0, 'Không còn ngoặc nào để bỏ.')];
+      }
+      return R.shuffle([cor].concat(d));
+    }
+    const tg = sv.outs.map(o => {
+      const steps = [];
+      o.lines.forEach((ln, k) => { const m = o.metas[k]; if (m.k === 'fin' && steps.length) steps[steps.length - 1].tex.push(ln); else steps.push({ tex: [ln], opts: opts(m) }); });
+      return { T: o.T, steps };
+    });
+    return tg;
+  }
   OT.make43 = function (i) {
     const prob = BANK[i], O = prob.o, [U, Wb] = prob.b;
     const sv = solve(prob);
@@ -2279,12 +2381,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     h += `<b>Bước 2. Phân tích.</b>`;
     for (const o of sv.outs) h += `<div class="s1">${o.lines.map(l => `$${l}$`).join('<br>')}</div>`;
     h += 'Vậy ' + sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(' và ') + '.';
-    const steps = [`Biến đổi giả thiết để vẽ hình:` + sv.s1.map(L => `<div class="s1">${L.join('<br>')}</div>`).join('') + `<div class="fig">${fig43(prob)}</div>`]
-      .concat(sv.outs.map(o => `Phân tích $${vv(o.T)}$:<div class="s1">${o.lines.map(l => `$${l}$`).join('<br>')}</div>`))
-      .concat(['Vậy ' + sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(' và ') + '.']);
+    const pre = `<b>Bước 1. Biến đổi giả thiết để vẽ hình.</b>` + sv.s1.map(L => `<div class="s1">${L.join('<br>')}</div>`).join('') + `<div class="fig">${fig43(prob)}</div>`;
+    const fin = 'Vậy ' + sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(' và ') + '.';
+    const guide = { pre, tg: guide43(prob, sv), fin };
+    const coef = sv.outs.map(o => ({ T: o.T, U: O + U, W: O + Wb, x: [o.res[U].n, o.res[U].d], y: [o.res[Wb].n, o.res[Wb].d] }));
     const hints = ['Biến đổi mỗi giả thiết về dạng vẽ được hình (ví dụ $\\vv{NA}=-3\\vv{NC}$: $NA$ gồm $3$ đoạn, $NC$ gồm $1$ đoạn, ngược hướng), rồi vẽ hình.',
       `Chèn điểm bằng quy tắc ba điểm để đưa về các vectơ có điểm đầu $${O}$, đổi chiều bằng dấu trừ, thay giả thiết, nhân phân phối, rồi gom hệ số theo $${vv(O + U)}$ và $${vv(O + Wb)}$.`];
-    return { kind: 'essay', stem, solution: h, steps, hints, short: sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(', '), check: { bank: i, checks: sv.checks.map(c => ({ lhs: c.lhs, flat: c.flat.map(([f, a]) => [f.n, f.d, a]) })), res: sv.outs.map(o => [o.T, o.res[U].n, o.res[U].d, o.res[Wb].n, o.res[Wb].d]), o: O, U, W: Wb } };
+    return { kind: 'essay', level: LV43[i], stem, solution: h, guide, coef, hints, short: sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(', '), check: { t: LV43[i], bank: i, checks: sv.checks.map(c => ({ lhs: c.lhs, flat: c.flat.map(([f, a]) => [f.n, f.d, a]) })), res: sv.outs.map(o => [o.T, o.res[U].n, o.res[U].d, o.res[Wb].n, o.res[Wb].d]), o: O, U, W: Wb } };
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2434,6 +2537,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (q.saFb) q.saFb.forEach(f => { f.fb = wrapHTML(f.fb); });
     if (q.hints) q.hints = q.hints.map(wrapHTML);
     if (q.steps) q.steps = q.steps.map(wrapHTML);
+    if (q.guide) { const G = q.guide; G.pre = wrapHTML(G.pre); G.fin = wrapHTML(G.fin); G.tg.forEach(t => t.steps.forEach(x => { x.html = x.tex.map(l => wrapHTML('$' + l + '$')); x.opts.forEach(o => { o.t = wrapHTML(o.t); o.fb = wrapHTML(o.fb); }); })); }
     return q;
   }
 
@@ -2556,7 +2660,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     let seed = R.newSeed(), hit = false;
     if (form) for (let t = 0; t < 80; t++) { const raw = OT.make(id, seed, lvOf(id)); if (formOf(raw) === form && raw.seed !== P.seed0) { hit = true; break; } seed = R.newSeed(); }
     P.q = make(id, seed); P.seed0 = seed; P.sim = hit;
-    P.st = { sel: null, tf: [null, null, null, null], sa: ['', '', '', ''], done: false, h: 0, k: 0 };
+    P.st = { sel: null, tf: [null, null, null, null], sa: ['', '', '', ''], done: false, h: 0, k: 0, g: null, cf: [], cfA: null, att: 0, cfMsg: '', cfOk: false };
     renderList(); renderPractice();
     if (!keepScroll) { const el = $('#pq'); const r = el.getBoundingClientRect(); if (r.top < 0) el.scrollIntoView({ block: 'start' }); }
   }
@@ -2568,6 +2672,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (q.kind === 'mcq') return st.sel === q.answer;
     if (q.kind === 'tf') return q.items.every((it, j) => st.tf[j] === it.truth);
     if (q.kind === 'sa') { const r = saRead(st.sa); return r.x !== undefined && Math.abs(r.x - q.answer) < 1e-9; }
+    if (q.coef) return !!st.cfOk;
     return true;
   }
   function streakNote(id, ok) {
@@ -2584,7 +2689,82 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       const r = saRead(st.sa); const ok = r.x !== undefined && Math.abs(r.x - q.answer) < 1e-9;
       return ok ? `<div class="verdict good" role="status">Chính xác! Đáp số ${q.answerStr.replace('-', '−')}.</div>` : `<div class="verdict bad" role="status">Chưa đúng. Đáp số đúng là ${q.answerStr.replace('-', '−')}. Các ô viền xanh trên phiếu là cách tô đúng.</div>` + saFbOf(q, r.x);
     }
+    if (q.coef) return st.cfOk ? `<div class="verdict good" role="status">Chính xác! ${q.short}</div>` : `<div class="verdict bad" role="status">Kết quả đúng: ${q.short}</div>`;
     return q.short ? `<div class="verdict good" role="status">Kết quả: ${q.short}</div>` : '';
+  }
+  /* ---------- Phân tích vectơ: làm từng bước cùng máy, nhập hệ số bằng bàn phím số của trang ---------- */
+  function guideHTML(q, st) {
+    const g = st.g, G = q.guide; let h = `<div class="sol guide"><h4>Làm từng bước</h4><div class="gpre">${G.pre}</div>`;
+    G.tg.forEach((t, i) => {
+      if (i > g.i && !g.done) return;
+      const n = i < g.i || g.done ? t.steps.length : g.j;
+      h += `<div class="gt">` + t.steps.slice(0, n).map(x => x.html.map(l => `<div class="gl">${l}</div>`).join('')).join('');
+      if (i === g.i && !g.done) {
+        const cur = t.steps[g.j];
+        h += `<p class="gq">${g.j === 0 ? `Phân tích $\\vv{${t.T}}$. Bước đầu tiên là gì?` : 'Bước tiếp theo là gì?'}</p><div class="gopts">` +
+          cur.opts.map((o, k) => { const off = g.bad.indexOf(k) >= 0; return `<button type="button" class="gopt${off ? ' off' : ''}" data-act="gopt" data-o="${k}"${off ? ' disabled' : ''}>${o.t}</button>`; }).join('') + '</div>' + g.msg;
+      }
+      h += '</div>';
+    });
+    if (g.done) h += `<div class="gfin">${G.fin}</div><p class="streak">Em đã đi hết lời giải. Hãy chép lại ra giấy rồi nhập kết quả vào ô bên dưới.</p>`;
+    return h + '</div>';
+  }
+  function guidePick(k) {
+    const q = P.q, st = P.st, g = st.g, t = q.guide.tg[g.i], o = t.steps[g.j].opts[k];
+    if (o.ok === 1) { g.bad = []; g.msg = ''; g.j++; if (g.j >= t.steps.length) { g.i++; g.j = 0; if (g.i >= q.guide.tg.length) { g.done = true; g.i = q.guide.tg.length - 1; } } renderPractice(false, g.done ? '.gfin' : '.gq'); }
+    else { g.bad.push(k); g.msg = fbBox(o.fb, o.ok === 2 ? 'Cách này dài hơn:' : 'Chưa phải bước này:'); renderPractice(false, '.guide .fbk'); }
+  }
+  const cfShow = s => {
+    if (!s) return '<span class="cfq">?</span>';
+    const m = s.match(/^(-?)(\d*)(\/?)(\d*)$/) || ['', '', s, '', ''], sg = m[1] ? '−' : '';
+    return m[3] ? sg + `<span class="cff"><span>${m[2] || '&nbsp;'}</span><span>${m[4] || '&nbsp;'}</span></span>` : sg + m[2];
+  };
+  const KP = [['1', '1'], ['2', '2'], ['3', '3'], ['del', '⌫'], ['4', '4'], ['5', '5'], ['6', '6'], ['-', '−'], ['7', '7'], ['8', '8'], ['9', '9'], ['/', 'phân số'], ['0', '0'], ['next', 'Ô tiếp ›']];
+  function coefHTML(q, st) {
+    const box = k => `<button type="button" class="cfb${st.cfA === k ? ' on' : ''}" data-cf="${k}" aria-label="Nhập ${k % 2 ? 'y' : 'x'}">${cfShow(st.cf[k])}</button>`;
+    let h = '<div class="coef">';
+    q.coef.forEach((c, i) => { h += `<div class="cfr"><div class="cfe">$\\vv{${c.T}}=x\\,\\vv{${c.U}}+y\\,\\vv{${c.W}}$</div><div class="cfi"><span class="cfl"><i>x</i> =</span>${box(2 * i)}<span class="cfl"><i>y</i> =</span>${box(2 * i + 1)}</div></div>`; });
+    h += `<div class="kp" role="group" aria-label="Bàn phím nhập số"${st.cfA === null ? ' hidden' : ''}>` + KP.map(([k, l]) => `<button type="button" data-kp="${k}"${k === '0' || k === 'next' ? ' class="w2' + (k === 'next' ? ' nx' : '') + '"' : k === '/' ? ' class="fr"' : ''}>${l}</button>`).join('') + '</div>';
+    return h + (st.cfMsg || '') + '</div>';
+  }
+  function cfRefresh() {
+    const st = P.st, root = $('#pq');
+    [].slice.call(root.querySelectorAll('.cfb')).forEach(b => { const k = +b.dataset.cf; b.innerHTML = cfShow(st.cf[k]); b.classList.toggle('on', st.cfA === k); });
+    const kp = root.querySelector('.kp'); if (kp) kp.hidden = st.cfA === null;
+    const nx = root.querySelector('.kp .nx'); if (nx) nx.textContent = st.cfA !== null && st.cfA + 1 >= P.q.coef.length * 2 ? 'Xong' : 'Ô tiếp ›';
+    const ae = document.activeElement, on = root.querySelector('.cfb.on'); if (on && ae && ae.classList && ae.classList.contains('cfb') && ae !== on) on.focus();
+  }
+  function cfKey(k) {
+    const st = P.st, a = st.cfA; if (a === null) return;
+    let s = st.cf[a] || '';
+    if (k === 'next') { st.cfA = a + 1 < P.q.coef.length * 2 ? a + 1 : null; cfRefresh(); return; }
+    if (k === 'del') s = s.slice(0, -1);
+    else if (k === '-') s = s[0] === '-' ? s.slice(1) : '-' + s;
+    else if (k === '/') { if (s.indexOf('/') < 0 && /\d$/.test(s)) s += '/'; }
+    else if (/^\d$/.test(k)) { const parts = s.replace('-', '').split('/'); if (parts[parts.length - 1].length < 3) s += k; }
+    st.cf[a] = s; cfRefresh();
+  }
+  const cfParse = s => { const m = (s || '').match(/^(-?)(\d+)(?:\/(\d+))?$/); if (!m || m[3] === '0') return null; return new OT.Fr((m[1] ? -1 : 1) * +m[2], m[3] ? +m[3] : 1); };
+  function cfDiag(c, x, y) {
+    const ux = new OT.Fr(c.x[0], c.x[1]), uy = new OT.Fr(c.y[0], c.y[1]);
+    if (x.eq(ux) && y.eq(uy)) return '';
+    const U = `$\\vv{${c.U}}$`, Wv = `$\\vv{${c.W}}$`;
+    if (x.eq(ux.neg()) && y.eq(uy.neg())) return 'Cả hai hệ số đều sai dấu. Có thể em đã phân tích vectơ ngược chiều, hoặc đổi chiều mà quên thêm dấu trừ.';
+    if (x.eq(uy) && y.eq(ux)) return `Hai hệ số bị đổi chỗ: $x$ là hệ số của ${U}, $y$ là hệ số của ${Wv}.`;
+    if (x.eq(ux)) return y.eq(uy.neg()) ? `$x$ đúng. $y$ sai dấu: xem lại bước đổi chiều các vectơ có liên quan đến ${Wv}.` : `$x$ đúng, $y$ chưa đúng. Xem lại các số hạng chứa ${Wv} khi nhân phân phối và gom hệ số.`;
+    if (y.eq(uy)) return x.eq(ux.neg()) ? `$y$ đúng. $x$ sai dấu: xem lại bước đổi chiều các vectơ có liên quan đến ${U}.` : `$y$ đúng, $x$ chưa đúng. Xem lại các số hạng chứa ${U} khi nhân phân phối và gom hệ số.`;
+    return 'Cả hai hệ số chưa đúng. ' + (P.st.g ? 'So lại với từng dòng ở phần Làm từng bước phía trên.' : 'Em thử bấm "Làm từng bước" để đi cùng máy từng dòng.');
+  }
+  function checkCoef() {
+    const q = P.q, st = P.st; if (st.done) return;
+    st.cfA = null;
+    const v = q.coef.map((c, i) => [cfParse(st.cf[2 * i]), cfParse(st.cf[2 * i + 1])]);
+    if (v.some(p => !p[0] || !p[1])) { st.cfMsg = fbBox('Em hãy nhập đủ các hệ số, dạng số nguyên hoặc phân số (ví dụ $-\\dfrac{1}{2}$: bấm −, 1, phân số, 2).', 'Chưa đủ:'); renderPractice(false, '.coef .fbk'); return; }
+    const m = q.coef.map((c, i) => cfDiag(c, v[i][0], v[i][1]));
+    if (m.every(x => !x)) { st.cfOk = true; st.done = true; bump(P.id, st.att < 2 && !(st.g && st.g.done)); renderList(); renderPractice(true); return; }
+    st.att++;
+    st.cfMsg = m.map((x, i) => x ? fbBox(wrapHTML(x), q.coef.length > 1 ? `Với $\\vv{${q.coef[i].T}}$:` : 'Chưa đúng:') : '').join('');
+    renderPractice(false, '.coef .fbk');
   }
   /* khung gấp mở: lỗi thường gặp và cách tự kiểm tra (chuẩn hóa công thức một lần) */
   const tipsCache = {};
@@ -2609,18 +2789,22 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (q.kind === 'mcq') h += optsHTML(q, { sel: st.sel, reveal: st.done });
     if (q.kind === 'tf') h += tfHTML(q, st.tf, st.done);
     if (q.kind === 'sa') h += saHTML(st.sa, st.done, q.answerStr) + saReadHTML(st.sa) + (st.done ? '' : '<p class="howto">Tô mỗi cột một kí hiệu, bắt đầu từ cột bên trái và bỏ trống các cột thừa bên phải. Dấu trừ chỉ có ở cột 1, dấu phẩy ở cột 2 hoặc 3. Chạm lại vào ô đã tô để xóa.</p>');
-    if (q.kind === 'essay' && !st.done && !st.k) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì mở gợi ý, hoặc bấm "Xem từng bước" để đối chiếu dần từng dòng.</p>';
+    if (q.coef && !st.done && !st.g) { const ok = (stats[d.id] || {}).ok || 0; h += `<p class="howto"><b>Bài mức ${q.level}/3.</b> ${ok < 2 ? `Làm đúng ${2 - ok} bài nữa để mở bài mức 2. ` : ok < 4 ? `Làm đúng ${4 - ok} bài nữa để mở bài mức 3. ` : ''}Làm ra giấy rồi nhập hệ số để kiểm tra. Chưa biết bắt đầu từ đâu thì bấm "Làm từng bước".</p>`; }
+    else if (q.kind === 'essay' && !st.done && !st.k) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì mở gợi ý, hoặc bấm "Xem từng bước" để đối chiếu dần từng dòng.</p>';
     /* gợi ý theo bậc (chỉ khi chưa xem lời giải) */
     if (!st.done && st.h) h += '<div class="hints">' + q.hints.slice(0, st.h).map((x, i) => `<div class="hint"><b class="fbh">Gợi ý ${i + 1}</b>${x}</div>`).join('') + (st.h < q.hints.length ? '<p class="streak">Thử làm thêm một bước trước khi mở gợi ý tiếp theo.</p>' : '') + '</div>';
     /* lời giải hiện dần từng bước (tự luận) */
     if (!st.done && st.k) h += '<div class="sol steps"><h4>Lời giải từng bước</h4>' + q.steps.slice(0, st.k).map(x => `<div class="stp">${x}</div>`).join('') + `<p class="streak">Đã xem ${st.k}/${q.steps.length} bước. Đoán bước tiếp theo rồi mới bấm.</p></div>`;
+    if (q.guide && st.g && !st.done) h += guideHTML(q, st);
+    if (q.coef && !st.done) h += coefHTML(q, st);
     const right = st.done && isRight(q, st);
     if (st.done) h += verdictHTML(q, st) + streakNote(d.id, right) + (q.kind === 'tf' ? (q.solution ? `<div class="sol"><h4>Ghi chú</h4>${q.solution}</div>` : '') : solHTML(q));
     h += '<div class="acts">';
-    if (!st.done && (q.kind === 'tf' || q.kind === 'sa')) h += '<button class="btn" type="button" data-act="check">Kiểm tra</button>';
+    if (!st.done && (q.kind === 'tf' || q.kind === 'sa' || q.coef)) h += '<button class="btn" type="button" data-act="check">Kiểm tra</button>';
+    if (!st.done && q.guide && !st.g) h += '<button class="btn alt" type="button" data-act="guide">Làm từng bước</button>';
     if (!st.done && q.hints && st.h < q.hints.length) h += `<button class="btn alt" type="button" data-act="hint">Gợi ý ${st.h + 1}</button>`;
     if (!st.done && q.kind === 'essay' && q.steps) h += st.k ? '<button class="btn" type="button" data-act="step">Bước tiếp theo</button>' : '<button class="btn" type="button" data-act="step">Xem từng bước</button>';
-    if (!st.done && q.kind === 'essay') h += `<button class="btn${q.steps ? ' alt' : ''}" type="button" data-act="check">Xem cả lời giải</button>`;
+    if (!st.done && q.kind === 'essay') h += `<button class="btn${q.steps || q.coef ? ' alt' : ''}" type="button" data-act="${q.coef ? 'sol' : 'check'}">Xem cả lời giải</button>`;
     if (st.done && !right) h += '<button class="btn" type="button" data-act="sim">Thử câu tương tự</button>';
     h += `<button class="btn${st.done && right ? '' : ' alt'}" type="button" data-act="next">Câu khác</button><button class="btn alt" type="button" data-act="nextd">Dạng sau ›</button></div>`;
     h += tipsHTML(d.id);
@@ -2685,8 +2869,13 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const op = e.target.closest('.opt'); if (op) { answerMCQ(+op.dataset.i); return; }
     const tb = e.target.closest('.tfb button'); if (tb && !st.done) { const k = +tb.dataset.k, v = tb.dataset.v === '1'; st.tf[k] = st.tf[k] === v ? null : v; setOn(root.querySelectorAll(`.tfb button[data-k="${k}"]`), b => st.tf[k] === (b.dataset.v === '1')); return; }
     const sb = e.target.closest('.sa .bub'); if (sb && !st.done) { saClick(st.sa, sb); refreshSA(root, st.sa); return; }
+    const cb = e.target.closest('.cfb'); if (cb && !st.done) { st.cfA = +cb.dataset.cf; cfRefresh(); return; }
+    const kb = e.target.closest('[data-kp]'); if (kb && !st.done) { cfKey(kb.dataset.kp); return; }
     const act = e.target.closest('[data-act]'); if (!act) return;
-    if (act.dataset.act === 'check') checkPractice();
+    if (act.dataset.act === 'check') { if (q.coef) checkCoef(); else checkPractice(); }
+    else if (act.dataset.act === 'guide') { st.g = { i: 0, j: 0, bad: [], msg: '', done: false }; renderPractice(false, '.gq'); }
+    else if (act.dataset.act === 'gopt') guidePick(+act.dataset.o);
+    else if (act.dataset.act === 'sol') { st.done = true; st.cfA = null; bump(P.id, false); renderList(); renderPractice(true); }
     else if (act.dataset.act === 'next') newPractice(P.id);
     else if (act.dataset.act === 'sim') newPractice(P.id, false, formOf(P.q));
     else if (act.dataset.act === 'rot') rotFig(act);
@@ -2703,6 +2892,10 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (e.ctrlKey || e.metaKey || e.altKey || $('#modal').classList.contains('on')) return;
     if (/^(INPUT|SELECT|TEXTAREA)$/.test((e.target.tagName || ''))) return;
     if (!$('#v-dang').classList.contains('on') || !P.q) return;
+    if (P.st.cfA !== null && !P.st.done) {   /* đang nhập hệ số: gõ trực tiếp bằng bàn phím máy tính */
+      const kk = /^\d$/.test(e.key) ? e.key : e.key === '-' || e.key === '/' ? e.key : e.key === 'Backspace' ? 'del' : e.key === 'Enter' || e.key === 'Tab' ? 'next' : null;
+      if (kk) { e.preventDefault(); cfKey(kk); return; }
+    }
     const k = e.key.toLowerCase();
     if (P.q.kind === 'mcq' && !P.st.done && 'abcd'.indexOf(k) >= 0 && k.length === 1) { e.preventDefault(); answerMCQ('abcd'.indexOf(k)); }
     else if (e.key === 'Enter' && P.st.done && !e.target.closest('button')) { e.preventDefault(); newPractice(P.id); }
