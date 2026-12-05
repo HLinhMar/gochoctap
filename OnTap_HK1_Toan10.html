@@ -436,6 +436,24 @@ table.sym tr.no td{background:#fff6f5;color:#5b1612}
 .kp .nx{background:#173a6e;color:#fff;border-color:#173a6e;font-size:16px}
 .nofg .cfr>*{margin-right:18px;margin-bottom:8px}.nofg .cfr>.cfi{margin-right:0}
 
+/* Bước 1: đặt điểm trên đoạn thẳng chia vạch */
+.gpt{margin:6px 0 10px}
+.gpg{margin:4px 0 2px}
+.gok{margin:2px 0 0;color:#17663f;font-weight:700}
+.sgrow{position:relative;height:70px;margin:2px -10px;max-width:440px}
+.sgl{position:absolute;top:44px;height:0;border-top:2px solid #111}
+.sgl.dash{border-top:2px dashed #9aa3b2}
+.sgt{position:absolute;top:38px;width:2px;height:13px;margin-left:-1px;background:#5a6b86}
+.sgd{position:absolute;top:39.5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:#111}
+.sgd.on{background:#2a78c2}
+.sge{position:absolute;top:6px;width:30px;margin-left:-15px;text-align:center;font:italic 20px/1 'Times New Roman',Times,serif;color:#111}
+.sge.on{color:#2a78c2;font-weight:700}
+.sgb{position:absolute;top:44px;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border:2px solid #7f8ca3;border-radius:50%;background:#fff;cursor:pointer;touch-action:manipulation}
+.sgb:hover{border-color:#173a6e}
+.sgb.no{border-color:#e3a19a;background:#fbe9e7;cursor:default}
+.sgb.hint{border-color:#2a78c2;background:#e6f0fb;box-shadow:0 0 0 4px rgba(42,120,194,.25)}
+@media(min-width:400px){.sgb{width:36px;height:36px;margin:-18px 0 0 -18px}}
+
 </style>
 <script>
 window.MathJax = {
@@ -2062,8 +2080,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
       `Nhóm các vectơ của vế phải lại với nhau:<br>$VT=(${sum(rhs)})+(${sum(chain)})$`,
       `Ba vectơ còn lại nối đuôi nhau khép kín:<br>$VT=VP+(${vv(chain[0][0] + chain[1][1])}+${vv(chain[2])})=VP+${vv(p0 + p0)}=VP+\\vv{0}=VP.$`,
       `Vậy $${de}.$`];
-    const hints = ['Chèn điểm bằng quy tắc ba điểm $\\vv{XY}=\\vv{XZ}+\\vv{ZY}$, chọn $Z$ là điểm cuối của vectơ cùng điểm đầu ở vế phải.',
-      `Ví dụ $${vv(lhs[0])}=${vv(ins[0][0])}+${vv(ins[0][1])}$. Sau khi chèn đủ ba vectơ, các vectơ thừa nối đuôi nhau thành vòng khép kín nên có tổng bằng $\\vv{0}$.`];
+    /* gợi ý theo cách biến đổi tương đương (không ghi dấu tương đương): giả sử, chuyển vế, ghép cặp chung điểm đầu, rút gọn về vectơ không */
+    const hints = [`Dùng cách biến đổi tương đương: viết "Giả sử $${de}$", rồi chuyển các vectơ ở vế phải sang vế trái (nhớ đổi dấu), vế phải còn $\\vv{0}$. Mục tiêu là rút gọn vế trái về một vectơ có điểm đầu trùng điểm cuối.`,
+      `Chuyển vế được $${sum(lhs)}-${rhs.map(vv).join('-')}=\\vv{0}$. Ghép từng cặp vectơ có cùng điểm đầu rồi dùng quy tắc hiệu, ví dụ $${vv(lhs[0])}-${vv(rhs[0])}=${vv(rem[0])}$. Ba vectơ còn lại nối đuôi nhau khép kín nên có tổng bằng $\\vv{0}$.`];
     return { kind: 'essay', stem, solution: sol, steps, hints, short: 'Chèn điểm, hoặc chuyển vế rồi rút gọn về $\\vv{0}$', check: { lhs, rhs } };
   };
 
@@ -2383,7 +2402,9 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     h += 'Vậy ' + sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(' và ') + '.';
     const pre = `<b>Bước 1. Biến đổi giả thiết để vẽ hình.</b>` + sv.s1.map(L => `<div class="s1">${L.join('<br>')}</div>`).join('') + `<div class="fig">${fig43(prob)}</div>`;
     const fin = 'Vậy ' + sv.outs.map(o => `$${vv(o.T)}=${OT.lin([[o.res[U], vv(O + U)], [o.res[Wb], vv(O + Wb)]])}$`).join(' và ') + '.';
-    const guide = { pre, tg: guide43(prob, sv), fin };
+    /* Bước 1 tương tác: mỗi điểm nằm trên đường thẳng XY tại P = X + k(Y − X), học sinh chạm vào vạch đúng */
+    const pts = prob.defs.map((d, j) => { const { X, Y, k } = toXYk(d), r = sv.RL[d.n]; return { P: d.n, X, Y, k: [k.n, k.d], given: givenTex(d), s1: sv.s1[j].join('<br>'), rel: rel(d.n, r.A, r.k, r.R) }; });
+    const guide = { pre, pts, fig: `<div class="fig">${fig43(prob)}</div>`, tg: guide43(prob, sv), fin };
     const coef = sv.outs.map(o => ({ T: o.T, U: O + U, W: O + Wb, x: [o.res[U].n, o.res[U].d], y: [o.res[Wb].n, o.res[Wb].d] }));
     const hints = ['Biến đổi mỗi giả thiết về dạng vẽ được hình (ví dụ $\\vv{NA}=-3\\vv{NC}$: $NA$ gồm $3$ đoạn, $NC$ gồm $1$ đoạn, ngược hướng), rồi vẽ hình.',
       `Chèn điểm bằng quy tắc ba điểm để đưa về các vectơ có điểm đầu $${O}$, đổi chiều bằng dấu trừ, thay giả thiết, nhân phân phối, rồi gom hệ số theo $${vv(O + U)}$ và $${vv(O + Wb)}$.`];
@@ -2537,7 +2558,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (q.saFb) q.saFb.forEach(f => { f.fb = wrapHTML(f.fb); });
     if (q.hints) q.hints = q.hints.map(wrapHTML);
     if (q.steps) q.steps = q.steps.map(wrapHTML);
-    if (q.guide) { const G = q.guide; G.pre = wrapHTML(G.pre); G.fin = wrapHTML(G.fin); G.tg.forEach(t => t.steps.forEach(x => { x.html = x.tex.map(l => wrapHTML('$' + l + '$')); x.opts.forEach(o => { o.t = wrapHTML(o.t); o.fb = wrapHTML(o.fb); }); })); }
+    if (q.guide) { const G = q.guide; G.pre = wrapHTML(G.pre); G.fin = wrapHTML(G.fin); (G.pts || []).forEach(p => { p.given = wrapHTML(p.given + '.'); p.s1 = p.s1.split('<br>').map(wrapHTML); p.rel = wrapHTML(p.rel); }); G.tg.forEach(t => t.steps.forEach(x => { x.html = x.tex.map(l => wrapHTML('$' + l + '$')); x.opts.forEach(o => { o.t = wrapHTML(o.t); o.fb = wrapHTML(o.fb); }); })); }
     return q;
   }
 
@@ -2693,8 +2714,43 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     return q.short ? `<div class="verdict good" role="status">Kết quả: ${q.short}</div>` : '';
   }
   /* ---------- Phân tích vectơ: làm từng bước cùng máy, nhập hệ số bằng bàn phím số của trang ---------- */
+  /* Bước 1: đặt điểm bằng cách chạm vào vạch trên một đoạn thẳng chia đều (không kéo thả, không chạm vào hình tam giác) */
+  function segGrid(pt) {
+    /* trung điểm chia 4 vạch cho có lựa chọn, còn lại chia theo mẫu số. Tối đa 5 khoảng để nút đủ to trên điện thoại */
+    const q = pt.k[0] === 1 && pt.k[1] === 2 ? 4 : pt.k[1] === 1 ? 2 : pt.k[1], jc = Math.round(pt.k[0] / pt.k[1] * q);
+    let j0 = -1; const j1 = Math.max(q, jc) + 1; if (j1 - j0 > 5) j0 = 0;
+    return { q, jc, j0, j1, pos: j => 7 + 86 * (j - j0) / (j1 - j0) };
+  }
+  function segRow(pt, i, g) {
+    const G = segGrid(pt), P = j => G.pos(j).toFixed(2) + '%', W = (a, b) => (86 * (b - a) / (G.j1 - G.j0)).toFixed(2) + '%';
+    const live = i === g.p, done = i < g.p;
+    let h = `<div class="sgrow"><span class="sgl dash" style="left:${P(G.j0)};width:${W(G.j0, G.j1)}"></span><span class="sgl" style="left:${P(0)};width:${W(0, G.q)}"></span>`;
+    for (let j = G.j0; j <= G.j1; j++) h += `<span class="sgt" style="left:${P(j)}"></span>`;
+    h += `<span class="sgd" style="left:${P(0)}"></span><span class="sge" style="left:${P(0)}">${pt.X}</span><span class="sgd" style="left:${P(G.q)}"></span><span class="sge" style="left:${P(G.q)}">${pt.Y}</span>`;
+    if (live) for (let j = G.j0; j <= G.j1; j++) { if (j === 0 || j === G.q) continue; const no = g.pbad.indexOf(j) >= 0, hint = g.pbad.length >= 2 && j === G.jc; h += `<button type="button" class="sgb${no ? ' no' : ''}${hint ? ' hint' : ''}" data-act="seg" data-j="${j}" style="left:${P(j)}" aria-label="Vạch thứ ${j - G.j0 + 1}"${no ? ' disabled' : ''}></button>`; }
+    if (done) h += `<span class="sgd on" style="left:${P(G.jc)}"></span><span class="sge on" style="left:${P(G.jc)}">${pt.P}</span>`;
+    return h + '</div>';
+  }
+  function segPick(j) {
+    const g = P.st.g, pt = P.q.guide.pts[g.p], G = segGrid(pt);
+    if (j === G.jc) { g.p++; g.pbad = []; g.pmsg = ''; renderPractice(false, g.p >= P.q.guide.pts.length ? '.guide .fig' : '.gpt:last-of-type'); return; }
+    g.pbad.push(j);
+    /* lần sai đầu: gợi ý một phần, lần sai thứ hai: cả lập luận và tô xanh vạch đúng */
+    const L = pt.s1, first = L.length > 1 ? L.slice(0, -1) : [`Mỗi khoảng giữa hai vạch liền nhau là một phần bằng nhau. Em xem $${pt.X}${pt.P}$ dài mấy phần so với $${pt.X}${pt.Y}$.`];
+    g.pmsg = fbBox((g.pbad.length >= 2 ? L.concat([`Điểm $${pt.P}$ nằm ở vạch đang được tô xanh.`]) : first).join('<br>'), 'Chưa đúng. Gợi ý:');
+    renderPractice(false, '.gpt .fbk');
+  }
   function guideHTML(q, st) {
-    const g = st.g, G = q.guide; let h = `<div class="sol guide"><h4>Làm từng bước</h4><div class="gpre">${G.pre}</div>`;
+    const g = st.g, G = q.guide; let h = '<div class="sol guide"><h4>Làm từng bước</h4>';
+    if (G.pts) {
+      h += '<p class="gq">Bước 1. Đặt các điểm lên đoạn thẳng</p>';
+      G.pts.forEach((pt, i) => {
+        if (i > g.p) return;
+        h += `<div class="gpt"><p class="gpg">${pt.given}${i === g.p ? ` Chạm vào vạch ứng với vị trí của điểm $${pt.P}$:` : ''}</p>` + segRow(pt, i, g) + (i < g.p ? `<p class="gok">✓ ${pt.rel}</p>` : g.pmsg) + '</div>';
+      });
+      if (g.p < G.pts.length) return h + '</div>';
+      h += `<p class="gq">Hình vẽ</p>${G.fig}<p class="gq">Bước 2. Phân tích</p>`;
+    } else h += `<div class="gpre">${G.pre}</div>`;
     G.tg.forEach((t, i) => {
       if (i > g.i && !g.done) return;
       const n = i < g.i || g.done ? t.steps.length : g.j;
@@ -2790,7 +2846,7 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     if (q.kind === 'tf') h += tfHTML(q, st.tf, st.done);
     if (q.kind === 'sa') h += saHTML(st.sa, st.done, q.answerStr) + saReadHTML(st.sa) + (st.done ? '' : '<p class="howto">Tô mỗi cột một kí hiệu, bắt đầu từ cột bên trái và bỏ trống các cột thừa bên phải. Dấu trừ chỉ có ở cột 1, dấu phẩy ở cột 2 hoặc 3. Chạm lại vào ô đã tô để xóa.</p>');
     if (q.coef && !st.done && !st.g) { const ok = (stats[d.id] || {}).ok || 0; h += `<p class="howto"><b>Bài mức ${q.level}/3.</b> ${ok < 2 ? `Làm đúng ${2 - ok} bài nữa để mở bài mức 2. ` : ok < 4 ? `Làm đúng ${4 - ok} bài nữa để mở bài mức 3. ` : ''}Làm ra giấy rồi nhập hệ số để kiểm tra. Chưa biết bắt đầu từ đâu thì bấm "Làm từng bước".</p>`; }
-    else if (q.kind === 'essay' && !st.done && !st.k) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì mở gợi ý, hoặc bấm "Xem từng bước" để đối chiếu dần từng dòng.</p>';
+    else if (q.kind === 'essay' && !q.coef && !st.done && !st.k) h += '<p class="howto">Hãy làm bài ra giấy trước. Bí thì mở gợi ý, hoặc bấm "Xem từng bước" để đối chiếu dần từng dòng.</p>';
     /* gợi ý theo bậc (chỉ khi chưa xem lời giải) */
     if (!st.done && st.h) h += '<div class="hints">' + q.hints.slice(0, st.h).map((x, i) => `<div class="hint"><b class="fbh">Gợi ý ${i + 1}</b>${x}</div>`).join('') + (st.h < q.hints.length ? '<p class="streak">Thử làm thêm một bước trước khi mở gợi ý tiếp theo.</p>' : '') + '</div>';
     /* lời giải hiện dần từng bước (tự luận) */
@@ -2873,7 +2929,8 @@ window.addEventListener('load', function () { setTimeout(function () { if (!wind
     const kb = e.target.closest('[data-kp]'); if (kb && !st.done) { cfKey(kb.dataset.kp); return; }
     const act = e.target.closest('[data-act]'); if (!act) return;
     if (act.dataset.act === 'check') { if (q.coef) checkCoef(); else checkPractice(); }
-    else if (act.dataset.act === 'guide') { st.g = { i: 0, j: 0, bad: [], msg: '', done: false }; renderPractice(false, '.gq'); }
+    else if (act.dataset.act === 'guide') { st.g = { i: 0, j: 0, bad: [], msg: '', done: false, p: 0, pbad: [], pmsg: '' }; renderPractice(false, '.gpt'); }
+    else if (act.dataset.act === 'seg') segPick(+act.dataset.j);
     else if (act.dataset.act === 'gopt') guidePick(+act.dataset.o);
     else if (act.dataset.act === 'sol') { st.done = true; st.cfA = null; bump(P.id, false); renderList(); renderPractice(true); }
     else if (act.dataset.act === 'next') newPractice(P.id);
