@@ -647,6 +647,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pti>div{margin:.05em 0 0 .9em}
 .pend{text-align:center;margin-top:.4em;font-weight:700}
 .ppage table.ft,.ppage table.dt{font-size:1em;margin:.15em 0}
+.ppage .tbwrap{margin:.2em 0;overflow:visible}
+.ppage .nrow{font-size:1em;line-height:1.3;gap:0 1.2em;margin:.15em 0 .2em;padding-left:.2em}
+.nofg .ppage .nrow>*{margin-right:1.2em;margin-bottom:0}
+/* Công thức (MathJax dạng SVG) có nét viền dày 0: khi in qua trình in của Windows, nét này bị vẽ thành đường mảnh quanh chữ làm công thức trông như in đậm. Bỏ hẳn nét viền */
+mjx-container[jax="SVG"] [stroke-width="0"]{stroke:none!important}
 .ppage table.ft th,.ppage table.ft td,.ppage table.dt td{padding:0 .45em;line-height:1.25;white-space:nowrap;min-width:0;max-width:none;background:none;border-color:#000}
 .pkey{margin-top:10px;padding-top:12px;border-top:2px solid #173a6e}
 .pkey h3{font:700 20px/1.2 Merriweather,Georgia,serif;color:#173a6e;margin:0 0 6px}
