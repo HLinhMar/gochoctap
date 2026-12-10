@@ -594,6 +594,80 @@ html.vg-lock,html.vg-lock body{overflow:hidden}
 .exam-lock .tabs a:not(#tab-de){opacity:.4;cursor:not-allowed}
 .howto.leave{color:#c62828;font-weight:700}
 
+/* ---------- Đề in đủ 4 phần ---------- */
+/* iPhone tự phóng to chữ trong khối rộng hơn màn hình (text autosizing): tắt đi để bản xem trước và cách chia trang đúng cỡ chữ thật */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.pwrap,.pwrap *{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
+.ppage,.ppage div,.ppage td{max-height:1000000px}   /* chặn thêm kiểu tự phóng chữ của một số trình duyệt Android */
+.pentry{margin-top:22px;padding-top:18px;border-top:2px dashed #c9d3e3}
+.pentry h3{font:700 20px/1.2 Merriweather,Georgia,serif;color:#173a6e;margin:0 0 8px}
+.pentry p{margin:6px 0}
+.pcode{display:flex;flex-wrap:wrap;align-items:center;margin-top:10px}
+.pcode>*{margin:4px 8px 4px 0}
+.pcrow{display:flex;align-items:center}
+.pcrow>*{margin-right:8px}
+.pcode input{font:700 18px Nunito,sans-serif;width:7.5em;padding:7px 10px;border:2px solid #9fb0cc;border-radius:8px;letter-spacing:.08em}
+.plast p{margin:8px 0 4px}
+.pcd{font:15px Nunito,sans-serif;padding:5px 12px;margin:0 6px 6px 0;border:1.5px solid #173a6e;border-radius:16px;background:#fff;color:#173a6e;cursor:pointer}
+.pcd small{font-size:12px;color:#5a6a85}
+.perr{color:#c62828;font-weight:700}
+.perr a{color:#173a6e}
+.ptools{display:flex;flex-wrap:wrap;align-items:center;margin:-4px 0 6px}
+.ptools>*{margin:4px 8px 4px 0}
+.ptools .pc{font:16px Nunito,sans-serif;margin-right:auto}
+.pwait{font-weight:700;color:#173a6e}
+.pdoc.busy .pwrap,.pdoc.busy .pc{visibility:hidden}
+.pdoc.busy .ptools .btn{opacity:.45;pointer-events:none}
+.ktf .kd,.ktf .ks{display:inline-block;margin:0 10px 4px 0;font-weight:700}
+.ktf .kd{color:#1b7a3a}.ktf .ks{color:#c62828}
+@media (max-width:600px){.ptools .pp{-webkit-flex:1 1 100%;flex:1 1 100%;margin-right:0}.ptools [data-act=pnew],.ptools [data-act=pkey]{-webkit-flex:1 1 40%;flex:1 1 40%}.ptools [data-act=pkey]{margin-right:0}}
+.pwrap{overflow:hidden;padding:2px 0}
+.ppage{position:relative;width:210mm;min-height:297mm;padding:8mm 12mm;box-sizing:border-box;margin:0 auto 14px;background:#fff;color:#000;box-shadow:0 1px 8px rgba(0,0,0,.35);font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.18;text-align:left}
+.ppage .phd{width:100%;border-collapse:collapse;margin-bottom:.3em}
+.ppage .phd td{text-align:center;vertical-align:middle;padding:0 .3em;line-height:1.3}
+.ppage .phd .pmd{width:5.5em;border:1px solid #000}
+.pnm{margin:.2em 0 .3em}
+.pnm .ln{display:inline-block;border-bottom:1px dotted #000;height:1em;vertical-align:baseline}
+.pnm .w1{width:58%}.pnm .w2{width:18%}
+.ppt{margin:.35em 0 .15em}
+.pq{margin:0 0 .22em}
+.pq.hf{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
+.pq .pm{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0}
+.pq .pf{-webkit-flex:none;flex:none;margin-left:.8em}
+.pq .pf svg{display:block;max-width:none!important}
+.pq .pf .fig{margin:0}
+.pq .pf.wide{margin:.1em 0 .1em 1em}
+.pst p{margin:0}
+.po{margin:.1em 0 0}
+.po .o{display:inline-block;vertical-align:baseline;box-sizing:border-box;padding:.06em .6em .06em 0}
+.po.c4 .o{width:25%;white-space:nowrap}
+.po.c2 .o{width:50%;white-space:nowrap}
+.po.c1 .o{display:block;width:100%}
+.po.c1 .o+.o{margin-top:.28em}
+.pti>div{margin:.05em 0 0 .9em}
+.pend{text-align:center;margin-top:.4em;font-weight:700}
+.ppage table.ft,.ppage table.dt{font-size:1em;margin:.15em 0}
+.ppage table.ft th,.ppage table.ft td,.ppage table.dt td{padding:0 .45em;line-height:1.25;white-space:nowrap;min-width:0;max-width:none;background:none;border-color:#000}
+.pkey{margin-top:10px;padding-top:12px;border-top:2px solid #173a6e}
+.pkey h3{font:700 20px/1.2 Merriweather,Georgia,serif;color:#173a6e;margin:0 0 6px}
+.pkey h4{margin:12px 0 4px;color:#173a6e}
+.kbs{display:flex;flex-wrap:wrap}
+.kb{display:inline-block;margin:0 6px 6px 0;border:1.5px solid #9fb0cc;border-radius:8px;overflow:hidden;text-align:center;min-width:2.6em}
+.kb i{display:block;font-style:normal;background:#eef2f8;padding:1px 6px;font-size:13px}
+.kb b{display:block;padding:2px 6px;font-size:16px}
+.ksol{margin:8px 0}
+.kpt{margin-top:12px;font-size:15px}
+@media print{
+  @page{size:A4;margin:8mm 12mm}
+  body.pmode{background:#fff!important}
+  body.pmode .top,body.pmode .foot,body.pmode .ptools,body.pmode .howto,body.pmode .perr,body.pmode .pwait,body.pmode .pkey,body.pmode #exam,body.pmode #scrim,body.pmode #modal,body.pmode #oterr{display:none!important}
+  body.pmode .wrap,body.pmode #v-de,body.pmode #pdoc{margin:0!important;padding:0!important;max-width:none!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+  body.pmode .pwrap{zoom:1!important;overflow:visible;padding:0}
+  body.pmode .ppage{width:auto;min-height:0;padding:0;margin:0;box-shadow:none}
+  body.pmode .ppage+.ppage{page-break-before:always;break-before:page}
+  body.pmode .ppage:empty{display:none}
+}
+
 </style>
 <script>
 window.MathJax = {
@@ -620,7 +694,7 @@ window.MathJax = {
       </div>
     </div>
   </section>
-  <section id="v-de" class="view" aria-label="Luyện đề"><div class="exam" id="exam"></div></section>
+  <section id="v-de" class="view" aria-label="Luyện đề"><div class="exam" id="exam"></div><div class="exam pdoc" id="pdoc" hidden></div></section>
   <section id="v-may" class="view" aria-label="Hướng dẫn bấm máy tính">
     <div class="exam may">
       <div class="mhead">
@@ -5159,7 +5233,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var pool = BANK.map(function (b, i) {
       return i;
     }).filter(function (i) {
-      return LV43[i] === lvl && i !== last;
+      return LV43[i] === lvl && (OT.lv.fixed || i !== last);
     });
     var i = R.pick(pool);
     last = i;
@@ -5408,6 +5482,21 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
   OT.EXAM = ['p1_1', 'p1_2', 'p1_3', 'p1_4', 'p1_5', 'p1_6', 'p1_7', 'p1_8', 'p1_9', 'p1_10', 'p1_11', 'p1_12', 'p2_1', 'p2_2', 'p3_1', 'p3_2', 'p3_3', 'p3_4'];
   OT.tfScore = function (k) {
     return [0, 0.1, 0.25, 0.5, 1][k];
+  };
+  OT.PRINT = {
+    v: 1,
+    ids: OT.EXAM.concat(['p4_1', 'p4_2', 'p4_3']),
+    lv: {
+      ok: 2,
+      fixed: true
+    },
+    seed: function seed(code, i) {
+      var h = Math.imul(code ^ 0x9e3779b9, 2654435761) + Math.imul(i + 1, 40503) >>> 0;
+      h ^= h >>> 15;
+      h = Math.imul(h, 2246822507);
+      h ^= h >>> 13;
+      return h >>> 0 || 1;
+    }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (G) {
@@ -5739,10 +5828,11 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       behavior: reduced() ? 'auto' : 'smooth'
     });
   };
-  var modal = function modal(t, p, ok, fn, list) {
+  var modal = function modal(t, p, ok, fn, list, no) {
     $('#mh').textContent = t;
     $('#mp').textContent = p;
     $('#mok').textContent = ok;
+    $('#mno').textContent = no || 'Làm tiếp';
     var ml = $('#mlist');
     ml.innerHTML = list || '';
     ml.hidden = !list;
@@ -6343,7 +6433,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
   };
   var renderIntro = function renderIntro() {
     var h = "<div class=\"intro\"><div><h2>Luyện đề trắc nghiệm 7 điểm</h2>\n      <ul class=\"rules\"><li><span><b>Phần I</b></span><span>12 câu trắc nghiệm nhiều phương án, mỗi câu 0,25 điểm</span><span class=\"pt\">3 điểm</span></li>\n      <li><span><b>Phần II</b></span><span>2 câu đúng sai, mỗi câu 4 ý. Đúng 1 ý được 0,1 điểm, 2 ý được 0,25 điểm, 3 ý được 0,5 điểm, cả 4 ý được 1 điểm</span><span class=\"pt\">2 điểm</span></li>\n      <li><span><b>Phần III</b></span><span>4 câu trả lời ngắn, tô đáp số trên phiếu, mỗi câu 0,5 điểm</span><span class=\"pt\">2 điểm</span></li></ul>\n      <div class=\"acts\"><button class=\"btn\" type=\"button\" data-act=\"start\">Bắt đầu làm bài</button></div></div>\n      <div class=\"clockc\"><div class=\"clock\">40:00</div><div class=\"note\"><b>Dặn dò:</b> Đề kiểm tra thật làm trong <b>60 phút</b>. Hãy tập làm xong phần trắc nghiệm 7 điểm trong <b>40 phút</b>, để dành <b>20 phút</b> còn lại tập trung cho phần tự luận (3 điểm).</div><p class=\"howto\">Hết 40 phút, bài tự động được nộp và chấm. Có thể chọn đáp án ngay trên từng câu hoặc trên phiếu trả lời. Mỗi lần làm là một đề mới, có lời giải chi tiết sau khi nộp.</p></div></div>";
-    setHTML($('#exam'), h);
+    setHTML($('#exam'), h + pEntry());
   };
   var inter = function inter(i) {
     var q = Q[i],
@@ -6680,7 +6770,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       var mk = q.kind === 'tf' ? "Đúng ".concat(dt.k, "/4 ý, ").concat(pts(dt.pts), " điểm") : dt.ok ? "Đúng, +".concat(pts(dt.pts)) : a === undefined || dt.r && dt.r.empty ? 'Bỏ trống' : 'Sai, 0 điểm';
       h += "<article class=\"sheet".concat(dt.ok ? ' okq' : '', "\" id=\"eq").concat(i, "\"><div class=\"qh\"><b>Câu ").concat(d.no, "</b><span>").concat(d.name, "</span><span class=\"mark ").concat(dt.ok ? 'good' : 'bad', "\">").concat(mk, "</span></div><div class=\"stem\">").concat(q.stem, "</div>").concat(q.fig ? "<div class=\"fig\">".concat(q.fig, "</div>") : '').concat(body, "</article>");
     });
-    setHTML($('#exam'), h + '</div><div class="acts"><button class="btn" type="button" data-act="new">Làm đề mới</button></div>');
+    setHTML($('#exam'), h + '</div><div class="acts"><button class="btn" type="button" data-act="new">Làm đề mới</button></div>' + pEntry());
   };
   var unanswered = function unanswered() {
     var out = [];
@@ -6707,6 +6797,372 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     $('#exam').scrollIntoView({
       block: 'start'
     });
+  };
+  var pPaper = function pPaper(code) {
+    return PR.ids.map(function (id, i) {
+      var q = make(id, PR.seed(code, i), PR.lv);
+      return {
+        id: id,
+        kind: q.kind,
+        stem: q.stem,
+        fig: q.fig || '',
+        options: q.options,
+        items: q.items && q.items.map(function (it) {
+          return {
+            text: it.text,
+            truth: it.truth
+          };
+        }),
+        answer: q.answer,
+        answerStr: q.answerStr,
+        solution: q.kind === 'essay' ? q.solution : ''
+      };
+    });
+  };
+  var pEntry = function pEntry() {
+    var recent = PS.list.map(function (d) {
+      return "<button type=\"button\" class=\"pcd\" data-act=\"popen\" data-code=\"".concat(d.code, "\"><b>").concat(d.code, "</b> <small>").concat(clock(d.t0), "</small></button>");
+    }).join('');
+    return "<div class=\"pentry\" id=\"pentry\"><h3>Đề in đủ 4 phần</h3>\n      <p>Trang tự trộn một đề gồm cả 4 phần như đề kiểm tra thật, làm trong <b>60 phút</b>. Đề vừa đúng 2 trang A4, in trên một tờ giấy hai mặt. Lưu thành tệp PDF hoặc in ra để làm, làm xong mở lại đề và bấm <b>Xem đáp án</b> để tự chấm.</p>\n      <div class=\"acts\"><button class=\"btn\" type=\"button\" data-act=\"pmake\">Tạo đề in</button></div>\n      <div class=\"pcode\"><label for=\"pcin\">Đã có đề in? Nhập mã đề:</label><span class=\"pcrow\"><input id=\"pcin\" type=\"text\" inputmode=\"numeric\" maxlength=\"6\" autocomplete=\"off\" placeholder=\"6 chữ số\"><button class=\"btn alt\" type=\"button\" data-act=\"popen\">Mở đề</button></span></div>\n      <p class=\"perr\" id=\"perr\" aria-live=\"polite\"></p>\n      ".concat(recent ? "<div class=\"plast\"><p>Đề đã tạo trên máy này:</p>".concat(recent, "</div>") : '', "</div>");
+  };
+  var pQ = function pQ(q) {
+    var d = DMAP[q.id];
+    var h = "<div class=\"pst\"><b>Câu ".concat(d.no, ".</b> ").concat(q.stem, "</div>");
+    if (q.kind === 'mcq') h += '<div class="po c1">' + q.options.map(function (o, j) {
+      return "<span class=\"o\"><b>".concat(LET[j], ".</b> ").concat(o, "</span>");
+    }).join('') + '</div>';else if (q.kind === 'tf') h += '<div class="pti">' + q.items.map(function (it, k) {
+      return "<div><b>".concat('abcd'[k], ")</b> ").concat(it.text, "</div>");
+    }).join('') + '</div>';
+    return q.fig ? "<div class=\"pq hf\" data-p=\"".concat(d.part, "\"><div class=\"pm\">").concat(h, "</div><div class=\"pf\">").concat(q.fig, "</div></div>") : "<div class=\"pq\">".concat(h, "</div>");
+  };
+  var pSheet = function pSheet(d) {
+    var h = "<table class=\"phd\"><tr><td><b>ĐỀ ÔN TẬP KIỂM TRA HỌC KÌ I</b><br>Năm học 2026–2027</td><td><b>Môn: TOÁN 10</b><br><i>Thời gian làm bài: 60 phút</i></td><td class=\"pmd\">Mã đề<br><b>".concat(d.code, "</b></td></tr></table>\n      <div class=\"pnm\">Họ và tên: <span class=\"ln w1\"></span> Lớp: <span class=\"ln w2\"></span></div>");
+    var lp = 0;
+    d.paper.forEach(function (q) {
+      var p = DMAP[q.id].part;
+      if (p !== lp) {
+        lp = p;
+        h += "<div class=\"ppt\">".concat(PTIT[p], "</div>");
+      }
+      h += pQ(q);
+    });
+    return "<div class=\"ppage\" id=\"pp1\">".concat(h, "<div class=\"pend\">— HẾT —</div></div><div class=\"ppage\" id=\"pp2\"></div>");
+  };
+  var inkRight = function inkRight(o) {
+    var r = -1e9;
+    var add = function add(R) {
+      if (R.width > 0) r = Math.max(r, R.right);
+    };
+    var w = document.createTreeWalker(o, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while (n = w.nextNode()) {
+      if (!n.nodeValue.trim()) continue;
+      var g = document.createRange();
+      g.selectNodeContents(n);
+      Array.prototype.forEach.call(g.getClientRects(), add);
+    }
+    Array.prototype.forEach.call(o.querySelectorAll('mjx-math, svg, img'), function (e) {
+      return add(e.getBoundingClientRect());
+    });
+    return r;
+  };
+  var poFit = function poFit(po, em) {
+    var os = Array.prototype.slice.call(po.children);
+    po.className = 'po c1';
+    var h1 = os.map(function (o) {
+      return o.offsetHeight;
+    });
+    var fits = function fits() {
+      return os.every(function (o, i) {
+        return o.offsetHeight <= h1[i] + 2 && inkRight(o) <= o.getBoundingClientRect().right - 0.8 * em;
+      });
+    };
+    po.className = 'po c4';
+    if (fits()) return;
+    po.className = 'po c2';
+    if (fits()) return;
+    po.className = 'po c1';
+  };
+  var figFit = function figFit(pf, em) {
+    var g = pf.querySelector('svg');
+    if (!g) return;
+    var vb = (g.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+    var w0 = vb.length === 4 && vb[2] ? vb[2] : +g.getAttribute('width') || 200,
+      h0 = vb.length === 4 && vb[3] ? vb[3] : +g.getAttribute('height') || 150;
+    var wide = w0 / h0 > 3.6;
+    if (wide && pf.parentNode.classList.contains('hf')) {
+      var pq = pf.parentNode,
+        st = pq.querySelector('.pst');
+      pq.classList.remove('hf');
+      st.parentNode.insertBefore(pf, st.nextSibling);
+      pf.classList.add('wide');
+    }
+    var hmax = pf.closest('.pq').getAttribute('data-p') === '3' ? 7 : 6.4;
+    var w = wide ? Math.min(pf.parentNode.clientWidth, 5.2 * em * w0 / h0) : Math.min(16 * em, hmax * em * w0 / h0);
+    g.style.width = w + 'px';
+    g.style.height = w * h0 / w0 + 'px';
+    pf.style.width = w + 'px';
+    g.style.overflow = 'visible';
+    var s = w / w0;
+    Array.prototype.forEach.call(g.querySelectorAll('text'), function (t) {
+      if (!t.hasAttribute('data-fs')) t.setAttribute('data-fs', t.getAttribute('font-size') || '16');
+      var f0 = +t.getAttribute('data-fs');
+      t.setAttribute('font-size', Math.max(f0, Math.min(f0 * 1.6, 0.8 * em / s)).toFixed(1));
+    });
+  };
+  var pFit = function pFit(sizes) {
+    var p1 = $('#pp1'),
+      p2 = $('#pp2'),
+      wrap = $('#pdoc .pwrap');
+    wrap.style.zoom = '';
+    Array.prototype.slice.call(p2.children).forEach(function (c) {
+      return p1.appendChild(c);
+    });
+    var bl = Array.prototype.slice.call(p1.children);
+    var bot = function bot(b) {
+      return b.offsetTop + b.offsetHeight;
+    };
+    var _loop0 = function _loop0() {
+        var em = sizes[si][0] * 4 / 3;
+        p1.style.fontSize = p2.style.fontSize = sizes[si][0] + 'pt';
+        p1.style.lineHeight = p2.style.lineHeight = sizes[si][1];
+        p1.querySelectorAll('.pf').forEach(function (f) {
+          return figFit(f, em);
+        });
+        p1.querySelectorAll('.po').forEach(function (po) {
+          return poFit(po, em);
+        });
+        var t0 = bl[0].offsetTop;
+        var k = bl.findIndex(function (b) {
+          return bot(b) - t0 > PAGE_H;
+        });
+        if (k < 0) {
+          pZoom();
+          return {
+            v: sizes[si][0]
+          };
+        }
+        while (k > 0 && bl[k - 1].classList.contains('ppt')) k--;
+        if (bot(bl[bl.length - 1]) - bl[k].offsetTop <= PAGE_H) {
+          bl.slice(k).forEach(function (b) {
+            return p2.appendChild(b);
+          });
+          pZoom();
+          return {
+            v: sizes[si][0]
+          };
+        }
+      },
+      _ret2;
+    for (var si = 0; si < sizes.length; si++) {
+      _ret2 = _loop0();
+      if (_ret2) return _ret2.v;
+    }
+    pZoom();
+    return false;
+  };
+  var pZoom = function pZoom() {
+    var box = $('#pdoc'),
+      wrap = $('#pdoc .pwrap');
+    if (!wrap || box.hidden || !box.clientWidth) return;
+    var cs = getComputedStyle(box);
+    var z = Math.min(1, (box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2) / (210 * MM));
+    wrap.style.zoom = z < 0.999 ? z.toFixed(3) : '';
+  };
+  var pKeyHTML = function pKeyHTML(d) {
+    var part = function part(n) {
+      return d.paper.filter(function (q) {
+        return DMAP[q.id].part === n;
+      });
+    };
+    var box = function box(i, v) {
+      return "<span class=\"kb\"><i>".concat(i, "</i><b>").concat(v, "</b></span>");
+    };
+    var h = "<h3>Đáp án đề mã ".concat(d.code, "</h3>");
+    h += '<h4>Phần I</h4><div class="kbs">' + part(1).map(function (q, i) {
+      return box(i + 1, LET[q.answer]);
+    }).join('') + '</div>';
+    h += '<h4>Phần II</h4>' + part(2).map(function (q, i) {
+      return "<p class=\"ktf\"><b>Câu ".concat(i + 1, ":</b> ") + q.items.map(function (it, k) {
+        return "<span class=\"".concat(it.truth ? 'kd' : 'ks', "\">").concat('abcd'[k], ") ").concat(it.truth ? 'Đúng' : 'Sai', "</span>");
+      }).join(' ') + '</p>';
+    }).join('');
+    h += '<h4>Phần III</h4><div class="kbs">' + part(3).map(function (q, i) {
+      return box(i + 1, String(q.answerStr).replace(/-/g, '−'));
+    }).join('') + '</div>';
+    h += '<h4>Phần IV</h4>' + part(4).map(function (q, i) {
+      return "<div class=\"ksol\"><p><b>Câu ".concat(i + 1, ".</b></p><div class=\"sol\">").concat(q.solution, "</div></div>");
+    }).join('');
+    h += '<p class="kpt"><b>Cách tính điểm:</b> Phần I mỗi câu đúng 0,25 điểm. Phần II mỗi câu: đúng 1 ý được 0,1 điểm, 2 ý được 0,25 điểm, 3 ý được 0,5 điểm, cả 4 ý được 1 điểm. Phần III mỗi câu đúng 0,5 điểm. Phần IV mỗi câu 1 điểm.</p>';
+    return h;
+  };
+  var pKey = function pKey() {
+    var k = $('#pkey'),
+      b = $('#pdoc [data-act=pkey]');
+    if (!PD.show) {
+      k.hidden = true;
+      k.innerHTML = '';
+      b.textContent = 'Xem đáp án';
+      return;
+    }
+    k.hidden = false;
+    b.textContent = 'Ẩn đáp án';
+    setHTML(k, pKeyHTML(PD));
+    k.scrollIntoView({
+      block: 'start'
+    });
+  };
+  var pKeyAsk = function pKeyAsk() {
+    var m = Math.max(0, Math.floor((Date.now() - PD.t0) / 60000));
+    var t = m < 60 ? "Thời gian làm bài là 60 phút. Đề này được tạo lúc ".concat(clock(PD.t0), ", mới được ").concat(m, " phút, còn ").concat(60 - m, " phút nữa mới hết giờ.") : "Đề này được tạo lúc ".concat(clock(PD.t0), ", đã đủ 60 phút làm bài.");
+    modal(m < 60 ? 'Chưa hết 60 phút' : 'Xem đáp án?', t + ' Bạn đã làm xong bài và muốn xem đáp án?', 'Đã làm xong', function () {
+      return modal('Xác nhận lần 2', 'Sau khi xem đáp án, bạn không sửa bài đã làm nữa mà dùng bút khác màu để tự chấm. Hiện đáp án ngay bây giờ?', 'Hiện đáp án', function () {
+        PD.show = true;
+        saveP();
+        pKey();
+      }, '', 'Chưa xem');
+    }, '', 'Làm tiếp');
+  };
+  var howto = function howto(code) {
+    var how = IOS ? 'bấm <b>Lưu PDF / In đề</b>, ở màn hình Tùy chọn in bấm nút <b>Chia sẻ</b> rồi chọn <b>Lưu vào Tệp</b>.' : ANDROID ? 'bấm <b>Lưu PDF / In đề</b>, chọn máy in là <b>Lưu dưới dạng PDF</b> rồi bấm nút tải PDF.' : 'bấm <b>Lưu PDF / In đề</b>, chọn máy in để in ngay, hoặc chọn <b>Lưu dưới dạng PDF</b> (Save as PDF) để lưu tệp.';
+    return "<p class=\"howto\"><b>Cách lưu:</b> ".concat(how, " Ghi lại mã đề <b>").concat(code, "</b> để mở lại đáp án, kể cả trên máy khác.") + (IOS || ANDROID ? ' Nếu bấm nút mà không thấy màn hình in (thường gặp khi mở trang trong Zalo, Messenger), hãy mở trang bằng Safari hoặc Chrome. Bản xem trước bên dưới được thu nhỏ cho vừa màn hình, tệp PDF vẫn đúng khổ A4.' : '') + '</p>';
+  };
+  var pOpen = function pOpen(code, isNew, tries) {
+    if (pBusy) return;
+    pBusy = true;
+    var local = PS.list.find(function (x) {
+      return x.code === code;
+    });
+    var d = local || {
+      code: code,
+      t0: Date.now(),
+      show: false,
+      paper: pPaper(code),
+      old: Math.floor(code / 100000) !== PR.v
+    };
+    PD = d;
+    $('#exam').hidden = true;
+    var box = $('#pdoc');
+    box.hidden = false;
+    box.classList.add('busy');
+    pmode();
+    var h = "<div class=\"ptools\"><button class=\"btn alt\" type=\"button\" data-act=\"pback\">‹ Quay lại</button><span class=\"pc\">Mã đề <b>".concat(d.code, "</b></span>\n      <button class=\"btn pp\" type=\"button\" data-act=\"pprint\">Lưu PDF / In đề</button><button class=\"btn alt\" type=\"button\" data-act=\"pnew\">Trộn đề khác</button><button class=\"btn red\" type=\"button\" data-act=\"pkey\">").concat(d.show ? 'Ẩn đáp án' : 'Xem đáp án', "</button></div>\n      ").concat(howto(d.code), "\n      <p class=\"perr\" id=\"pblock\" hidden></p>\n      ").concat(d.old ? '<p class="perr">Mã đề này được tạo từ bản cũ của trang nên đề hiện ra có thể khác đề đã in. Hãy trộn đề mới.</p>' : '', "\n      <p class=\"pwait\" id=\"pwait\">").concat(isNew ? 'Đang trộn đề và xếp vào 2 trang…' : 'Đang mở đề…', "</p><div class=\"pwrap\">").concat(pSheet(d), "</div><section class=\"pkey\" id=\"pkey\" hidden></section>");
+    if (isNew && !tries) box.scrollIntoView({
+      block: 'start'
+    });
+    var typed = false;
+    var tp = setHTML(box, h).then(function () {
+      typed = true;
+    });
+    Promise.race([tp, new Promise(function (r) {
+      return setTimeout(r, mjFailed ? 50 : 9000);
+    })]).then(function () {
+      if (PD !== d) {
+        pBusy = false;
+        return;
+      }
+      if (!typed) tp.then(function () {
+        if (PD === d && !pBusy) {
+          d.fs = pFit(SIZES_OPEN);
+          saveP();
+        }
+      });
+      var last = isNew && (tries || 0) >= 5;
+      var fs = pFit(isNew && !last ? SIZES : SIZES_OPEN);
+      if (fs === false && isNew && !last) {
+        pBusy = false;
+        pCreate((tries || 0) + 1);
+        return;
+      }
+      d.fs = fs;
+      if (!local) PS.list.unshift(d);else PS.list = [d].concat(PS.list.filter(function (x) {
+        return x !== d;
+      }));
+      saveP();
+      $('#pwait').hidden = true;
+      box.classList.remove('busy');
+      pBusy = false;
+      if (d.show) pKey();
+    });
+  };
+  var pCreate = function pCreate(tries) {
+    var code;
+    do {
+      code = PR.v * 100000 + Math.floor(Math.random() * 100000);
+    } while (PS.list.some(function (x) {
+      return x.code === code;
+    }));
+    pOpen(code, true, tries);
+  };
+  var pPrint = function pPrint() {
+    if (!FRAMED) {
+      window.print();
+      return;
+    }
+    var css = Array.prototype.map.call(document.querySelectorAll('style'), function (x) {
+      return x.textContent;
+    }).join('\n');
+    var cache = document.getElementById('MJX-SVG-global-cache');
+    var html = "<!DOCTYPE html><html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Đề ôn tập HK1 Toán 10 – mã đề ".concat(PD.code, "</title><style>").concat(css, "</style>") + '<style>body{background:#e9edf3;color:#111;margin:0;padding:10px 0}.pwrap{zoom:1!important;overflow:visible}.pbar{font:15px/1.4 Nunito,Arial,sans-serif;color:#4a3800;max-width:210mm;margin:0 auto 10px;padding:8px 12px;background:#fff8e1;border:1px solid #e0c36a;border-radius:8px}.pbar b{color:#2a1f00}@media print{.pbar{display:none}body{background:#fff;padding:0}}</style></head>' + "<body class=\"pmode\"><p class=\"pbar\">Đề mã <b>".concat(PD.code, "</b>. Nếu hộp thoại in không tự hiện, bấm <b>Ctrl + P</b> (máy tính) hoặc nút <b>Chia sẻ</b> rồi chọn <b>In</b> (điện thoại), sau đó chọn <b>Lưu dưới dạng PDF</b>.</p>") + (cache ? cache.outerHTML : '') + "<div class=\"pwrap\">".concat($('#pdoc .pwrap').innerHTML, "</div>") + '<script>window.onload=function(){setTimeout(function(){try{window.print()}catch(e){}},400)};<\/script></body></html>';
+    var w = null;
+    try {
+      w = window.open('', '_blank');
+    } catch (e) {
+      w = null;
+    }
+    if (w) {
+      try {
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        return;
+      } catch (e) {
+        try {
+          w.location.href = URL.createObjectURL(new Blob([html], {
+            type: 'text/html'
+          }));
+          return;
+        } catch (e2) {
+          try {
+            w.close();
+          } catch (e3) {}
+        }
+      }
+    }
+    var n = $('#pblock');
+    n.innerHTML = "Trình duyệt đang chặn lệnh in vì trang được mở bên trong một khung (ví dụ bản xem thử trên Claude). Hãy <a href=\"".concat(SITE, "\" target=\"_blank\" rel=\"noopener\">mở trang gochoctap</a> bằng Safari hoặc Chrome, nhập mã đề <b>").concat(PD.code, "</b> rồi bấm Lưu PDF / In đề.");
+    n.hidden = false;
+  };
+  var pClose = function pClose() {
+    PD = null;
+    var box = $('#pdoc');
+    box.hidden = true;
+    box.innerHTML = '';
+    box.classList.remove('busy');
+    $('#exam').hidden = false;
+    pmode();
+    renderExam();
+    var e = $('#pentry') || $('#exam');
+    e.scrollIntoView({
+      block: 'start'
+    });
+  };
+  var pEntryClick = function pEntryClick(a, el) {
+    if (a === 'pmake') {
+      pCreate(0);
+      return true;
+    }
+    if (a === 'popen') {
+      var v = (el.dataset.code || ($('#pcin') || {}).value || '').replace(/\s/g, '');
+      if (!/^[1-9]\d{5}$/.test(v)) {
+        $('#perr').textContent = 'Mã đề gồm đúng 6 chữ số, ví dụ 123456.';
+        $('#pcin').focus();
+        return true;
+      }
+      pOpen(+v, false);
+      return true;
+    }
+    return false;
   };
   var setModel = function setModel(m) {
     document.querySelectorAll('#v-may .seg button').forEach(function (b) {
@@ -7225,6 +7681,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var act = e.target.closest('[data-act]');
     if (act) {
       var a = act.dataset.act;
+      if (pEntryClick(a, act)) return;
       if (a === 'start') {
         startExam();
         return;
@@ -7338,6 +7795,72 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     if (!b) return;
     closeModal();
     jumpTo(+b.dataset.goto);
+  });
+  var PR = OT.PRINT,
+    MM = 96 / 25.4;
+  var PAGE_H = 271 * MM;
+  var SIZES = [[12, 1.18], [11.5, 1.18], [11, 1.18], [11, 1.12]];
+  var SIZES_OPEN = SIZES.concat([[10.5, 1.15], [10, 1.15]]);
+  var PS = store.get('ot10_print', null) || {
+      list: []
+    },
+    PD = null,
+    pBusy = false;
+  var saveP = function saveP() {
+    PS.list = PS.list.slice(0, 4);
+    store.set('ot10_print', PS);
+  };
+  var z2 = function z2(n) {
+    return (n < 10 ? '0' : '') + n;
+  };
+  var clock = function clock(t) {
+    var d = new Date(t);
+    return "".concat(z2(d.getHours()), ":").concat(z2(d.getMinutes()), " ngày ").concat(d.getDate(), "/").concat(d.getMonth() + 1);
+  };
+  var UA = navigator.userAgent || '';
+  var IOS = /iPhone|iPad|iPod/.test(UA) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1,
+    ANDROID = /Android/.test(UA);
+  var PTIT = ['', '<b>PHẦN I. Trắc nghiệm nhiều phương án (3 điểm).</b> Mỗi câu chỉ chọn một phương án.', '<b>PHẦN II. Trắc nghiệm đúng sai (2 điểm).</b> Ở mỗi ý a), b), c), d) của mỗi câu, chọn đúng hoặc sai.', '<b>PHẦN III. Trả lời ngắn (2 điểm).</b> Ghi đáp số của mỗi câu.', '<b>PHẦN IV. Tự luận (3 điểm).</b> Trình bày lời giải đầy đủ.'];
+  window.addEventListener('resize', function () {
+    if (PD && !pBusy) pZoom();
+  });
+  var pmode = function pmode() {
+    return document.body.classList.toggle('pmode', !!PD && location.hash === '#luyen-de');
+  };
+  window.addEventListener('hashchange', function () {
+    pmode();
+    if (PD && !pBusy && location.hash === '#luyen-de') setTimeout(pZoom, 0);
+  });
+  var FRAMED = function () {
+    try {
+      return window.self !== window.top;
+    } catch (e) {
+      return true;
+    }
+  }();
+  var SITE = 'https://hlinhmar.github.io/gochoctap/OnTap_HK1_Toan10.html#luyen-de';
+  $('#exam').addEventListener('keydown', function (e) {
+    if (e.target.id === 'pcin' && e.key === 'Enter') {
+      e.preventDefault();
+      pEntryClick('popen', e.target);
+    }
+  });
+  $('#exam').addEventListener('input', function (e) {
+    if (e.target.id === 'pcin' && $('#perr')) $('#perr').textContent = '';
+  });
+  $('#pdoc').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b || !PD || pBusy) return;
+    var a = b.dataset.act;
+    if (a === 'pback') pClose();else if (a === 'pprint') pPrint();else if (a === 'pnew') modal('Trộn đề khác?', "Đề mã ".concat(PD.code, " vẫn mở lại được bằng mã này ở mục Luyện đề."), 'Trộn đề khác', function () {
+      return pCreate(0);
+    }, '', 'Thôi');else if (a === 'pkey') {
+      if (PD.show) {
+        PD.show = false;
+        saveP();
+        pKey();
+      } else pKeyAsk();
+    }
   });
   $('#v-may .seg').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-m]');
@@ -10161,7 +10684,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var _iterator22 = _createForOfIteratorHelper(c),
       _step22;
     try {
-      var _loop0 = function _loop0() {
+      var _loop1 = function _loop1() {
         var v = _step22.value;
         if (!out.some(function (o) {
           return cross(o, v) === 0 && dot(o, v) > 0;
@@ -10169,7 +10692,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
         if (out.length === n) return 1;
       };
       for (_iterator22.s(); !(_step22 = _iterator22.n()).done;) {
-        if (_loop0()) break;
+        if (_loop1()) break;
       }
     } catch (err) {
       _iterator22.e(err);
@@ -10180,7 +10703,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     return out;
   }
   function gridQ(kind) {
-    var _loop1 = function _loop1() {
+    var _loop10 = function _loop10() {
         try {
           var d = pick(kind === 'bang' ? DIRS.slice(0, 6) : DIRS);
           if (rnd(2)) d = [-d[0], -d[1]];
@@ -10256,10 +10779,10 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
           };
         } catch (e) {}
       },
-      _ret2;
+      _ret3;
     for (var t = 0; t < 50; t++) {
-      _ret2 = _loop1();
-      if (_ret2) return _ret2.v;
+      _ret3 = _loop10();
+      if (_ret3) return _ret3.v;
     }
     throw new Error('grid');
   }
@@ -10856,7 +11379,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     return q;
   }
   function order(a) {
-    var _loop10 = function _loop10(k) {
+    var _loop11 = function _loop11(k) {
       if (a[k].key === a[k - 1].key) {
         var j = a.findIndex(function (x, m) {
           return m > k && x.key !== a[k - 1].key;
@@ -10869,7 +11392,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       }
     };
     for (var k = 1; k < a.length; k++) {
-      _loop10(k);
+      _loop11(k);
     }
     return a.map(gen);
   }
