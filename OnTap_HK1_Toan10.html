@@ -4226,7 +4226,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var sameOrder = rem.every(function (r, i) {
       return r === chain[i];
     });
-    var sol = "<b>Cách 1 (chèn điểm).</b> Áp dụng quy tắc ba điểm:<br>" + "$VT=".concat(sum(lhs), "$<br>$=$ ").concat(L_ins, "<br>") + "".concat(SP('=(' + sum(rhs) + ')', '+(' + sum(chain) + ')'), "<br>") + "$=VP+(".concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2]), ")$<br>$=VP+").concat(vv(p0 + p0), "=VP+\\vv{0}=VP.$<br>") + "Vậy $".concat(de, ".$<br>") + "<b>Cách 2 (biến đổi tương đương).</b><br>Giả sử $".concat(de, "$<br>") + "".concat(L_mv, "<br>") + "".concat(L_pr, "<br>") + "$".concat(IFF).concat(rem.map(vv).join('+')).concat(Z, "$<br>") + (sameOrder ? '' : "$".concat(IFF).concat(sum(chain)).concat(Z, "$<br>")) + "$".concat(IFF).concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2])).concat(Z, "$<br>") + "$".concat(IFF).concat(vv(p0 + p0)).concat(Z, "$<br>") + L_end + '<br>' + "Vậy $".concat(de, ".$");
+    var sol = "<b>Cách 1 (chèn điểm).</b> Áp dụng quy tắc ba điểm:<br>" + "$VT=".concat(sum(lhs), "$<br>$=$ ").concat(L_ins, "<br>") + "".concat(SP('=(' + sum(rhs) + ')', '+(' + sum(chain) + ')'), "<br>") + "$=VP+(".concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2]), ")$<br>$=VP+").concat(vv(p0 + p0), "=VP+\\vv{0}=VP.$<br>") + "Vậy $".concat(de, ".$<br>") + "<b>Cách 2 (biến đổi tương đương).</b><br>Ta có $".concat(de, "$<br>") + "".concat(L_mv, "<br>") + "".concat(L_pr, "<br>") + "$".concat(IFF).concat(rem.map(vv).join('+')).concat(Z, "$<br>") + (sameOrder ? '' : "$".concat(IFF).concat(sum(chain)).concat(Z, "$<br>")) + "$".concat(IFF).concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2])).concat(Z, "$<br>") + "$".concat(IFF).concat(vv(p0 + p0)).concat(Z, "$<br>") + L_end + '<br>' + "Vậy $".concat(de, ".$");
     var m1 = {
       name: 'Cách 1: Chèn điểm',
       short: 'Biến đổi vế trái thành vế phải bằng quy tắc ba điểm.',
@@ -4235,9 +4235,9 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     };
     var m2 = {
       name: 'Cách 2: Biến đổi tương đương',
-      short: 'Giả sử đẳng thức đúng, chuyển vế rồi rút gọn về vectơ-không.',
-      hint: "Viết \"Giả sử $".concat(de, "$\". Mỗi dòng sau bắt đầu bằng dấu $\\Leftrightarrow$. Chuyển các vectơ ở vế phải sang vế trái (nhớ đổi dấu), vế phải còn $\\vv{0}$. Ghép từng cặp vectơ có cùng điểm đầu và dùng quy tắc hiệu, ví dụ $").concat(vv(lhs[0]), "-").concat(vv(rhs[0]), "=").concat(vv(rem[0]), "$. Rút gọn đến một vectơ có điểm đầu trùng điểm cuối, vectơ đó bằng $\\vv{0}$, được $\\vv{0}=\\vv{0}$ (luôn đúng)."),
-      steps: ["Giả sử $".concat(de, "$"), "Chuyển các vectơ ở vế phải sang vế trái:<br>".concat(L_mv), "Ghép từng cặp vectơ có cùng điểm đầu:<br>".concat(L_pr), "Dùng quy tắc hiệu:<br>$".concat(IFF).concat(rem.map(vv).join('+')).concat(Z, "$") + (sameOrder ? '' : "<br>$".concat(IFF).concat(sum(chain)).concat(Z, "$")), "Các vectơ nối đuôi nhau:<br>$".concat(IFF).concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2])).concat(Z, "$<br>$").concat(IFF).concat(vv(p0 + p0)).concat(Z, "$<br>") + L_end, "Vậy $".concat(de, ".$")]
+      short: 'Chuyển vế rồi rút gọn về vectơ-không, mỗi dòng nối bằng dấu tương đương.',
+      hint: "Viết \"Ta có $".concat(de, "$\". Mỗi dòng sau bắt đầu bằng dấu $\\Leftrightarrow$. Chuyển các vectơ ở vế phải sang vế trái (nhớ đổi dấu), vế phải còn $\\vv{0}$. Ghép từng cặp vectơ có cùng điểm đầu và dùng quy tắc hiệu, ví dụ $").concat(vv(lhs[0]), "-").concat(vv(rhs[0]), "=").concat(vv(rem[0]), "$. Rút gọn đến một vectơ có điểm đầu trùng điểm cuối, vectơ đó bằng $\\vv{0}$, được $\\vv{0}=\\vv{0}$ (luôn đúng)."),
+      steps: ["Ta có $".concat(de, "$"), "Chuyển các vectơ ở vế phải sang vế trái:<br>".concat(L_mv), "Ghép từng cặp vectơ có cùng điểm đầu:<br>".concat(L_pr), "Dùng quy tắc hiệu:<br>$".concat(IFF).concat(rem.map(vv).join('+')).concat(Z, "$") + (sameOrder ? '' : "<br>$".concat(IFF).concat(sum(chain)).concat(Z, "$")), "Các vectơ nối đuôi nhau:<br>$".concat(IFF).concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2])).concat(Z, "$<br>$").concat(IFF).concat(vv(p0 + p0)).concat(Z, "$<br>") + L_end, "Vậy $".concat(de, ".$")]
     };
     return {
       kind: 'essay',
