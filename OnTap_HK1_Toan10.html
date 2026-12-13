@@ -114,7 +114,6 @@ table.dt td{padding:2px 12px;text-align:right;border:1px solid #9aa3b2;font-vari
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 /* ---------- luyện đề ---------- */
 .exam{background:var(--paper);border-radius:12px;padding:18px;color:var(--txt)}
-.note b{color:var(--red)}
 .bar{position:-webkit-sticky;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--desk);color:var(--on);padding:10px 14px;border-radius:10px;margin-bottom:14px}
 .bar .tm{font:800 26px Nunito,sans-serif;font-variant-numeric:tabular-nums}
 .bar .tm.warn{color:#ffb4ac}
@@ -4219,13 +4218,15 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       prs = lhs.map(function (v, i) {
         return "(".concat(vv(v), "-").concat(vv(rhs[i]), ")");
       });
+    var IFF = '\\Leftrightarrow ';
     var L_ins = SP(grp.slice(0, 2).join('+'), '+' + grp[2]),
-      L_mv = SP(sum(lhs), '-' + rhs.map(vv).join('-') + Z),
-      L_pr = SP(prs.slice(0, 2).join('+'), '+' + prs[2] + Z);
+      L_mv = SP(IFF + sum(lhs), '-' + rhs.map(vv).join('-') + Z),
+      L_pr = SP(IFF + prs.slice(0, 2).join('+'), '+' + prs[2] + Z);
+    var L_end = "$".concat(IFF, "\\vv{0}").concat(Z, "$ (luôn đúng).");
     var sameOrder = rem.every(function (r, i) {
       return r === chain[i];
     });
-    var sol = "<b>Cách 1 (chèn điểm).</b> Áp dụng quy tắc ba điểm:<br>" + "$VT=".concat(sum(lhs), "$<br>$=$ ").concat(L_ins, "<br>") + "".concat(SP('=(' + sum(rhs) + ')', '+(' + sum(chain) + ')'), "<br>") + "$=VP+(".concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2]), ")$<br>$=VP+").concat(vv(p0 + p0), "=VP+\\vv{0}=VP.$<br>") + "Vậy $".concat(de, ".$<br>") + "<b>Cách 2 (biến đổi tương đương).</b><br>Giả sử $".concat(de, "$<br>") + "".concat(L_mv, "<br>") + "".concat(L_pr, "<br>") + "$".concat(rem.map(vv).join('+')).concat(Z, "$<br>") + (sameOrder ? '' : "$".concat(sum(chain)).concat(Z, "$<br>")) + "$".concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2])).concat(Z, "$<br>") + "$".concat(vv(p0 + p0)).concat(Z, ".$<br>") + "Vậy $".concat(de, ".$");
+    var sol = "<b>Cách 1 (chèn điểm).</b> Áp dụng quy tắc ba điểm:<br>" + "$VT=".concat(sum(lhs), "$<br>$=$ ").concat(L_ins, "<br>") + "".concat(SP('=(' + sum(rhs) + ')', '+(' + sum(chain) + ')'), "<br>") + "$=VP+(".concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2]), ")$<br>$=VP+").concat(vv(p0 + p0), "=VP+\\vv{0}=VP.$<br>") + "Vậy $".concat(de, ".$<br>") + "<b>Cách 2 (biến đổi tương đương).</b><br>Giả sử $".concat(de, "$<br>") + "".concat(L_mv, "<br>") + "".concat(L_pr, "<br>") + "$".concat(IFF).concat(rem.map(vv).join('+')).concat(Z, "$<br>") + (sameOrder ? '' : "$".concat(IFF).concat(sum(chain)).concat(Z, "$<br>")) + "$".concat(IFF).concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2])).concat(Z, "$<br>") + "$".concat(IFF).concat(vv(p0 + p0)).concat(Z, "$<br>") + L_end + '<br>' + "Vậy $".concat(de, ".$");
     var m1 = {
       name: 'Cách 1: Chèn điểm',
       short: 'Biến đổi vế trái thành vế phải bằng quy tắc ba điểm.',
@@ -4235,8 +4236,8 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var m2 = {
       name: 'Cách 2: Biến đổi tương đương',
       short: 'Giả sử đẳng thức đúng, chuyển vế rồi rút gọn về vectơ-không.',
-      hint: "Viết \"Giả sử $".concat(de, "$\", rồi chuyển các vectơ ở vế phải sang vế trái (nhớ đổi dấu), vế phải còn $\\vv{0}$. Ghép từng cặp vectơ có cùng điểm đầu và dùng quy tắc hiệu, ví dụ $").concat(vv(lhs[0]), "-").concat(vv(rhs[0]), "=").concat(vv(rem[0]), "$. Rút gọn đến một vectơ có điểm đầu trùng điểm cuối, vectơ đó bằng $\\vv{0}$."),
-      steps: ["Giả sử $".concat(de, "$"), "Chuyển các vectơ ở vế phải sang vế trái:<br>".concat(L_mv), "Ghép từng cặp vectơ có cùng điểm đầu:<br>".concat(L_pr), "Dùng quy tắc hiệu:<br>$".concat(rem.map(vv).join('+')).concat(Z, "$") + (sameOrder ? '' : "<br>$".concat(sum(chain)).concat(Z, "$")), "Các vectơ nối đuôi nhau:<br>$".concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2])).concat(Z, "$<br>$").concat(vv(p0 + p0)).concat(Z, "$ (luôn đúng)."), "Vậy $".concat(de, ".$")]
+      hint: "Viết \"Giả sử $".concat(de, "$\". Mỗi dòng sau bắt đầu bằng dấu $\\Leftrightarrow$. Chuyển các vectơ ở vế phải sang vế trái (nhớ đổi dấu), vế phải còn $\\vv{0}$. Ghép từng cặp vectơ có cùng điểm đầu và dùng quy tắc hiệu, ví dụ $").concat(vv(lhs[0]), "-").concat(vv(rhs[0]), "=").concat(vv(rem[0]), "$. Rút gọn đến một vectơ có điểm đầu trùng điểm cuối, vectơ đó bằng $\\vv{0}$, được $\\vv{0}=\\vv{0}$ (luôn đúng)."),
+      steps: ["Giả sử $".concat(de, "$"), "Chuyển các vectơ ở vế phải sang vế trái:<br>".concat(L_mv), "Ghép từng cặp vectơ có cùng điểm đầu:<br>".concat(L_pr), "Dùng quy tắc hiệu:<br>$".concat(IFF).concat(rem.map(vv).join('+')).concat(Z, "$") + (sameOrder ? '' : "<br>$".concat(IFF).concat(sum(chain)).concat(Z, "$")), "Các vectơ nối đuôi nhau:<br>$".concat(IFF).concat(vv(chain[0][0] + chain[1][1]), "+").concat(vv(chain[2])).concat(Z, "$<br>$").concat(IFF).concat(vv(p0 + p0)).concat(Z, "$<br>") + L_end, "Vậy $".concat(de, ".$")]
     };
     return {
       kind: 'essay',
@@ -5594,7 +5595,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       may: [L(_templateObject173 || (_templateObject173 = _taggedTemplateLiteral(["Dùng tab Bấm máy: nhập mẫu, đọc minX, maxX, $Q_1$, $Q_3$ để kiểm tra đáp số. Bài tự luận vẫn phải trình bày đủ các bước."])))]
     },
     p4_2: {
-      loi: [L(_templateObject174 || (_templateObject174 = _taggedTemplateLiteral(["Chèn điểm sai thứ tự. Đúng là $v{XY}=v{XZ}+v{ZY}$: điểm chèn là điểm cuối của vectơ đầu và điểm đầu của vectơ sau."], ["Chèn điểm sai thứ tự. Đúng là $\\vv{XY}=\\vv{XZ}+\\vv{ZY}$: điểm chèn là điểm cuối của vectơ đầu và điểm đầu của vectơ sau."]))), 'Ghi đpcm ở cuối bài. Hãy kết luận bằng câu: Vậy (viết lại đẳng thức của đề).', L(_templateObject175 || (_templateObject175 = _taggedTemplateLiteral(["Dùng dấu $Leftrightarrow$ trong cách biến đổi tương đương."], ["Dùng dấu $\\Leftrightarrow$ trong cách biến đổi tương đương."])))],
+      loi: [L(_templateObject174 || (_templateObject174 = _taggedTemplateLiteral(["Chèn điểm sai thứ tự. Đúng là $v{XY}=v{XZ}+v{ZY}$: điểm chèn là điểm cuối của vectơ đầu và điểm đầu của vectơ sau."], ["Chèn điểm sai thứ tự. Đúng là $\\vv{XY}=\\vv{XZ}+\\vv{ZY}$: điểm chèn là điểm cuối của vectơ đầu và điểm đầu của vectơ sau."]))), 'Ghi đpcm ở cuối bài. Hãy kết luận bằng câu: Vậy (viết lại đẳng thức của đề).', L(_templateObject175 || (_templateObject175 = _taggedTemplateLiteral(["Không ghi dấu $Leftrightarrow$ ở đầu mỗi dòng trong cách biến đổi tương đương thì bị trừ điểm."], ["Không ghi dấu $\\Leftrightarrow$ ở đầu mỗi dòng trong cách biến đổi tương đương thì bị trừ điểm."])))],
       kt: ['Ở mỗi vế, đếm mỗi điểm xuất hiện bao nhiêu lần làm điểm đầu và bao nhiêu lần làm điểm cuối. Hai vế bằng nhau khi các số đếm này khớp nhau.']
     },
     p4_3: {
