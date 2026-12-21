@@ -2977,13 +2977,28 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
         hiT = q.hi.join('; ');
       var why0 = "Nửa dưới (các số bên trái $M_e$".concat(n % 2 ? ', không tính $M_e$' : '', "): ").concat(loT, " nên $Q_1=").concat(T(q.Q1), "$.<br>Nửa trên: ").concat(hiT, " nên $Q_3=").concat(T(q.Q3), "$.<br>");
       var why;
+      var k4 = Math.floor(n / 4),
+        topV = s[n - k4],
+        botV = s[k4 - 1];
+      var altHi = function altHi() {
+        return R.pick([q.Q3 + c.step, q.Q3 + 2 * c.step, topV, topV + c.step].filter(function (z) {
+          return z >= topV - 1e-9 && Math.abs(z - q.Q3) > 1e-9;
+        }));
+      };
+      var altLo = function altLo() {
+        return R.pick([q.Q1 - c.step, q.Q1 - 2 * c.step, botV, botV - c.step].filter(function (z) {
+          return z <= botV + 1e-9 && Math.abs(z - q.Q1) > 1e-9;
+        }));
+      };
+      if (_tr3 && typ === 'hi' && !(topV > q.Q3)) throw 0;
+      if (_tr3 && typ === 'lo' && !(botV < q.Q1)) throw 0;
       if (typ === 'hi') {
-        var _v3 = _tr3 ? q.Q3 : alt(q.Q3, q.Q1);
+        var _v3 = _tr3 ? q.Q3 : altHi();
         text = "Nhóm $25\\%$ số ".concat(c.who, " ").concat(c.hi, " có ").concat(c.meas, " trên $").concat(T(_v3), "$ ").concat(c.unit, ".");
         ok = Math.abs(_v3 - q.Q3) < 1e-9;
         why = why0 + "$25\\%$ số liệu lớn nhất nằm phía trên $Q_3$, nên ngưỡng là $Q_3=".concat(T(q.Q3), "$ ").concat(c.unit, ".");
       } else if (typ === 'lo') {
-        var _v4 = _tr3 ? q.Q1 : alt(q.Q1, q.Q3);
+        var _v4 = _tr3 ? q.Q1 : altLo();
         text = "Nhóm $25\\%$ số ".concat(c.who, " ").concat(c.lo, " có ").concat(c.meas, " dưới $").concat(T(_v4), "$ ").concat(c.unit, ".");
         ok = Math.abs(_v4 - q.Q1) < 1e-9;
         why = why0 + "$25\\%$ số liệu nhỏ nhất nằm phía dưới $Q_1$, nên ngưỡng là $Q_1=".concat(T(q.Q1), "$ ").concat(c.unit, ".");
