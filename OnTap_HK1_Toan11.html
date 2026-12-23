@@ -114,16 +114,6 @@ table.dt td{padding:2px 12px;text-align:right;border:1px solid #9aa3b2;font-vari
 mjx-container{max-width:100%;overflow-x:auto;overflow-y:hidden}
 /* ---------- luyện đề ---------- */
 .exam{background:var(--paper);border-radius:12px;padding:18px;color:var(--txt)}
-.intro{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
-.intro h2{font:700 24px/1.1 Merriweather,Georgia,serif;font:700 clamp(24px,3vw,34px)/1.1 Merriweather,Georgia,serif;color:#173a6e;margin:0 0 10px;letter-spacing:-.02em}
-.rules{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.rules li{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:10px;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0}
-.rules b{color:#173a6e}
-.rules .pt{font-weight:800;white-space:nowrap}
-.note{border:2px solid var(--red);border-radius:10px;padding:14px 16px;color:#5b1612;background:#fff6f5;font-size:15.5px}
-.note b{color:var(--red)}
-.clock{font:800 56px/1 Nunito,sans-serif;font:800 clamp(56px,8vw,88px)/1 Nunito,sans-serif;color:#173a6e;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-.clockc{display:grid;justify-items:start;gap:8px;background:#f3f6fb;border-radius:12px;padding:18px}
 .bar{position:-webkit-sticky;position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;background:var(--desk);color:var(--on);padding:10px 14px;border-radius:10px;margin-bottom:14px}
 .bar .tm{font:800 26px Nunito,sans-serif;font-variant-numeric:tabular-nums}
 .bar .tm.warn{color:#ffb4ac}
@@ -229,20 +219,20 @@ button,.bub,.opt{touch-action:manipulation;-webkit-tap-highlight-color:transpare
 .phieu>.pt{display:none}
 .phieu .pc{font-weight:700;margin-left:4px}
 }
-@media(max-width:860px){.prac{grid-template-columns:minmax(0,1fr);padding:12px}.dl{display:none}.pick{display:block;margin-bottom:10px}.intro,.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.prac{grid-template-columns:minmax(0,1fr);padding:12px}.dl{display:none}.pick{display:block;margin-bottom:10px}.res{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 .top{padding-top:14px}.top h1{font-size:23px}.top p{display:none}.tabs{margin-top:12px}.tabs a{padding:0 12px;font-size:15px;min-height:42px}
 .wrap{padding-bottom:28px}
 .opts{grid-template-columns:minmax(0,1fr)}
 .sheet{font-size:15.5px;padding:14px 12px 14px 24px}.sheet::before{left:12px}
 .exam{padding:10px}.prac{padding:10px}
-.rules li{grid-template-columns:minmax(0,1fr) auto}.rules li span:first-child{grid-column:1/3}
+
 .bar{gap:8px 10px;padding:8px 10px}.bar .tm{font-size:22px}.bar .pg{font-size:14px}.bar .btn{min-height:42px;padding:0 14px}
 .tfr{grid-template-columns:auto minmax(0,1fr)}.tfr .tfb{grid-column:2;justify-self:end}.tfr .why{grid-column:1/3}
 table.ft,table.dt{font-size:15px}table.ft th,table.ft td{padding:3px 7px}table.dt td{padding:2px 7px}
 .qh b{font-size:16.5px}.qh span{font-size:13.5px}
 .sol{padding:10px 12px}
-.clock{font-size:54px}
+
 }
 @media(max-width:520px){.fw{display:none}.fn{display:block}}
 @media(pointer:coarse),(any-pointer:coarse),(max-width:1000px){
@@ -365,6 +355,105 @@ table.gt tr.pos th{border:0;background:none}
 .exam-lock .tabs a:not(#tab-de){opacity:.4;cursor:not-allowed}
 .howto.leave{color:#c62828;font-weight:700}
 
+/* ---------- Mục Luyện đề: hai thẻ chọn cách luyện ---------- */
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.modes.one{grid-template-columns:minmax(0,1fr);max-width:560px;margin-top:22px}
+.mcard{background:#f3f6fb;border:1.5px solid #dfe5ef;border-radius:14px;padding:18px 20px 20px;font-family:Nunito,sans-serif;color:#1b2230}
+.mtop{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.mtag{font:800 13px/1.2 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5a6b86}
+.mtime{font:800 15px/1.2 Nunito,sans-serif;color:#fff;background:#173a6e;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.mcard.pr .mtime{background:var(--ok)}
+.mcard h2{font:700 24px/1.15 Merriweather,Georgia,serif;color:#173a6e;margin:0 0 8px;letter-spacing:-.01em}
+.mparts{list-style:none;margin:0 0 10px;padding:0;font-size:16px}
+.mparts li{display:flex;align-items:baseline;padding:7px 0;border-bottom:1px solid #dfe5ef}
+.mparts b{color:#173a6e;min-width:4.6em;margin-right:8px;white-space:nowrap}
+.mparts span{-webkit-flex:1;flex:1}
+.mparts i{font-style:normal;font-weight:800;white-space:nowrap;margin-left:10px}
+.mnote{font-size:15px;line-height:1.45;color:#5a6b86;margin:0 0 14px}
+.mgo{width:100%;min-height:52px;font-size:18px}
+.mcard.pr .mgo,.ptools .pprn{background:var(--ok);border-color:var(--ok)}
+.pcode{display:flex;margin-top:12px}
+.pcode input{-webkit-flex:1;flex:1;min-width:0;font:700 17px Nunito,sans-serif;padding:0 12px;min-height:46px;border:2px solid #9fb0cc;border-radius:10px;background:#fff;color:#173a6e;margin-right:8px;-webkit-appearance:none;appearance:none}
+.pcode input::placeholder{color:#8a97ad;font-weight:600}
+.plast{display:flex;flex-wrap:wrap;align-items:center;margin-top:8px;font-size:14px;color:#5a6b86}
+.plast>span{margin:0 8px 6px 0}
+.pcd{font:15px Nunito,sans-serif;padding:5px 12px;margin:0 6px 6px 0;border:1.5px solid #173a6e;border-radius:16px;background:#fff;color:#173a6e;cursor:pointer}
+.pcd small{font-size:12px;color:#5a6b86}
+.perr:empty{display:none}
+.mcard .perr{margin:8px 0 0}
+@media(max-width:900px){.mparts{font-size:15px}.mparts b{min-width:4.3em}}
+@media(max-width:760px){.modes{grid-template-columns:minmax(0,1fr)}.mcard{padding:16px}.mcard h2{font-size:22px}}
+
+/* ---------- Đề in đủ 4 phần ---------- */
+/* iPhone tự phóng to chữ trong khối rộng hơn màn hình (text autosizing): tắt đi để bản xem trước và cách chia trang đúng cỡ chữ thật */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.pwrap,.pwrap *{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
+.ppage,.ppage div,.ppage td{max-height:1000000px}   /* chặn thêm kiểu tự phóng chữ của một số trình duyệt Android */
+.perr{color:#c62828;font-weight:700}
+.perr a{color:#173a6e}
+.ptools{display:flex;flex-wrap:wrap;align-items:center;margin:-4px 0 6px}
+.ptools>*{margin:4px 8px 4px 0}
+.ptools .pcod{font:16px Nunito,sans-serif;margin-right:auto}
+.pwait{font-weight:700;color:#173a6e}
+.pdoc.busy .pwrap,.pdoc.busy .pcod{visibility:hidden}
+.pdoc.busy .ptools .btn{opacity:.45;pointer-events:none}
+.ktf .kd,.ktf .ks{display:inline-block;margin:0 10px 4px 0;font-weight:700}
+.ktf .kd{color:#1b7a3a}.ktf .ks{color:#c62828}
+@media (max-width:600px){.ptools .pprn{-webkit-flex:1 1 100%;flex:1 1 100%;margin-right:0}.ptools [data-act=pnew],.ptools [data-act=pkey]{-webkit-flex:1 1 40%;flex:1 1 40%}.ptools [data-act=pkey]{margin-right:0}}
+.pwrap{overflow:hidden;padding:2px 0}
+.ppage{position:relative;width:210mm;min-height:297mm;padding:8mm 12mm;box-sizing:border-box;margin:0 auto 14px;background:#fff;color:#000;box-shadow:0 1px 8px rgba(0,0,0,.35);font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:1.18;text-align:left}
+.ppage .phd{width:100%;border-collapse:collapse;margin-bottom:.3em}
+.ppage .phd td{text-align:center;vertical-align:middle;padding:0 .3em;line-height:1.3}
+.ppage .phd .pmd{width:5.5em;border:1px solid #000}
+.pnm{margin:.2em 0 .3em}
+.pnm .ln{display:inline-block;border-bottom:1px dotted #000;height:1em;vertical-align:baseline}
+.pnm .w1{width:58%}.pnm .w2{width:18%}
+.ppt{margin:.35em 0 .15em}
+.pq{margin:0 0 .22em}
+.pq.hf{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start}
+.pq .pm{-webkit-flex:1 1 auto;flex:1 1 auto;min-width:0}
+.pq .pf{-webkit-flex:none;flex:none;margin-left:.8em}
+.pq .pf svg{display:block;max-width:none!important}
+.pq .pf .fig{margin:0}
+.pq .pf.wide{margin:.1em 0 .1em 1em}
+.pst p{margin:0}
+.po{margin:.1em 0 0}
+.po .o{display:inline-block;vertical-align:baseline;box-sizing:border-box;padding:.06em .6em .06em 0}
+.po.c4 .o{width:25%;white-space:nowrap}
+.po.c2 .o{width:50%;white-space:nowrap}
+.po.c1 .o{display:block;width:100%}
+.po.c1 .o+.o{margin-top:.28em}
+.pti>div{margin:.05em 0 0 .9em}
+.pend{text-align:center;margin-top:.4em;font-weight:700}
+.ppage table.ft,.ppage table.dt{font-size:1em;margin:.15em 0}
+.ppage .tbwrap{margin:.2em 0;overflow:visible}
+.ppage table.gt tr.pos td{font-size:.85em;padding:0 .3em}
+.ppage table.wr th{white-space:normal;min-width:5em;max-width:7em}
+.ppage table.wr td{padding:0 .3em}
+.po .o svg{max-width:100%!important;height:auto;vertical-align:top}   /* phương án là hình (đồ thị): chữ A., B. nằm ngang mép trên của hình */
+/* Công thức (MathJax dạng SVG) có nét viền dày 0: khi in qua trình in của Windows, nét này bị vẽ thành đường mảnh quanh chữ làm công thức trông như in đậm. Bỏ hẳn nét viền */
+mjx-container[jax="SVG"] [stroke-width="0"]{stroke:none!important}
+.ppage table.ft th,.ppage table.ft td,.ppage table.dt td{padding:0 .45em;line-height:1.25;white-space:nowrap;min-width:0;max-width:none;background:none;border-color:#000}
+.pkey{margin-top:10px;padding-top:12px;border-top:2px solid #173a6e}
+.pkey h3{font:700 20px/1.2 Merriweather,Georgia,serif;color:#173a6e;margin:0 0 6px}
+.pkey h4{margin:12px 0 4px;color:#173a6e}
+.kbs{display:flex;flex-wrap:wrap}
+.kb{display:inline-block;margin:0 6px 6px 0;border:1.5px solid #9fb0cc;border-radius:8px;overflow:hidden;text-align:center;min-width:2.6em}
+.kb i{display:block;font-style:normal;background:#eef2f8;padding:1px 6px;font-size:13px}
+.kb b{display:block;padding:2px 6px;font-size:16px}
+.ksol{margin:8px 0}
+.kpt{margin-top:12px;font-size:15px}
+@media print{
+  @page{size:A4;margin:8mm 12mm}
+  body.pmode{background:#fff!important}
+  body.pmode .top,body.pmode .foot,body.pmode .ptools,body.pmode .howto,body.pmode .perr,body.pmode .pwait,body.pmode .pkey,body.pmode #exam,body.pmode #scrim,body.pmode #modal,body.pmode #oterr{display:none!important}
+  body.pmode .wrap,body.pmode #v-de,body.pmode #pdoc{margin:0!important;padding:0!important;max-width:none!important;background:none!important;box-shadow:none!important;border:0!important;border-radius:0!important}
+  body.pmode .pwrap{zoom:1!important;overflow:visible;padding:0}
+  body.pmode .ppage{width:auto;min-height:0;padding:0;margin:0;box-shadow:none}
+  body.pmode .ppage+.ppage{page-break-before:always;break-before:page}
+  body.pmode .ppage:empty{display:none}
+}
+
 </style>
 <script>
 window.MathJax = {
@@ -379,7 +468,7 @@ window.MathJax = {
 <header class="top">
   <h1>Ôn tập kiểm tra học kì I, Toán 11</h1>
   <p>Luyện từng dạng bài của đề cương năm học 2026–2027 với số liệu mới sau mỗi lần bấm, hoặc làm thử phần trắc nghiệm 7 điểm trong 40 phút.</p>
-  <nav class="tabs" aria-label="Chọn trang"><a href="#luyen-dang" id="tab-dang"><span class="tfull">Luyện theo dạng</span><span class="tshort">Theo dạng</span></a><a href="#luyen-de" id="tab-de"><span class="tfull">Luyện đề 7 điểm</span><span class="tshort">Luyện đề</span></a><a href="#cong-thuc" id="tab-ct">Công thức</a></nav>
+  <nav class="tabs" aria-label="Chọn trang"><a href="#luyen-dang" id="tab-dang"><span class="tfull">Luyện theo dạng</span><span class="tshort">Theo dạng</span></a><a href="#luyen-de" id="tab-de"><span class="tfull">Luyện đề</span><span class="tshort">Luyện đề</span></a><a href="#cong-thuc" id="tab-ct">Công thức</a></nav>
 </header>
 <main class="wrap">
   <section id="v-dang" class="view" aria-label="Luyện theo dạng">
@@ -391,7 +480,7 @@ window.MathJax = {
       </div>
     </div>
   </section>
-  <section id="v-de" class="view" aria-label="Luyện đề"><div class="exam" id="exam"></div></section>
+  <section id="v-de" class="view" aria-label="Luyện đề"><div class="exam" id="exam"></div><div class="exam pdoc" id="pdoc" hidden></div></section>
   <section id="v-ct" class="view" aria-label="Công thức cần nhớ">
     <div class="exam ct">
       <div class="cthead">
@@ -1149,6 +1238,9 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       val: s.u[m] + (x - c) / s.ns[m] * s.h
     };
   }
+  var atEdge = function atEdge(s, q) {
+    return q.m < s.k - 1 && Math.abs(q.C + s.ns[q.m] - q.x) < 1e-9;
+  };
   function quartSol(s, p) {
     var q = quart(s, p),
       nm = ['', 'Q_1', 'Q_2', 'Q_3'][p],
@@ -1172,6 +1264,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     modeInfo: modeInfo,
     quart: quart,
     quartSol: quartSol,
+    atEdge: atEdge,
     vn: vn,
     tn: tn
   };
@@ -1524,7 +1617,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     };
     if (t === 3) {
       var _q2 = GS.quart(s, 3);
-      if (_q2.m < s.k - 1 && Math.abs(_q2.C + s.ns[_q2.m] - _q2.x) < 1e-9) throw 0;
+      if (GS.atEdge(s, _q2)) throw 0;
       var others = R.sample(_toConsumableArray(Array(s.k).keys()).filter(function (i) {
         return i !== _q2.m;
       }), 3);
@@ -1638,7 +1731,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     }
     if (t === 1) {
       var q = GS.quart(s, 2);
-      if (q.m < s.k - 1 && Math.abs(q.C + s.ns[q.m] - q.x) < 1e-9) throw 0;
+      if (GS.atEdge(s, q)) throw 0;
       var _others = R.sample(_toConsumableArray(Array(s.k).keys()).filter(function (i) {
         return i !== q.m;
       }), 3);
@@ -5522,7 +5615,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var i;
     do {
       i = R.int(0, IV2.length - 1);
-    } while (i === last && IV2.length > 1);
+    } while (!OT.lv.fixed && i === last && IV2.length > 1);
     last = i;
     var r = OT.solveIV2(i);
     var stem = r.Fg.cfg.text + "<br>a) Chứng minh ".concat(claimT(r.ca), ".<br>b) Chứng minh ").concat(claimT(r.cb), ".");
@@ -5574,6 +5667,22 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
   OT.EXAM = ['p1_1', 'p1_2', 'p1_3', 'p1_4', 'p1_5', 'p1_6', 'p1_7', 'p1_8', 'p1_9', 'p1_10', 'p1_11', 'p1_12', 'p2_1', 'p2_2', 'p3_1', 'p3_2', 'p3_3', 'p3_4'];
   OT.tfScore = function (k) {
     return [0, 0.1, 0.25, 0.5, 1][k];
+  };
+  OT.PRINT = {
+    v: 1,
+    ids: OT.EXAM.concat(['p4_1', 'p4_2']),
+    lv: {
+      ok: 3,
+      n: 10,
+      fixed: true
+    },
+    seed: function seed(code, i) {
+      var h = Math.imul(code ^ 0x9e3779b9, 2654435761) + Math.imul(i + 1, 40503) >>> 0;
+      h ^= h >>> 15;
+      h = Math.imul(h, 2246822507);
+      h ^= h >>> 13;
+      return h >>> 0 || 1;
+    }
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 (function (G) {
@@ -5874,10 +5983,11 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       behavior: reduced() ? 'auto' : 'smooth'
     });
   };
-  var modal = function modal(t, p, ok, fn, list) {
+  var modal = function modal(t, p, ok, fn, list, no) {
     $('#mh').textContent = t;
     $('#mp').textContent = p;
     $('#mok').textContent = ok;
+    $('#mno').textContent = no || 'Làm tiếp';
     var ml = $('#mlist');
     ml.innerHTML = list || '';
     ml.hidden = !list;
@@ -6183,7 +6293,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     if (p) p.parentNode.removeChild(p);
   };
   var hlRow = function hlRow(row, keep) {
-    var box = $('#pq'),
+    var box = row.closest('#pkey') || $('#pq'),
       was = row.classList.contains('on') && !keep;
     [].slice.call(box.querySelectorAll('.he-r>span.on')).forEach(function (x) {
       return x.classList.remove('on');
@@ -6239,7 +6349,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     if (!E) renderIntro();else if (E.done) renderResult();else renderPaper();
   };
   var renderIntro = function renderIntro() {
-    var h = "<div class=\"intro\"><div><h2>Luyện đề trắc nghiệm 7 điểm</h2>\n      <ul class=\"rules\"><li><span><b>Phần I</b></span><span>12 câu trắc nghiệm nhiều phương án, mỗi câu 0,25 điểm</span><span class=\"pt\">3 điểm</span></li>\n      <li><span><b>Phần II</b></span><span>2 câu đúng sai, mỗi câu 4 ý. Đúng 1 ý được 0,1 điểm, 2 ý được 0,25 điểm, 3 ý được 0,5 điểm, cả 4 ý được 1 điểm</span><span class=\"pt\">2 điểm</span></li>\n      <li><span><b>Phần III</b></span><span>4 câu trả lời ngắn, tô đáp số trên phiếu, mỗi câu 0,5 điểm</span><span class=\"pt\">2 điểm</span></li></ul>\n      <div class=\"acts\"><button class=\"btn\" type=\"button\" data-act=\"start\">Bắt đầu làm bài</button></div></div>\n      <div class=\"clockc\"><div class=\"clock\">40:00</div><div class=\"note\"><b>Dặn dò:</b> Đề kiểm tra thật làm trong <b>60 phút</b>. Hãy tập làm xong phần trắc nghiệm 7 điểm trong <b>40 phút</b>, để dành <b>20 phút</b> còn lại tập trung cho phần tự luận (3 điểm).</div><p class=\"howto\">Hết 40 phút, bài tự động được nộp và chấm. Có thể chọn đáp án ngay trên từng câu hoặc trên phiếu trả lời. Mỗi lần làm là một đề mới, có lời giải chi tiết sau khi nộp.</p></div></div>";
+    var h = "<div class=\"modes\"><section class=\"mcard\"><div class=\"mtop\"><span class=\"mtag\">Làm trên máy</span><span class=\"mtime\">40 phút</span></div>\n      <h2>Trắc nghiệm 7 điểm</h2>\n      <ul class=\"mparts\"><li><b>Phần I</b><span>12 câu 4 phương án</span><i>3 điểm</i></li><li><b>Phần II</b><span>2 câu đúng sai</span><i>2 điểm</i></li><li><b>Phần III</b><span>4 câu trả lời ngắn</span><i>2 điểm</i></li></ul>\n      <p class=\"mnote\">Đề thật làm 60 phút: tập làm xong phần này trong 40 phút, dành 20 phút cho tự luận.</p>\n      <button class=\"btn mgo\" type=\"button\" data-act=\"start\">Bắt đầu làm bài</button></section>".concat(pEntry(), "</div>");
     setHTML($('#exam'), h);
   };
   var inter = function inter(i) {
@@ -6459,7 +6569,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var f = function f() {
       if (!E || E.done) {
         clearInterval(timer);
-        tabDe('Luyện đề 7 điểm', 'Luyện đề');
+        tabDe('Luyện đề', 'Luyện đề');
         return;
       }
       var left = Math.max(0, Math.round((E.start + E.dur * 1000 - Date.now()) / 1000));
@@ -6538,7 +6648,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     E.auto = !!auto;
     saveE();
     clearInterval(timer);
-    tabDe('Luyện đề 7 điểm', 'Luyện đề');
+    tabDe('Luyện đề', 'Luyện đề');
     lockOff();
     renderResult();
     var ex = $('#exam');
@@ -6577,7 +6687,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
       var mk = q.kind === 'tf' ? "Đúng ".concat(dt.k, "/4 ý, ").concat(pts(dt.pts), " điểm") : dt.ok ? "Đúng, +".concat(pts(dt.pts)) : a === undefined || dt.r && dt.r.empty ? 'Bỏ trống' : 'Sai, 0 điểm';
       h += "<article class=\"sheet".concat(dt.ok ? ' okq' : '', "\" id=\"eq").concat(i, "\"><div class=\"qh\"><b>Câu ").concat(d.no, "</b><span>").concat(d.name, "</span><span class=\"mark ").concat(dt.ok ? 'good' : 'bad', "\">").concat(mk, "</span></div><div class=\"stem\">").concat(q.stem, "</div>").concat(q.fig ? "<div class=\"fig\">".concat(q.fig, "</div>") : '').concat(body, "</article>");
     });
-    setHTML($('#exam'), h + '</div><div class="acts"><button class="btn" type="button" data-act="new">Làm đề mới</button></div>');
+    setHTML($('#exam'), h + '</div><div class="acts"><button class="btn" type="button" data-act="new">Làm đề mới</button></div><div class="modes one">' + pEntry() + '</div>');
   };
   var unanswered = function unanswered() {
     var out = [];
@@ -6604,6 +6714,387 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     $('#exam').scrollIntoView({
       block: 'start'
     });
+  };
+  var pPaper = function pPaper(code) {
+    return PR.ids.map(function (id, i) {
+      var q = make(id, PR.seed(code, i), PR.lv);
+      return {
+        id: id,
+        kind: q.kind,
+        stem: q.stem,
+        fig: q.fig || '',
+        options: q.options,
+        items: q.items && q.items.map(function (it) {
+          return {
+            text: it.text,
+            truth: it.truth
+          };
+        }),
+        answer: q.answer,
+        answerStr: q.answerStr,
+        solution: q.kind === 'essay' ? q.solution : ''
+      };
+    });
+  };
+  var pEntry = function pEntry() {
+    var recent = PS.list.map(function (d) {
+      return "<button type=\"button\" class=\"pcd\" data-act=\"popen\" data-code=\"".concat(d.code, "\"><b>").concat(d.code, "</b> <small>").concat(clock(d.t0), "</small></button>");
+    }).join('');
+    return "<section class=\"mcard pr\" id=\"pentry\"><div class=\"mtop\"><span class=\"mtag\">In ra giấy</span><span class=\"mtime\">60 phút</span></div>\n      <h2>Đề đủ 4 phần</h2>\n      <ul class=\"mparts\"><li><b>Phần I–III</b><span>18 câu trắc nghiệm</span><i>7 điểm</i></li><li><b>Phần IV</b><span>2 câu tự luận</span><i>3 điểm</i></li></ul>\n      <p class=\"mnote\">Vừa 2 trang A4. Làm xong, mở lại đề để xem đáp án.</p>\n      <button class=\"btn mgo\" type=\"button\" data-act=\"pmake\">Tạo đề in</button>\n      <div class=\"pcode\"><input id=\"pcin\" type=\"text\" inputmode=\"numeric\" maxlength=\"6\" autocomplete=\"off\" placeholder=\"Nhập mã đề đã in\" aria-label=\"Mã đề đã in\"><button class=\"btn alt\" type=\"button\" data-act=\"popen\">Mở lại</button></div>\n      <p class=\"perr\" id=\"perr\" aria-live=\"polite\"></p>\n      ".concat(recent ? "<div class=\"plast\"><span>Đề gần đây:</span>".concat(recent, "</div>") : '', "</section>");
+  };
+  var pQ = function pQ(q) {
+    var d = DMAP[q.id];
+    var pts = d.part === 4 ? d.no === 1 ? ' (1 điểm)' : ' (2 điểm)' : '';
+    var h = "<div class=\"pst\"><b>Câu ".concat(d.no).concat(pts, ".</b> ").concat(q.stem, "</div>");
+    if (q.kind === 'mcq') h += '<div class="po c1">' + q.options.map(function (o, j) {
+      return "<span class=\"o\"><b>".concat(LET[j], ".</b> ").concat(o, "</span>");
+    }).join('') + '</div>';else if (q.kind === 'tf') h += '<div class="pti">' + q.items.map(function (it, k) {
+      return "<div><b>".concat('abcd'[k], ")</b> ").concat(it.text, "</div>");
+    }).join('') + '</div>';
+    return q.fig ? "<div class=\"pq hf\" data-p=\"".concat(d.part, "\"><div class=\"pm\">").concat(h, "</div><div class=\"pf\">").concat(q.fig, "</div></div>") : "<div class=\"pq\">".concat(h, "</div>");
+  };
+  var pSheet = function pSheet(d) {
+    var h = "<table class=\"phd\"><tr><td><b>ĐỀ ÔN TẬP KIỂM TRA HỌC KÌ I</b><br>Năm học 2026–2027</td><td><b>Môn: TOÁN 11</b><br><i>Thời gian làm bài: 60 phút</i></td><td class=\"pmd\">Mã đề<br><b>".concat(d.code, "</b></td></tr></table>\n      <div class=\"pnm\">Họ và tên: <span class=\"ln w1\"></span> Lớp: <span class=\"ln w2\"></span></div>");
+    var lp = 0;
+    d.paper.forEach(function (q) {
+      var p = DMAP[q.id].part;
+      if (p !== lp) {
+        lp = p;
+        h += "<div class=\"ppt\">".concat(PTIT[p], "</div>");
+      }
+      h += pQ(q);
+    });
+    return "<div class=\"ppage\" id=\"pp1\">".concat(h, "<div class=\"pend\">— HẾT —</div></div><div class=\"ppage\" id=\"pp2\"></div>");
+  };
+  var inkRight = function inkRight(o) {
+    var r = -1e9;
+    var add = function add(R) {
+      if (R.width > 0) r = Math.max(r, R.right);
+    };
+    var w = document.createTreeWalker(o, NodeFilter.SHOW_TEXT, null, false);
+    var n;
+    while (n = w.nextNode()) {
+      if (!n.nodeValue.trim()) continue;
+      var g = document.createRange();
+      g.selectNodeContents(n);
+      Array.prototype.forEach.call(g.getClientRects(), add);
+    }
+    Array.prototype.forEach.call(o.querySelectorAll('mjx-math, svg, img'), function (e) {
+      return add(e.getBoundingClientRect());
+    });
+    return r;
+  };
+  var poFit = function poFit(po, em) {
+    var os = Array.prototype.slice.call(po.children);
+    po.className = 'po c1';
+    var h1 = os.map(function (o) {
+      return o.offsetHeight;
+    });
+    var fits = function fits() {
+      return os.every(function (o, i) {
+        return o.offsetHeight <= h1[i] + 2 && inkRight(o) <= o.getBoundingClientRect().right - 0.8 * em;
+      });
+    };
+    po.className = 'po c4';
+    if (fits()) return;
+    po.className = 'po c2';
+    if (fits()) return;
+    po.className = 'po c1';
+  };
+  var figFit = function figFit(pf, em) {
+    var g = pf.querySelector('svg');
+    if (!g) return;
+    var vb = (g.getAttribute('viewBox') || '').split(/[\s,]+/).map(Number);
+    var w0 = vb.length === 4 && vb[2] ? vb[2] : +g.getAttribute('width') || 200,
+      h0 = vb.length === 4 && vb[3] ? vb[3] : +g.getAttribute('height') || 150;
+    var wide = w0 / h0 > 3.6;
+    if (wide && pf.parentNode.classList.contains('hf')) {
+      var pq = pf.parentNode,
+        st = pq.querySelector('.pst');
+      pq.classList.remove('hf');
+      st.parentNode.insertBefore(pf, st.nextSibling);
+      pf.classList.add('wide');
+    }
+    var hmax = 8;
+    var w = wide ? Math.min(pf.parentNode.clientWidth, 5.2 * em * w0 / h0) : Math.min(16 * em, hmax * em * w0 / h0);
+    g.style.width = w + 'px';
+    g.style.height = w * h0 / w0 + 'px';
+    pf.style.width = w + 'px';
+    g.style.overflow = 'visible';
+    var s = w / w0;
+    Array.prototype.forEach.call(g.querySelectorAll('text'), function (t) {
+      if (!t.hasAttribute('data-fs')) t.setAttribute('data-fs', t.getAttribute('font-size') || '16');
+      var f0 = +t.getAttribute('data-fs');
+      t.setAttribute('font-size', Math.max(f0, Math.min(f0 * 1.8, 0.8 * em / s)).toFixed(1));
+    });
+  };
+  var tableFit = function tableFit(t) {
+    t.classList.remove('wr');
+    t.style.fontSize = '';
+    var over = function over() {
+      return t.offsetWidth > t.parentNode.clientWidth + 1;
+    };
+    if (!over()) return;
+    t.classList.add('wr');
+    if (!over()) return;
+    t.style.fontSize = '.9em';
+    if (!over()) return;
+    t.style.fontSize = '.82em';
+  };
+  var pFit = function pFit(sizes) {
+    var p1 = $('#pp1'),
+      p2 = $('#pp2'),
+      wrap = $('#pdoc .pwrap');
+    wrap.style.zoom = '';
+    Array.prototype.slice.call(p2.children).forEach(function (c) {
+      return p1.appendChild(c);
+    });
+    var bl = Array.prototype.slice.call(p1.children);
+    var bot = function bot(b) {
+      return b.offsetTop + b.offsetHeight;
+    };
+    var _loop14 = function _loop14() {
+        var em = sizes[si][0] * 4 / 3;
+        p1.style.fontSize = p2.style.fontSize = sizes[si][0] + 'pt';
+        p1.style.lineHeight = p2.style.lineHeight = sizes[si][1];
+        p1.querySelectorAll('.pf').forEach(function (f) {
+          return figFit(f, em);
+        });
+        p1.querySelectorAll('.po').forEach(function (po) {
+          return poFit(po, em);
+        });
+        p1.querySelectorAll('table').forEach(tableFit);
+        var t0 = bl[0].offsetTop;
+        var k = bl.findIndex(function (b) {
+          return bot(b) - t0 > PAGE_H;
+        });
+        if (k < 0) {
+          pZoom();
+          return {
+            v: sizes[si][0]
+          };
+        }
+        while (k > 0 && bl[k - 1].classList.contains('ppt')) k--;
+        if (bot(bl[bl.length - 1]) - bl[k].offsetTop <= PAGE_H) {
+          bl.slice(k).forEach(function (b) {
+            return p2.appendChild(b);
+          });
+          pZoom();
+          return {
+            v: sizes[si][0]
+          };
+        }
+      },
+      _ret5;
+    for (var si = 0; si < sizes.length; si++) {
+      _ret5 = _loop14();
+      if (_ret5) return _ret5.v;
+    }
+    pZoom();
+    return false;
+  };
+  var pZoom = function pZoom() {
+    var box = $('#pdoc'),
+      wrap = $('#pdoc .pwrap');
+    if (!wrap || box.hidden || !box.clientWidth) return;
+    var cs = getComputedStyle(box);
+    var z = Math.min(1, (box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2) / (210 * MM));
+    wrap.style.zoom = z < 0.999 ? z.toFixed(3) : '';
+  };
+  var pKeyHTML = function pKeyHTML(d) {
+    var part = function part(n) {
+      return d.paper.filter(function (q) {
+        return DMAP[q.id].part === n;
+      });
+    };
+    var box = function box(i, v) {
+      return "<span class=\"kb\"><i>".concat(i, "</i><b>").concat(v, "</b></span>");
+    };
+    var h = "<h3>Đáp án đề mã ".concat(d.code, "</h3>");
+    h += '<h4>Phần I</h4><div class="kbs">' + part(1).map(function (q, i) {
+      return box(i + 1, LET[q.answer]);
+    }).join('') + '</div>';
+    h += '<h4>Phần II</h4>' + part(2).map(function (q, i) {
+      return "<p class=\"ktf\"><b>Câu ".concat(i + 1, ":</b> ") + q.items.map(function (it, k) {
+        return "<span class=\"".concat(it.truth ? 'kd' : 'ks', "\">").concat('abcd'[k], ") ").concat(it.truth ? 'Đúng' : 'Sai', "</span>");
+      }).join(' ') + '</p>';
+    }).join('');
+    h += '<h4>Phần III</h4><div class="kbs">' + part(3).map(function (q, i) {
+      return box(i + 1, String(q.answerStr).replace(/-/g, '−'));
+    }).join('') + '</div>';
+    h += '<h4>Phần IV</h4>' + part(4).map(function (q, i) {
+      return "<div class=\"ksol\"><p><b>Câu ".concat(i + 1, ".</b></p><div class=\"sol\">").concat(q.solution, "</div></div>");
+    }).join('');
+    h += '<p class="kpt"><b>Cách tính điểm:</b> Phần I mỗi câu đúng 0,25 điểm. Phần II mỗi câu: đúng 1 ý được 0,1 điểm, 2 ý được 0,25 điểm, 3 ý được 0,5 điểm, cả 4 ý được 1 điểm. Phần III mỗi câu đúng 0,5 điểm. Phần IV câu 1 được 1 điểm, câu 2 được 2 điểm.</p>';
+    return h;
+  };
+  var pKey = function pKey() {
+    var k = $('#pkey'),
+      b = $('#pdoc [data-act=pkey]');
+    if (!PD.show) {
+      k.hidden = true;
+      k.innerHTML = '';
+      b.textContent = 'Xem đáp án';
+      return;
+    }
+    k.hidden = false;
+    b.textContent = 'Ẩn đáp án';
+    setHTML(k, pKeyHTML(PD));
+    k.scrollIntoView({
+      block: 'start'
+    });
+  };
+  var pKeyAsk = function pKeyAsk() {
+    var m = Math.max(0, Math.floor((Date.now() - PD.t0) / 60000));
+    var t = m < 60 ? "Thời gian làm bài là 60 phút. Đề này được tạo lúc ".concat(clock(PD.t0), ", mới được ").concat(m, " phút, còn ").concat(60 - m, " phút nữa mới hết giờ.") : "Đề này được tạo lúc ".concat(clock(PD.t0), ", đã đủ 60 phút làm bài.");
+    modal(m < 60 ? 'Chưa hết 60 phút' : 'Xem đáp án?', t + ' Bạn đã làm xong bài và muốn xem đáp án?', 'Đã làm xong', function () {
+      return modal('Xác nhận lần 2', 'Sau khi xem đáp án, bạn không sửa bài đã làm nữa mà dùng bút khác màu để tự chấm. Hiện đáp án ngay bây giờ?', 'Hiện đáp án', function () {
+        PD.show = true;
+        saveP();
+        pKey();
+      }, '', 'Chưa xem');
+    }, '', 'Làm tiếp');
+  };
+  var howto = function howto(code) {
+    var how = IOS ? 'bấm <b>Lưu PDF / In đề</b>, chọn nút <b>Chia sẻ</b> rồi <b>Lưu vào Tệp</b>.' : ANDROID ? 'bấm <b>Lưu PDF / In đề</b>, chọn máy in là <b>Lưu dưới dạng PDF</b>.' : 'bấm <b>Lưu PDF / In đề</b>, chọn <b>Lưu dưới dạng PDF</b> hoặc chọn máy in.';
+    return "<p class=\"howto\">Cách lưu: ".concat(how, " Nhớ mã đề <b>").concat(code, "</b> để mở lại đáp án.") + (IOS || ANDROID ? ' Không thấy hộp thoại in thì mở trang bằng Safari hoặc Chrome.' : '') + '</p>';
+  };
+  var pOpen = function pOpen(code, isNew, tries) {
+    if (pBusy) return;
+    pBusy = true;
+    var local = PS.list.find(function (x) {
+      return x.code === code;
+    });
+    var d = local || {
+      code: code,
+      t0: Date.now(),
+      show: false,
+      paper: pPaper(code),
+      old: Math.floor(code / 100000) !== PR.v
+    };
+    PD = d;
+    $('#exam').hidden = true;
+    var box = $('#pdoc');
+    box.hidden = false;
+    box.classList.add('busy');
+    pmode();
+    var h = "<div class=\"ptools\"><button class=\"btn alt\" type=\"button\" data-act=\"pback\">‹ Quay lại</button><span class=\"pcod\">Mã đề <b>".concat(d.code, "</b></span>\n      <button class=\"btn pprn\" type=\"button\" data-act=\"pprint\">Lưu PDF / In đề</button><button class=\"btn alt\" type=\"button\" data-act=\"pnew\">Trộn đề khác</button><button class=\"btn red\" type=\"button\" data-act=\"pkey\">").concat(d.show ? 'Ẩn đáp án' : 'Xem đáp án', "</button></div>\n      ").concat(howto(d.code), "\n      <p class=\"perr\" id=\"pblock\" hidden></p>\n      ").concat(d.old ? '<p class="perr">Mã đề này được tạo từ bản cũ của trang nên đề hiện ra có thể khác đề đã in. Hãy trộn đề mới.</p>' : '', "\n      <p class=\"pwait\" id=\"pwait\">").concat(isNew ? 'Đang trộn đề và xếp vào 2 trang…' : 'Đang mở đề…', "</p><div class=\"pwrap\">").concat(pSheet(d), "</div><section class=\"pkey\" id=\"pkey\" hidden></section>");
+    if (isNew && !tries) box.scrollIntoView({
+      block: 'start'
+    });
+    var typed = false;
+    var tp = setHTML(box, h).then(function () {
+      typed = true;
+    });
+    Promise.race([tp, new Promise(function (r) {
+      return setTimeout(r, mjFailed ? 50 : 9000);
+    })]).then(function () {
+      if (PD !== d) {
+        pBusy = false;
+        return;
+      }
+      if (!typed) tp.then(function () {
+        if (PD === d && !pBusy) {
+          d.fs = pFit(SIZES_OPEN);
+          saveP();
+        }
+      });
+      var last = isNew && (tries || 0) >= 5;
+      var fs = pFit(isNew && !last ? SIZES : SIZES_OPEN);
+      if (fs === false && isNew && !last) {
+        pBusy = false;
+        pCreate((tries || 0) + 1);
+        return;
+      }
+      d.fs = fs;
+      if (!local) PS.list.unshift(d);else PS.list = [d].concat(PS.list.filter(function (x) {
+        return x !== d;
+      }));
+      saveP();
+      $('#pwait').hidden = true;
+      box.classList.remove('busy');
+      pBusy = false;
+      if (d.show) pKey();
+    });
+  };
+  var pCreate = function pCreate(tries) {
+    var code;
+    do {
+      code = PR.v * 100000 + Math.floor(Math.random() * 100000);
+    } while (PS.list.some(function (x) {
+      return x.code === code;
+    }));
+    pOpen(code, true, tries);
+  };
+  var pPrint = function pPrint() {
+    if (!FRAMED) {
+      window.print();
+      return;
+    }
+    var css = Array.prototype.map.call(document.querySelectorAll('style'), function (x) {
+      return x.textContent;
+    }).join('\n');
+    var cache = document.getElementById('MJX-SVG-global-cache');
+    var html = "<!DOCTYPE html><html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Đề ôn tập HK1 Toán 11 – mã đề ".concat(PD.code, "</title><style>").concat(css, "</style>") + '<style>body{background:#e9edf3;color:#111;margin:0;padding:10px 0}.pwrap{zoom:1!important;overflow:visible}.pbar{font:15px/1.4 Nunito,Arial,sans-serif;color:#4a3800;max-width:210mm;margin:0 auto 10px;padding:8px 12px;background:#fff8e1;border:1px solid #e0c36a;border-radius:8px}.pbar b{color:#2a1f00}@media print{.pbar{display:none}body{background:#fff;padding:0}}</style></head>' + "<body class=\"pmode\"><p class=\"pbar\">Đề mã <b>".concat(PD.code, "</b>. Nếu hộp thoại in không tự hiện, bấm <b>Ctrl + P</b> (máy tính) hoặc nút <b>Chia sẻ</b> rồi chọn <b>In</b> (điện thoại), sau đó chọn <b>Lưu dưới dạng PDF</b>.</p>") + (cache ? cache.outerHTML : '') + "<div class=\"pwrap\">".concat($('#pdoc .pwrap').innerHTML, "</div>") + '<script>window.onload=function(){setTimeout(function(){try{window.print()}catch(e){}},400)};<\/script></body></html>';
+    var w = null;
+    try {
+      w = window.open('', '_blank');
+    } catch (e) {
+      w = null;
+    }
+    if (w) {
+      try {
+        w.document.open();
+        w.document.write(html);
+        w.document.close();
+        return;
+      } catch (e) {
+        try {
+          w.location.href = URL.createObjectURL(new Blob([html], {
+            type: 'text/html'
+          }));
+          return;
+        } catch (e2) {
+          try {
+            w.close();
+          } catch (e3) {}
+        }
+      }
+    }
+    var n = $('#pblock');
+    n.innerHTML = "Trình duyệt đang chặn lệnh in vì trang được mở bên trong một khung (ví dụ bản xem thử trên Claude). Hãy <a href=\"".concat(SITE, "\" target=\"_blank\" rel=\"noopener\">mở trang gochoctap</a> bằng Safari hoặc Chrome, nhập mã đề <b>").concat(PD.code, "</b> rồi bấm Lưu PDF / In đề.");
+    n.hidden = false;
+  };
+  var pClose = function pClose() {
+    PD = null;
+    var box = $('#pdoc');
+    box.hidden = true;
+    box.innerHTML = '';
+    box.classList.remove('busy');
+    $('#exam').hidden = false;
+    pmode();
+    renderExam();
+    var e = $('#pentry') || $('#exam');
+    e.scrollIntoView({
+      block: 'start'
+    });
+  };
+  var pEntryClick = function pEntryClick(a, el) {
+    if (a === 'pmake') {
+      pCreate(0);
+      return true;
+    }
+    if (a === 'popen') {
+      var v = (el.dataset.code || ($('#pcin') || {}).value || '').replace(/\s/g, '');
+      if (!/^[1-9]\d{5}$/.test(v)) {
+        $('#perr').textContent = 'Mã đề gồm đúng 6 chữ số, ví dụ 123456.';
+        $('#pcin').focus();
+        return true;
+      }
+      pOpen(+v, false);
+      return true;
+    }
+    return false;
   };
   var fsEnter = function fsEnter() {
     if (!fsOK || fsBlocked || fsOn()) return;
@@ -7000,6 +7491,7 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     var act = e.target.closest('[data-act]');
     if (act) {
       var a = act.dataset.act;
+      if (pEntryClick(a, act)) return;
       if (a === 'start') {
         startExam();
         return;
@@ -7113,6 +7605,77 @@ function _toPrimitive(t, e) { if ("object" != _typeof(t) || !t) return t; var r;
     if (!b) return;
     closeModal();
     jumpTo(+b.dataset.goto);
+  });
+  var PR = OT.PRINT,
+    MM = 96 / 25.4;
+  var PAGE_H = 271 * MM;
+  var SIZES = [[12, 1.18], [11.5, 1.18], [11, 1.18], [11, 1.12]];
+  var SIZES_OPEN = SIZES.concat([[10.5, 1.15], [10, 1.15]]);
+  var PS = store.get('ot11_print', null) || {
+      list: []
+    },
+    PD = null,
+    pBusy = false;
+  var saveP = function saveP() {
+    PS.list = PS.list.slice(0, 4);
+    store.set('ot11_print', PS);
+  };
+  var z2 = function z2(n) {
+    return (n < 10 ? '0' : '') + n;
+  };
+  var clock = function clock(t) {
+    var d = new Date(t);
+    return "".concat(z2(d.getHours()), ":").concat(z2(d.getMinutes()), " ngày ").concat(d.getDate(), "/").concat(d.getMonth() + 1);
+  };
+  var UA = navigator.userAgent || '';
+  var IOS = /iPhone|iPad|iPod/.test(UA) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1,
+    ANDROID = /Android/.test(UA);
+  var PTIT = ['', '<b>PHẦN I. Trắc nghiệm nhiều phương án (3 điểm).</b> Mỗi câu chỉ chọn một phương án.', '<b>PHẦN II. Trắc nghiệm đúng sai (2 điểm).</b> Ở mỗi ý a), b), c), d) của mỗi câu, chọn đúng hoặc sai.', '<b>PHẦN III. Trả lời ngắn (2 điểm).</b> Ghi đáp số của mỗi câu.', '<b>PHẦN IV. Tự luận (3 điểm).</b> Trình bày lời giải đầy đủ.'];
+  window.addEventListener('resize', function () {
+    if (PD && !pBusy) pZoom();
+  });
+  var pmode = function pmode() {
+    return document.body.classList.toggle('pmode', !!PD && location.hash === '#luyen-de');
+  };
+  window.addEventListener('hashchange', function () {
+    pmode();
+    if (PD && !pBusy && location.hash === '#luyen-de') setTimeout(pZoom, 0);
+  });
+  var FRAMED = function () {
+    try {
+      return window.self !== window.top;
+    } catch (e) {
+      return true;
+    }
+  }();
+  var SITE = 'https://hlinhmar.github.io/gochoctap/OnTap_HK1_Toan11.html#luyen-de';
+  $('#exam').addEventListener('keydown', function (e) {
+    if (e.target.id === 'pcin' && e.key === 'Enter') {
+      e.preventDefault();
+      pEntryClick('popen', e.target);
+    }
+  });
+  $('#exam').addEventListener('input', function (e) {
+    if (e.target.id === 'pcin' && $('#perr')) $('#perr').textContent = '';
+  });
+  $('#pdoc').addEventListener('click', function (e) {
+    var hr = e.target.closest('#pkey .he-r>span.hr');
+    if (hr) {
+      hlRow(hr);
+      return;
+    }
+    var b = e.target.closest('[data-act]');
+    if (!b || !PD || pBusy) return;
+    var a = b.dataset.act;
+    if (a === 'pback') pClose();else if (a === 'pprint') pPrint();else if (a === 'pnew') modal('Trộn đề khác?', "Đề mã ".concat(PD.code, " vẫn mở lại được bằng mã này ở mục Luyện đề."), 'Trộn đề khác', function () {
+      return pCreate(0);
+    }, '', 'Thôi');else if (a === 'pkey') {
+      if (PD.show) {
+        PD.show = false;
+        saveP();
+        pKey();
+      } else pKeyAsk();
+    }
   });
   var running = function running() {
     return !!(E && !E.done);
