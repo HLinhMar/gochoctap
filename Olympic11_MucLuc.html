@@ -43,6 +43,7 @@ p{margin:0}a{color:var(--accent)}img{max-width:100%}
 .o div{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:5px}
 .o a{display:flex;align-items:center;justify-content:center;height:42px;border:1px solid var(--line2);border-radius:7px;font-weight:600;font-size:15.5px;color:var(--nav);text-decoration:none;white-space:nowrap}
 .o a.de{font-size:13.5px;letter-spacing:-.02em;background:var(--soft)}.o a:hover,.o a:focus-visible{background:var(--btn);border-color:var(--btn);color:#fff}
+.chao{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;padding:4px 12px;background:var(--paper);border-bottom:1px solid var(--line2)}.chao span{font-weight:700}.chao a,.chao button{display:inline-flex;align-items:center;min-height:40px;font-weight:600;color:var(--accent);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px}
 .gvk{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-right:-8px;border-radius:50%;color:inherit}.gvk svg{width:18px;height:19px;fill:currentColor}.gvk:hover{background:rgba(125,155,210,.25)}
 .o a.kh{color:var(--sub);background:none;border-style:dashed;opacity:.6}.o a.kh:not([href]){cursor:default}.o a.kh:not([href]):hover{background:none;border-color:var(--line2);color:var(--sub)}
 .chuyenb{position:relative;border-radius:18px;background-color:var(--cv);color:#241a02;overflow:hidden}
@@ -103,7 +104,7 @@ mjx-container{max-width:100%}.cp mjx-container svg,.dong mjx-container svg{margi
 </main>
 </div>
 <noscript><p class="wrap">Trang cần bật JavaScript.</p></noscript>
-<script src="olympic11/khoa.js?v=281e1d63"></script>
+<script src="olympic11/khoa.js?v=cb5c28da"></script>
 <script>
 /* ===== CHỈNH Ở ĐÂY: chương nào xong thì thêm link và dang (tên từng dạng) ===== */
 var CHUONG = [
@@ -141,7 +142,7 @@ OLKHOA.thanh();
 if (OLKHOA.kho('ol11_qt')) document.getElementById('gvk').hidden = true; /* đã có nút Mở khóa bài ở thanh trên cùng */
 OLKHOA.doc(function (mo, duoc) {
   if (!duoc) return;
-  OLKHOA.canh(mo);
+  OLKHOA.canh(mo); OLKHOA.chao(CHUONG);
   var gv = OLKHOA.quyen(), A = document.querySelectorAll('.quyen .o a'), MA = {};
   CHUONG.forEach(function (c, i) { if (c.link) MA[c.link] = 'c' + (i + 1); });
   for (var i = 0; i < A.length; i++) {

@@ -97,7 +97,7 @@
   /* đọc danh sách đã mở. Mất mạng thì dùng danh sách đọc được lần trước */
   K.doc = function (xong) {
     var x = new XMLHttpRequest(), het = false;
-    function ra(t, mang) { if (het) return; het = true; var o = null; try { o = JSON.parse(t); } catch (e) {} if (!o || !o.mo) { if (mang) return cu(true); o = null; } else if (mang) kho('ol11_mk', t); xong(o ? o.mo : {}, !!o); }
+    function ra(t, mang) { if (het) return; het = true; var o = null; try { o = JSON.parse(t); } catch (e) {} if (!o || !o.mo) { if (mang) return cu(true); o = null; } else if (mang) kho('ol11_mk', t); K.mc = o && o.mc || ''; xong(o ? o.mo : {}, !!o); }
     function cu(lai) { if (lai) het = false; ra(kho('ol11_mk'), false); }
     try {
       x.open('GET', 'olympic11/mo-khoa.json?t=' + new Date().getTime()); x.timeout = 10000;
@@ -115,7 +115,7 @@
     d.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:6px 12px;background:#f8bd2f;color:#241a02;font-size:15px;font-weight:600;line-height:1.4';
     d.innerHTML = '<span>' + (hs ? 'Đang xem như học sinh' : 'Quyền giáo viên: bạn vào được cả dạng đang khóa') + '</span><button type="button" style="' + N + '">' + (hs ? 'Về quyền giáo viên' : 'Xem như học sinh') + '</button><a href="Olympic11_QuanTri.html" style="' + N + '">Mở khóa bài</a>';
     d.querySelector('button').onclick = function () { phien(!hs); var u = location.pathname + location.hash; if (location.search) location.replace(u); if (!location.search) location.reload(); };
-    document.body.insertBefore(d, document.body.firstChild);
+    document.body.insertBefore(d, document.body.firstChild); vua();
   };
   /* trang đang mở sẵn: quay lại trang mà danh sách đã đổi thì tải lại */
   K.canh = function (nay) {
@@ -123,6 +123,126 @@
     function xem() { if (document.visibilityState === 'hidden') return; K.doc(function (mo, duoc) { if (duoc && JSON.stringify(mo) !== t) location.reload(); }); }
     document.addEventListener('visibilitychange', xem); window.addEventListener('pageshow', function (e) { if (e.persisted) xem(); });
   };
+  /* ===== Tài khoản học sinh: tên và mã PIN, lưu ở máy chủ K.mc (ứng dụng web của giáo viên) ===== */
+  function em() { try { return kho('ol11_qt') ? null : JSON.parse(kho('ol11_em') || 'null'); } catch (e) { return null; } }
+  K.em = em;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  K.gui = function (d, xong, url) {
+    var x = new XMLHttpRequest(), het = false;
+    function ra(o) { if (!het) { het = true; xong(o); } }
+    try {
+      x.open('POST', url || K.mc); x.timeout = 25000; x.setRequestHeader('Content-Type', 'text/plain;charset=utf-8');
+      x.onload = function () { var o; try { o = JSON.parse(x.responseText); } catch (e) { o = null; } ra(o && typeof o === 'object' ? o : { loi: 'mang' }); };
+      x.onerror = x.ontimeout = function () { ra({ loi: 'mang' }); }; x.send(JSON.stringify(d));
+    } catch (e) { ra({ loi: 'mang' }); }
+  };
+  K.ra = function () { kho('ol11_em', null); location.reload(); };
+  /* cờ của một bài: 1 đã làm, 2 mở gợi ý, 4 xem lời giải, 8 gặp khó khăn, 16 máy chấm đúng */
+  function co(x) { return (x.ok === true || x.ok === false || x.xem || x.lg || x.da ? 1 : 0) | (x.gy ? 2 : 0) | (x.lg ? 4 : 0) | (x.kho ? 8 : 0) | (x.ok === true || x.da === 2 ? 16 : 0); }
+  function choDoc() { try { return JSON.parse(kho('ol11_cho_e' + em().i) || '{}') || {}; } catch (e) { return {}; } }
+  function choGhi(o) { kho('ol11_cho_e' + em().i, JSON.stringify(o)); }
+  /* số hiệu lượt gửi: gửi lại cùng một lượt thì máy chủ bỏ qua, nên không dựng lại bài khó mà giáo viên đã sửa */
+  function lo(moi) { var k = 'ol11_lo_e' + em().i, v = kho(k); if (moi) { kho(k, null); return ''; } if (!v) { v = new Date().getTime() + '-' + Math.random().toString(36).slice(2, 8); kho(k, v); } return v; }
+  var hen = null, vt = null, dang = false;
+  function gui() {
+    clearTimeout(hen); hen = null; if (!em() || dang) return;
+    var c = choDoc(), v = vt; if (!v && !Object.keys(c).length) return;
+    dang = true;
+    var so = lo();
+    K.gui({ v: 'luu', t: em().t, d: c, vt: v, lo: so }, function (r) {
+      dang = false; if (r.loi === 'het') return K.ra(); if (r.loi) return;
+      if (vt === v) vt = null; if (lo() === so) lo(true);
+      var n = choDoc(), a, b; for (a in c) for (b in c[a]) if (n[a] && n[a][b] === c[a][b]) delete n[a][b];
+      for (a in n) if (!Object.keys(n[a]).length) delete n[a];
+      choGhi(n); if (vt || Object.keys(n).length) henGui(1500);
+    });
+  }
+  function henGui(ms) { clearTimeout(hen); hen = setTimeout(gui, ms); }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden' || !K.mc || !em() || dang || !navigator.sendBeacon) return;
+    var c = choDoc(); if (!vt && !Object.keys(c).length) return;
+    navigator.sendBeacon(K.mc, JSON.stringify({ v: 'luu', t: em().t, d: c, vt: vt, lo: lo() }));
+  });
+  /* khung trang gọi khi một bài đổi trạng thái, khi mở một bài */
+  K.ghi = function (ch, k, x) { if (!K.mc || !em()) return; var c = choDoc(); (c[ch] = c[ch] || {})[k] = co(x); choGhi(c); lo(true); henGui(1200); };
+  K.vt = function (ch, d, b) { if (!K.mc || !em()) return; vt = [ch, d, b]; kho('ol11_vt_e' + em().i, JSON.stringify(vt)); henGui(3000); };
+  /* mỗi em một ngăn lưu riêng trên máy. Em đầu tiên đăng nhập nhận phần đã học trước khi có tài khoản */
+  K.ngan = function (ch, KEY) {
+    var e = K.mc && em(), n, cu, o, k, c; if (!e) return KEY;
+    n = KEY + '_e' + e.i;
+    if (kho(n) === null) {
+      cu = kho(KEY);
+      if (cu) { kho(n, cu); kho(KEY, null); try { o = JSON.parse(cu); c = choDoc(); c[ch] = c[ch] || {}; for (k in o) if (/^\d+\.\d+$/.test(k) && co(o[k])) c[ch][k] = co(o[k]); choGhi(c); henGui(1200); } catch (x) {} }
+      else if (kho('ol11_co_e')) kho('olympic11_c4_v1', null);
+      kho('ol11_co_e', '1');
+    }
+    return n;
+  };
+  /* lấy phần đã học ở máy khác về, ghép vào phần trên máy này */
+  K.dong = function (ch) {
+    K.gui({ v: 'lay', t: em().t }, function (r) {
+      if (r.loi === 'het') return K.ra(); if (r.loi) return;
+      var S = window.C4st, B = r.d[ch] || {}, c = choDoc(), P = c[ch] || {}, k, x, f, l, doi = false, cr = '';
+      for (k in B) {
+        f = B[k]; x = S[k] || (S[k] = {}); l = co(x);
+        if (f & 2 && !x.gy) { x.gy = 1; doi = true; } if (f & 4 && !x.lg) { x.lg = x.xem = 1; doi = true; }
+        if (f & 17 & ~l) { x.da = f & 16 ? 2 : 1; doi = true; }
+        if (P[k] === undefined && !!(f & 8) !== !!x.kho) { x.kho = f & 8 ? 1 : 0; doi = true; }
+      }
+      for (k in S) if (/^\d+\.\d+$/.test(k) && P[k] === undefined) {
+        if (S[k].kho && !((B[k] || 0) & 8)) { S[k].kho = 0; doi = true; }
+        l = co(S[k]); if (l & ~(B[k] || 0)) { (c[ch] = c[ch] || {})[k] = l; cr = '1'; }
+      }
+      if (cr) { choGhi(c); lo(true); }
+      if (Object.keys(c).length) henGui(500);
+      if (doi) window.C4ve();
+    });
+  };
+  K.dangnhap = function (el, xong) {
+    var ds = null, ai = -1, lan1 = '';
+    function khung(h) { el.innerHTML = '<div class="dn">' + h + '</div>'; }
+    function loiMang() { khung('<h2>Chưa kết nối được</h2><div class="acts"><button class="cta" id="dn1">Thử lại</button><button class="sec" id="dn2">Vào học, không lưu kết quả</button></div>'); document.getElementById('dn1').onclick = dau; document.getElementById('dn2').onclick = xong; }
+    function dau() {
+      khung('<h2>Đang mở…</h2>');
+      K.gui({ v: 'ten' }, function (r) { if (!r.ten) return loiMang(); ds = r.ten; chon(); });
+    }
+    function chon() {
+      khung('<h2>Em là ai?</h2><div class="dnt">' + ds.map(function (x, i) { return '<button class="sec" data-ai="' + i + '">' + esc(x.t) + '</button>'; }).join('') + '</div>');
+      var B = el.querySelectorAll('[data-ai]'); for (var i = 0; i < B.length; i++) B[i].onclick = function () { ai = +this.getAttribute('data-ai'); lan1 = ''; pin(''); };
+    }
+    function pin(loi) {
+      var tao = !ds[ai].co;
+      khung('<h2>' + esc(ds[ai].t) + (tao ? lan1 ? ', nhập lại mã PIN' : ', tạo mã PIN 4 số' : ', nhập mã PIN') + '</h2><form><input id="pin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Mã PIN 4 số"><p class="kq no" role="alert">' + esc(loi) + '</p>' + (tao && !lan1 ? '<p class="hd2">Em nhớ mã này để đăng nhập lần sau. Giáo viên xem được bài em đã học và bài em báo khó.</p>' : '') + '<div class="acts"><button class="cta">' + (tao && !lan1 ? 'Tiếp' : 'Vào học') + '</button><button type="button" class="sec" id="dn3">Chọn tên khác</button></div></form>');
+      var o = document.getElementById('pin'); o.focus(); document.getElementById('dn3').onclick = chon;
+      el.querySelector('form').onsubmit = function (e) {
+        e.preventDefault(); var p = o.value.trim(); if (!/^\d{4}$/.test(p)) return pin('Mã PIN gồm đúng 4 chữ số.');
+        if (tao && !lan1) { lan1 = p; return pin(''); }
+        if (tao && lan1 !== p) { lan1 = ''; return pin('Hai lần nhập chưa giống nhau, em tạo lại nhé.'); }
+        el.querySelector('.cta').disabled = true;
+        K.gui({ v: 'vao', i: ai, pin: p, tao: tao ? 1 : 0 }, function (r) {
+          if (r.t) { kho('ol11_em', JSON.stringify({ i: ai, t: r.t, ten: r.ten })); return xong(); }
+          if (r.loi === 'chuaco' || r.loi === 'daco') { ds[ai].co = r.loi === 'daco'; lan1 = ''; return pin(r.loi === 'daco' ? 'Tên này đã có mã PIN. Nếu không phải em tạo, em báo giáo viên.' : 'Mã PIN đã được đặt lại, em tạo mã mới.'); }
+          pin(r.loi === 'sai' ? 'Mã PIN chưa đúng, em còn ' + r.con + ' lần thử.' : r.loi === 'cho' ? 'Em nhập sai nhiều lần, chờ ' + r.phut + ' phút rồi thử lại.' : 'Chưa kết nối được, em thử lại.');
+        });
+      };
+    }
+    dau();
+  };
+  /* thanh chào ở mục lục: học tiếp bài đang dở, đổi người */
+  K.chao = function (CH) {
+    var e = K.mc && em(); if (!e) return;
+    var d = document.createElement('div'); d.className = 'chao'; document.body.insertBefore(d, document.body.firstChild);
+    function ve(v) {
+      var c = v && CH[+v[0].slice(1) - 1], n = c && c.dang ? c.dang.length : 0, t = '';
+      if (c && c.link && v[1] < n) t = 'Chương ' + v[0].slice(1) + ', Dạng ' + (v[1] + 1); else if (c && c.link) t = 'Chương ' + v[0].slice(1);
+      d.innerHTML = '<span>Chào ' + esc(e.ten) + '</span>' + (t ? '<a href="' + c.link + '#d' + (v[1] + 1) + '-' + (v[2] + 1) + '">Học tiếp: ' + t + '</a>' : '') + '<button type="button">Đổi người</button>';
+      d.querySelector('button').onclick = K.ra;
+    }
+    var v0 = null; try { v0 = JSON.parse(kho('ol11_vt_e' + e.i)); } catch (x) {} ve(v0); vua();
+    K.gui({ v: 'lay', t: e.t }, function (r) { if (r.loi === 'het') return K.ra(); if (r.vt) ve(r.vt); });
+  };
+  /* mục lục vừa khít màn hình máy tính, có thêm thanh ở trên thì thu lại đúng bằng thanh đó */
+  function vua() { var b = document.body.firstChild, s = document.querySelector('.sanh'); if (s && window.innerWidth >= 1000) s.style.height = 'calc(100vh - ' + (76 + b.offsetHeight) + 'px)'; }
   /* trang chương: ghép nội dung các dạng đã mở vào window.C4 rồi chạy */
   K.chay = function (ch, app) {
     var ma = K.quyen(), D = window.C4.dang;
@@ -138,7 +258,8 @@
         D[i].khoa = !o;
         if (o) { D[i].pp = o.pp; D[i].goiy = o.goiy; D[i].bai = o.bai; for (var h in o.hinh) window.C4.hinh[h] = o.hinh[h]; }
       }
-      app();
+      if (!K.mc || kho('ol11_qt')) return app();
+      if (em()) { app(); K.dong(ch); } else K.dangnhap(document.getElementById('main'), function () { app(); if (em()) K.dong(ch); });
     });
   };
 })();
