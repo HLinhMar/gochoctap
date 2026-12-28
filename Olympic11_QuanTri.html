@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Mở khóa bài · Olympic Toán 11</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7ff;--g1:#d9e5f8;--g2:#eaf1fc;--paper:#fff;--ink:#10254a;--sub:#526687;--line:#d9e4f4;--line2:#b4c8e6;--accent:#1b4fd0;--btn:#1b4fd0;--soft:#edf3ff;--red:#bd3220;--ok:#0f7350;--ch:#5f3aa6;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+:root[data-mau=toi]{color-scheme:dark;--bg:#10151f;--g1:rgba(150,180,230,.075);--g2:rgba(150,180,230,.03);--paper:#182131;--ink:#e1e8f4;--sub:#9fb0c9;--line:#2a374d;--line2:#40516e;--accent:#8fb4f7;--btn:#2f63d6;--soft:#212d42;--red:#f0958a;--ok:#72d2a8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;font:16px/1.55 var(--fb);color:var(--ink);background-color:var(--bg);background-image:linear-gradient(90deg,var(--g1) 1px,transparent 1px),linear-gradient(var(--g1) 1px,transparent 1px),linear-gradient(var(--g2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px}
+h1,h2{font-family:var(--fd);line-height:1.2;margin:0;font-weight:800}a{color:var(--accent)}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #f8bd2f;outline-offset:2px}
+.kh{max-width:1240px;margin:0 auto;padding:0 max(2vw,12px) 24px}
+.dau{display:flex;align-items:center;gap:8px 18px;min-height:60px}.dau h1{flex:1;font-size:clamp(20px,2.2vw,27px)}.dau a,.lk{font-weight:600;text-decoration:none;background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;color:var(--accent);white-space:nowrap}.dau a:hover,.lk:hover{text-decoration:underline}
+.giay{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 24px 20px}
+.tab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tab button{min-height:54px;padding:6px 14px;text-align:left;border:0;border-radius:6px 12px 12px 6px;color:#fff;background:var(--m);font:700 16px/1.2 var(--fd);opacity:.62}.tab button[aria-selected=true]{opacity:1;box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--m)}
+.tab small{display:block;font:600 13.5px/1.35 var(--fb)}
+.tren{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}.tren h2{flex:1 1 220px;font-size:21px}
+.sec,.cta{min-height:44px;padding:0 16px;border-radius:10px;font-weight:700;border:1.5px solid var(--line2);background:var(--paper);color:var(--accent)}.sec:hover{border-color:var(--accent);background:var(--soft)}.cta{background:var(--btn);border-color:var(--btn);color:#fff}.cta:hover{filter:brightness(1.1)}.sec,.cta{min-width:auto;white-space:nowrap}[disabled]{opacity:.45;cursor:default}
+.ds{columns:2;column-gap:36px}.ph{margin:0 0 12px}.ph h3{font:800 16px/1.3 var(--fd);color:var(--accent);margin:0;padding:5px 0;border-bottom:2px solid var(--line2);break-after:avoid}
+.h{display:flex;align-items:center;gap:10px;min-height:44px;border-bottom:1px solid var(--line);break-inside:avoid}
+.g{flex:1;display:flex;align-items:center;gap:12px;min-height:44px;padding:5px 0;text-align:left;background:none;border:0;line-height:1.35;font-size:15.5px}
+.cn{flex:none;position:relative;width:44px;height:25px;border-radius:13px;background:var(--line2);transition:background .15s}.cn::after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .15s}
+[aria-checked=true] .cn{background:var(--ok)}[aria-checked=true] .cn::after{transform:translateX(19px)}
+[aria-checked=false] .t{color:var(--sub)}.doi .t::after{content:" · chưa lưu";color:var(--red);font-weight:600}
+.h .lk{flex:none;font-size:14.5px}
+.duoi{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:12px -24px -20px;padding:12px 24px;background:var(--paper);border-top:1px solid var(--line2);border-radius:0 0 14px 14px}.duoi p{flex:1 1 200px;margin:0;font-weight:600}.loi{color:var(--red)}.ok{color:var(--ok)}
+.vao{max-width:620px;margin:4vh auto 0}.vao h2{font-size:23px;margin-bottom:12px}.vao label{display:block;font-weight:700;margin:14px 0 5px}.vao input{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line2);border-radius:10px;background:var(--paper);font-size:17px}.vao input:focus{border-color:var(--accent);outline:0}
+.vao ol{margin:8px 0 0;padding-left:22px}.vao li{margin:3px 0}.vao .nut{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.vao p{margin:10px 0 0}.nho{font-size:14.5px;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){.cn,.cn::after{transition:none}}
+@media(max-width:800px){.ds{columns:1}.tab{grid-template-columns:repeat(2,minmax(0,1fr))}.giay{padding:12px 14px 16px}.duoi{margin:10px -14px -16px;padding:10px 14px}.dau{flex-wrap:wrap;gap:0 16px;padding:4px 0}.dau h1{flex:1 0 100%}.tren h2{flex-basis:100%}.tren .sec,.duoi button{flex:1}.duoi p{flex-basis:100%}.duoi p:empty{display:none}}
+</style></head><body>
+<div class="kh"><header class="dau"><h1>Mở khóa bài</h1><a href="Olympic11_MucLuc.html">Mục lục</a><button class="lk" id="ra" hidden>Đăng xuất</button></header>
+<main id="m" class="giay"><noscript>Trang cần bật JavaScript.</noscript></main></div>
+<script src="olympic11/khoa.js"></script>
+<script>
+(function () {
+  var MUC = {"c1":{"ten":"Lượng giác","link":"Olympic11_LuongGiac.html","phan":[{"ten":"Phần I. Góc và giá trị lượng giác","muc":[["dang-1","Dạng 1","Đổi đơn vị góc, độ dài cung tròn"],["dang-2","Dạng 2","Biểu diễn góc lượng giác"],["dang-3","Dạng 3","Tính các giá trị lượng giác của một góc"],["dang-4","Dạng 4","Tính biểu thức từ hệ thức cho trước"],["dang-5","Dạng 5","Rút gọn biểu thức lượng giác"],["dang-6","Dạng 6","Chứng minh đẳng thức lượng giác"],["dang-7","Dạng 7","Bài toán thực tế về góc"]]},{"ten":"Phần II. Hàm số lượng giác","muc":[["dang-8","Dạng 8","Tìm tập xác định của hàm số"],["dang-9","Dạng 9","Tập giá trị, giá trị lớn nhất, nhỏ nhất"],["dang-10","Dạng 10","Xét tính chẵn, lẻ của hàm số"],["dang-11","Dạng 11","Hàm số tuần hoàn, chu kì"]]},{"ten":"Phần III. Phương trình lượng giác","muc":[["dang-12","Dạng 12","Phương trình lượng giác cơ bản"],["dang-13","Dạng 13","Đưa về hai vế cùng một hàm"],["dang-14","Dạng 14","Đưa về phương trình cơ bản"],["dang-15","Dạng 15","Bậc hai theo một hàm lượng giác"],["dang-16","Dạng 16","Bậc nhất đối với sin và cos"],["dang-17","Dạng 17","Thuần nhất đối với sin và cos"],["dang-18","Dạng 18","Phương trình đối xứng, phản đối xứng"],["dang-19","Dạng 19","Phương trình lượng giác tổng hợp"]]},{"ten":"Phần IV. Bất phương trình, thực tế","muc":[["dang-20","Dạng 20","Bất phương trình lượng giác"],["dang-21","Dạng 21","Bài toán thực tế cho sẵn hàm số"],["dang-22","Dạng 22","Bài toán thực tế thiết lập hàm số"]]},{"ten":"Phần V. Đề tự luyện tổng hợp","muc":[["de-1","Đề tự luyện số 1",""],["de-2","Đề tự luyện số 2",""],["de-3","Đề tự luyện số 3",""],["de-4","Đề tự luyện số 4",""]]}]},"c2":{"ten":"Dãy số","link":"Olympic11_DaySo.html","phan":[{"ten":"Phần I. Quy nạp, cấp số cộng, cấp số nhân","muc":[["dang-1","Dạng 1","Tính vài số hạng đầu, dự đoán công thức và chứng minh bằng quy nạp"],["dang-2","Dạng 2","Nhận dạng cấp số cộng, cấp số nhân"],["dang-9","Phụ lục","Làm quen với phương pháp quy nạp toán học"]]},{"ten":"Phần II. Tìm số hạng tổng quát của dãy truy hồi","muc":[["dang-3","Dạng 3","Cộng dồn: dãy dạng uₙ₊₁ = uₙ + f(n)"],["dang-4","Dạng 4","Nhân dồn: dãy dạng uₙ₊₁ = g(n)uₙ"],["dang-5","Dạng 5","Dãy số phụ cho trước: đặt vₙ = uₙ + f(n)"],["dang-6","Dạng 6","Dãy dạng uₙ₊₁ = auₙ + b (a ≠ 1)"]]},{"ten":"Phần III. Bài toán thực tế và tổng hợp","muc":[["dang-7","Dạng 7","Bài toán thực tế dẫn đến dãy truy hồi"],["dang-8","Dạng 8","Bài toán tổng hợp"]]},{"ten":"Phần IV. Đề tự luyện tổng hợp","muc":[["de-1","Đề tự luyện số 1",""],["de-2","Đề tự luyện số 2",""],["de-3","Đề tự luyện số 3",""],["de-4","Đề tự luyện số 4",""]]}]},"c3":{"ten":"Giới hạn","link":"Olympic11_GioiHan.html","phan":[{"ten":"Phần I. Giới hạn của dãy số","muc":[["dang-1","Dạng 1","Dãy số dạng phân thức đa thức"],["dang-2","Dạng 2","Dãy số chứa căn thức, dạng ∞ − ∞"],["dang-3","Dạng 3","Dãy số chứa lũy thừa dạng aⁿ"],["dang-4","Dạng 4","Giới hạn của một tổng"],["dang-5","Dạng 5","Cấp số nhân lùi vô hạn"],["dang-18","Tổng hợp","Bài tập tổng hợp (Dạng 1 đến Dạng 5)"],["dang-6","Dạng 6","Giới hạn của dãy số cho bởi hệ thức truy hồi"]]},{"ten":"Phần II. Giới hạn của hàm số","muc":[["dang-7","Dạng 7","Dạng 0/0 của phân thức đa thức"],["dang-8","Dạng 8","Dạng 0/0 chứa một căn thức"],["dang-9","Dạng 9","Dạng 0/0 chứa nhiều căn khác bậc hoặc tích các căn"],["dang-10","Dạng 10","Giới hạn của hàm số lượng giác"],["dang-11","Dạng 11","Giới hạn một bên, hàm số chứa dấu giá trị tuyệt đối, hàm số cho bởi nhiều công thức"],["dang-12","Dạng 12","Giới hạn tại vô cực"],["dang-13","Dạng 13","Tìm tham số để giới hạn hữu hạn hoặc bằng một số cho trước"],["dang-14","Dạng 14","Tính giới hạn từ một giới hạn đã biết"]]},{"ten":"Phần III. Hàm số liên tục","muc":[["dang-15","Dạng 15","Xét tính liên tục, tìm tham số để hàm số liên tục"],["dang-16","Dạng 16","Chứng minh phương trình có nghiệm"]]},{"ten":"Phần IV. Mô hình hóa thực tế","muc":[["dang-17","Dạng 17","Giới hạn trong bối cảnh thực tế"]]},{"ten":"Bài tập tổng hợp (làm quen tay)","muc":[["dang-19","Bài 1","Tính các giới hạn sau"],["dang-20","Bài 2","Tính các giới hạn sau"],["dang-21","Bài 3","Tính các giới hạn sau"],["dang-22","Bài 4","Tính các giới hạn sau (mở rộng)"],["dang-23","Bài 5","Tính các giới hạn dạng vô định 0/0"],["dang-24","Bài 6","Tính các giới hạn dạng ∞/∞"],["dang-25","Bài 7","Tính các giới hạn dạng ∞ − ∞"],["dang-26","Bài 8","Tính các giới hạn một bên sau"],["dang-27","Bài 9","Xét tính liên tục của các hàm số sau"],["dang-28","Bài 10","Xét tính liên tục của các hàm số sau trên tập xác định của chúng"],["dang-29","Bài 11","Tìm m để hàm số liên tục tại x₀"]]},{"ten":"Đề tự luyện tổng hợp","muc":[["de-1","Đề tự luyện số 1",""],["de-2","Đề tự luyện số 2",""],["de-3","Đề tự luyện số 3",""],["de-4","Đề tự luyện số 4",""]]}]},"c4":{"ten":"Lũy thừa, mũ và logarit","link":"Olympic11_MuLogarit.html","phan":[{"ten":"Phần I. Lũy thừa và logarit","muc":[["dang-1","Dạng 1","Biến đổi, rút gọn biểu thức lũy thừa, căn thức"],["dang-2","Dạng 2","Tính giá trị biểu thức logarit"],["dang-3","Dạng 3","Tổng và tích chứa logarit (gộp tích, tách tổng, triệt tiêu)"],["dang-4","Dạng 4","Biểu diễn logarit theo giá trị cho trước, chứng minh đẳng thức"],["dang-5","Dạng 5","So sánh, ước lượng lũy thừa và logarit"],["dang-6","Dạng 6","Logarit trong dãy số và giới hạn"]]},{"ten":"Phần II. Hàm số mũ, hàm số logarit","muc":[["dang-7","Dạng 7","Tập xác định, đồ thị hàm số mũ, hàm số logarit"],["dang-8","Dạng 8","Giá trị lớn nhất, nhỏ nhất bằng cách đặt ẩn phụ"]]},{"ten":"Phần III. Phương trình mũ và logarit","muc":[["dang-9","Dạng 9","Phương trình mũ: đưa về cùng cơ số, logarit hóa"],["dang-10","Dạng 10","Phương trình logarit: đưa về cùng cơ số, mũ hóa"],["dang-11","Dạng 11","Phương trình mũ: đặt ẩn phụ"],["dang-12","Dạng 12","Phương trình logarit: đặt ẩn phụ"],["dang-13","Dạng 13","Đưa về phương trình tích, nhẩm nghiệm và chứng minh nghiệm duy nhất"],["dang-14","Dạng 14","Hệ phương trình mũ và logarit"]]},{"ten":"Phần IV. Bất phương trình mũ, logarit và bài toán chứa tham số","muc":[["dang-15","Dạng 15","Bất phương trình mũ"],["dang-16","Dạng 16","Bất phương trình logarit"],["dang-17","Dạng 17","Phương trình, bất phương trình mũ và logarit chứa tham số"]]},{"ten":"Phần V. Mô hình hóa thực tế và liên hệ các chương","muc":[["dang-18","Dạng 18","Lãi kép, tăng trưởng, gửi góp và trả góp"],["dang-19","Dạng 19","Mô hình mũ, logarit trong khoa học và đời sống"],["dang-20","Dạng 20","Mũ, logarit trong hình học và xác suất"]]},{"ten":"Phần VI. Đề tự luyện tổng hợp","muc":[["de-1","Đề tự luyện số 1",""],["de-2","Đề tự luyện số 2",""],["de-3","Đề tự luyện số 3",""],["de-4","Đề tự luyện số 4",""]]}]}}, KT = "ayybjIQXTD/5", MAU = { c1: '#5f3aa6', c2: '#0e6f63', c3: '#1b4fd0', c4: '#c8391f' };
+  var API = 'https://api.github.com/repos/HLinhMar/gochoctap/contents/olympic11/mo-khoa.json';
+  var M = document.getElementById('m'), kho = OLKHOA.kho, ma = '', tk = '', goc = null, nay = null, ch = 'c1', ban = false, tin = ['', ''], luot = 0;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  if (kho('ol11_mau') === 'toi') document.documentElement.setAttribute('data-mau', 'toi');
+  function dungMa(x) { return x.length === 25 && OLKHOA.chia(x, 'kiemtra').slice(0, 12) === KT; }
+  function moi(c) { var r = []; MUC[c].phan.forEach(function (p) { p.muc.forEach(function (x) { r.push(x); }); }); return r; }
+  /* trạng thái chỉ giữ đúng/sai, chìa được tính lại khi lưu */
+  function tuFile(mo) { var o = {}; for (var c in MUC) { o[c] = {}; moi(c).forEach(function (x) { o[c][x[0]] = !!(mo[c] || {})[x[0]]; }); } return o; }
+  function khac() { var r = []; for (var c in nay) for (var i in nay[c]) if (nay[c][i] !== goc[c][i]) r.push([c, i, nay[c][i]]); return r; }
+
+  function goi(cach, than) {
+    var h = { Accept: 'application/vnd.github+json' }; if (tk) h.Authorization = 'Bearer ' + tk;
+    return fetch(API + (cach === 'GET' ? '?ref=main&t=' + Date.now() : ''), { method: cach, headers: h, cache: 'no-store', body: than ? JSON.stringify(than) : undefined }).then(function (r) {
+      if (r.ok) return r.json();
+      var e = new Error(r.status === 401 ? 'Mã GitHub sai hoặc đã hết hạn.' : r.status === 403 || r.status === 404 ? 'Mã GitHub chưa có quyền ghi vào kho gochoctap.' : 'GitHub báo lỗi ' + r.status + ', bạn thử lại sau ít phút.');
+      e.so = r.status; throw e;
+    }, function () { throw new Error('Không kết nối được GitHub, bạn kiểm tra mạng.'); });
+  }
+  function docFile() { return goi('GET').then(function (r) { return { sha: r.sha, mo: JSON.parse(atob(r.content.replace(/\s/g, ''))).mo }; }); }
+
+  function vao(loi, giu) {
+    document.getElementById('ra').hidden = !ma;
+    M.innerHTML = '<form class="vao"><h2>' + (ma ? 'Thêm mã GitHub để lưu' : 'Đăng nhập quản trị') + '</h2>' +
+      (ma ? '' : '<label for="ma">Mã quản trị</label><input id="ma" autocomplete="off" autocapitalize="characters" spellcheck="false" value="' + esc(giu || '') + '">') +
+      '<label for="tk">Mã GitHub</label><input id="tk" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…">' +
+      '<ol><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Mo+khoa+bai+Olympic+11&target_name=HLinhMar&expires_in=366&contents=write">Mở trang tạo mã trên GitHub</a></li><li>Ở Repository access, chọn Only select repositories, rồi chọn gochoctap.</li><li>Bấm Generate token, chép mã và dán vào ô trên.</li></ol>' +
+      '<p class="nho">Mã chỉ lưu trong trình duyệt này. Trên máy ở lớp, bạn để trống mã GitHub: vẫn xem được mọi bài, chỉ không đổi được khóa.</p>' +
+      (loi ? '<p class="loi" role="alert">' + esc(loi) + '</p>' : '') +
+      '<div class="nut"><button class="cta">' + (ma ? 'Lưu mã' : 'Vào') + '</button>' + (nay ? '<button type="button" class="sec" id="ve">Quay lại</button>' : '') + '</div></form>';
+    if (nay) document.getElementById('ve').onclick = ve;
+    M.firstChild.onsubmit = function (e) {
+      e.preventDefault();
+      var o = document.getElementById('ma'), a = o ? OLKHOA.chuan(o.value) : ma, t = document.getElementById('tk').value.trim();
+      if (!dungMa(a)) return vao('Mã quản trị chưa đúng.', o.value);
+      ma = a; kho('ol11_qt', a); if (t) { tk = t; kho('ol11_gh', t); }
+      if (nay) { tin = ['', '']; ve(); } else tai();
+    };
+  }
+  function tai() {
+    document.getElementById('ra').hidden = false; M.textContent = 'Đang tải…';
+    function hong(e) {
+      if (e.so === 401) { tk = ''; kho('ol11_gh', null); return vao(e.message); }
+      M.innerHTML = '<p class="loi">' + esc(e.message) + '</p><button class="sec">Tải lại</button>'; M.lastChild.onclick = tai;
+    }
+    if (tk) docFile().then(function (r) { xong(r.mo); }).catch(hong);
+    else OLKHOA.doc(function (mo, duoc) { if (duoc) xong(mo); else hong(new Error('Không tải được danh sách bài đã mở.')); });
+    function xong(mo) { goc = tuFile(mo); nay = tuFile(mo); ve(); }
+  }
+  function ve() {
+    var C = MUC[ch], K = khac(), dem = function (c) { return moi(c).filter(function (x) { return nay[c][x[0]]; }).length; };
+    M.innerHTML = '<div class="tab" role="tablist">' + Object.keys(MUC).map(function (c, i) { return '<button role="tab" data-ch="' + c + '" aria-selected="' + (c === ch) + '" style="--m:' + MAU[c] + '">' + esc(MUC[c].ten) + '<small>Mở ' + dem(c) + '/' + moi(c).length + '</small></button>'; }).join('') + '</div>' +
+      '<div class="tren"><h2>Chương ' + ch.slice(1) + '. ' + esc(C.ten) + '</h2><button class="sec" data-het="1">Mở cả chương</button><button class="sec" data-het="0">Khóa cả chương</button></div>' +
+      '<div class="ds">' + C.phan.map(function (p) {
+        return '<section class="ph"><h3>' + esc(p.ten) + '</h3>' + p.muc.map(function (x) {
+          var b = nay[ch][x[0]];
+          return '<div class="h' + (b !== goc[ch][x[0]] ? ' doi' : '') + '"><button class="g" role="switch" aria-checked="' + b + '" data-i="' + x[0] + '"><span class="cn"></span><span class="t"><b>' + esc(x[1]) + '</b>' + (x[2] ? ': ' + esc(x[2]) : '') + '</span></button>' + (b && goc[ch][x[0]] ? '<button class="lk" data-link="' + x[0] + '" aria-label="Chép link ' + esc(x[1]) + '">Chép link</button>' : '') + '</div>';
+        }).join('') + '</section>';
+      }).join('') + '</div>' +
+      '<div class="duoi"><p role="status" class="' + tin[1] + '">' + esc(tin[0] || (K.length ? K.length + ' thay đổi chưa lưu' : '')) + '</p><button class="sec" id="bo"' + (K.length && !ban ? '' : ' disabled') + '>Bỏ thay đổi</button><button class="cta" id="luu"' + (K.length && !ban ? '' : ' disabled') + '>' + (ban ? 'Đang lưu…' : 'Lưu') + '</button></div>';
+  }
+  function bao(t, l) { tin = [t, l || '']; var p = M.querySelector('.duoi p'); if (p) { p.textContent = t; p.className = l || ''; } }
+  function luu() {
+    if (!tk) return vao();
+    var K = khac(); ban = true; tin = ['', '']; ve();
+    function ghi(lan) {
+      return docFile().then(function (r) {
+        /* chỉ áp các thay đổi vừa bấm lên bản mới nhất, giữ nguyên phần khác */
+        var mo = r.mo; K.forEach(function (k) { mo[k[0]] = mo[k[0]] || {}; if (k[2]) mo[k[0]][k[1]] = OLKHOA.chia(ma, k[0] + '-' + k[1]); else delete mo[k[0]][k[1]]; });
+        var t = JSON.stringify({ mo: mo }, null, 1);
+        return goi('PUT', { message: 'Mở khóa bài: ' + K.length + ' thay đổi', branch: 'main', sha: r.sha, content: btoa(t) }).then(function () { return [mo, t]; });
+      }).catch(function (e) { if (e.so === 409 && lan < 3) return ghi(lan + 1); throw e; });
+    }
+    ghi(1).then(function (r) {
+      ban = false; goc = tuFile(r[0]); nay = tuFile(r[0]); tin = ['Đã lưu. Học sinh thấy thay đổi sau khoảng một phút.', 'ok']; ve(); cho(r[1], ++luot, 0);
+    }).catch(function (e) { ban = false; if (e.so === 401) { tk = ''; kho('ol11_gh', null); } tin = ['Chưa lưu được. ' + e.message, 'loi']; ve(); });
+  }
+  /* hỏi trang thật tới khi học sinh thấy đúng bản vừa lưu */
+  function cho(t, l, n) {
+    setTimeout(function () {
+      if (l !== luot) return;
+      fetch('olympic11/mo-khoa.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).catch(function () { return ''; }).then(function (x) {
+        if (l !== luot) return;
+        if (x === t) { if (!khac().length) bao('Đã xong. Học sinh đã thấy thay đổi.', 'ok'); }
+        else if (n < 40) cho(t, l, n + 1);
+        else if (!khac().length) bao('Đã lưu, nhưng web cập nhật chậm hơn mọi khi. Bạn kiểm tra lại sau ít phút.');
+      });
+    }, 6000);
+  }
+  function chep(i, b) {
+    var u = new URL(MUC[ch].link + '#' + i, location.href).href;
+    function duoc() { b.textContent = 'Đã chép'; setTimeout(function () { b.textContent = 'Chép link'; }, 1600); }
+    function tay() { var a = document.createElement('textarea'); a.value = u; document.body.appendChild(a); a.select(); var r = false; try { r = document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); if (r) duoc(); else bao(u); }
+    if (navigator.clipboard) navigator.clipboard.writeText(u).then(duoc, tay); else tay();
+  }
+  M.addEventListener('click', function (e) {
+    var b = e.target.closest('button'), a, y; if (!b || ban) return;
+    if ((a = b.getAttribute('data-link'))) return chep(a, b);
+    if ((a = b.getAttribute('data-ch'))) { ch = a; ve(); M.querySelector('[data-ch=' + a + ']').focus(); return; }
+    if ((a = b.getAttribute('data-i'))) { nay[ch][a] = !nay[ch][a]; tin = ['', '']; ve(); M.querySelector('[data-i="' + a + '"]').focus({ preventScroll: true }); return; }
+    if ((a = b.getAttribute('data-het'))) { for (y in nay[ch]) nay[ch][y] = a === '1'; tin = ['', '']; ve(); return; }
+    if (b.id === 'bo') { nay = JSON.parse(JSON.stringify(goc)); tin = ['', '']; ve(); }
+    if (b.id === 'luu') luu();
+  });
+  document.getElementById('ra').onclick = function () { kho('ol11_qt', null); kho('ol11_gh', null); location.reload(); };
+  window.addEventListener('beforeunload', function (e) { if (nay && khac().length) { e.preventDefault(); e.returnValue = ''; } });
+  ma = kho('ol11_qt') || ''; tk = kho('ol11_gh') || '';
+  if (ma && !dungMa(ma)) { ma = ''; kho('ol11_qt', null); }
+  if (ma) tai(); else vao();
+})();
+</script></body></html>
