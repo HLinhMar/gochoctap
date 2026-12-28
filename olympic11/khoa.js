@@ -105,11 +105,31 @@
       x.onerror = x.ontimeout = function () { cu(); }; x.send();
     } catch (e) { cu(); }
   };
+  /* quyền giáo viên: có mã quản trị và không ở chế độ xem như học sinh (chỉ tính trong thẻ trình duyệt này) */
+  function phien(v) { try { if (v === undefined) return sessionStorage.getItem('ol11_hs'); if (v) sessionStorage.setItem('ol11_hs', '1'); else sessionStorage.removeItem('ol11_hs'); } catch (e) {} return null; }
+  if (/[?&]xem=hs/.test(location.search)) phien(true);
+  K.quyen = function () { return phien() ? null : kho('ol11_qt'); };
+  K.thanh = function () {
+    if (!kho('ol11_qt')) return;
+    var hs = !!phien(), d = document.createElement('div'), N = 'min-height:36px;padding:0 14px;border:1.5px solid #241a02;border-radius:9px;background:none;color:#241a02;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center';
+    d.style.cssText = 'display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:6px 12px;background:#f8bd2f;color:#241a02;font-size:15px;font-weight:600;line-height:1.4';
+    d.innerHTML = '<span>' + (hs ? 'Đang xem như học sinh' : 'Quyền giáo viên: bạn vào được cả dạng đang khóa') + '</span><button type="button" style="' + N + '">' + (hs ? 'Về quyền giáo viên' : 'Xem như học sinh') + '</button><a href="Olympic11_QuanTri.html" style="' + N + '">Mở khóa bài</a>';
+    d.querySelector('button').onclick = function () { phien(!hs); var u = location.pathname + location.hash; if (location.search) location.replace(u); if (!location.search) location.reload(); };
+    document.body.insertBefore(d, document.body.firstChild);
+  };
+  /* trang đang mở sẵn: quay lại trang mà danh sách đã đổi thì tải lại */
+  K.canh = function (nay) {
+    var t = JSON.stringify(nay);
+    function xem() { if (document.visibilityState === 'hidden') return; K.doc(function (mo, duoc) { if (duoc && JSON.stringify(mo) !== t) location.reload(); }); }
+    document.addEventListener('visibilitychange', xem); window.addEventListener('pageshow', function (e) { if (e.persisted) xem(); });
+  };
   /* trang chương: ghép nội dung các dạng đã mở vào window.C4 rồi chạy */
   K.chay = function (ch, app) {
-    var ma = kho('ol11_qt'), D = window.C4.dang;
+    var ma = K.quyen(), D = window.C4.dang;
     if (kho('ol11_mau') === 'toi') document.documentElement.setAttribute('data-mau', 'toi');
+    K.thanh();
     K.doc(function (mo, duoc) {
+      if (duoc) K.canh(mo);
       var m = mo[ch] || {}; K.loi = !duoc;
       for (var i = 0; i < D.length; i++) {
         var id = K.ten(i, D), dm = m[id], o = dm ? K.giai(dm, window.C4K[i]) : null;

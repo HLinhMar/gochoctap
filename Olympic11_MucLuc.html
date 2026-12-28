@@ -102,7 +102,7 @@ mjx-container{max-width:100%}.cp mjx-container svg,.dong mjx-container svg{margi
 </main>
 </div>
 <noscript><p class="wrap">Trang cần bật JavaScript.</p></noscript>
-<script src="olympic11/khoa.js"></script>
+<script src="olympic11/khoa.js?v=281e1d63"></script>
 <script>
 /* ===== CHỈNH Ở ĐÂY: chương nào xong thì thêm link và dang (tên từng dạng) ===== */
 var CHUONG = [
@@ -136,9 +136,11 @@ document.getElementById('vchuong').innerHTML = CHUONG.map(function (c, i) {
   return c.link ? '' : '<div><svg viewBox="0 0 320 136" aria-hidden="true">' + BIA[i] + '</svg><b>' + c.ten + '</b><span>Đang soạn</span></div>';
 }).join('') + '</section>';
 /* ô dạng đang khóa thì mờ đi, học sinh không bấm được (mở khóa ở Olympic11_QuanTri.html) */
+OLKHOA.thanh();
 OLKHOA.doc(function (mo, duoc) {
   if (!duoc) return;
-  var gv = OLKHOA.kho('ol11_qt'), A = document.querySelectorAll('.quyen .o a'), MA = {};
+  OLKHOA.canh(mo);
+  var gv = OLKHOA.quyen(), A = document.querySelectorAll('.quyen .o a'), MA = {};
   CHUONG.forEach(function (c, i) { if (c.link) MA[c.link] = 'c' + (i + 1); });
   for (var i = 0; i < A.length; i++) {
     var h = A[i].getAttribute('href').split('#'), t = A[i].getAttribute('data-ten');
@@ -146,7 +148,6 @@ OLKHOA.doc(function (mo, duoc) {
     A[i].className += ' kh'; t += ' (chưa mở)'; A[i].setAttribute('data-ten', t); A[i].setAttribute('aria-label', t);
     if (!gv) { A[i].removeAttribute('href'); A[i].setAttribute('role', 'link'); A[i].setAttribute('aria-disabled', 'true'); }
   }
-  if (gv) document.getElementById('mau').insertAdjacentHTML('beforebegin', '<a class="ve" href="Olympic11_QuanTri.html">Mở khóa bài</a>');
 });
 /* rê chuột vào ô số thì hiện tên dạng */
 ['mouseover', 'focusin', 'mouseout', 'focusout'].forEach(function (ev) {
