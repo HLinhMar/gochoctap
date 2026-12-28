@@ -97,7 +97,7 @@
   /* đọc danh sách đã mở. Mất mạng thì dùng danh sách đọc được lần trước */
   K.doc = function (xong) {
     var x = new XMLHttpRequest(), het = false;
-    function ra(t, mang) { if (het) return; het = true; var o = null; try { o = JSON.parse(t); } catch (e) {} if (!o || !o.mo) { if (mang) return cu(true); o = null; } else if (mang) kho('ol11_mk', t); K.mc = o && o.mc || ''; xong(o ? o.mo : {}, !!o); }
+    function ra(t, mang) { if (het) return; het = true; var o = null; try { o = JSON.parse(t); } catch (e) {} if (!o || !o.mo) { if (mang) return cu(true); o = null; } else if (mang) kho('ol11_mk', t); K.mc = o && o.mc || ''; K.pi = !!(o && o.pi); K.mo = o ? o.mo : {}; xong(o ? o.mo : {}, !!o); }
     function cu(lai) { if (lai) het = false; ra(kho('ol11_mk'), false); }
     try {
       x.open('GET', 'olympic11/mo-khoa.json?t=' + new Date().getTime()); x.timeout = 10000;
@@ -126,6 +126,11 @@
   /* ===== Tài khoản học sinh: tên và mã PIN, lưu ở máy chủ K.mc (ứng dụng web của giáo viên) ===== */
   function em() { try { return kho('ol11_qt') ? null : JSON.parse(kho('ol11_em') || 'null'); } catch (e) { return null; } }
   K.em = em;
+  /* người mà trợ lí Pi trò chuyện cùng: học sinh đã đăng nhập, hoặc giáo viên đang xem như học sinh */
+  K.nguoi = function () { var e = em(); if (e) return K.mc ? e : null; return kho('ol11_qt') && phien() ? { i: 'thu', thu: true } : null; };
+  /* cờ mọi bài của mọi chương, bản trên máy này */
+  K.dl = function (moi) { var n = K.nguoi(); if (!n) return {}; if (moi) { kho('ol11_dl_' + n.i, JSON.stringify(moi)); return moi; } try { return JSON.parse(kho('ol11_dl_' + n.i)) || {}; } catch (e) { return {}; } };
+  function pi(ten, a, b, c, d, e) { if (window.OLPI) window.OLPI[ten](a, b, c, d, e); }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
   K.gui = function (d, xong, url) {
     var x = new XMLHttpRequest(), het = false;
@@ -164,8 +169,10 @@
     navigator.sendBeacon(K.mc, JSON.stringify({ v: 'luu', t: em().t, d: c, vt: vt, lo: lo() }));
   });
   /* khung trang gọi khi một bài đổi trạng thái, khi mở một bài */
-  K.ghi = function (ch, k, x) { if (!K.mc || !em()) return; var c = choDoc(); (c[ch] = c[ch] || {})[k] = co(x); choGhi(c); lo(true); henGui(1200); };
-  K.vt = function (ch, d, b) { if (!K.mc || !em()) return; vt = [ch, d, b]; kho('ol11_vt_e' + em().i, JSON.stringify(vt)); henGui(3000); };
+  K.ghi = function (ch, k, x) { if (K.nguoi()) { var L = K.dl(), cu = (L[ch] = L[ch] || {})[k] || 0; L[ch][k] = co(x); K.dl(L); pi('ghi', ch, k, co(x), cu, x); }
+    if (!K.mc || !em()) return; var c = choDoc(); (c[ch] = c[ch] || {})[k] = co(x); choGhi(c); lo(true); henGui(1200); };
+  K.vt = function (ch, d, b) { var n = K.nguoi(); if (n && n.thu) kho('ol11_vt_ethu', JSON.stringify([ch, d, b])); if (n) pi('den', ch, d, b);
+    if (!K.mc || !em()) return; vt = [ch, d, b]; kho('ol11_vt_e' + em().i, JSON.stringify(vt)); henGui(3000); };
   /* mỗi em một ngăn lưu riêng trên máy. Em đầu tiên đăng nhập nhận phần đã học trước khi có tài khoản */
   K.ngan = function (ch, KEY) {
     var e = K.mc && em(), n, cu, o, k, c; if (!e) return KEY;
@@ -182,6 +189,7 @@
   K.dong = function (ch) {
     K.gui({ v: 'lay', t: em().t }, function (r) {
       if (r.loi === 'het') return K.ra(); if (r.loi) return;
+      K.dl(r.d); pi('nhap', r.d, r.r, r.vt);
       var S = window.C4st, B = r.d[ch] || {}, c = choDoc(), P = c[ch] || {}, k, x, f, l, doi = false, cr = '';
       for (k in B) {
         f = B[k]; x = S[k] || (S[k] = {}); l = co(x);
@@ -230,6 +238,7 @@
   };
   /* thanh chào ở mục lục: học tiếp bài đang dở, đổi người */
   K.chao = function (CH) {
+    pi('chay', '');
     var e = K.mc && em(); if (!e) return;
     var d = document.createElement('div'); d.className = 'chao'; document.body.insertBefore(d, document.body.firstChild);
     function ve(v) {
@@ -239,7 +248,7 @@
       d.querySelector('button').onclick = K.ra;
     }
     var v0 = null; try { v0 = JSON.parse(kho('ol11_vt_e' + e.i)); } catch (x) {} ve(v0); vua();
-    K.gui({ v: 'lay', t: e.t }, function (r) { if (r.loi === 'het') return K.ra(); if (r.vt) ve(r.vt); });
+    K.gui({ v: 'lay', t: e.t }, function (r) { if (r.loi === 'het') return K.ra(); if (r.d) { K.dl(r.d); pi('nhap', r.d, r.r, r.vt); } if (r.vt) ve(r.vt); });
   };
   /* mục lục vừa khít màn hình máy tính, có thêm thanh ở trên thì thu lại đúng bằng thanh đó */
   function vua() { var b = document.body.firstChild, s = document.querySelector('.sanh'); if (s && window.innerWidth >= 1000) s.style.height = 'calc(100vh - ' + (76 + b.offsetHeight) + 'px)'; }
@@ -258,8 +267,8 @@
         D[i].khoa = !o;
         if (o) { D[i].pp = o.pp; D[i].goiy = o.goiy; D[i].bai = o.bai; for (var h in o.hinh) window.C4.hinh[h] = o.hinh[h]; }
       }
-      if (!K.mc || kho('ol11_qt')) return app();
-      if (em()) { app(); K.dong(ch); } else K.dangnhap(document.getElementById('main'), function () { app(); if (em()) K.dong(ch); });
+      function chay() { app(); pi('chay', ch); if (K.mc && em()) K.dong(ch); }
+      if (!K.mc || kho('ol11_qt') || em()) chay(); else K.dangnhap(document.getElementById('main'), chay);
     });
   };
 })();
