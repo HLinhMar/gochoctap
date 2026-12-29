@@ -97,7 +97,7 @@
   /* đọc danh sách đã mở. Mất mạng thì dùng danh sách đọc được lần trước */
   K.doc = function (xong) {
     var x = new XMLHttpRequest(), het = false;
-    function ra(t, mang) { if (het) return; het = true; var o = null; try { o = JSON.parse(t); } catch (e) {} if (!o || !o.mo) { if (mang) return cu(true); o = null; } else if (mang) kho('ol11_mk', t); K.mc = o && o.mc || ''; K.pi = !!(o && o.pi); K.mo = o ? o.mo : {}; xong(o ? o.mo : {}, !!o); }
+    function ra(t, mang) { if (het) return; het = true; var o = null; try { o = JSON.parse(t); } catch (e) {} if (!o || !o.mo) { if (mang) return cu(true); o = null; } else if (mang) kho('ol11_mk', t); K.mc = o && o.mc || ''; K.pi = !!(o && o.pi); K.hoc = o && o.hoc || ''; K.mo = o ? o.mo : {}; xong(o ? o.mo : {}, !!o); }
     function cu(lai) { if (lai) het = false; ra(kho('ol11_mk'), false); }
     try {
       x.open('GET', 'olympic11/mo-khoa.json?t=' + new Date().getTime()); x.timeout = 10000;

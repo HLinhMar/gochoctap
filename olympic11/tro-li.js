@@ -22,13 +22,15 @@
     function them(c, d, b, vs) { var id = c + '.' + d + '.' + b; if (da[id]) return; da[id] = 1; L.push({ t: ten(c, d, b), u: lk(c, d, b), vs: vs, c: c, d: d, b: b }); }
     var O = Object.keys(R.o || {}).filter(function (k) { var o = R.o[k]; return nay - o[0] >= (o[1] ? 7 : 3); }).sort(function (p, q) { return R.o[p][0] - R.o[q][0]; });
     function on(n) { O.slice(0, n).forEach(function (k) { a = k.split('.'); m = muc(a[0], +a[1]); if (m && duocMo(a[0], m.x)) them(a[0], +a[1], +a[2], (D[a[0]] || {})[a[1] + '.' + a[2]] & 8 ? 'Bài này hôm trước bạn thấy khó. Giờ xem lại thường dễ hơn.' : 'Hôm trước bạn đã xem lời giải bài này. Thử tự làm lại để nhớ lâu.'); }); }
-    var dl = vt && muc(vt[0], vt[1]);
+    var dl = vt && muc(vt[0], vt[1]), hoc = MUC[K.hoc] ? K.hoc : '';
     if (dl && !duocMo(vt[0], dl.x)) dl = null;
+    var lop = hoc && !CH && !(dl && vt[0] === hoc);   /* em đang ở chương khác: chương lớp đang học lên trước */
     if (tam === 'met') {   /* mệt: một bài ở đầu dạng, bài trong dạng xếp từ dễ đến khó */
-      if (dl) { b = chuaLam(vt[0], dl.x); if (b >= 0 && b < 6) them(vt[0], vt[1], b, 'Một bài vừa sức thôi, xong thì nghỉ cũng được.'); }
+      if (dl && !lop) { b = chuaLam(vt[0], dl.x); if (b >= 0 && b < 6) them(vt[0], vt[1], b, 'Một bài vừa sức thôi, xong thì nghỉ cũng được.'); }
       moiDang(function (c, x) { b = chuaLam(c, x); if (b >= 0 && b < 3) them(c, x[3], b, 'Bài đầu dạng, nhẹ nhàng để khởi động.'); return L.length > 4; });
     }
     on(1);
+    if (lop) moiDang(function (c, x) { if (c !== hoc) return true; b = chuaLam(c, x); if (b >= 0) them(c, x[3], b, 'Lớp mình đang học chương này.'); return b >= 0; });
     if (dl) {
       if (demKho(vt[0], dl.x) >= 3 && dl.lt) L.push({ t: 'Lí thuyết ' + MUC[vt[0]].phan[dl.p].ten.replace(/^P/, 'p'), u: MUC[vt[0]].link + '#li-thuyet-' + (dl.p + 1), vs: 'Dạng này đang hơi nặng. Xem lại công thức một lượt rồi làm tiếp sẽ dễ thở hơn.' });
       b = chuaLam(vt[0], dl.x, vt[2]); if (b < 0) b = chuaLam(vt[0], dl.x);
@@ -38,9 +40,9 @@
     moiDang(function (c, x) { b = chuaLam(c, x); if (b >= 0) them(c, x[3], b, b ? 'Dạng này bạn đã bắt đầu, còn vài bài nữa.' : 'Dạng mới, bắt đầu từ bài dễ nhất.'); return L.length > 7; });
     return L;
   }
-  /* lần lượt các dạng đang mở: chương đang học trước, đề tự luyện sau cùng */
+  /* lần lượt các dạng đang mở: chương em đang mở, rồi chương lớp đang học (giáo viên chọn), rồi chương em học gần nhất, đề tự luyện sau cùng */
   function moiDang(f) {
-    var C = Object.keys(MUC), c0 = CH || ai.vt && ai.vt[0], q, i, het; if (c0) C = [c0].concat(C.filter(function (c) { return c !== c0; }));
+    var C = Object.keys(MUC), c0 = CH || MUC[K.hoc] && K.hoc || ai.vt && ai.vt[0], q, i, het; if (c0) C = [c0].concat(C.filter(function (c) { return c !== c0; }));
     for (q = 0; q < 2 && !het; q++) for (i = 0; i < C.length && !het; i++) MUC[C[i]].phan.forEach(function (p) { p.muc.forEach(function (x) { if (!het && !x[2] === !!q && duocMo(C[i], x)) het = f(C[i], x); }); });
   }
 
@@ -57,7 +59,7 @@
   }
   var TAM = {
     vui: ['Thoải mái', ['Tốt quá. Vậy mình thử một bài nhé.', 'Nghe vậy Pi vui theo. Mình vào bài thôi.']],
-    met: ['Hơi mệt', ['Mệt thì mình làm ít thôi. Pi đổi sang một bài nhẹ rồi, hoặc bạn nghỉ hôm nay cũng được.', 'Cảm ơn bạn đã nói với Pi. Một bài nhẹ là đủ cho hôm nay.']],
+    met: ['Hơi mệt', ['Mệt thì mình làm ít thôi. Pi để sẵn một bài vừa sức, hoặc bạn nghỉ hôm nay cũng được.', 'Cảm ơn bạn đã nói với Pi. Một bài nhẹ là đủ cho hôm nay.']],
     cang: ['Căng thẳng', ['Căng thẳng trước kì thi là chuyện thường gặp. Bạn thử thở chậm vài nhịp, uống ngụm nước đã. Nếu thấy quá sức, bạn nói với giáo viên hoặc người nhà nhé.']]
   };
 
