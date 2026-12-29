@@ -97,7 +97,7 @@
   /* đọc danh sách đã mở. Mất mạng thì dùng danh sách đọc được lần trước */
   K.doc = function (xong) {
     var x = new XMLHttpRequest(), het = false;
-    function ra(t, mang) { if (het) return; het = true; var o = null; try { o = JSON.parse(t); } catch (e) {} if (!o || !o.mo) { if (mang) return cu(true); o = null; } else if (mang) kho('ol11_mk', t); K.mc = o && o.mc || ''; K.pi = !!(o && o.pi); K.hoc = o && o.hoc || ''; K.mo = o ? o.mo : {}; xong(o ? o.mo : {}, !!o); }
+    function ra(t, mang) { if (het) return; het = true; var o = null; try { o = JSON.parse(t); } catch (e) {} if (!o || !o.mo) { if (mang) return cu(true); o = null; } else if (mang) kho('ol11_mk', t); K.mc = o && o.mc || ''; K.pi = !!(o && o.pi); K.hoc = o && o.hoc || ''; K.giao = o && o.giao || null; K.mo = o ? o.mo : {}; xong(o ? o.mo : {}, !!o); }
     function cu(lai) { if (lai) het = false; ra(kho('ol11_mk'), false); }
     try {
       x.open('GET', 'olympic11/mo-khoa.json?t=' + new Date().getTime()); x.timeout = 10000;
@@ -173,6 +173,14 @@
     if (!K.mc || !em()) return; var c = choDoc(); (c[ch] = c[ch] || {})[k] = co(x); choGhi(c); lo(true); henGui(1200); };
   K.vt = function (ch, d, b) { var n = K.nguoi(); if (n && n.thu) kho('ol11_vt_ethu', JSON.stringify([ch, d, b])); if (n) pi('den', ch, d, b);
     if (!K.mc || !em()) return; vt = [ch, d, b]; kho('ol11_vt_e' + em().i, JSON.stringify(vt)); henGui(3000); };
+  /* em đánh dấu xong một dạng được giao: ô riêng 'số dạng.999', chỉ dùng bit 8 để bỏ dấu được. Không có v là hỏi */
+  K.xong = function (ch, d, v) {
+    var k = d + '.999', n = K.nguoi(), s = K.mc && em(), c = s ? choDoc() : {}, L = K.dl(); if (!n) return false;
+    if (v === undefined) return !!(((c[ch] || {})[k] !== undefined ? c[ch][k] : (L[ch] || {})[k]) & 8);
+    (L[ch] = L[ch] || {})[k] = v ? 8 : 0; K.dl(L);
+    if (s) { (c[ch] = c[ch] || {})[k] = v ? 8 : 0; choGhi(c); lo(true); henGui(600); }
+    return v;
+  };
   /* mỗi em một ngăn lưu riêng trên máy. Em đầu tiên đăng nhập nhận phần đã học trước khi có tài khoản */
   K.ngan = function (ch, KEY) {
     var e = K.mc && em(), n, cu, o, k, c; if (!e) return KEY;
@@ -192,6 +200,7 @@
       K.dl(r.d); pi('nhap', r.d, r.r, r.vt);
       var S = window.C4st, B = r.d[ch] || {}, c = choDoc(), P = c[ch] || {}, k, x, f, l, doi = false, cr = '';
       for (k in B) {
+        if (/\.999$/.test(k)) continue;
         f = B[k]; x = S[k] || (S[k] = {}); l = co(x);
         if (f & 2 && !x.gy) { x.gy = 1; doi = true; } if (f & 4 && !x.lg) { x.lg = x.xem = 1; doi = true; }
         if (f & 17 & ~l) { x.da = f & 16 ? 2 : 1; doi = true; }

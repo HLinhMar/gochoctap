@@ -46,6 +46,32 @@
     for (q = 0; q < 2 && !het; q++) for (i = 0; i < C.length && !het; i++) MUC[C[i]].phan.forEach(function (p) { p.muc.forEach(function (x) { if (!het && !x[2] === !!q && duocMo(C[i], x)) het = f(C[i], x); }); });
   }
 
+  /* ===== phần giáo viên giao trong tập đề in: em làm trên giấy rồi tự đánh dấu ===== */
+  function soNgay(s) { s = s.split('-'); return Date.UTC(+s[0], s[1] - 1, +s[2]) / 864e5; }
+  function tenNgay(d) { var t = new Date(d * 864e5); return ['Chủ nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'][(d + 4) % 7] + ' ' + t.getUTCDate() + '/' + (t.getUTCMonth() + 1); }
+  function giao() {
+    var G = K.giao, d; if (!G || !MUC[G.c] || !G.han || !ai.thu && G.em && G.em.indexOf(ai.i) < 0) return null;
+    d = soNgay(G.han);
+    var L = []; MUC[G.c].phan.forEach(function (p) { p.muc.forEach(function (x) { if (G.d.indexOf(x[0]) >= 0) L.push({ x: x, xong: K.xong(G.c, x[3]), mo: duocMo(G.c, x) }); }); });
+    if (!L.length) return null;
+    var m = G.mo ? soNgay(G.mo) : 0;   /* mo: ngày giáo viên dự định mở lời giải các dạng còn khóa, chỉ để báo cho em */
+    return { c: G.c, L: L, dang: L.filter(function (x) { return !x.xong; }), con: d - ngay(), han: tenNgay(d), moLg: m >= ngay() ? tenNgay(m) : '' };
+  }
+  function keDang(L) { var d = [], k = []; L.forEach(function (x) { if (/^Dạng /.test(x.x[1])) d.push(x.x[1].slice(5)); else k.push(x.x[1]); }); return (d.length ? ['Dạng ' + d.join(', ')] : []).concat(k).join(', '); }
+  function loiGiao(g) {
+    var k = keDang(g.dang), t;
+    if (g.con < 0) return 'Bạn còn ' + k + ' trong phần được giao. Xong lúc nào thì đánh dấu lúc đó, vướng chỗ nào thì nhắn giáo viên nhé.';
+    if (!g.con) return 'Hôm nay là hạn phần được giao, bạn còn ' + k + '. Làm được tới đâu hay tới đó.';
+    if (g.con < 3) return 'Còn ' + g.con + ' ngày là tới hạn, bạn còn ' + k + '. Mình làm từng dạng một nhé.';
+    t = Math.floor(g.con / g.dang.length);
+    return 'Phần được giao còn ' + k + ', hạn ' + g.han + '.' + (t > 1 && g.dang.length > 1 ? ' Khoảng ' + t + ' ngày một dạng là vừa.' : '');
+  }
+  function theGiao(g) {
+    return '<div class="piba"><b>Phần được giao</b><p>Chương ' + g.c.slice(1) + ' trong tập đề, hạn ' + g.han + (g.con > 0 ? ', còn ' + g.con + ' ngày' : g.con ? '' : ', là hôm nay') + '.</p>' + g.L.map(function (x) {
+      return '<div class="pig"><button type="button" role="checkbox" aria-checked="' + x.xong + '" data-xong="' + x.x[3] + '"><i></i><span>' + esc(x.x[1]) + '<small>' + esc(x.x[2]) + '</small></span></button>' + (x.mo ? '<a href="' + lk(g.c, x.x[3], 0) + '">Lời giải</a>' : '<em>Chưa mở</em>') + '</div>';
+    }).join('') + '<p class="pinho">Làm xong trên giấy thì bạn đánh dấu, giáo viên thấy phần này.' + (g.L.some(function (x) { return !x.mo; }) ? ' Dạng ghi "Chưa mở" thì bạn tự làm trước, lời giải mở ' + (g.moLg || 'sau') + '.' : '') + '</p></div>';
+  }
+
   /* ===== lời nói ===== */
   function chon(k, A) { var i = Math.floor(Math.random() * A.length); if (R.l && R.l[k] === i) i = (i + 1) % A.length; (R.l = R.l || {})[k] = i; var s = A[i].replace(/%t/g, ai.goi); return s.charAt(0).toUpperCase() + s.slice(1); }
   function chao() {
@@ -74,6 +100,7 @@
     '.pix{position:absolute;top:2px;right:2px;width:40px;height:40px;padding:0;border:0;background:none;color:var(--sub);font-size:22px;line-height:1;cursor:pointer}' +
     '.pibang{bottom:14px;width:360px;max-width:calc(100vw - 32px);max-height:calc(100vh - 28px);overflow-y:auto;border-radius:18px;padding:16px 18px 10px}.pidau{display:flex;gap:12px;align-items:center;padding-right:26px}.pidau svg{flex:none;width:58px;height:60px}.pidau p{margin:0;font-size:16px;line-height:1.5}' +
     '.piba{margin:14px 0 0;padding:12px 14px 14px;border-radius:12px;background:var(--soft)}.piba b{display:block;font:800 17px/1.35 var(--fd)}.piba p{margin:3px 0 0;font-size:15px;line-height:1.5}.pih{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pih .pin,.pin{min-height:42px;padding:0 14px;border:1.5px solid var(--line2);border-radius:10px;background:var(--paper);color:var(--nav,var(--accent));font:inherit;font-weight:600;font-size:15px;cursor:pointer}.piba .pin{margin-top:8px}.pin:hover{border-color:var(--accent)}' +
+    '.pig{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line2)}.pig:first-of-type{margin-top:10px}.pig button{flex:1;display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 0;border:0;background:none;color:inherit;font:inherit;font-weight:700;font-size:15.5px;line-height:1.3;text-align:left;cursor:pointer}.pig small{display:block;font-weight:400;font-size:13.5px;color:var(--sub)}.pig i{flex:none;position:relative;width:24px;height:24px;border:2px solid var(--line2);border-radius:7px;background:var(--paper)}.pig [aria-checked=true] i{background:#0e734f;border-color:#0e734f}.pig [aria-checked=true] i::after{content:"";position:absolute;left:6px;top:1px;width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg)}.pig a{flex:none;padding:12px 0;color:var(--accent);font-weight:600;font-size:14.5px}.pig em{flex:none;font-style:normal;font-size:14px;color:var(--sub)}' +
     '.pihoi{margin:14px 0 0}.pihoi>span{display:block;font-weight:600;margin-bottom:6px;font-size:15px}.pinho{margin:6px 0 0;font-size:13.5px;line-height:1.45;color:var(--sub)}.picuoi{display:flex;justify-content:space-between;gap:10px;margin-top:10px;border-top:1px solid var(--line)}.picuoi button{min-height:44px;padding:0;border:0;background:none;color:var(--accent);font:inherit;font-weight:600;font-size:14.5px;cursor:pointer}.pibang textarea{width:100%;min-height:92px;margin-top:12px;padding:10px 12px;border:2px solid var(--line2);border-radius:10px;background:var(--paper);color:inherit;font:inherit}.pibang textarea:focus{border-color:var(--accent);outline:0}' +
     'body.copi{padding-bottom:84px}@media(max-width:699px){.pi{width:54px;height:58px;right:10px;bottom:10px}.pibong{right:10px;bottom:76px}.pibang{right:0;left:0;bottom:0;width:auto;max-width:none;border-radius:18px 18px 0 0;padding-bottom:max(10px,env(safe-area-inset-bottom))}.pi.gõ{display:none}}@media(prefers-reduced-motion:reduce){.pimat,.pi.gat svg{animation:none}.pi svg{transition:none}}@media print{.pi,.pibong,.pibang{display:none}}';
 
@@ -86,7 +113,7 @@
     boBong(); bong = document.createElement('div'); bong.className = 'pibong'; bong.setAttribute('role', 'status');
     bong.innerHTML = '<p>' + esc(t) + '</p>' + (u ? '<a href="' + esc(u) + '">' + esc(chu) + '</a>' : '') + '<button type="button" class="pix" aria-label="Đóng">×</button>';
     document.body.appendChild(bong); bong.querySelector('.pix').onclick = boBong;
-    var a = bong.querySelector('a'); if (a) a.onclick = di;
+    var a = bong.querySelector('a'); if (a) a.onclick = u === '#giao' ? function (e) { e.preventDefault(); moBang(chao(), 'cuoi'); } : di;
     var b0 = bong, h; function an() { h = setTimeout(function () { if (bong === b0) boBong(); }, u ? 16000 : 9000); } an();
     b0.onmouseenter = function () { clearTimeout(h); }; b0.onmouseleave = an;
   }
@@ -97,20 +124,25 @@
   function moBang(loi, m) {
     boBong(); if (!bang) { bang = document.createElement('div'); bang.className = 'pibang'; bang.setAttribute('role', 'dialog'); bang.setAttribute('aria-label', 'Pi, trợ lí học tập'); document.body.appendChild(bang); cac = deXuat(); vi = 0; }
     nut.style.display = 'none';
-    var x = cac[vi], hoi = K.kho('ol11_tam_' + ai.i) !== String(ngay());
-    bang.innerHTML = '<div class="pidau">' + hinh(m || 'thuong') + '<p>' + esc(loi) + '</p></div><button type="button" class="pix" aria-label="Đóng">×</button>' +
-      (x ? '<div class="piba"><b>' + esc(x.t) + '</b><p>' + esc(x.vs) + '</p><div class="pih"><a class="pil" href="' + esc(x.u) + '">Làm bài này</a>' + (cac.length > 1 ? '<button type="button" class="pin" data-p="khac">Bài khác</button>' : '') + '</div></div>' : '<div class="piba"><p>Bạn đã đi hết các bài đang mở. Nghỉ ngơi nhé, có bài mới Pi báo.</p></div>') +
+    var g = giao(), x = cac[vi], hoi = K.kho('ol11_tam_' + ai.i) !== String(ngay());
+    bang.innerHTML = '<div class="pidau">' + hinh(m || 'thuong') + '<p>' + esc(loi) + '</p></div><button type="button" class="pix" aria-label="Đóng">×</button>' + (g && (g.dang.length || g.con >= 0) ? theGiao(g) : '') +
+      (g && g.dang.length ? '' : x ? '<div class="piba"><b>' + esc(x.t) + '</b><p>' + esc(x.vs) + '</p><div class="pih"><a class="pil" href="' + esc(x.u) + '">Làm bài này</a>' + (cac.length > 1 ? '<button type="button" class="pin" data-p="khac">Bài khác</button>' : '') + '</div></div>' : '<div class="piba"><p>Bạn đã đi hết các bài đang mở. Nghỉ ngơi nhé, có bài mới Pi báo.</p></div>') +
       (hoi ? '<div class="pihoi"><span>Hôm nay bạn thấy thế nào?</span><div class="pih">' + Object.keys(TAM).map(function (k) { return '<button type="button" class="pin" data-tam="' + k + '">' + TAM[k][0] + '</button>'; }).join('') + '</div><p class="pinho">Câu trả lời chỉ ở trên máy này, Pi không gửi cho ai.</p></div>' : '') +
       '<div class="picuoi"><button type="button" data-p="nhan">Nhắn giáo viên</button><button type="button" data-p="im">' + (R.im ? 'Cho Pi tự nhắc' : 'Để Pi im lặng') + '</button></div>';
-    var l = bang.querySelector('.pil'); if (l) l.onclick = di; bang.querySelector('.pix').onclick = dong;
+    [].forEach.call(bang.querySelectorAll('.pil,.pig a'), function (l) { l.onclick = di; }); bang.querySelector('.pix').onclick = dong;
   }
   function soan(loi) {
     bang.innerHTML = '<div class="pidau">' + hinh('thuong') + '<p>' + esc(loi || 'Bạn muốn nói gì với giáo viên? Chỉ giáo viên đọc được.') + '</p></div><button type="button" class="pix" aria-label="Đóng">×</button><textarea maxlength="300" aria-label="Lời nhắn cho giáo viên"></textarea><div class="pih" style="margin:8px 0"><button type="button" class="pin" data-p="gui">Gửi</button><button type="button" class="pin" data-p="ve">Quay lại</button></div>';
     bang.querySelector('.pix').onclick = dong; bang.querySelector('textarea').focus();
   }
   function bam(e) {
-    var t = e.target.closest ? e.target.closest('[data-p],[data-tam]') : null, a; if (!t || !bang) return;
-    if ((a = t.getAttribute('data-tam'))) { K.kho('ol11_tam_' + ai.i, String(ngay())); tam = a; K.kho('ol11_tamv_' + ai.i, ngay() + a); cac = deXuat(); vi = 0; return moBang(chon('tam' + a, TAM[a][1]), a === 'vui' ? 'cuoi' : 'thuong'); }
+    var t = e.target.closest ? e.target.closest('[data-p],[data-tam],[data-xong]') : null, a; if (!t || !bang) return;
+    if ((a = t.getAttribute('data-tam'))) { K.kho('ol11_tam_' + ai.i, String(ngay())); tam = a; K.kho('ol11_tamv_' + ai.i, ngay() + a); cac = deXuat(); vi = 0; var g = giao(); if (g && g.dang.length && a !== 'cang') return moBang(a === 'vui' ? 'Tốt quá. Vậy mình làm tiếp ' + g.dang[0].x[1] + ' nhé.' : g.con > 1 ? 'Mệt thì nghỉ trước đã. Hạn còn ' + g.con + ' ngày, mai mình làm tiếp.' : 'Mệt thì làm ít thôi. Xong dạng nào, bạn đánh dấu dạng đó.', a === 'vui' ? 'cuoi' : 'thuong'); return moBang(chon('tam' + a, TAM[a][1]), a === 'vui' ? 'cuoi' : 'thuong'); }
+    if ((a = t.getAttribute('data-xong'))) {
+      a = +a; var h = giao(), da = !K.xong(h.c, a), cuon = bang.scrollTop; K.xong(h.c, a, da); h = giao();
+      moBang(!da ? 'Pi bỏ dấu rồi, bạn làm tiếp nhé.' : h.dang.length ? chon('dau', ['Xong thêm một dạng rồi. ', 'Ghi nhận rồi nhé. ', 'Tốt lắm. ']) + 'Còn ' + keDang(h.dang) + '.' : 'Bạn đã xong hết phần được giao. Nghỉ ngơi thoải mái nhé.', da ? 'cuoi' : 'thuong');
+      bang.scrollTop = cuon; bang.querySelector('[data-xong="' + a + '"]').focus(); return;
+    }
     a = t.getAttribute('data-p');
     if (a === 'khac') { vi = (vi + 1) % cac.length; moBang(chon('khac', ['Vậy thử bài này xem.', 'Còn bài này thì sao?', 'Được, Pi đổi bài khác.'])); }
     if (a === 'im') { R.im = R.im ? 0 : 1; luuR(); moBang(R.im ? 'Pi sẽ im lặng. Khi cần, bạn cứ bấm vào Pi.' : 'Pi sẽ nhắc khi có việc cần thôi.', R.im ? 'ngu' : 'cuoi'); }
@@ -155,7 +187,7 @@
     /* điện thoại: đang gõ đáp số thì Pi tránh chỗ */
     document.addEventListener('focusin', function (e) { if (e.target.tagName === 'INPUT') { nut.className = 'pi go'; boBong(); } }); document.addEventListener('focusout', function () { nut.className = 'pi'; });
     /* chào một lần mỗi buổi, chỉ ở mục lục */
-    if (!ch) { var k = 'ol11_pic', co = null; try { co = sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch (e) {} if (!co) { P.choChao = function () { P.choChao = null; var x = deXuat()[0]; noi(chao(), x && x.u, x && x.t.replace(/^Chương \d+, /, '')); R.d = ngay(); luuR(); }; setTimeout(function () { if (P.choChao) P.choChao(); }, ai.t ? 6000 : 1200); } }
+    if (!ch) { var k = 'ol11_pic', co = null; try { co = sessionStorage.getItem(k); sessionStorage.setItem(k, '1'); } catch (e) {} if (!co) { P.choChao = function () { P.choChao = null; var x = deXuat()[0], g = giao(); if (g && g.dang.length && g.con > -4) noi((R.d ? '' : 'Chào ' + ai.goi + ', mình là Pi. ') + loiGiao(g), '#giao', 'Xem phần được giao'); else noi(chao(), x && x.u, x && x.t.replace(/^Chương \d+, /, '')); R.d = ngay(); luuR(); }; setTimeout(function () { if (P.choChao) P.choChao(); }, ai.t ? 6000 : 1200); } }
     else if (R.d !== ngay()) { R.d = ngay(); luuR(); }
     if (ch) setTimeout(function () { noi('Bạn học 40 phút rồi. Đứng dậy vươn vai, uống ngụm nước nhé.'); }, 24e5);
   };

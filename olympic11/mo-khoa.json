@@ -86,5 +86,16 @@
  },
  "mc": "https://script.google.com/macros/s/AKfycbxvftiK4Q9SyRQZFYSFDTFhYwkimxas73AipYHG6zFGsTr_oyJykpEWdv9PuM_xeIYr2Q/exec",
  "pi": 1,
- "hoc": "c4"
+ "hoc": "c4",
+ "giao": {
+  "c": "c4",
+  "d": [
+   "dang-2",
+   "dang-3",
+   "dang-4",
+   "dang-5"
+  ],
+  "han": "2027-01-08",
+  "mo": "2027-01-06"
+ }
 }
