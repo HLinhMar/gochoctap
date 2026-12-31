@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 31. Định nghĩa và ý nghĩa của đạo hàm, Toán 11</title>
+<meta name="description" content="Từ vận tốc trung bình đến vận tốc tức thời, từ cát tuyến đến tiếp tuyến.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b4fd0'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},options:{enableMenu:false,ignoreHtmlClass:'kn-h',processHtmlClass:'tex'}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+
+/* ===== Giao diện chung của gochoctap: vở ô li ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+body.bg.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff;--cv:#bccff7}
+body.bg.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb;--cv:#cfc0ec}
+body.bg.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2;--cv:#a9d5cd}
+body.bg.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec;--cv:#f0c0b4}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;overflow-x:hidden;overflow-x:clip}
+.bg h1,.bg h2,.bg h3,.bg h4,.bg h5{font-family:var(--fd);letter-spacing:-.01em;line-height:1.25;color:var(--muc);text-align:inherit}
+.bg a:focus-visible,.bg button:focus-visible,.bg [tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.hinh{display:block;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hinh .m{opacity:.42}.hinh .v{stroke:var(--vang)}.hinh .d,.hinh .to{fill:var(--vang);stroke:none}
+
+/* Thanh trên cùng */
+.gd-thanh{position:sticky;top:0;z-index:200;background:var(--cd);color:#fff}
+.gd-thanh>div{max-width:1200px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd);margin-right:auto}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}
+.gd-thanh button{display:none;border:0;background:none;color:#fff;font:600 16px/1 var(--fb);min-height:44px;padding:0;cursor:pointer}
+.gd-thanh button::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gd-thanh i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--vang);transform:scaleX(0);transform-origin:0 0}
+
+/* Bìa bài */
+.bg .gd-bia{position:relative;overflow:hidden;padding:0;border:0;text-align:left;color:#fff;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:32px 32px}
+.bg .gd-bia::before,.bg .gd-bia::after{content:none}
+.gd-bia>div{max-width:1200px;margin:0 auto;padding:44px 20px;min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-gap:40px;align-items:center}
+.bg .gd-bia h1{color:#fff;font-weight:800;font-size:44px;font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;text-shadow:none;text-align:left;text-wrap:balance}
+.bg .gd-bia p{color:#fff;opacity:.9;font-size:18px;line-height:1.55;max-width:34em;margin:0;text-align:left}
+.bg .gd-bia p+p{margin-top:18px;font-weight:600;font-size:16px;opacity:1}
+.gd-bia .hinh{width:100%;height:auto}
+
+/* Bố cục: mục lục bên trái, vở bên phải */
+.gd-than{max-width:1200px;margin:0 auto;padding:36px 20px 56px;display:grid;grid-template-columns:216px minmax(0,1fr);grid-gap:36px;align-items:start}
+.bg .gd-muc{background:none;box-shadow:none;border:0;padding:0;margin:0;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+.gd-muc a{display:block;padding:9px 0 9px 14px;border-left:3px solid var(--vien);color:var(--phu);text-decoration:none;font-size:15px;line-height:1.4}
+.gd-muc a:hover{color:var(--c)}.gd-muc a.dang{border-color:var(--c);color:var(--c);font-weight:600}
+.bg .gd-than>.container,.bg .gd-than>main,.bg .gd-than>.lesson-body{max-width:none;width:auto;margin:0;padding:0}
+
+/* Trang vở */
+.bg .section-card,.bg .card{position:relative;background:#fff;border:1px solid var(--vien);border-radius:6px;box-shadow:none;padding:38px 44px 42px 76px;margin:0 0 28px;overflow:visible;opacity:1;transform:none}
+.bg .section-card::before,.bg .card::before{content:"";position:absolute;top:0;bottom:0;left:48px;width:1px;height:auto;background:rgba(226,83,66,.55);border-radius:0}
+.bg .section-title,.bg .card-ttl,.bg .sec-title{display:block;font:800 29px/1.2 var(--fd);letter-spacing:-.015em;color:var(--c);border:0;padding:0;margin:0 0 20px}
+.bg .section-title>i,.bg .sec-icon,.bg .icon-box,.bg .card-sub,.bg .sec-title small,.bg .card-head .icon,.bg .sect-label{display:none}
+.bg .sec-header,.bg .card-hdr,.bg .card-head{display:block;border:0;padding:0;margin:0 0 20px;background:none}
+.bg .card-hdr .card-ttl,.bg .sec-header .sec-title{margin:0}
+.bg .card-head{font:800 29px/1.2 var(--fd);letter-spacing:-.015em;color:var(--c)}.bg .card-body{padding:0}
+.bg .section-card h3,.bg .card h3{font-size:21px;font-weight:800}
+.bg .section-card h4,.bg .card h4{font-size:18px;font-weight:800}
+.bg p{line-height:1.7}
+.gd-bt{color:var(--c);font-size:.86em}
+
+/* Riêng cho vài bài có khung khác */
+.bg .section-card,.bg .card{border-color:var(--vien)!important}.bg .card::before{background:rgba(226,83,66,.55)!important}
+.bg section.card[style]{width:auto!important;padding:38px 44px 42px 76px!important}
+.bg section.card .card-ttl{color:var(--c)!important;font-size:29px!important}
+.bg .dark-card{background:#fff}.bg .dark-card>p{color:var(--muc)!important}
+.bg #main{max-width:none;margin:0;padding:0}
+.bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
+.bg .box-in{padding:16px 20px;border-radius:6px}
+.bg .sign-tbl th.col-root{color:var(--cd)}
+
+/* Hộp, công thức, bảng */
+.bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
+.bg .info-box,.bg .note-box{background:var(--ct)}.bg .warning-box,.bg .warn-box{background:#fff6dc}.bg .danger-box{background:#fdf0ec}
+.bg .math-display{background:var(--ct);border:0;border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bg mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+.bg table{border-radius:0;box-shadow:none}
+.bg th{font-weight:600}
+.bg .accordion{border:0;border-bottom:1px solid var(--vien);border-radius:0;margin:0;box-shadow:none;background:none}
+.bg .accordion-header{background:none;padding:15px 0;font-size:17px;color:var(--muc);min-height:52px}
+.bg .accordion-header:hover{background:none;color:var(--c)}
+.bg .accordion-content{padding-left:0;padding-right:0;background:none}
+.bg .accordion-content.active{max-height:none;padding:4px 0 20px;border-top:0}
+
+/* Nút bấm */
+.bg .btn{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 16px/1.3 var(--fb);padding:13px 22px;min-height:46px;box-shadow:none;transition:background .15s;transform:none;text-align:center;justify-content:center}
+.bg .btn:hover{background:var(--cd);transform:none}
+.bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
+.bg input[type=range]{accent-color:var(--c);min-height:32px}
+
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
+
+/* Trắc nghiệm */
+.bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
+.bg .concept-header,.bg .concept-header *{font-weight:800}
+.bg .quiz-question-text{color:var(--muc);font-size:17px;font-weight:600;line-height:1.6;margin-bottom:16px}
+.bg .quiz-options{grid-gap:10px}
+.bg .quiz-option{border:1.5px solid var(--vien);border-radius:6px;padding:10px 14px;min-height:52px;background:#fff;box-shadow:none;transform:none;transition:border-color .12s}
+.bg .quiz-option:hover{border-color:var(--c);background:var(--ct);transform:none}
+.bg .quiz-option .opt-label{flex:none;background:none;border:1.5px solid var(--c);color:var(--c);font-weight:700;font-size:15px;width:30px;height:30px;margin-right:12px}
+.bg .quiz-option.correct{border-color:#0f7350;background:#e2f5ec}.bg .quiz-option.correct .opt-label{background:#0f7350;border-color:#0f7350;color:#fff}
+.bg .quiz-option.wrong{border-color:#bd3220;background:#fff1ee}.bg .quiz-option.wrong .opt-label{background:#bd3220;border-color:#bd3220;color:#fff}
+.bg .quiz-explanation{border:0;border-radius:6px;background:var(--ct);padding:14px 18px;margin-top:14px;animation:none}
+
+/* Ảnh minh họa không tải được thì thay bằng một ô vẽ */
+.gd-mat{display:flex;align-items:center;justify-content:center;min-height:150px;width:100%;padding:16px;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px}
+.gd-mat .hinh{width:130px;height:auto;flex:none}
+.bg canvas{max-width:100%}
+
+/* Chân trang */
+.bg .gd-chan{background:var(--cd);color:#fff;padding:0;margin:0;border:0;text-align:left}
+.gd-chan>div{max-width:1200px;margin:0 auto;padding:30px 20px 34px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.gd-chan p{margin:6px 0;font-size:15px;opacity:.9}
+.gd-chan a{display:block;color:#fff;font:800 22px/1.3 var(--fd);text-underline-offset:5px;text-decoration-thickness:2px;padding:6px 0}
+
+@media(max-width:980px){
+ .gd-than{display:block;padding-top:24px}
+ .gd-thanh button{display:block}
+ .bg .gd-muc{display:none;position:fixed;top:56px;left:0;right:0;z-index:199;max-height:calc(100vh - 56px);background:#fff;padding:8px 20px 20px;border-bottom:1px solid var(--vien)}
+ .bg .gd-muc.mo{display:block}.gd-muc a{font-size:17px;padding:12px 0 12px 14px}
+ .gd-bia>div{grid-template-columns:minmax(0,1fr) 250px;min-height:0;padding:34px 20px}
+}
+@media(max-width:640px){
+ .gd-bia>div{display:block;padding:26px 20px 28px}.gd-bia .hinh{width:200px;margin:20px 0 0 -8px}
+ .gd-than{padding:14px 0 36px}
+ .bg .section-card,.bg .card{padding:26px 16px 28px 30px;margin-bottom:14px;border-left:0;border-right:0;border-radius:0}
+ .bg section.card[style]{padding:26px 16px 28px 30px!important}
+ .bg section.card .card-ttl{font-size:25px!important}
+ .bg .section-card::before,.bg .card::before{left:15px}
+ .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
+ .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
+ .bg .btn{width:100%;margin:12px 0 0}
+ .bg .pascal-container .in-zone{padding:0}
+ .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .bg th,.bg td{padding:9px 8px;font-size:15px}
+ .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
+ .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
+ .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
+ .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
+ .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
+}
+@media(prefers-reduced-motion:reduce){.bg *,.bg *::before,.bg *::after{animation:none!important;transition:none!important}}
+@media print{.gd-thanh,.gd-muc{display:none}.gd-than{display:block}}
+
+
+/* ===== Bài giảng theo cấu trúc sách giáo khoa: mở đầu, mục, hoạt động, kiến thức, ví dụ, luyện tập ===== */
+*{box-sizing:border-box}
+.bg .section-card>*:first-child{margin-top:0}
+.kn-k{margin:26px 0}.kn-k>.n{display:block;font:800 19px/1.3 var(--fd);color:var(--c);margin:0 0 6px}
+.kn-k p{margin:0 0 10px}.kn-k p:last-child{margin-bottom:0}
+.kn-k ul,.kn-k ol,.bg .section-card>ul{margin:8px 0 10px;padding-left:24px}.kn-k li,.bg .section-card li{margin:5px 0;line-height:1.65}
+.kn-hd{border-top:1px dashed var(--c);border-bottom:1px dashed var(--c);padding:16px 0}
+.kn-kt{background:var(--ct);border-radius:6px;padding:20px 24px;box-shadow:inset 0 0 0 1.5px var(--cv)}
+.kn-cy{background:#fff6dc;border-radius:6px;padding:14px 20px}.kn-cy>.n{color:#7a5200;font-size:17px}
+.kn-vd>.n,.kn-lt>.n,.kn-vdg>.n{color:var(--muc)}
+.kn-k details{margin-top:10px}
+.kn-k summary{cursor:pointer;color:var(--c);font-weight:600;padding:10px 0;min-height:44px;-webkit-tap-highlight-color:transparent}
+.kn-k details[open] summary{color:var(--phu)}
+.kn-giai{border-left:3px solid var(--cv);padding:2px 0 2px 18px;margin:2px 0 8px}
+.kn-k table,.bg .section-card>table,.kn-cau table{border-collapse:collapse;margin:14px 0;background:#fff;max-width:100%}
+.kn-k td,.kn-k th,.kn-cau td,.kn-cau th{border:1px solid var(--vien);padding:9px 14px;text-align:center}.kn-k th{background:var(--ct);color:var(--muc)}
+/* hình vẽ và mô hình */
+.kn-h{margin:26px 0;padding:0}
+.kn-h svg{display:block;width:100%;touch-action:pan-y;background:#fff;border:1px solid var(--vien);border-radius:6px}
+.kn-h figcaption{font-size:15px;line-height:1.55;color:var(--phu);margin:10px 0 0}
+.kn-dk{display:flex;flex-wrap:wrap;margin:12px -10px 0}
+.kn-dk label{flex:1 1 200px;margin:0 10px 6px;font-weight:600;font-size:15.5px}
+.kn-dk input{display:block;width:100%;height:36px;margin:0}
+.kn-doc{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:8px;font-size:16px;line-height:1.7;min-height:52px}
+.kn-doc b{color:var(--cd)}
+.kn-h text{font-family:var(--fb);font-weight:600;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;fill:var(--muc)}
+.kn-h .so{font-weight:400;font-size:12.5px;fill:#5b6d8d}
+.kn-h .l{stroke:#e6edf9;stroke-width:1;fill:none}.kn-h .t{stroke:#41557d;stroke-width:1.4;fill:none}.kn-h .tf{fill:#41557d}
+.kn-h .c{stroke:var(--c);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kn-h .v{stroke:#d98200;stroke-width:2.6;fill:none;stroke-linecap:round}.kn-h .d{stroke:#c8391f;stroke-width:2.6;fill:none;stroke-linecap:round}
+.kn-h .m{stroke:#7d8fb0;stroke-width:1.6;fill:none}.kn-h .k{stroke:var(--muc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
+.kn-h .fc{fill:var(--c);fill-opacity:.13;stroke:none}.kn-h .fv{fill:#f8bd2f;fill-opacity:.38;stroke:none}.kn-h .fd{fill:#c8391f;fill-opacity:.16;stroke:none}.kn-h .fm{fill:#7d8fb0;fill-opacity:.12;stroke:none}
+.kn-h .pc{fill:var(--c);stroke:#fff;stroke-width:1.5}.kn-h .pv{fill:#d98200;stroke:#fff;stroke-width:1.5}.kn-h .pd{fill:#c8391f;stroke:#fff;stroke-width:1.5}.kn-h .pk{fill:var(--muc);stroke:#fff;stroke-width:1.5}.kn-h .pr{fill:#fff;stroke:var(--c);stroke-width:2}
+/* bài tập */
+.kn-pt{font:800 20px/1.35 var(--fd);margin:34px 0 4px}.kn-pt+p{margin:0 0 6px;color:var(--phu)}
+.kn-cau{border-top:1px solid var(--vien);padding:20px 0 22px}
+.kn-cau .h{font-weight:600;margin:0 0 12px;line-height:1.65}.kn-cau .h b{color:var(--c)}
+.kn-o{display:flex;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--vien);border-radius:6px;padding:9px 14px;margin:0 0 9px;min-height:50px;font:400 16.5px/1.55 var(--fb);color:var(--muc);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kn-o>i{flex:none;font-style:normal;font-weight:700;color:var(--c);width:28px}.kn-o>span{flex:1;min-width:0}
+.kn-o:hover{border-color:var(--c)}.kn-o.dung{border-color:#0f7350;background:#e2f5ec}.kn-o.sai{border-color:#bd3220;background:#fff1ee}
+.kn-o.dung::after{content:"Đúng";color:#0f7350;font-weight:700;margin-left:10px}.kn-o.sai::after{content:"Sai";color:#bd3220;font-weight:700;margin-left:10px}
+.kn-xong .kn-o{cursor:default}
+.kn-y{display:flex;align-items:center;border-bottom:1px solid #e3ebf8;padding:9px 0}.kn-y>span{flex:1;min-width:0;padding-right:14px;line-height:1.6}
+.kn-y button{flex:none;width:64px;min-height:44px;margin-left:8px;background:#fff;border:1.5px solid var(--vien);border-radius:6px;font:600 15.5px/1 var(--fb);color:var(--muc);cursor:pointer}
+.kn-y button.dung{border-color:#0f7350;background:#0f7350;color:#fff}.kn-y button.sai{border-color:#bd3220;background:#bd3220;color:#fff}
+.kn-tl{display:flex;align-items:center;flex-wrap:wrap}.kn-tl input{width:150px;height:48px;border:1.5px solid var(--vien);border-radius:6px;font:600 18px/1 var(--fb);padding:0 14px;color:var(--muc);margin:0 10px 0 0;-webkit-appearance:none;appearance:none}
+.kn-tl button,.kn-lai{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 16px/1 var(--fb);min-height:48px;padding:0 22px;cursor:pointer}
+.kn-tl output{margin-left:14px;font-weight:700}.kn-tl.dung output{color:#0f7350}.kn-tl.sai output{color:#bd3220}
+.kn-tl.dung input{border-color:#0f7350;background:#e2f5ec}.kn-tl.sai input{border-color:#bd3220;background:#fff1ee}
+.kn-g{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:12px;line-height:1.7}.kn-g p{margin:0 0 6px}.kn-g p:last-child{margin:0}
+.kn-diem{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:3px solid var(--c);padding-top:18px;margin-top:8px}.kn-diem b{font:800 24px/1.3 var(--fd)}
+.gd-chan .hai{display:flex;flex-wrap:wrap}.gd-chan .hai p{margin-right:44px}.gd-chan .hai p:last-child{margin-right:0}
+[hidden]{display:none!important}
+@media(max-width:640px){
+ .kn-kt{padding:15px 15px}.kn-cy{padding:12px 15px}.kn-giai{padding-left:13px}
+ .kn-tl button{padding:0 18px}.kn-tl output{margin:10px 0 0;width:100%}.kn-lai{margin-top:12px}
+ .kn-y{flex-wrap:wrap}.kn-y>span{flex:1 1 100%;padding:0 0 8px}.kn-y button{margin:0 8px 0 0}
+ .kn-g{padding:12px 14px}.kn-k td,.kn-k th{padding:8px 9px}
+}
+.kn-nw{white-space:nowrap}
+mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!important;transform:translateX(-30px)}
+</style>
+</head>
+<body class="bg ds">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><button type="button" aria-expanded="false">Mục lục</button></div><i></i></div>
+<header class="gd-bia"><div><div><h1>Định nghĩa và ý nghĩa của đạo hàm</h1><p>Từ vận tốc trung bình đến vận tốc tức thời, từ cát tuyến đến tiếp tuyến.</p><p>Toán 11, chương IX, bài 31</p></div><svg class="hinh" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 70H114M16 76V6" class="m"/><path d="M14.0 68.0L15.6 68.0L17.1 67.9L18.7 67.9L20.3 67.7L21.8 67.6L23.4 67.4L25.0 67.2L26.5 67.0L28.1 66.7L29.7 66.4L31.2 66.0L32.8 65.6L34.4 65.2L35.9 64.8L37.5 64.3L39.1 63.8L40.6 63.3L42.2 62.7L43.8 62.1L45.3 61.5L46.9 60.8L48.5 60.1L50.0 59.3L51.6 58.6L53.2 57.8L54.7 56.9L56.3 56.1L57.9 55.2L59.4 54.2L61.0 53.3L62.6 52.3L64.1 51.2L65.7 50.2L67.3 49.1L68.8 48.0L70.4 46.8L72.0 45.6L73.5 44.4L75.1 43.1L76.7 41.8L78.2 40.5L79.8 39.1L81.4 37.7L82.9 36.3L84.5 34.9L86.1 33.4L87.6 31.9L89.2 30.3L90.8 28.7L92.3 27.1L93.9 25.4L95.5 23.8L97.0 22.0L98.6 20.3L100.2 18.5L101.7 16.7L103.3 14.8L104.9 13.0L106.4 11.0L108.0 9.1"/><path d="M40 76L112 16" class="v"/><circle class="d" cx="74" cy="44" r="3.2"/><path d="M54 57.300L98 21" class="m"/></svg></div></header>
+<div class="gd-than"><nav class="gd-muc" aria-label="Mục lục bài học"></nav>
+<main class="container">
+<div class="section-card" id="mo-dau"><h2 class="section-title">Mở đầu</h2>
+<p>Xe chạy từ nhà đến trường 6 km hết 12 phút. Vận tốc trung bình là 30 km/h. Nhưng lúc nhìn đồng hồ, kim chỉ khi thì 45, khi thì 0. Con số trên đồng hồ là vận tốc <strong>tại đúng một thời điểm</strong>. Làm sao tính được nó, khi ở một thời điểm xe không đi được quãng đường nào cả?</p>
+</div>
+<div class="section-card" id="muc-1"><h2 class="section-title">1. Một số bài toán dẫn đến khái niệm đạo hàm</h2>
+
+<div class="kn-k kn-hd"><span class="n">Hoạt động 1. Vận tốc tức thời</span><p>Một viên bi rơi tự do, quãng đường sau $t$ giây là $s(t)=5t^2$ (m). Tính vận tốc trung bình từ $t=2$ đến <span class="kn-nw">$t=2{,}1$,</span> đến <span class="kn-nw">$t=2{,}01$,</span> đến <span class="kn-nw">$t=2{,}001$.</span> Chúng tiến tới số nào?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Vận tốc trung bình bằng <span class="kn-nw">$\dfrac{5t^2-5\cdot2^2}{t-2}=5(t+2)$.</span> Các giá trị lần lượt là $20{,}5;\ 20{,}05;\ 20{,}005$ (m/s), tiến tới 20 m/s. Đó là vận tốc tức thời tại <span class="kn-nw">$t=2$.</span></p></div></details></div>
+<div class="kn-k kn-kt"><span class="n">Vận tốc tức thời, cường độ dòng điện tức thời</span><p>Nhiều bài toán đưa về tìm giới hạn dạng</p>
+<p>$$\lim\limits_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}.$$</p>
+<ul><li><strong>Vận tốc tức thời</strong> của chuyển động $s=s(t)$ tại <span class="kn-nw">$t_0$:</span> <span class="kn-nw">$v(t_0)=\lim\limits_{t\to t_0}\dfrac{s(t)-s(t_0)}{t-t_0}$.</span></li><li><strong>Cường độ tức thời</strong> của dòng điện có điện lượng $Q=Q(t)$ tại <span class="kn-nw">$t_0$:</span> <span class="kn-nw">$I(t_0)=\lim\limits_{t\to t_0}\dfrac{Q(t)-Q(t_0)}{t-t_0}$.</span></li></ul></div>
+</div>
+<div class="section-card" id="muc-2"><h2 class="section-title">2. Đạo hàm của hàm số tại một điểm</h2>
+
+<div class="kn-k kn-kt"><span class="n">Định nghĩa</span><p>Cho hàm số $y=f(x)$ xác định trên khoảng $(a;b)$ và điểm <span class="kn-nw">$x_0\in(a;b)$.</span> Nếu tồn tại giới hạn hữu hạn</p>
+<p>$$\lim\limits_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}$$</p>
+<p>thì giới hạn đó được gọi là <strong>đạo hàm</strong> của hàm số $y=f(x)$ tại điểm <span class="kn-nw">$x_0$,</span> kí hiệu $f'(x_0)$ hoặc <span class="kn-nw">$y'(x_0)$.</span></p></div>
+<div class="kn-k kn-cy"><span class="n">Quy tắc tính bằng định nghĩa</span><p>Tính <span class="kn-nw">$f(x)-f(x_0)$.</span> Lập và rút gọn tỉ số <span class="kn-nw">$\dfrac{f(x)-f(x_0)}{x-x_0}$.</span> Tìm giới hạn khi <span class="kn-nw">$x\to x_0$.</span> Đặt $h=x-x_0$ thì công thức thành <span class="kn-nw">$f'(x_0)=\lim\limits_{h\to0}\dfrac{f(x_0+h)-f(x_0)}h$.</span></p></div>
+<div class="kn-k kn-vd"><span class="n">Ví dụ 1</span><p>Tính đạo hàm của hàm số $f(x)=x^2-3x$ tại $x_0=2$ bằng định nghĩa.</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$f(x)-f(2)=x^2-3x-(-2)=x^2-3x+2=(x-1)(x-2)$.</span></p>
+<p>$$f'(2)=\lim\limits_{x\to2}\frac{(x-1)(x-2)}{x-2}=\lim\limits_{x\to2}(x-1)=1.$$</p></div></div>
+<div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Tính đạo hàm của $f(x)=-x^2+2x+1$ tại $x_0=-1$ bằng định nghĩa.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$f(x)-f(-1)=-x^2+2x+3=-(x+1)(x-3)$.</span> <span class="kn-nw">$f'(-1)=\lim\limits_{x\to-1}(3-x)=4$.</span></p></div></details></div>
+</div>
+<div class="section-card" id="muc-3"><h2 class="section-title">3. Đạo hàm của hàm số trên một khoảng</h2>
+
+<div class="kn-k kn-kt"><span class="n">Đạo hàm trên một khoảng</span><p>Hàm số $y=f(x)$ được gọi là có đạo hàm trên khoảng $(a;b)$ nếu nó có đạo hàm $f'(x)$ tại mọi điểm $x$ thuộc khoảng đó, kí hiệu <span class="kn-nw">$y'=f'(x)$.</span></p></div>
+<div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>Dùng định nghĩa, tìm đạo hàm của:</p>
+<p>a) $y=c$ ($c$ là hằng số).</p>
+<p>b) <span class="kn-nw">$y=x^2$.</span></p>
+<p>c) <span class="kn-nw">$y=x^3$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) $\dfrac{c-c}{x-x_0}=0$ nên <span class="kn-nw">$(c)'=0$.</span></p>
+<p>b) <span class="kn-nw">$\dfrac{x^2-x_0^2}{x-x_0}=x+x_0\to2x_0$.</span> Vậy <span class="kn-nw">$(x^2)'=2x$.</span></p>
+<p>c) <span class="kn-nw">$\dfrac{x^3-x_0^3}{x-x_0}=x^2+xx_0+x_0^2\to3x_0^2$.</span> Vậy <span class="kn-nw">$(x^3)'=3x^2$.</span></p></div></div>
+<div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Tìm đạo hàm của $y=kx+m$ bằng định nghĩa.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\dfrac{(kx+m)-(kx_0+m)}{x-x_0}=k$ nên <span class="kn-nw">$y'=k$.</span></p></div></details></div>
+</div>
+<div class="section-card" id="muc-4"><h2 class="section-title">4. Ý nghĩa hình học của đạo hàm</h2>
+
+<div class="kn-k kn-hd"><span class="n">Hoạt động 2. Cát tuyến quay dần</span><p>Trên đồ thị $y=f(x)$ lấy điểm $P(x_0;f(x_0))$ cố định và điểm $Q$ di động. Kéo $h$ về gần 0 để $Q$ chạy tới <span class="kn-nw">$P$.</span> Đường thẳng $PQ$ thay đổi thế nào? Hệ số góc của nó tiến tới số nào?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Đường $PQ$ quay dần tới một vị trí giới hạn. Hệ số góc của $PQ$ là <span class="kn-nw">$\dfrac{f(x_0+h)-f(x_0)}h$,</span> tiến tới <span class="kn-nw">$f'(x_0)$.</span></p></div></details></div>
+<figure class="kn-h" id="h1"><figcaption class="tex">Đồ thị <span class="kn-nw">$y=\dfrac14x^2$.</span> Cát tuyến $PQ$ (vàng) tiến tới tiếp tuyến (đỏ) khi $h$ tiến về 0.</figcaption></figure>
+<div class="kn-k kn-kt"><span class="n">Tiếp tuyến của đồ thị</span><p><strong>Tiếp tuyến</strong> của đồ thị hàm số $y=f(x)$ tại điểm $P(x_0;f(x_0))$ là đường thẳng đi qua $P$ với <strong>hệ số góc</strong> <span class="kn-nw">$k=f'(x_0)$.</span> Điểm $P$ gọi là <strong>tiếp điểm</strong>.</p>
+<p>Phương trình tiếp tuyến tại $P(x_0;y_0)$ là</p>
+<p>$$y-y_0=f'(x_0)(x-x_0),\quad y_0=f(x_0).$$</p></div>
+<div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Viết phương trình tiếp tuyến của parabol <span class="kn-nw">$y=x^2$:</span></p>
+<p>a) tại điểm có hoành độ bằng 3.</p>
+<p>b) biết tiếp tuyến có hệ số góc bằng <span class="kn-nw">$-4$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Ta có <span class="kn-nw">$y'=2x$.</span></p>
+<p>a) <span class="kn-nw">$x_0=3$,</span> <span class="kn-nw">$y_0=9$,</span> <span class="kn-nw">$f'(3)=6$.</span> Tiếp tuyến <span class="kn-nw">$y-9=6(x-3)$,</span> hay <span class="kn-nw">$y=6x-9$.</span></p>
+<p>b) $2x_0=-4$ nên <span class="kn-nw">$x_0=-2$,</span> <span class="kn-nw">$y_0=4$.</span> Tiếp tuyến <span class="kn-nw">$y-4=-4(x+2)$,</span> hay <span class="kn-nw">$y=-4x-4$.</span></p></div></div>
+<div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>Viết phương trình tiếp tuyến của đồ thị $y=x^3$ tại điểm có hoành độ bằng <span class="kn-nw">$-1$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$y_0=-1$,</span> <span class="kn-nw">$f'(-1)=3$.</span> Tiếp tuyến <span class="kn-nw">$y+1=3(x+1)$,</span> hay <span class="kn-nw">$y=3x+2$.</span></p></div></details></div>
+</div>
+<div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
+
+<div class="kn-k kn-vdg"><span class="n">Vận dụng. Đồng hồ tốc độ</span><p>Một ô tô chạy thử trên đường thẳng với $s(t)=t^2+4t$ (m), $t$ tính bằng giây.</p>
+<p>a) Tính vận tốc trung bình trong 5 giây đầu.</p>
+<p>b) Tính số chỉ trên đồng hồ tốc độ lúc <span class="kn-nw">$t=5$,</span> đổi ra km/h.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>a) $\dfrac{s(5)-s(0)}5=\dfrac{45}5=9$ m/s.</p>
+<p>b) $v(5)=\lim\limits_{t\to5}\dfrac{t^2+4t-45}{t-5}=\lim\limits_{t\to5}(t+9)=14$ m/s $=50{,}4$ km/h.</p></div></details></div>
+</div>
+<div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
+<p class="kn-pt">Phần I. Chọn một phương án đúng</p>
+<div class="kn-cau" data-d="3"><div class="h"><b>Câu 1.</b> Đạo hàm của hàm số $y=f(x)$ tại $x_0$ là</div><button type="button" class="kn-o"><i>A</i><span>$\dfrac{f(x)-f(x_0)}{x-x_0}$</span></button><button type="button" class="kn-o"><i>B</i><span>$\lim\limits_{x\to0}\dfrac{f(x)-f(x_0)}{x-x_0}$</span></button><button type="button" class="kn-o"><i>C</i><span>$\lim\limits_{x\to x_0}\dfrac{f(x)}{x}$</span></button><button type="button" class="kn-o"><i>D</i><span>$\lim\limits_{x\to x_0}\dfrac{f(x)-f(x_0)}{x-x_0}$</span></button><div class="kn-g" hidden><p>Đúng theo định nghĩa.</p></div></div>
+<div class="kn-cau" data-d="0"><div class="h"><b>Câu 2.</b> Cho <span class="kn-nw">$f(x)=x^2$.</span> Giá trị $f'(5)$ bằng</div><button type="button" class="kn-o"><i>A</i><span>$10$</span></button><button type="button" class="kn-o"><i>B</i><span>$25$</span></button><button type="button" class="kn-o"><i>C</i><span>$7$</span></button><button type="button" class="kn-o"><i>D</i><span>$5$</span></button><div class="kn-g" hidden><p><span class="kn-nw">$(x^2)'=2x$.</span></p></div></div>
+<div class="kn-cau" data-d="3"><div class="h"><b>Câu 3.</b> Hệ số góc của tiếp tuyến của đồ thị $y=x^3$ tại điểm có hoành độ 2 bằng</div><button type="button" class="kn-o"><i>A</i><span>$8$</span></button><button type="button" class="kn-o"><i>B</i><span>$6$</span></button><button type="button" class="kn-o"><i>C</i><span>$4$</span></button><button type="button" class="kn-o"><i>D</i><span>$12$</span></button><div class="kn-g" hidden><p><span class="kn-nw">$3\cdot2^2=12$.</span></p></div></div>
+<div class="kn-cau" data-d="1"><div class="h"><b>Câu 4.</b> Tiếp tuyến của parabol $y=x^2$ tại điểm $(1;1)$ có phương trình</div><button type="button" class="kn-o"><i>A</i><span>$y=x$</span></button><button type="button" class="kn-o"><i>B</i><span>$y=2x-1$</span></button><button type="button" class="kn-o"><i>C</i><span>$y=2x$</span></button><button type="button" class="kn-o"><i>D</i><span>$y=2x+1$</span></button><div class="kn-g" hidden><p><span class="kn-nw">$y-1=2(x-1)$.</span></p></div></div>
+<div class="kn-cau" data-d="0"><div class="h"><b>Câu 5.</b> Một vật chuyển động với $s(t)=3t^2$ (m). Vận tốc tức thời tại $t=4$ (giây) là</div><button type="button" class="kn-o"><i>A</i><span>$24$ m/s</span></button><button type="button" class="kn-o"><i>B</i><span>$12$ m/s</span></button><button type="button" class="kn-o"><i>C</i><span>$48$ m/s</span></button><button type="button" class="kn-o"><i>D</i><span>$6$ m/s</span></button><div class="kn-g" hidden><p><span class="kn-nw">$v(4)=\lim\limits_{t\to4}\dfrac{3t^2-48}{t-4}=\lim\limits_{t\to4}3(t+4)=24$.</span></p></div></div>
+<p class="kn-pt">Phần II. Chọn đúng hoặc sai cho từng ý</p>
+<div class="kn-cau"><div class="h"><b>Câu 1.</b> Cho hàm số <span class="kn-nw">$f(x)=x^2-4x+1$.</span></div><div class="kn-y" data-y="1"><span>a) <span class="kn-nw">$f(x)-f(3)=(x-3)(x-1)$.</span></span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div><div class="kn-y" data-y="1"><span>b) <span class="kn-nw">$f'(3)=2$.</span></span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div><div class="kn-y" data-y="0"><span>c) Tiếp tuyến tại điểm có hoành độ 3 có phương trình <span class="kn-nw">$y=2x-4$.</span></span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div><div class="kn-y" data-y="1"><span>d) Tiếp tuyến tại điểm có hoành độ 2 song song với trục hoành.</span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div><div class="kn-g" hidden><p>c) <span class="kn-nw">$f(3)=-2$,</span> tiếp tuyến <span class="kn-nw">$y+2=2(x-3)$,</span> hay <span class="kn-nw">$y=2x-8$.</span></p>
+<p>d) <span class="kn-nw">$f'(2)=0$,</span> tiếp tuyến <span class="kn-nw">$y=-3$.</span></p></div></div>
+<p class="kn-pt">Phần III. Trả lời ngắn</p>
+<div class="kn-cau" data-d="7"><div class="h"><b>Câu 1.</b> Cho <span class="kn-nw">$f(x)=x^2+5x$.</span> Tính <span class="kn-nw">$f'(1)$.</span></div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 1"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$\lim\limits_{x\to1}\dfrac{x^2+5x-6}{x-1}=\lim\limits_{x\to1}(x+6)=7$.</span></p></div></div>
+<div class="kn-cau" data-d="3"><div class="h"><b>Câu 2.</b> Tiếp tuyến của đồ thị $y=x^2$ tại điểm có hoành độ $a$ song song với đường thẳng <span class="kn-nw">$y=6x+1$.</span> Tìm <span class="kn-nw">$a$.</span></div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 2"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$2a=6$.</span></p></div></div>
+<div class="kn-cau" data-d="-2"><div class="h"><b>Câu 3.</b> Tiếp tuyến của đồ thị $y=x^3$ tại điểm có hoành độ 1 cắt trục tung tại điểm có tung độ bằng bao nhiêu?</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 3"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$y=3x-2$.</span></p></div></div>
+<div class="kn-diem"><b aria-live="polite"></b><button type="button" class="kn-lai">Làm lại</button></div>
+</div>
+</main></div>
+<footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài trước<a href="BaiGiang11_B30_CongThucNhanXacSuat.html">Bài 30. Công thức nhân xác suất cho hai biến cố độc lập</a></p><p>Bài tiếp theo<a href="BaiGiang11_B32_QuyTacTinhDaoHam.html">Bài 32. Các quy tắc tính đạo hàm</a></p></div></div></footer>
+<script>
+/* ===== Hình vẽ, mô hình không gian và bài tập ===== */
+var K=(function(){
+  var het=function(s,g){return Array.prototype.slice.call((g||document).querySelectorAll(s))},dem=0;
+  function so(x,n){n=n===undefined?2:n;var m=Math.pow(10,n),r=Math.round(x*m)/m;if(r===0)r=0;return String(r).replace('.',',').replace('-','\u2212')}
+  function f1(x){return Math.round(x*10)/10}
+  /* khung chung: hình, thanh trượt, dòng đọc kết quả */
+  function khung(id,c,ve){
+    var F=document.getElementById(id),cap=F.querySelector('figcaption'),s=document.createElementNS('http://www.w3.org/2000/svg','svg'),p={},doc=null;
+    s.setAttribute('role','img');s.setAttribute('aria-label',cap?cap.textContent:'Hình vẽ');F.insertBefore(s,cap);
+    if(c.thanh&&c.thanh.length){var dk=document.createElement('div');dk.className='kn-dk';F.insertBefore(dk,cap);
+      c.thanh.forEach(function(t){p[t[0]]=t[5];var l=document.createElement('label');l.innerHTML='<span></span><input type="range" min="'+t[2]+'" max="'+t[3]+'" step="'+t[4]+'" value="'+t[5]+'">';
+        var n=l.firstChild,i=l.lastChild,ghi=function(){n.innerHTML=t[1]+(t[6]===''?'':' = '+so(p[t[0]],t[4]<.1?2:t[4]<1?(t[4]*10%1?2:1):0)+(t[6]||''))};
+        i.addEventListener('input',function(){p[t[0]]=+i.value;ghi();ve2()});i.addEventListener('change',function(){p[t[0]]=+i.value;ghi();ve2()});ghi();dk.appendChild(l);t.o=i;t.g=ghi})}
+    if(c.doc!==0){doc=document.createElement('div');doc.className='kn-doc';doc.hidden=true;F.insertBefore(doc,cap)}
+    function ve2(){var W=Math.max(260,s.clientWidth||600),r=ve(W,p),t=r[2];s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
+    ve2();addEventListener('resize',ve2);addEventListener('load',ve2);
+    return {s:s,p:p,ve:ve2,dat:function(k,v){p[k]=v;c.thanh.forEach(function(t){if(t[0]===k){t.o.value=v;t.g()}});ve2()}};
+  }
+  /* Hình phẳng: c.x, c.y là khoảng nhìn, c.deu = 1 thì hai trục cùng tỉ lệ, c.truc = 0 thì bỏ trục */
+  function dt(id,c){return khung(id,c,function(W,p){
+    var x0=c.x[0],x1=c.x[1],y0=c.y[0],y1=c.y[1],u=W/(x1-x0),H=c.deu?(y1-y0)*u:Math.min(c.cao||380,Math.max(230,W*.68));
+    if(c.deu&&H>(c.cao||460)){H=c.cao||460;u=H/(y1-y0);var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
+    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),i,b;
+    o+='<defs><clipPath id="'+ma+'"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
+    function buoc(k,q){b=q||1;while(b*k<(k===u?30:24))b*=(String(b).charAt(0)==='2'?2.5:2);return b}
+    if(c.truc!==0){
+      var bx=c.lx||buoc(u),by=c.ly||buoc(v),n;
+      for(i=Math.ceil(x0/bx);i*bx<=x1;i++)o+='<path class="l" d="M'+f1(X(i*bx))+' 0V'+H+'"/>';
+      for(i=Math.ceil(y0/by);i*by<=y1;i++)o+='<path class="l" d="M0 '+f1(Y(i*by))+'H'+W+'"/>';
+      var ax=Math.min(Math.max(y0,0),y1),ay=Math.min(Math.max(x0,0),x1);
+      o+='<path class="t" d="M0 '+f1(Y(ax))+'H'+(W-2)+'M'+f1(X(ay))+' '+H+'V2"/><path class="tf" d="M'+W+' '+f1(Y(ax))+'l-9 -4v8zM'+f1(X(ay))+' 0l-4 9h8z"/>';
+      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)o+='<text class="so" text-anchor="middle" x="'+f1(X(n))+'" y="'+f1(Math.min(H-4,Y(ax)+15))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
+      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)o+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-6))+'" y="'+f1(Y(n)+4)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
+      if(x0<=0&&y0<=0)o+='<text class="so" text-anchor="end" x="'+f1(X(0)-5)+'" y="'+f1(Y(0)+15)+'">O</text>';
+      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+9)+'" y="13">'+(c.ty||'y')+'</text>';
+    }
+    var d='',chu='';
+    function duong(ds,k){d+='<path class="'+(k||'c')+'" d="'+ds+'"/>'}
+    var g={W:W,p:p,so:so,x0:x0,x1:x1,y0:y0,y1:y1,
+      ham:function(f,k,a,b2){a=a===undefined?x0:Math.max(a,x0-1);b2=b2===undefined?x1:Math.min(b2,x1+1);var t='',mo=0,n=Math.max(160,Math.round(W/2)),j,x,y,yt=null;
+        for(j=0;j<=n;j++){x=a+(b2-a)*j/n;y=f(x);if(!isFinite(y)||Math.abs(y-(y0+y1)/2)>6*(y1-y0)){mo=0;yt=null;continue}if(yt!==null&&(y-y1)*(yt-y0)>0&&Math.abs(y-yt)>2*(y1-y0))mo=0;t+=(mo?'L':'M')+f1(X(x))+' '+f1(Y(y));mo=1;yt=y}duong(t||'M0 0',k)},
+      tham:function(f,a,b2,k){var t='',j,q;for(j=0;j<=160;j++){q=f(a+(b2-a)*j/160);t+=(j?'L':'M')+f1(X(q[0]))+' '+f1(Y(q[1]))}duong(t,k)},
+      doan:function(a,b2,e,f,k){duong('M'+f1(X(a))+' '+f1(Y(b2))+'L'+f1(X(e))+' '+f1(Y(f)),k)},
+      dt:function(a,b2,e,k){/* ax+by+c=0 */if(Math.abs(b2)>1e-9)g.doan(x0,-(a*x0+e)/b2,x1,-(a*x1+e)/b2,k);else g.doan(-e/a,y0,-e/a,y1,k)},
+      vt:function(a,b2,e,f,k){var A=[X(a),Y(b2)],B=[X(e),Y(f)],t=Math.atan2(B[1]-A[1],B[0]-A[0]),q=10;duong('M'+f1(A[0])+' '+f1(A[1])+'L'+f1(B[0])+' '+f1(B[1])+'M'+f1(B[0]-q*Math.cos(t-.42))+' '+f1(B[1]-q*Math.sin(t-.42))+'L'+f1(B[0])+' '+f1(B[1])+'L'+f1(B[0]-q*Math.cos(t+.42))+' '+f1(B[1]-q*Math.sin(t+.42)),k)},
+      tron:function(a,b2,r,k){d+='<ellipse class="'+(k||'c')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" rx="'+f1(r*u)+'" ry="'+f1(r*v)+'"/>'},
+      elip:function(a,b2,r,q,k){d+='<ellipse class="'+(k||'c')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" rx="'+f1(r*u)+'" ry="'+f1(q*v)+'"/>'},
+      da:function(ds,k){d+='<path class="'+(k||'fc')+'" d="M'+ds.map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L')+'Z"/>'},
+      mien:function(f,a,b2,k,day){var t='',j,x;day=day||0;for(j=0;j<=80;j++){x=a+(b2-a)*j/80;t+='L'+f1(X(x))+' '+f1(Y(f(x)))}d+='<path class="'+(k||'fc')+'" d="M'+f1(X(a))+' '+f1(Y(day))+t+'L'+f1(X(b2))+' '+f1(Y(day))+'Z"/>'},
+      diem:function(a,b2,t,k,dx,dy){chu+='<circle class="'+(k||'pk')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" r="5"/>';if(t)g.chu(a,b2,t,dx===undefined?9:dx,dy===undefined?-9:dy)},
+      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="15" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
+      vuong:function(a,b2,e,f,k,l){/* góc vuông tại (a,b), hướng (e,f) */l=l||12/u;var n=Math.sqrt(e*e+f*f),ex=e/n*l,ey=f/n*l;duong('M'+[[a+ex,b2+ey],[a+ex-ey,b2+ey+ex],[a-ey,b2+ex]].map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L'),k||'m')}
+    };
+    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+chu,H,t];
+  })}
+  /* Khối đa diện: c.d đỉnh, c.m mặt, c.th đoạn thêm, c.vg góc vuông, c.gc góc, c.to mặt tô. Cạnh khuất tự thành nét đứt */
+  function kh(id,c){
+    c.thanh=(c.thanh||[]).concat([['_x','Xoay hình',-180,180,1,c.xoay===undefined?28:c.xoay,'']]);
+    var r=khung(id,c,function(W,p){
+      var D=typeof c.d==='function'?c.d(p):c.d,a=p._x*Math.PI/180,e=(c.nang||17)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e),k,o='',chu='';
+      var ten=Object.keys(D),tam=[0,0,0],Dm={},ms=c.m||[],R=0,z0=1e9,z1=-1e9;
+      ms.forEach(function(m){m.split(' ').forEach(function(q){Dm[q]=1})});var dm=Object.keys(Dm);if(!dm.length)dm=ten;
+      dm.forEach(function(q){for(k=0;k<3;k++)tam[k]+=D[q][k]/dm.length});
+      ten.forEach(function(q){R=Math.max(R,Math.sqrt(Math.pow(D[q][0]-tam[0],2)+Math.pow(D[q][1]-tam[1],2)));z0=Math.min(z0,D[q][2]);z1=Math.max(z1,D[q][2])});
+      var cw=2*R,ch=(z1-z0)*ce+2*R*se,u=Math.min((W-84)/cw,(c.cao||400)/ch),H=ch*u+64,zg=(z0+z1)/2;
+      function ch3(P){var x=P[0]-tam[0],y=P[1]-tam[1],z=P[2]-zg;return [W/2+(x*ca-y*sa)*u,H/2-(z*ce+(x*sa+y*ca)*se)*u]}
+      function vec(A,B){return [B[0]-A[0],B[1]-A[1],B[2]-A[2]]}function cong(A,v,t){return [A[0]+v[0]*t,A[1]+v[1]*t,A[2]+v[2]*t]}
+      function cc(a2,b){return [a2[1]*b[2]-a2[2]*b[1],a2[2]*b[0]-a2[0]*b[2],a2[0]*b[1]-a2[1]*b[0]]}function ch2(a2,b){return a2[0]*b[0]+a2[1]*b[1]+a2[2]*b[2]}
+      function dv(v){var n=Math.sqrt(ch2(v,v))||1;return [v[0]/n,v[1]/n,v[2]/n]}
+      function nhin(n){return -(n[0]*sa+n[1]*ca)*ce+n[2]*se}
+      var mat=ms.map(function(m){var q=m.split(' ').map(function(t){return D[t]}),n=dv(cc(vec(q[0],q[1]),vec(q[0],q[2])));if(ch2(n,vec(tam,q[0]))<0)n=[-n[0],-n[1],-n[2]];return {t:m.split(' '),n:n,g:q[0],h:nhin(n)>1e-6}});
+      function net(A,B,lop,dut){var P=ch3(A),Q=ch3(B);return '<path class="'+lop+(dut?' x':'')+'" d="M'+f1(P[0])+' '+f1(P[1])+'L'+f1(Q[0])+' '+f1(Q[1])+'"/>'}
+      function khuat(A,B){var tren=0,thay=0;mat.forEach(function(m){if(Math.abs(ch2(m.n,vec(m.g,A)))<1e-3&&Math.abs(ch2(m.n,vec(m.g,B)))<1e-3){tren=1;if(m.h)thay=1}});return !(tren&&thay)}
+      (c.mp||[]).forEach(function(m){o+='<path class="fc" d="M'+m.split(' ').map(function(t){return ch3(D[t]).map(f1).join(' ')}).join('L')+'Z"/><path class="m" d="M'+m.split(' ').map(function(t){return ch3(D[t]).map(f1).join(' ')}).join('L')+'Z"/>'});
+      (c.to||[]).forEach(function(m){var l=m.split('|');o+='<path class="'+(l[1]||'fv')+'" d="M'+l[0].split(' ').map(function(t){return ch3(D[t]).map(f1).join(' ')}).join('L')+'Z"/>'});
+      var da={},sau='',truoc='';
+      mat.forEach(function(m){m.t.forEach(function(q,i){var s=m.t[(i+1)%m.t.length],kk=[q,s].sort().join('~');da[kk]=da[kk]||m.h?1:0})});
+      Object.keys(da).forEach(function(kk){var q=kk.split('~');if(da[kk])truoc+=net(D[q[0]],D[q[1]],'k');else sau+=net(D[q[0]],D[q[1]],'k',1)});
+      (c.th||[]).forEach(function(t){var A=D[t[0]],B=D[t[1]],co=t[3],an=co==='n'?0:co==='x'?1:ms.length?khuat(A,B):0;var s=net(A,B,t[2]||'c',an);if(an)sau+=s;else truoc+=s});
+      (c.vg||[]).forEach(function(t){var H0=D[t[1]],a1=dv(vec(H0,D[t[0]])),b1=dv(vec(H0,D[t[2]])),l=R*.13,q=[cong(H0,a1,l),cong(cong(H0,a1,l),b1,l),cong(H0,b1,l)];truoc+='<path class="d" style="stroke-width:1.8" d="M'+q.map(function(z){return ch3(z).map(f1).join(' ')}).join('L')+'"/>'});
+      (c.gc||[]).forEach(function(t){var O=D[t[1]],a1=dv(vec(O,D[t[0]])),b1=dv(vec(O,D[t[2]])),g=Math.acos(Math.max(-1,Math.min(1,ch2(a1,b1)))),n=dv(cong(b1,a1,-ch2(a1,b1))),l=R*(t[4]||.26),q=[],j;for(j=0;j<=16;j++){var y=g*j/16;q.push(ch3(cong(cong(O,a1,l*Math.cos(y)),n,l*Math.sin(y))))}
+        truoc+='<path class="fv" d="M'+ch3(O).map(f1).join(' ')+'L'+q.map(function(z){return z.map(f1).join(' ')}).join('L')+'Z"/><path class="v" style="stroke-width:2" d="M'+q.map(function(z){return z.map(f1).join(' ')}).join('L')+'"/>';if(t[3]){var z=ch3(cong(cong(O,a1,l*1.5*Math.cos(g/2)),n,l*1.5*Math.sin(g/2)));chu+='<text font-size="14.5" text-anchor="middle" x="'+f1(z[0])+'" y="'+f1(z[1]+5)+'">'+t[3]+'</text>'}});
+      var T=ch3([tam[0],tam[1],zg]);
+      ten.forEach(function(q){if(q.charAt(0)==='_')return;var P=ch3(D[q]),v=[P[0]-T[0],P[1]-T[1]],n=Math.sqrt(v[0]*v[0]+v[1]*v[1]),l=(c.nh||{})[q]||(n<8?[12,14]:[v[0]/n*16,v[1]/n*16]);chu+='<circle class="'+(Dm[q]||!ms.length?'pk':'pd')+'" cx="'+f1(P[0])+'" cy="'+f1(P[1])+'" r="3.6"/><text font-size="16" text-anchor="middle" x="'+f1(P[0]+l[0])+'" y="'+f1(P[1]+l[1]+5)+'">'+q.replace(/_/g,'')+'</text>'});
+      return [o+sau+truoc+chu,H,c.noi?c.noi(p,so):''];
+    });
+    var keo=null;function xu(e){return e.touches?e.touches[0].clientX:e.clientX}
+    function bd(e){keo=[xu(e),r.p._x]}function di(e){if(!keo)return;var g=keo[1]+(xu(e)-keo[0])*.6;while(g>180)g-=360;while(g<-180)g+=360;r.dat('_x',Math.round(g))}
+    r.s.addEventListener('mousedown',function(e){e.preventDefault();bd(e)});r.s.addEventListener('touchstart',bd,{passive:true});addEventListener('mousemove',di);r.s.addEventListener('touchmove',di,{passive:true});
+    addEventListener('mouseup',function(){keo=null});r.s.addEventListener('touchend',function(){keo=null});r.s.style.cursor='grab';
+    return r;
+  }
+  /* Bài tập: chọn đáp án, đúng sai, trả lời ngắn */
+  function bt(){
+    var g=document.querySelector('.kn-bt');if(!g)return;var tong=het('.kn-cau[data-d]',g).length+het('.kn-y',g).length,dung=0,lam=0,o=g.querySelector('.kn-diem b');
+    function ghi(){o.textContent=lam?'Đúng '+dung+' trên '+lam+' ý đã làm'+(lam<tong?', còn '+(tong-lam)+' ý':''):'Có '+tong+' ý, làm tới đâu chấm tới đó'}
+    function cham(ok){lam++;if(ok)dung++;ghi()}
+    function chuan(s){s=String(s).replace(/\s/g,'').replace(/[\u2212\u2013]/g,'-').replace(',','.');var m=s.match(/^(-?[\d.]+)\/([\d.]+)$/);return m?m[1]/m[2]:parseFloat(s)}
+    g.addEventListener('click',function(e){
+      var b=e.target;while(b&&b!==g&&b.nodeName!=='BUTTON')b=b.parentNode;if(!b||b===g)return;var c=b;while(c&&c.className.indexOf('kn-cau')<0&&c!==g)c=c.parentNode;
+      if(b.className.indexOf('kn-lai')>=0){dung=lam=0;het('.dung,.sai,.kn-xong',g).forEach(function(x){x.classList.remove('dung');x.classList.remove('sai');x.classList.remove('kn-xong')});het('.kn-g',g).forEach(function(x){x.hidden=true});het('input',g).forEach(function(x){x.value='';x.disabled=false});het('.kn-tl output',g).forEach(function(x){x.textContent=''});ghi();g.scrollIntoView();return}
+      if(b.classList.contains('kn-o')){if(c.classList.contains('kn-xong'))return;c.classList.add('kn-xong');var ds=het('.kn-o',c),d=+c.getAttribute('data-d');ds[d].classList.add('dung');if(ds[d]!==b)b.classList.add('sai');c.querySelector('.kn-g').hidden=false;cham(ds[d]===b);return}
+      var y=b.parentNode;
+      if(y.classList.contains('kn-y')){if(y.classList.contains('kn-xong'))return;y.classList.add('kn-xong');var ok=b.getAttribute('data-v')===y.getAttribute('data-y');b.classList.add(ok?'dung':'sai');cham(ok);if(het('.kn-y',c).length===het('.kn-y.kn-xong',c).length)c.querySelector('.kn-g').hidden=false;return}
+      if(y.classList.contains('kn-tl')){var i=y.querySelector('input');if(c.classList.contains('kn-xong'))return;if(!i.value.trim()){i.focus();return}var kq=Math.abs(chuan(i.value)-chuan(c.getAttribute('data-d')))<1e-6;c.classList.add('kn-xong');i.disabled=true;y.classList.add(kq?'dung':'sai');y.querySelector('output').textContent=kq?'Đúng':'Chưa đúng, đáp số là '+c.getAttribute('data-d').replace('-','\u2212');c.querySelector('.kn-g').hidden=false;cham(kq)}
+    });
+    het('.kn-tl input',g).forEach(function(i){i.addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();i.parentNode.querySelector('button').click()}})});
+    ghi();
+  }
+  return {dt:dt,kh:kh,bt:bt,so:so};
+})();
+
+K.dt('h1',{x:[-3,6],y:[-2,6],deu:1,cao:420,thanh:[['a','x₀',-2,3,0.5,2],['h','h',0.02,2.5,0.02,2]],ve:function(g,p){var f=function(x){return x*x/4},a=p.a,h=p.h,k=(f(a+h)-f(a))/h,d=a/2;g.ham(f);g.doan(-4,f(a)+d*(-4-a),7,f(a)+d*(7-a),'d x');g.doan(-4,f(a)+k*(-4-a),7,f(a)+k*(7-a),'v');g.diem(a+h,f(a+h),h>.35?'Q':'','pv',-10,-9);g.diem(a,f(a),'P','pd',10,14);return 'Hệ số góc của PQ: <b>'+g.so(k,3)+'</b>. Hệ số góc của tiếp tuyến: f′('+g.so(a)+') = <b>'+g.so(d,3)+'</b>'}});
+K.bt();
+</script>
+<script>
+
+/* ===== Phần dùng chung: mục lục, chạm để đặt thẻ, ảnh dự phòng ===== */
+(function(){
+  var het=function(s,g){return Array.prototype.slice.call((g||document).querySelectorAll(s))},bd=document.body;
+  /* Mục lục lấy từ tên các phần */
+  var muc=document.querySelector('.gd-muc'),nut=document.querySelector('.gd-thanh button'),ds=[];
+  het('.section-card,section.card').forEach(function(s,i){
+    var t=s.querySelector('.section-title,.card-ttl,.sec-title,.card-head span:nth-child(2)');if(!t)return;
+    if(!s.id)s.id='phan-'+(i+1);
+    var k=t.cloneNode(true);het('small,i',k).forEach(function(x){x.parentNode.removeChild(x)});
+    var a=document.createElement('a');a.href='#'+s.id;a.innerHTML=k.innerHTML;muc.appendChild(a);ds.push([s,a]);
+  });
+  function dong(m){muc.classList.toggle('mo',m);nut.setAttribute('aria-expanded',m)}
+  nut.addEventListener('click',function(){dong(!muc.classList.contains('mo'))});
+  muc.addEventListener('click',function(){dong(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')dong(false)});
+  var thanh=document.querySelector('.gd-thanh i'),cho=false;
+  function cuon(){cho=false;var h=document.documentElement.scrollHeight-innerHeight,d=null;thanh.style.transform='scaleX('+(h>0?Math.min(1,pageYOffset/h):0)+')';
+    ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
+  addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
+
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});document.addEventListener('toggle',function(){henVua(30)},true);addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
+
+  /* Mở lời giải bằng bàn phím */
+  het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
+
+  /* Ảnh lấy từ trang khác đôi khi mất, khi đó hiện hình vẽ của bài */
+  function thay(i){if(i.gd)return;i.gd=1;var d=document.createElement('div');d.className='gd-mat';d.setAttribute('role','img');d.setAttribute('aria-label',i.alt||'');d.style.height=Math.max(150,Math.min(260,i.clientHeight||170))+'px';var h=document.querySelector('.gd-bia .hinh');if(h)d.appendChild(h.cloneNode(true));i.parentNode.replaceChild(d,i)}
+  het('.gd-than img').forEach(function(i){if(i.complete&&!i.naturalWidth)thay(i);else i.addEventListener('error',function(){thay(i)})});
+})();
+</script>
+</body>
+</html>

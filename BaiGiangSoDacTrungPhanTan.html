@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Các số đặc trưng đo mức độ phân tán, Toán 10</title>
+    <title>Bài 14. Các số đặc trưng đo độ phân tán, Toán 10</title>
 <meta name="description" content="Hai bạn cùng điểm trung bình, bạn nào học đều hơn?">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8391f'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
     
@@ -648,11 +648,12 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 
 body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 </style>
+<style>.gd-chan .hai{display:flex;flex-wrap:wrap}.gd-chan .hai p{margin-right:44px}</style>
 </head>
 <body class="bg tk">
 <div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><button type="button" aria-expanded="false">Mục lục</button></div><i></i></div>
 
-<header class="gd-bia"><div><div><h1>Các số đặc trưng đo mức độ phân tán</h1><p>Hai bạn cùng điểm trung bình, bạn nào học đều hơn?</p><p>Toán 10, Thống kê và xác suất</p></div><svg class="hinh" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 68H112" class="m"/><path d="M14 38H36M84 38H108M14 30V46M108 30V46"/><rect x="36" y="22" width="48" height="32"/><path d="M56 22V54" class="v"/></svg></div></header>
+<header class="gd-bia"><div><div><h1>Các số đặc trưng đo độ phân tán</h1><p>Hai bạn cùng điểm trung bình, bạn nào học đều hơn?</p><p>Toán 10, chương V, bài 14</p></div><svg class="hinh" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 68H112" class="m"/><path d="M14 38H36M84 38H108M14 30V46M108 30V46"/><rect x="36" y="22" width="48" height="32"/><path d="M56 22V54" class="v"/></svg></div></header>
 
 <div class="gd-than"><nav class="gd-muc" aria-label="Mục lục bài học"></nav>
 <div class="container">
@@ -665,11 +666,11 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             <li><strong>Bạn A:</strong> 7; 7; 7; 7; 7 &nbsp;$\Rightarrow$&nbsp; Điểm trung bình là <strong>7,0</strong></li>
             <li><strong>Bạn B:</strong> 3; 4; 7; 10; 11 &nbsp;$\Rightarrow$&nbsp; Điểm trung bình cũng là <strong>7,0</strong></li>
         </ul>
-        <p>Mặc dù số trung bình giống hệt nhau, nhưng phong độ học tập của hai bạn hoàn toàn khác biệt! Bạn A học cực kỳ ổn định, trong khi bạn B học rất bấp bênh (lúc cực cao, lúc cực thấp). Để đo lường sự "bấp bênh" đó, Toán học Thống kê sử dụng các <strong>Đại lượng đo mức độ phân tán</strong>.</p>
+        <p>Mặc dù số trung bình giống hệt nhau, nhưng phong độ học tập của hai bạn hoàn toàn khác biệt! Bạn A học cực kỳ ổn định, trong khi bạn B học rất bấp bênh (lúc cực cao, lúc cực thấp). Để đo lường sự "bấp bênh" đó, Toán học Thống kê sử dụng các <strong>Đại lượng đo độ phân tán</strong>.</p>
 
         <div class="note-box">
             <strong><i class="fa-solid fa-lightbulb"></i> Có 4 đại lượng phân tán cần nắm:</strong>
-            Khoảng biến thiên $R$, Khoảng tứ phân vị $\Delta_Q$, Phương sai $S^2$ và Độ lệch chuẩn $S$.
+            Khoảng biến thiên $R$, Khoảng tứ phân vị $\Delta_Q$, Phương sai $s^2$ và Độ lệch chuẩn $s$.
         </div>
     </div>
 
@@ -686,7 +687,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             <h4 style="color: var(--secondary); margin-top: 1.5rem;">Khoảng biến thiên ($R$)</h4>
             <p>Là hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất của mẫu số liệu.</p>
             <div class="math-display">$$ R = x_{\max} - x_{\min} = x_n - x_1 $$</div>
-            <p><em>Ý nghĩa:</em> Đo khoảng cách dàn trải của <strong>toàn bộ</strong> dữ liệu. Ưu điểm: rất dễ tính. Nhược điểm: cực kỳ dễ bị làm sai lệch bởi các giá trị bất thường (chỉ cần một outlier cũng làm $R$ phình to).</p>
+            <p><em>Ý nghĩa:</em> Đo khoảng cách dàn trải của <strong>toàn bộ</strong> dữ liệu. Ưu điểm: rất dễ tính. Nhược điểm: cực kỳ dễ bị làm sai lệch bởi các giá trị bất thường (chỉ cần một giá trị bất thường cũng làm $R$ phình to).</p>
 
             <h4 style="color: var(--secondary); margin-top: 1.5rem;">Khoảng tứ phân vị ($\Delta_Q$)</h4>
             <p>Là hiệu giữa tứ phân vị thứ ba ($Q_3$) và tứ phân vị thứ nhất ($Q_1$).</p>
@@ -697,15 +698,15 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
         <div class="concept-box" style="border-color: #f4b8ad;">
             <div class="concept-header" style="color: var(--danger); border-bottom-color: #f4b8ad;">
                 <div class="concept-icon" style="background: var(--danger);">!</div>
-                Phát hiện Giá trị ngoại lệ (Outlier) — Ứng dụng của $\Delta_Q$
+                Phát hiện giá trị bất thường — Ứng dụng của $\Delta_Q$
             </div>
-            <p>Khoảng tứ phân vị được dùng làm "thước đo" để bắt các giá trị lạc loài. Một giá trị $x$ bị coi là <strong>giá trị ngoại lệ</strong> nếu nó vi phạm 1 trong 2 điều kiện dưới đây (quy tắc hàng rào Tukey):</p>
+            <p>Khoảng tứ phân vị được dùng làm "thước đo" để bắt các giá trị lạc loài. Một giá trị $x$ bị coi là <strong>giá trị bất thường</strong> nếu nó vi phạm 1 trong 2 điều kiện dưới đây:</p>
             <div class="math-display" style="background: #fdf4f3; border-color: #f4b8ad; color: var(--danger);">
                 $$ x < Q_1 - 1{,}5\,\Delta_Q \quad \text{HOẶC} \quad x > Q_3 + 1{,}5\,\Delta_Q $$
             </div>
             <div class="accordion" style="margin-top: 1rem;">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <span><i class="fa-solid fa-magnifying-glass"></i> Ví dụ minh hoạ: Phát hiện outlier</span>
+                    <span><i class="fa-solid fa-magnifying-glass"></i> Ví dụ minh hoạ: Tìm giá trị bất thường</span>
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
                 <div class="accordion-content">
@@ -723,7 +724,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                     </div>
                     <div class="step">
                         <div class="step-num">3</div>
-                        <div class="step-content">Kiểm tra: Giá trị $\mathbf{45} > 15{,}5$ — vượt hàng rào trên, nên <strong style="color: var(--danger);">45 là giá trị ngoại lệ</strong>. Nếu tính $R$ bình thường: $R = 45 - 2 = 43$ — con số này không phản ánh đúng thực tế. Trong khi đó $\Delta_Q = 4$ vẫn rất ổn định.</div>
+                        <div class="step-content">Kiểm tra: Giá trị $\mathbf{45} > 15{,}5$ — vượt hàng rào trên, nên <strong style="color: var(--danger);">45 là giá trị bất thường</strong>. Nếu tính $R$ bình thường: $R = 45 - 2 = 43$ — con số này không phản ánh đúng thực tế. Trong khi đó $\Delta_Q = 4$ vẫn rất ổn định.</div>
                     </div>
                 </div>
             </div>
@@ -731,7 +732,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
         <div class="applet-container">
             <h3 style="color: var(--primary); margin-top: 0;">Trải nghiệm Tương tác: Ai ổn định hơn?</h3>
-            <p style="text-align: justify; margin-bottom: 1.5rem;">Điểm trung bình $\bar{x}$ luôn cố định là <strong>7,0</strong>. Hãy kéo thanh trượt để thay đổi "Độ biến động". Quan sát $S^2$, $S$ và $R$ thay đổi như thế nào!</p>
+            <p style="text-align: justify; margin-bottom: 1.5rem;">Điểm trung bình $\bar{x}$ luôn cố định là <strong>7,0</strong>. Hãy kéo thanh trượt để thay đổi "Độ biến động". Quan sát $s^2$, $s$ và $R$ thay đổi như thế nào!</p>
 
             <div class="slider-container">
                 <label style="font-weight: bold;"><i class="fa-solid fa-arrows-left-right"></i> Độ biến động:</label>
@@ -742,39 +743,39 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             <canvas id="dispersionCanvas" width="800" height="230"></canvas>
 
             <div style="margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
-                <div class="stat-value std-val">Độ lệch chuẩn $S \approx$ <span id="stdText">1.00</span></div>
-                <div class="stat-value var-val">Phương sai $S^2 \approx$ <span id="varText">1.00</span></div>
+                <div class="stat-value std-val">Độ lệch chuẩn $s \approx$ <span id="stdText">1.00</span></div>
+                <div class="stat-value var-val">Phương sai $s^2 \approx$ <span id="varText">1.00</span></div>
                 <div class="stat-value range-val">Khoảng biến thiên $R =$ <span id="rangeText">3.00</span></div>
             </div>
 
             <div class="note-box" style="text-align: left; margin-top: 20px;">
-                <i class="fa-solid fa-lightbulb"></i> <strong>Bài học rút ra:</strong> $S^2$, $S$ và $R$ đều tăng khi dữ liệu rải rộng hơn. Tuy nhiên $R$ tăng nhanh và mạnh hơn nhiều vì nó phụ thuộc vào đúng 2 điểm cực trị.
+                <i class="fa-solid fa-lightbulb"></i> <strong>Bài học rút ra:</strong> $s^2$, $s$ và $R$ đều tăng khi dữ liệu rải rộng hơn. Tuy nhiên $R$ tăng nhanh và mạnh hơn nhiều vì nó phụ thuộc vào đúng 2 điểm cực trị.
             </div>
         </div>
 
         <div class="concept-box">
             <div class="concept-header">
                 <div class="concept-icon">2</div>
-                Phương sai ($S^2$) &amp; Độ lệch chuẩn ($S$)
+                Phương sai ($s^2$) &amp; Độ lệch chuẩn ($s$)
             </div>
 
             <p><strong>Phương sai</strong> là trung bình cộng của các bình phương độ lệch từ mỗi giá trị của mẫu số liệu đến số trung bình.</p>
             <div class="math-display">
-                $$ S^2 = \frac{1}{n} \left[ (x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 \right] $$
+                $$ s^2 = \frac{1}{n} \left[ (x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 \right] $$
             </div>
 
             <p>Trong tính toán, ta thường dùng <strong>công thức rút gọn</strong> sau cho nhanh:</p>
             <div class="math-display">
-                $$ S^2 = \frac{1}{n} (x_1^2 + x_2^2 + \dots + x_n^2) - \bar{x}^2 $$
+                $$ s^2 = \frac{1}{n} (x_1^2 + x_2^2 + \dots + x_n^2) - \bar{x}^2 $$
             </div>
 
             <div class="warning-box">
                 <strong><i class="fa-solid fa-table"></i> Mở rộng: Phương sai cho bảng tần số</strong><br>
                 Khi số liệu cho dưới dạng bảng tần số (giá trị $x_i$ xuất hiện $n_i$ lần, tổng tần số $n = n_1 + n_2 + \dots + n_k$), công thức phương sai là:
                 <div class="math-display" style="background: #fef9ec; border-color: #f9c950; font-size: 1.1rem; margin-top: 0.8rem;">
-                    $$ S^2 = \frac{1}{n} \left[ n_1 (x_1 - \bar{x})^2 + n_2 (x_2 - \bar{x})^2 + \dots + n_k (x_k - \bar{x})^2 \right] $$
+                    $$ s^2 = \frac{1}{n} \left[ n_1 (x_1 - \bar{x})^2 + n_2 (x_2 - \bar{x})^2 + \dots + n_k (x_k - \bar{x})^2 \right] $$
                 </div>
-                Hoặc dạng rút gọn: $\displaystyle S^2 = \frac{1}{n}(n_1 x_1^2 + n_2 x_2^2 + \dots + n_k x_k^2) - \bar{x}^2$
+                Hoặc dạng rút gọn: $\displaystyle s^2 = \frac{1}{n}(n_1 x_1^2 + n_2 x_2^2 + \dots + n_k x_k^2) - \bar{x}^2$
             </div>
 
             <div class="accordion">
@@ -784,7 +785,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                 </div>
                 <div class="accordion-content">
                     <p>Ta khai triển hằng đẳng thức của phương sai ban đầu:</p>
-                    <p>$$ S^2 = \frac{1}{n} \left[ (x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 \right] $$</p>
+                    <p>$$ s^2 = \frac{1}{n} \left[ (x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 \right] $$</p>
                     <p>$$ = \frac{1}{n} \left[ (x_1^2 - 2x_1\bar{x} + \bar{x}^2) + (x_2^2 - 2x_2\bar{x} + \bar{x}^2) + \dots + (x_n^2 - 2x_n\bar{x} + \bar{x}^2) \right] $$</p>
                     <p>Nhóm các số hạng lại với nhau:</p>
                     <p>$$ = \frac{1}{n} \left[ (x_1^2 + x_2^2 + \dots + x_n^2) - 2\bar{x}(x_1 + x_2 + \dots + x_n) + n\bar{x}^2 \right] $$</p>
@@ -796,7 +797,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
             <div class="accordion" style="margin-top: 1rem;">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <span><i class="fa-solid fa-calculator"></i> Ví dụ tính $S^2$ và $S$ từng bước (Bấm để xem)</span>
+                    <span><i class="fa-solid fa-calculator"></i> Ví dụ tính $s^2$ và $s$ từng bước (Bấm để xem)</span>
                     <i class="fa-solid fa-chevron-down"></i>
                 </div>
                 <div class="accordion-content">
@@ -833,37 +834,37 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                     <div class="step">
                         <div class="step-num">3</div>
                         <div class="step-content">
-                            Tính phương sai: $S^2 = \dfrac{1}{n} \left[ (x_1 - \bar{x})^2 + \dots + (x_5 - \bar{x})^2 \right] = \dfrac{50}{5} = \mathbf{10}$
+                            Tính phương sai: $s^2 = \dfrac{1}{n} \left[ (x_1 - \bar{x})^2 + \dots + (x_5 - \bar{x})^2 \right] = \dfrac{50}{5} = \mathbf{10}$
                         </div>
                     </div>
 
                     <div class="step">
                         <div class="step-num">4</div>
                         <div class="step-content">
-                            Tính độ lệch chuẩn: $S = \sqrt{S^2} = \sqrt{10} \approx \mathbf{3{,}16}$
+                            Tính độ lệch chuẩn: $s = \sqrt{s^2} = \sqrt{10} \approx \mathbf{3{,}16}$
                         </div>
                     </div>
 
                     <div class="note-box" style="margin-top: 0.5rem;">
-                        <strong>So sánh:</strong> Bạn A (toàn điểm 7) có $S^2 = 0$, $S = 0$. Bạn B có $S \approx 3{,}16$. Kết luận: Bạn A ổn định hơn hẳn.
+                        <strong>So sánh:</strong> Bạn A (toàn điểm 7) có $s^2 = 0$, $s = 0$. Bạn B có $s \approx 3{,}16$. Kết luận: Bạn A ổn định hơn hẳn.
                     </div>
 
                     <p style="margin-top:1rem;"><strong>Kiểm tra bằng công thức rút gọn:</strong></p>
                     <p>$\dfrac{1}{n}(x_1^2 + x_2^2 + \dots + x_5^2) = \dfrac{3^2 + 4^2 + 7^2 + 10^2 + 11^2}{5} = \dfrac{9 + 16 + 49 + 100 + 121}{5} = \dfrac{295}{5} = 59$</p>
-                    <p>$S^2 = 59 - 7^2 = 59 - 49 = \mathbf{10}$ ✔</p>
+                    <p>$s^2 = 59 - 7^2 = 59 - 49 = \mathbf{10}$ ✔</p>
                 </div>
             </div>
 
             <p style="margin-top: 1.5rem;"><strong>Độ lệch chuẩn</strong> là căn bậc hai của phương sai, đưa đơn vị đo trở về giống với đơn vị của số liệu gốc.</p>
             <div class="math-display" style="background: #edfcf8; border-color: #71e4c7; color: var(--success);">
-                $$ S = \sqrt{S^2} $$
+                $$ s = \sqrt{s^2} $$
             </div>
 
             <div class="alert-box">
                 <strong>Lưu ý: Phương sai mẫu hiệu chỉnh ($\hat{s}^2$)</strong><br>
                 Trong thống kê học nâng cao (và một số lệnh bấm máy tính), người ta chia cho $n-1$ thay vì $n$ để ước lượng chính xác hơn cho tổng thể. Kí hiệu là $\hat{s}^2$:
                 $$ \hat{s}^2 = \frac{1}{n-1} \left[ (x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 \right] $$
-                <em>Chương trình THPT dùng $S^2$ chia $n$. Khi tra máy tính, kiểm tra kĩ xem máy dùng $n$ hay $n-1$.</em>
+                <em>Chương trình THPT dùng $s^2$ chia $n$. Khi tra máy tính, kiểm tra kĩ xem máy dùng $n$ hay $n-1$.</em>
             </div>
         </div>
 
@@ -889,25 +890,25 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                             <td>$x_{\max} - x_{\min}$</td>
                             <td>Toàn bộ mẫu</td>
                             <td><span class="tag-good">Dễ tính</span></td>
-                            <td><span class="tag-bad">Nhạy với outlier</span></td>
+                            <td><span class="tag-bad">Nhạy với giá trị bất thường</span></td>
                         </tr>
                         <tr>
                             <td>$\Delta_Q$ (Khoảng tứ phân vị)</td>
                             <td>$Q_3 - Q_1$</td>
                             <td>50% giữa mẫu</td>
-                            <td><span class="tag-good">Bền với outlier</span></td>
+                            <td><span class="tag-good">Bền với giá trị bất thường</span></td>
                             <td><span class="tag-bad">Bỏ qua 50% đầu/cuối</span></td>
                         </tr>
                         <tr>
-                            <td>$S^2$ (Phương sai)</td>
+                            <td>$s^2$ (Phương sai)</td>
                             <td>$\dfrac{1}{n} [ (x_1-\bar{x})^2 + \dots + (x_n-\bar{x})^2 ]$</td>
                             <td>Toàn bộ, quanh $\bar{x}$</td>
                             <td><span class="tag-good">Dùng mọi giá trị</span></td>
                             <td><span class="tag-bad">Đơn vị bình phương</span></td>
                         </tr>
                         <tr>
-                            <td>$S$ (Độ lệch chuẩn)</td>
-                            <td>$\sqrt{S^2}$</td>
+                            <td>$s$ (Độ lệch chuẩn)</td>
+                            <td>$\sqrt{s^2}$</td>
                             <td>Toàn bộ, quanh $\bar{x}$</td>
                             <td><span class="tag-good">Cùng đơn vị gốc</span></td>
                             <td><span class="tag-bad">Nhạy hơn $\Delta_Q$</span></td>
@@ -915,7 +916,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                     </tbody>
                 </table>
             </div>
-            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;"><em>Quy tắc chọn: Dữ liệu có outlier hoặc phân phối lệch → dùng $\Delta_Q$. Dữ liệu đối xứng, cần so sánh ổn định → dùng $S$.</em></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;"><em>Quy tắc chọn: Dữ liệu có giá trị bất thường hoặc phân phối lệch → dùng $\Delta_Q$. Dữ liệu đối xứng, cần so sánh ổn định → dùng $s$.</em></p>
         </div>
     </div>
 
@@ -932,7 +933,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 </div>
 
 </div>
-<footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo Chương trình Giáo dục phổ thông 2018.</p><p>Bài cùng chủ đề<a href="BaiGiangQuytacdem.html">Quy tắc cộng và quy tắc nhân</a></p></div></footer>
+<footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài trước<a href="BaiGiangSoDacTrungTrungTam.html">Bài 13. Các số đặc trưng đo xu thế trung tâm</a></p><p>Bài tiếp theo<a href="BaiGiang10_B15_HamSo.html">Bài 15. Hàm số</a></p></div></div></footer>
 
 <script>
 // ==========================================
@@ -1028,7 +1029,7 @@ function drawDispersionCanvas() {
         ctx.moveTo(meanX, cy - 20); ctx.lineTo(sRight, cy - 20);
         ctx.strokeStyle = '#158677'; ctx.lineWidth = 2; ctx.stroke();
         ctx.fillStyle = '#116b5f'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
-        ctx.fillText('S', meanX + (sRight - meanX) / 2, cy - 26);
+        ctx.fillText('s', meanX + (sRight - meanX) / 2, cy - 26);
     }
 
     data.forEach(v => {
@@ -1071,7 +1072,7 @@ function toggleAccordion(headerEl) {
 const quizData = [
     {
         q: "Khoảng biến thiên của mẫu số liệu được kí hiệu là $R$, được tính bằng công thức nào?",
-        options: ["$R = x_n + x_1$", "$R = x_n - x_1$", "$R = Q_3 - Q_1$", "$R = S^2$"],
+        options: ["$R = x_n + x_1$", "$R = x_n - x_1$", "$R = Q_3 - Q_1$", "$R = s^2$"],
         correct: 1,
         explain: "Khoảng biến thiên $R$ là hiệu giữa giá trị lớn nhất và giá trị nhỏ nhất: $R = x_{\\max} - x_{\\min}$."
     },
@@ -1089,21 +1090,21 @@ const quizData = [
     },
     {
         q: "Ưu điểm lớn nhất của khoảng tứ phân vị so với khoảng biến thiên là gì?",
-        options: ["Dễ tính toán hơn", "Sử dụng toàn bộ các giá trị của mẫu", "Không bị ảnh hưởng bởi các giá trị bất thường (outliers)", "Luôn là một số nguyên"],
+        options: ["Dễ tính toán hơn", "Sử dụng toàn bộ các giá trị của mẫu", "Không bị ảnh hưởng bởi các giá trị bất thường", "Luôn là một số nguyên"],
         correct: 2,
         explain: "Khoảng tứ phân vị chỉ đo độ phân tán của 50% số liệu ở giữa, nên nó không bị nhiễu bởi các giá trị quá lớn hoặc quá bé."
     },
     {
-        q: "Đại lượng nào dùng để đo mức độ phân tán của các số liệu quanh số trung bình?",
+        q: "Đại lượng nào dùng để đo độ phân tán của các số liệu quanh số trung bình?",
         options: ["Số trung vị", "Mốt", "Phương sai và độ lệch chuẩn", "Cỡ mẫu"],
         correct: 2,
         explain: "Phương sai và độ lệch chuẩn đặc trưng cho độ phân tán của các giá trị so với số trung bình cộng."
     },
     {
-        q: "Độ lệch chuẩn ($S$) liên hệ với phương sai ($S^2$) như thế nào?",
-        options: ["$S = S^2 / 2$", "$S = 2S^2$", "$S$ là căn bậc hai của phương sai", "$S$ là bình phương của phương sai"],
+        q: "Độ lệch chuẩn ($s$) liên hệ với phương sai ($s^2$) như thế nào?",
+        options: ["$s = s^2 / 2$", "$s = 2s^2$", "$s$ là căn bậc hai của phương sai", "$s$ là bình phương của phương sai"],
         correct: 2,
-        explain: "Độ lệch chuẩn là căn bậc hai của phương sai: $S = \\sqrt{S^2}$."
+        explain: "Độ lệch chuẩn là căn bậc hai của phương sai: $s = \\sqrt{s^2}$."
     },
     {
         q: "Trong các đại lượng sau, đại lượng nào có cùng đơn vị đo với số liệu gốc?",
@@ -1118,10 +1119,10 @@ const quizData = [
         explain: "Phương sai càng lớn thì các giá trị trong mẫu càng rời xa số trung bình, tức là độ phân tán càng lớn."
     },
     {
-        q: "Một giá trị $x$ được coi là giá trị ngoại lệ (outlier) nếu nó nằm ngoài khoảng nào?",
+        q: "Một giá trị $x$ được coi là giá trị bất thường nếu nó nằm ngoài khoảng nào?",
         options: ["$(Q_1 ; Q_3)$", "$(Q_1 - 1{,}5\\Delta_Q \\;; Q_3 + 1{,}5\\Delta_Q)$", "$(Q_1 - \\Delta_Q \\;; Q_3 + \\Delta_Q)$", "$(x_{\\min} \\;; x_{\\max})$"],
         correct: 1,
-        explain: "Theo quy tắc hàng rào Tukey, giá trị ngoại lệ bé hơn $Q_1 - 1{,}5\\Delta_Q$ hoặc lớn hơn $Q_3 + 1{,}5\\Delta_Q$."
+        explain: "Theo quy tắc hàng rào Tukey, giá trị bất thường bé hơn $Q_1 - 1{,}5\\Delta_Q$ hoặc lớn hơn $Q_3 + 1{,}5\\Delta_Q$."
     },
     {
         q: "Cho mẫu số liệu: 2; 5; 8; 10; 15. Khoảng biến thiên $R$ bằng bao nhiêu?",
@@ -1130,8 +1131,8 @@ const quizData = [
         explain: "$R = x_{\\max} - x_{\\min} = 15 - 2 = 13$."
     },
     {
-        q: "Cho mẫu số liệu: 10; 10; 10; 10. Phương sai $S^2$ của mẫu này là:",
-        options: ["$S^2 = 10$", "$S^2 = 1$", "$S^2 = 0$", "$S^2 = 100$"],
+        q: "Cho mẫu số liệu: 10; 10; 10; 10. Phương sai $s^2$ của mẫu này là:",
+        options: ["$s^2 = 10$", "$s^2 = 1$", "$s^2 = 0$", "$s^2 = 100$"],
         correct: 2,
         explain: "Khi tất cả các số liệu bằng nhau, chúng không có sự sai lệch so với số trung bình $\\bar{x} = 10$, nên phương sai bằng 0."
     },
@@ -1178,7 +1179,7 @@ const quizData = [
         explain: "Độ lệch chuẩn cho biết sự ổn định; độ lệch chuẩn càng thấp thì điểm số càng ổn định (ít biến động)."
     },
     {
-        q: "Nếu một mẫu số liệu có chứa giá trị ngoại lệ rất lớn, đại lượng nào sau đây sẽ bị tăng mạnh nhất?",
+        q: "Nếu một mẫu số liệu có chứa giá trị bất thường rất lớn, đại lượng nào sau đây sẽ bị tăng mạnh nhất?",
         options: ["Số trung vị", "Khoảng tứ phân vị", "Khoảng biến thiên", "Tất cả như nhau"],
         correct: 2,
         explain: "Khoảng biến thiên $R = x_{\\max} - x_{\\min}$ phụ thuộc trực tiếp vào giá trị cực đại nên sẽ bị kéo giãn ra mạnh nhất."
@@ -1192,7 +1193,7 @@ const quizData = [
             "Lấy tổng của $n_i(x_i - \\bar{x})$ chia cho $n$"
         ],
         correct: 2,
-        explain: "Công thức phương sai cho bảng tần số là $S^2 = \\dfrac{n_1(x_1 - \\bar{x})^2 + n_2(x_2 - \\bar{x})^2 + \\dots + n_k(x_k - \\bar{x})^2}{n}$."
+        explain: "Công thức phương sai cho bảng tần số là $s^2 = \\dfrac{n_1(x_1 - \\bar{x})^2 + n_2(x_2 - \\bar{x})^2 + \\dots + n_k(x_k - \\bar{x})^2}{n}$."
     }
 ];
 

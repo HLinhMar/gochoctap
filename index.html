@@ -113,13 +113,14 @@ section,#danh-muc{scroll-margin-top:72px}#danh-muc{scroll-margin-top:0}
 .vo{background:var(--trang);border:1px solid var(--vien);border-radius:6px;position:relative;padding:12px 32px 28px 72px;columns:2;column-gap:56px}
 .vo::before{content:"";position:absolute;top:0;bottom:0;left:48px;width:1px;background:rgba(226,83,66,.55)}
 .nhom{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;padding-top:24px}
-.nhom h3{font-size:21px;padding-bottom:10px;border-bottom:3px solid}
-.nhom.c-ds h3{color:var(--ds)}.nhom.c-lg h3{color:var(--lg)}.nhom.c-hh h3{color:var(--hh)}.nhom.c-tk h3{color:var(--tk)}
+.nhom h4{margin:0;font-family:var(--fd);font-weight:800;line-height:1.2;font-size:21px;padding-bottom:10px;border-bottom:3px solid}
+.nhom.c-ds h4{color:var(--ds)}.nhom.c-lg h4{color:var(--lg)}.nhom.c-hh h4{color:var(--hh)}.nhom.c-tk h4{color:var(--tk)}
 .nhom a{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid #e3ebf8;min-height:66px}
 .nhom .o{flex:none;width:72px;height:48px;border-radius:5px;margin-right:16px;overflow:hidden}
 .nhom .o .hinh{width:72px;height:48px;stroke-width:2.8}
 .nhom b{flex:1;font-weight:600;line-height:1.35}.nhom a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
-.nhom small{flex:none;margin-left:14px;font-size:14.5px;color:var(--phu)}
+.nhom small{display:block;font-weight:400;font-size:14.5px;line-height:1.3;color:var(--phu)}
+.lop-nhom+.lop-nhom{margin-top:34px}.lop-nhom>h3{font-size:25px;margin-bottom:12px}
 
 /* Mô phỏng, trò chơi, trắc nghiệm */
 .tamluoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:28px 20px}
@@ -146,7 +147,7 @@ footer b{color:#fff;font:800 18px/1.4 var(--fd)}footer p{max-width:46em}
  .cuon{display:grid;grid-template-columns:minmax(0,1fr) 96px;min-height:0;padding:20px 16px 20px 32px}
  .cuon .hinh{grid-column:2;grid-row:1/3;width:96px;height:64px;margin:0;align-self:center}.cuon h3{font-size:23px;margin:0}.cuon p{grid-column:1;font-size:15px}
  .vo{padding:2px 16px 18px 34px}.vo::before{left:20px}
- .nhom .o,.nhom .o .hinh{width:60px;height:40px}.nhom .o{margin-right:12px}.nhom small{margin-left:10px}
+ .nhom .o,.nhom .o .hinh{width:60px;height:40px}.nhom .o{margin-right:12px}
  .tamluoi{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:22px 14px}.tam h3{font-size:17px}.tam p{font-size:14px}
  .dang button{font-size:14px}.dk .so b{font-size:21px}
  .loc button{margin-right:20px}
@@ -185,7 +186,7 @@ footer b{color:#fff;font:800 18px/1.4 var(--fd)}footer p{max-width:46em}
     <output id="dem" aria-live="polite"></output>
   </div></div>
   <section class="khung muc" id="on-tap"><h2>Ôn tập kiểm tra</h2><div class="tu"></div></section>
-  <section class="khung muc" id="bai-giang"><h2>Bài giảng</h2><div class="vo"></div></section>
+  <section class="khung muc" id="bai-giang"><h2>Bài giảng</h2><div class="vo-lop"></div></section>
   <section class="conic luoi" id="conic"><div class="khung">
     <div><h2>Kéo thanh trượt, elip hóa parabol</h2><p>Một điểm M, một tiêu điểm F, một đường chuẩn Δ. Chỉ cần đổi tâm sai e là đường tròn thành elip, parabol rồi hypebol.</p></div>
     <div>
@@ -218,9 +219,16 @@ footer b{color:#fff;font:800 18px/1.4 var(--fd)}footer p{max-width:46em}
           daoham taphop zeno hslg ptlg daugt thuytrieu tdvecto vecto
           ddm songsong giaotuyen ttam ptan qtdem hct newton kgm xs
           xucxac euler euler2 hinhchop onthi olympic
+   chuong, bai : số chương (số La Mã) và số bài trong sách, chỉ cần cho bài giảng
    mota : một câu giới thiệu ngắn, hiện trên thẻ ở vòng xoay
    ============================================================ */
 const TU_CHUYEN = 4;   // số giây dừng ở mỗi thẻ trên vòng xoay, ghi 0 để tắt tự chuyển
+
+// Tên các chương trong sách Kết nối tri thức, dùng làm tiêu đề ở mục Bài giảng
+const TEN_CHUONG = {
+  10: { IV: "Vectơ", V: "Các số đặc trưng của mẫu số liệu không ghép nhóm", VI: "Hàm số, đồ thị và ứng dụng", VII: "Phương pháp toạ độ trong mặt phẳng", VIII: "Đại số tổ hợp", IX: "Tính xác suất theo định nghĩa cổ điển" },
+  11: { I: "Hàm số lượng giác và phương trình lượng giác", IV: "Quan hệ song song trong không gian", VI: "Hàm số mũ và hàm số lôgarit", VII: "Quan hệ vuông góc trong không gian", VIII: "Các quy tắc tính xác suất", IX: "Đạo hàm" },
+};
 
 const DANH_SACH_HOC_LIEU = [
   // ÔN TẬP
@@ -228,29 +236,49 @@ const DANH_SACH_HOC_LIEU = [
   { loai: "on-tap", lop: 11, mach: "lg", hinh: "ptlg",    title: "Học kì 1, Toán 11", url: "OnTap_HK1_Toan11.html", mota: "Luyện từng dạng, luyện đề, công thức" },
   { loai: "on-tap", lop: 11, mach: "tk", hinh: "olympic", title: "Olympic Toán 11",   url: "Olympic11_MucLuc.html", mota: "Luyện dạng, lời giải, chuyện toán" },
 
-  // BÀI GIẢNG
-  { loai: "bai-giang", lop: 10, mach: "ds", hinh: "tamthuc", title: "Dấu của tam thức bậc hai", url: "BaiGiangDauTTB2.html", mota: "Từ hình dáng parabol đến quy tắc “trong trái, ngoài cùng”." },
-  { loai: "bai-giang", lop: 10, mach: "ds", hinh: "bpt",     title: "Giải bất phương trình bậc hai", url: "BaiGiang_GBPTB2.html", mota: "Khi nào việc kinh doanh có lãi? Tìm khoảng giá trị thỏa mãn bài toán." },
-  { loai: "bai-giang", lop: 10, mach: "ds", hinh: "ptcan",   title: "Phương trình quy về phương trình bậc hai", url: "BaiGiang_PTQVPTB2.html", mota: "Bình phương hai vế và lí do phải thử lại nghiệm." },
-  { loai: "bai-giang", lop: 11, mach: "ds", hinh: "loga",    title: "Phép tính lôgarit", url: "BaiGiang_PhepTinhLogarit.html", mota: "Từ thang đo động đất Richter đến các quy tắc tính lôgarit." },
+  // BÀI GIẢNG LỚP 10, HỌC KÌ 2
+  { loai: "bai-giang", lop: 10, chuong: "VI", bai: 15, mach: "ds", hinh: "hamso", title: "Hàm số", url: "BaiGiang10_B15_HamSo.html", mota: "Mỗi giá trị của x cho đúng một giá trị của y." },
+  { loai: "bai-giang", lop: 10, chuong: "VI", bai: 16, mach: "ds", hinh: "hsb2", title: "Hàm số bậc hai", url: "BaiGiang10_B16_HamSoBacHai.html", mota: "Đỉnh, trục đối xứng và cách vẽ một parabol." },
+  { loai: "bai-giang", lop: 10, chuong: "VI", bai: 17, mach: "ds", hinh: "tamthuc", title: "Dấu của tam thức bậc hai", url: "BaiGiang10_B17_DauTamThuc.html", mota: "Xét dấu rồi giải bất phương trình bậc hai." },
+  { loai: "bai-giang", lop: 10, chuong: "VI", bai: 18, mach: "ds", hinh: "ptcan", title: "Phương trình quy về phương trình bậc hai", url: "BaiGiang10_B18_PTQuyVeBacHai.html", mota: "Bình phương hai vế, rồi nhớ thử lại." },
+  { loai: "bai-giang", lop: 10, chuong: "VII", bai: 19, mach: "hh", hinh: "dthang", title: "Phương trình đường thẳng", url: "BaiGiang10_B19_PTDuongThang.html", mota: "Một điểm và một hướng là đủ để viết phương trình." },
+  { loai: "bai-giang", lop: 10, chuong: "VII", bai: 20, mach: "hh", hinh: "gockc", title: "Vị trí tương đối giữa hai đường thẳng. Góc và khoảng cách", url: "BaiGiang10_B20_ViTriGocKhoangCach.html", mota: "Cắt hay song song, nghiêng bao nhiêu độ, cách bao xa." },
+  { loai: "bai-giang", lop: 10, chuong: "VII", bai: 21, mach: "hh", hinh: "dtron", title: "Đường tròn trong mặt phẳng toạ độ", url: "BaiGiang10_B21_DuongTron.html", mota: "Từ tâm và bán kính đến phương trình, rồi đến tiếp tuyến." },
+  { loai: "bai-giang", lop: 10, chuong: "VII", bai: 22, mach: "hh", hinh: "baconic", title: "Ba đường conic", url: "BaiGiang10_B22_BaDuongConic.html", mota: "Elip, hypebol, parabol và phương trình chính tắc của chúng." },
+  { loai: "bai-giang", lop: 10, chuong: "VIII", bai: 23, mach: "tk", hinh: "qtdem", title: "Quy tắc đếm", url: "BaiGiang10_B23_QuyTacDem.html", mota: "Đếm không sót, không trùng bằng phép cộng và phép nhân." },
+  { loai: "bai-giang", lop: 10, chuong: "VIII", bai: 24, mach: "tk", hinh: "hct", title: "Hoán vị, chỉnh hợp và tổ hợp", url: "BaiGiang10_B24_HoanViChinhHopToHop.html", mota: "Chọn, xếp, hay chọn rồi xếp?" },
+  { loai: "bai-giang", lop: 10, chuong: "VIII", bai: 25, mach: "tk", hinh: "newton", title: "Nhị thức Newton", url: "BaiGiang10_B25_NhiThucNewton.html", mota: "Khai triển luỹ thừa của một tổng bằng các số tổ hợp." },
+  { loai: "bai-giang", lop: 10, chuong: "IX", bai: 26, mach: "tk", hinh: "bienco", title: "Biến cố và định nghĩa cổ điển của xác suất", url: "BaiGiang10_B26_BienCoDinhNghiaCoDien.html", mota: "Viết không gian mẫu thành tập hợp rồi tính khả năng xảy ra." },
+  { loai: "bai-giang", lop: 10, chuong: "IX", bai: 27, mach: "tk", hinh: "thucnghiem", title: "Thực hành tính xác suất theo định nghĩa cổ điển", url: "BaiGiang10_B27_ThucHanhTinhXacSuat.html", mota: "Tổ hợp, sơ đồ hình cây và biến cố đối." },
 
-  { loai: "bai-giang", lop: 11, mach: "lg", hinh: "hslg", title: "Hàm số lượng giác", url: "BaiGiangHSLG.html", mota: "Từ điểm chạy trên đường tròn lượng giác đến đồ thị hình sóng." },
-  { loai: "bai-giang", lop: 11, mach: "lg", hinh: "ptlg", title: "Phương trình lượng giác cơ bản", url: "BaiGiangPTLG.html", mota: "Đọc nghiệm của sin, cos, tan, cot trên đường tròn lượng giác." },
+  // BÀI GIẢNG LỚP 11, HỌC KÌ 2
+  { loai: "bai-giang", lop: 11, chuong: "VI", bai: 18, mach: "ds", hinh: "luythua", title: "Luỹ thừa với số mũ thực", url: "BaiGiang11_B18_LuyThua.html", mota: "Từ số mũ nguyên đến số mũ hữu tỉ, rồi số mũ bất kì." },
+  { loai: "bai-giang", lop: 11, chuong: "VI", bai: 19, mach: "ds", hinh: "loga", title: "Lôgarit", url: "BaiGiang11_B19_Logarit.html", mota: "Phép toán đi tìm số mũ." },
+  { loai: "bai-giang", lop: 11, chuong: "VI", bai: 20, mach: "ds", hinh: "hsmu", title: "Hàm số mũ và hàm số lôgarit", url: "BaiGiang11_B20_HamSoMuLogarit.html", mota: "Hai đồ thị soi gương nhau qua đường thẳng y = x." },
+  { loai: "bai-giang", lop: 11, chuong: "VI", bai: 21, mach: "ds", hinh: "ptmu", title: "Phương trình, bất phương trình mũ và lôgarit", url: "BaiGiang11_B21_PTBPTMuLogarit.html", mota: "Đưa về cùng cơ số, hoặc lấy lôgarit hai vế." },
+  { loai: "bai-giang", lop: 11, chuong: "VII", bai: 22, mach: "hh", hinh: "vg1", title: "Hai đường thẳng vuông góc", url: "BaiGiang11_B22_HaiDuongThangVuongGoc.html", mota: "Đo góc giữa hai đường thẳng dù chúng không gặp nhau." },
+  { loai: "bai-giang", lop: 11, chuong: "VII", bai: 23, mach: "hh", hinh: "vg2", title: "Đường thẳng vuông góc với mặt phẳng", url: "BaiGiang11_B23_DuongThangVuongGocMatPhang.html", mota: "Chỉ cần kiểm tra hai đường thẳng cắt nhau." },
+  { loai: "bai-giang", lop: 11, chuong: "VII", bai: 24, mach: "hh", hinh: "chieu", title: "Phép chiếu vuông góc. Góc giữa đường thẳng và mặt phẳng", url: "BaiGiang11_B24_PhepChieuVuongGoc.html", mota: "Cái bóng lúc giữa trưa và độ dốc của một đường thẳng." },
+  { loai: "bai-giang", lop: 11, chuong: "VII", bai: 25, mach: "hh", hinh: "haimp", title: "Hai mặt phẳng vuông góc", url: "BaiGiang11_B25_HaiMatPhangVuongGoc.html", mota: "Góc giữa hai mặt phẳng, góc nhị diện và các hình chóp, lăng trụ đặc biệt." },
+  { loai: "bai-giang", lop: 11, chuong: "VII", bai: 26, mach: "hh", hinh: "kcach", title: "Khoảng cách", url: "BaiGiang11_B26_KhoangCach.html", mota: "Con đường ngắn nhất luôn là đường vuông góc." },
+  { loai: "bai-giang", lop: 11, chuong: "VII", bai: 27, mach: "hh", hinh: "thetich", title: "Thể tích", url: "BaiGiang11_B27_TheTich.html", mota: "Ba hình chóp ghép vừa khít một lăng trụ." },
+  { loai: "bai-giang", lop: 11, chuong: "VIII", bai: 28, mach: "tk", hinh: "hop", title: "Biến cố hợp, biến cố giao, biến cố độc lập", url: "BaiGiang11_B28_BienCoHopGiaoDocLap.html", mota: "Dùng chữ “hoặc”, chữ “và” để ghép các biến cố." },
+  { loai: "bai-giang", lop: 11, chuong: "VIII", bai: 29, mach: "tk", hinh: "congxs", title: "Công thức cộng xác suất", url: "BaiGiang11_B29_CongThucCongXacSuat.html", mota: "Cộng hai xác suất, rồi bớt đi phần tính hai lần." },
+  { loai: "bai-giang", lop: 11, chuong: "VIII", bai: 30, mach: "tk", hinh: "nhanxs", title: "Công thức nhân xác suất cho hai biến cố độc lập", url: "BaiGiang11_B30_CongThucNhanXacSuat.html", mota: "Hai việc không ảnh hưởng nhau thì nhân xác suất." },
+  { loai: "bai-giang", lop: 11, chuong: "IX", bai: 31, mach: "ds", hinh: "dhdn", title: "Định nghĩa và ý nghĩa của đạo hàm", url: "BaiGiang11_B31_DinhNghiaDaoHam.html", mota: "Từ vận tốc trung bình đến vận tốc tức thời, từ cát tuyến đến tiếp tuyến." },
+  { loai: "bai-giang", lop: 11, chuong: "IX", bai: 32, mach: "ds", hinh: "dhqt", title: "Các quy tắc tính đạo hàm", url: "BaiGiang11_B32_QuyTacTinhDaoHam.html", mota: "Bảng đạo hàm và ba quy tắc: tổng, tích thương, hàm hợp." },
+  { loai: "bai-giang", lop: 11, chuong: "IX", bai: 33, mach: "ds", hinh: "dh2", title: "Đạo hàm cấp hai", url: "BaiGiang11_B33_DaoHamCapHai.html", mota: "Đạo hàm của đạo hàm, và gia tốc của chuyển động." },
 
-  { loai: "bai-giang", lop: 10, mach: "hh", hinh: "tdvecto",  title: "Tọa độ của vectơ", url: "BaiGiangToadovecto.html", mota: "Mô tả hướng đi và độ dài bằng một cặp số." },
-  { loai: "bai-giang", lop: 10, mach: "hh", hinh: "elip",     title: "Đường elip", url: "BaiGiangElip.html", mota: "Từ quỹ đạo hành tinh đến phương trình chính tắc." },
-  { loai: "bai-giang", lop: 10, mach: "hh", hinh: "hypebol",  title: "Đường hypebol", url: "BaiGiangHypebol.html", mota: "Từ tháp làm mát đến phương trình chính tắc." },
-  { loai: "bai-giang", lop: 10, mach: "hh", hinh: "parabol",  title: "Đường parabol", url: "BaiGiangParabol.html", mota: "Từ quả bóng rổ, anten đến phương trình chính tắc." },
-  { loai: "bai-giang", lop: 11, mach: "hh", hinh: "ddm",      title: "Điểm, đường thẳng và mặt phẳng", url: "BaiGiang_DiemDuongMat.html", mota: "Bài mở đầu của hình học không gian, có mô hình xoay được." },
-  { loai: "bai-giang", lop: 11, mach: "hh", hinh: "songsong", title: "Hai đường thẳng song song", url: "BaiGiang_2DTSS.html", mota: "Vị trí tương đối và các tính chất cơ bản trong không gian." },
+  // BÀI GIẢNG LỚP 10, HỌC KÌ 1
+  { loai: "bai-giang", lop: 10, chuong: "IV", bai: 10, mach: "hh", hinh: "tdvecto", title: "Vectơ trong mặt phẳng toạ độ", url: "BaiGiangToadovecto.html", mota: "Mô tả hướng đi và độ dài bằng một cặp số." },
+  { loai: "bai-giang", lop: 10, chuong: "V", bai: 13, mach: "tk", hinh: "ttam", title: "Các số đặc trưng đo xu thế trung tâm", url: "BaiGiangSoDacTrungTrungTam.html", mota: "Chọn con số đại diện cho cả một mẫu số liệu." },
+  { loai: "bai-giang", lop: 10, chuong: "V", bai: 14, mach: "tk", hinh: "ptan", title: "Các số đặc trưng đo độ phân tán", url: "BaiGiangSoDacTrungPhanTan.html", mota: "Hai bạn cùng điểm trung bình, bạn nào học đều hơn?" },
 
-  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "ttam",   title: "Số đặc trưng đo xu thế trung tâm", url: "BaiGiangSoDacTrungTrungTam.html", mota: "Chọn con số đại diện cho cả một mẫu số liệu." },
-  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "ptan",   title: "Số đặc trưng đo mức độ phân tán", url: "BaiGiangSoDacTrungPhanTan.html", mota: "Hai bạn cùng điểm trung bình, bạn nào học đều hơn?" },
-  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "qtdem",  title: "Quy tắc cộng và quy tắc nhân", url: "BaiGiangQuytacdem.html", mota: "Đếm không bỏ sót, không trùng lặp." },
-  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "hct",    title: "Hoán vị, chỉnh hợp, tổ hợp", url: "BaiGiangHoanChinhTo.html", mota: "Phân biệt khi nào “chọn” và khi nào “chọn rồi xếp”." },
-  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "newton", title: "Nhị thức Newton", url: "BaiGiangNhiThucNewton.html", mota: "Tam giác Pascal và cách khai triển lũy thừa của một tổng." },
-  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "kgm",    title: "Không gian mẫu và biến cố", url: "BaiGiang_KGM_Bienco.html", mota: "Gọi tên mọi kết quả có thể xảy ra của một phép thử." },
-  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "xs",     title: "Xác suất của biến cố", url: "BaiGiang_XSBienCo.html", mota: "Đo khả năng xảy ra bằng một số từ 0 đến 1." },
+  // BÀI GIẢNG LỚP 11, HỌC KÌ 1
+  { loai: "bai-giang", lop: 11, chuong: "I", bai: 3, mach: "lg", hinh: "hslg", title: "Hàm số lượng giác", url: "BaiGiangHSLG.html", mota: "Từ điểm chạy trên đường tròn lượng giác đến đồ thị hình sóng." },
+  { loai: "bai-giang", lop: 11, chuong: "I", bai: 4, mach: "lg", hinh: "ptlg", title: "Phương trình lượng giác cơ bản", url: "BaiGiangPTLG.html", mota: "Đọc nghiệm của sin, cos, tan, cot trên đường tròn lượng giác." },
+  { loai: "bai-giang", lop: 11, chuong: "IV", bai: 10, mach: "hh", hinh: "ddm", title: "Đường thẳng và mặt phẳng trong không gian", url: "BaiGiang_DiemDuongMat.html", mota: "Bài mở đầu của hình học không gian, có mô hình xoay được." },
+  { loai: "bai-giang", lop: 11, chuong: "IV", bai: 11, mach: "hh", hinh: "songsong", title: "Hai đường thẳng song song", url: "BaiGiang_2DTSS.html", mota: "Vị trí tương đối và các tính chất cơ bản trong không gian." },
 
   // MÔ PHỎNG VÀ CÔNG CỤ
   { loai: "mo-phong", lop: 10, mach: "ds", hinh: "taphop",    title: "Hợp, giao, hiệu hai tập hợp", url: "HLTT_TapHop.html", mota: "Vẽ nháp trên trục số rồi nhập kết quả" },
@@ -323,6 +351,30 @@ var HINH=(function(){
   function koch(a,b,n){if(!n)return'L'+b[0].toFixed(1)+' '+b[1].toFixed(1);var u=[(b[0]-a[0])/3,(b[1]-a[1])/3],c=[a[0]+u[0],a[1]+u[1]],e=[a[0]+2*u[0],a[1]+2*u[1]],k=Math.sqrt(3)/2,t=[c[0]+u[0]/2+k*u[1],c[1]+u[1]/2-k*u[0]];return koch(a,c,n-1)+koch(c,t,n-1)+koch(t,e,n-1)+koch(e,b,n-1)}
   var A=[60,3],B=[92,58],C=[28,58];
   H.olympic=p('M60 3'+koch(A,B,3)+koch(B,C,3)+koch(C,A,3)+'Z')+p('M60 3'+koch(A,B,1)+koch(B,C,1)+koch(C,A,1)+'Z','v');
+  /* hình bìa cho các bài học kì 2 */
+  H.hamso=p('M8 68H114M18 76V6','m')+p('M18 60L46 44L74 34L110 10')+[[46,44],[74,34]].map(function(t){return d(t[0],t[1])}).join('')+p('M46 68V44H18M74 68V34H18','v');
+  H.hsb2=p('M8 62H114M44 76V6','m')+p(P(function(x){return[x,66-(x-68)*(x-68)/17]},36,100))+p('M68 6V76','v')+d(68,66);
+  H.dthang=p('M8 62H114M24 76V6','m')+p('M10 72L108 12')+p(mt(48,48.7,82,27.900),'v')+p(mt(48,48.7,36,29),'v')+d(48,48.7);
+  H.gockc=p('M10 70L110 34M22 12L84 76')+p('M82 12L94 40','v')+d(82,12)+p('M64 50A14 14 0 0 1 66 58','v')+d(94,40);
+  H.dtron=o(54,42,28)+p('M54 42L73.800 22.200','v')+p('M50 2L104 48','')+d(54,42)+d(73.8,22.2);
+  H.baconic='<ellipse cx="40" cy="40" rx="30" ry="17"/>'+p(P(function(t){return[52+t*t/22,40+t]},-34,34),'v')+p(P(function(t){return[74+14*Math.cosh(t),40+16*Math.sinh(t)]},-1.4,1.4))+d(17,40)+d(63,40);
+  H.bienco='<rect x="8" y="8" width="104" height="64" rx="6"/>'+'<ellipse class="v" cx="48" cy="40" rx="27" ry="21"/>'+[[40,34],[54,44],[44,50],[56,30],[86,24],[94,46],[80,58]].map(function(t){return d(t[0],t[1],3)}).join('');
+  H.thucnghiem=o(30,54,9)+o(54,54,9)+o(42,33,9)+p('M12 12V70H74V12')+p(mt(78,30,104,30),'v')+d(30,54,5)+d(42,33,5);
+  H.luythua=[[14,1],[34,2],[54,3],[74,4]].map(function(t){return p('M'+t[0]+' 70V'+(70-4*Math.pow(2,t[1]-.2))+'h12V70')}).join('')+p('M94 70V8h12V70','v')+p('M8 70H114','m');
+  H.hsmu=p('M8 66H114M50 76V6','m')+p(P(function(x){return[x,66-12*Math.exp((x-50)/26)]},8,91,60))+p(P(function(x){return[x,66-12*Math.exp(-(x-50)/26)]},9,112,60),'v')+d(50,54);
+  H.ptmu=p('M8 66H114M26 76V6','m')+p(P(function(x){return[x,66-8*Math.exp((x-26)/30)]},8,88,60))+p('M8 30H114','v')+d(71.1,30)+p('M71 66V30','m');
+  H.vg1=p('M10 62L40 38H112L82 62Z','m')+p('M28 54L96 44')+p('M62 10V49','v')+p('M62 41l7 -1v8','')+d(62,49);
+  H.vg2=p('M10 64L38 36H112L84 64Z')+p('M60 6V50','v')+p('M60 50L88 42M60 50L40 58','m')+p('M60 42l7 -2v8')+d(60,50);
+  H.chieu=p('M10 66L38 38H114L86 66Z')+p('M34 56L84 8','')+p('M84 8V50','m')+p('M34 56L84 50','v')+d(84,8)+d(34,56)+d(84,50);
+  H.haimp=p('M8 70L36 46H112L84 70Z')+p('M46 58V12L76 4V58','v')+p('M46 58H76','v')+d(46,58)+d(76,58);
+  H.kcach=p('M8 68L34 44H112L86 68Z')+p('M62 8V56','v')+p('M62 48h7v8')+d(62,8)+d(62,56);
+  H.thetich=p('M20 60L62 74L100 52V18L62 38L20 26ZM62 38V74')+p('M20 26L58 8L100 18')+p('M20 60L58 42L100 52M58 42V8','m')+p('M20 26L62 38L100 18','v');
+  H.hop='<rect x="6" y="8" width="108" height="64" rx="6" class="m"/>'+o(46,40,24)+o(74,40,24)+'<path class="to" d="M60 20.500A24 24 0 0 1 60 59.500A24 24 0 0 1 60 20.500Z"/>';
+  H.congxs='<rect x="6" y="8" width="108" height="64" rx="6" class="m"/>'+o(37,40,21)+o(83,40,21)+p('M55 40h10M60 35v10','v');
+  H.nhanxs=p('M12 40L48 20M12 40L48 60M48 20L92 10M48 20L92 30M48 60L92 50M48 60L92 70')+p('M12 40L48 20L92 10','v')+[[12,40],[48,20],[48,60],[92,10],[92,30],[92,50],[92,70]].map(function(t){return d(t[0],t[1])}).join('');
+  H.dhdn=p('M8 70H114M16 76V6','m')+p(P(function(x){return[x,68-Math.pow(x-14,2)/150]},14,108,60))+p('M40 76L112 16','v')+d(74,44)+p('M54 57.300L98 21','m');
+  H.dhqt=p('M10 40H110','m')+p(P(function(x){return[x,40-20*Math.sin((x-10)/16)]},10,110,80))+p(P(function(x){return[x,40-20*Math.cos((x-10)/16)]},10,110,80),'v');
+  H.dh2=p('M10 66H112','m')+p('M24 66V50M24 50h16v16M30 50V40h6v10')+p('M52 58H70','v')+p(mt(52,46,82,46),'v')+p(mt(52,30,106,30))+o(28,69,4)+o(38,69,4);
   return H;
 })();
 
@@ -333,12 +385,14 @@ var HINH=(function(){
   const lam=function(s){return s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
   const duong=function(x){return encodeURI(x.url)};
   const chi=function(l){return DANH_SACH_HOC_LIEU.filter(function(x){return x.loai===l})};
-  const nhan=function(x){return ' data-lop="'+x.lop+'" data-tu="'+lam(x.title+' '+(x.mota||'')+' '+MACH[x.mach]+' lop '+x.lop)+'"'};
+  const nhan=function(x){return ' data-lop="'+x.lop+'" data-tu="'+lam(x.title+' '+(x.mota||'')+' '+MACH[x.mach]+' lop '+x.lop+(x.bai?' bai '+x.bai+' chuong '+x.chuong+' '+TEN_CHUONG[x.lop][x.chuong]:''))+'"'};
 
   $('#on-tap .tu').innerHTML=chi('on-tap').map(function(x){return '<a class="cuon luoi '+x.mach+'" href="'+duong(x)+'"'+nhan(x)+'>'+hinh(x)+'<h3>'+x.title+'</h3><p>'+(x.mota||'')+'</p></a>'}).join('');
-  $('#bai-giang .vo').innerHTML=['ds','hh','lg','tk'].map(function(m){
-    const b=chi('bai-giang').filter(function(x){return x.mach===m}); if(!b.length)return '';
-    return '<div class="nhom c-'+m+'"><h3>'+MACH[m]+'</h3>'+b.map(function(x){return '<a href="'+duong(x)+'"'+nhan(x)+'><span class="o '+m+'">'+hinh(x)+'</span><b>'+x.title+'</b><small>Lớp '+x.lop+'</small></a>'}).join('')+'</div>'}).join('');
+  const LAMA=['I','II','III','IV','V','VI','VII','VIII','IX'];
+  $('#bai-giang .vo-lop').innerHTML=[10,11].map(function(l){
+    return '<div class="lop-nhom"><h3>Lớp '+l+'</h3><div class="vo">'+LAMA.map(function(c){
+      const b=chi('bai-giang').filter(function(x){return x.lop===l&&x.chuong===c}).sort(function(p,q){return p.bai-q.bai}); if(!b.length)return '';
+      return '<div class="nhom c-'+b[0].mach+'"><h4>Chương '+c+'. '+TEN_CHUONG[l][c]+'</h4>'+b.map(function(x){return '<a href="'+duong(x)+'"'+nhan(x)+'><span class="o '+x.mach+'">'+hinh(x)+'</span><b><small>Bài '+x.bai+'</small>'+x.title+'</b></a>'}).join('')+'</div>'}).join('')+'</div></div>'}).join('');
   ['mo-phong','tro-choi','trac-nghiem'].forEach(function(l){
     $('#'+l+' .tamluoi').innerHTML=chi(l).map(function(x){return '<a class="tam" href="'+duong(x)+'"'+nhan(x)+'><span class="o luoi '+x.mach+'">'+hinh(x)+'</span><h3>'+x.title+'</h3><p>'+(x.mota?x.mota+'. ':'')+'<span>Lớp '+x.lop+'</span></p></a>'}).join('')});
 
@@ -347,7 +401,7 @@ var HINH=(function(){
   function loc(){
     const q=lam($('#o-tim').value.trim()).split(/\s+/); let n=0;
     het('[data-tu]').forEach(function(a){const ok=(!lop||a.getAttribute('data-lop')===lop)&&q.every(function(t){return a.getAttribute('data-tu').indexOf(t)>=0});a.hidden=!ok;if(ok)n++});
-    het('.nhom,.muc').forEach(function(g){g.hidden=!$('[data-tu]:not([hidden])',g)});
+    het('.nhom,.lop-nhom,.muc').forEach(function(g){g.hidden=!$('[data-tu]:not([hidden])',g)});
     $('#conic').hidden=lop==='11'||q[0]!=='';$('#dem').textContent=n+' học liệu'; $('#trong').hidden=n>0;
   }
   $('#o-tim').addEventListener('input',loc);
@@ -358,7 +412,7 @@ var HINH=(function(){
   loc();
 
   /* Hình conic: r = p / (1 - e cos t), tiêu điểm F, đường chuẩn x = -p/e */
-  const LOAI=[['Đường tròn',0,'ConicSection.html','Mở mô phỏng'],['Elip',.6,'BaiGiangElip.html','Mở bài giảng'],['Parabol',1,'BaiGiangParabol.html','Mở bài giảng'],['Hypebol',1.4,'BaiGiangHypebol.html','Mở bài giảng']];
+  const LOAI=[['Đường tròn',0,'ConicSection.html','Mở mô phỏng'],['Elip',.6,'BaiGiang10_B22_BaDuongConic.html#muc-1','Mở bài giảng'],['Parabol',1,'BaiGiang10_B22_BaDuongConic.html#muc-3','Mở bài giảng'],['Hypebol',1.4,'BaiGiang10_B22_BaDuongConic.html#muc-2','Mở bài giảng']];
   const ve=$('#ve'), thanh=$('#e'); let e=.6, chay=0;
   $('#dang').innerHTML=LOAI.map(function(l){return '<button type="button">'+l[0]+'</button>'}).join('');
   function so(x){return x.toFixed(2).replace('.',',')}
@@ -404,7 +458,7 @@ var HINH=(function(){
   const N=DS.length,GOC=25,tinhLang=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
   const dau=$('#dau'),vong=$('#vong'),san=$('.san'),truc=$('#truc'),dia=$('#dia');
   const cau=function(t){return t&&!/[.?!”]$/.test(t)?t+'.':t||''};
-  truc.innerHTML=DS.map(function(x,i){return '<a class="the" draggable="false" href="'+duong(x)+'" data-i="'+i+'"><span class="giay"><span class="do"></span></span><span class="tranh luoi '+x.mach+'"></span><span class="net">'+hinh(x)+'</span><span class="chu"><strong>'+x.title+'</strong><em>'+cau(x.mota)+'</em><i>'+NHOM.filter(function(n){return n[0]===x.loai})[0][1]+', lớp '+x.lop+'<b class="'+x.mach+'">'+MO[x.loai]+'</b></i></span><span class="toi"></span></a>'}).join('');
+  truc.innerHTML=DS.map(function(x,i){return '<a class="the" draggable="false" href="'+duong(x)+'" data-i="'+i+'"><span class="giay"><span class="do"></span></span><span class="tranh luoi '+x.mach+'"></span><span class="net">'+hinh(x)+'</span><span class="chu"><strong>'+x.title+'</strong><em>'+cau(x.mota)+'</em><i>'+(x.bai?'Bài '+x.bai:NHOM.filter(function(n){return n[0]===x.loai})[0][1])+', lớp '+x.lop+'<b class="'+x.mach+'">'+MO[x.loai]+'</b></i></span><span class="toi"></span></a>'}).join('');
   $('#loai').innerHTML=NHOM.map(function(n){return '<button type="button" value="'+n[0]+'">'+n[1]+'</button>'}).join('');
   const THE=het('.the').map(function(a){return{a:a,net:$('.net',a),toi:$('.toi',a),bong:$('.do',a),noi:0,dich:0,nx:0,ny:0,hx:0,hy:0,hien:true}});
   /* nét vàng tự kẻ lại mỗi khi thẻ về giữa */
