@@ -27,7 +27,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .luoi{background-image:linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:32px 32px}
 
 /* Vòng xoay giới thiệu bài học */
-.dau{--nen:#163f9f;position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:620px;max-height:900px;overflow:hidden;color:#fff;background-color:var(--nen);transition:background-color .7s;-webkit-user-select:none;user-select:none}
+.dau{--nen:#163f9f;position:relative;display:flex;flex-direction:column;height:calc(100vh - 180px);height:calc(100svh - 180px);min-height:500px;max-height:760px;overflow:hidden;color:#fff;background-color:var(--nen);transition:background-color .7s;-webkit-user-select:none;user-select:none}
 .dau.n-ds{--nen:#12357f}.dau.n-lg{--nen:#3d2370}.dau.n-hh{--nen:#084941}.dau.n-tk{--nen:#7e210b}
 .dau .dong{display:flex;align-items:center;min-height:68px;width:100%}
 .dau h1{font-size:27px;line-height:1;display:flex;align-items:center;margin-right:auto}
@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @keyframes ke{from{stroke-dashoffset:var(--d)}to{stroke-dashoffset:0}}
 @keyframes cham{from{transform:scale(0)}to{transform:scale(1)}}
 .dia{display:block;width:100%;max-width:560px;height:58px;margin:0 auto;flex:none}
-.lai{display:flex;align-items:center;justify-content:center;padding:4px 16px 22px;flex:none}
+.lai{display:flex;align-items:center;justify-content:center;padding:4px 16px 36px;flex:none}
 .lai button{flex:none;width:52px;height:52px;margin:0 7px;padding:0;border:2px solid rgba(255,255,255,.5);border-radius:50%;background:none;color:#fff;position:relative}
 .lai button:hover{border-color:#fff;background:rgba(255,255,255,.12)}
 .lai button svg{display:block;width:24px;height:24px;margin:auto;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -102,8 +102,16 @@ section,#danh-muc{scroll-margin-top:72px}#danh-muc{scroll-margin-top:0}
 .cuon h3{font-size:28px;margin-top:14px}.cuon p{font-size:15.5px;line-height:1.5;margin-top:6px}
 .cuon:hover h3,.tam:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
 
+/* Mép tờ danh sách, đè lên đầu trang để thấy ngay là còn nội dung */
+#danh-muc{position:relative;z-index:2;margin-top:-18px}
+.tua{background:var(--trang);border-radius:18px 18px 0 0;padding-top:16px;box-shadow:0 -10px 26px rgba(0,0,0,.22)}
+.tua a{display:flex;align-items:center;justify-content:space-between;min-height:40px}.tua h2{font-size:24px;margin:0}
+.tua svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--ds);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* thẻ nằm ngang cho màn hình thấp, bỏ dòng giới thiệu khi tên bài dài */
+.rong .tranh,.rong .net{height:44%}.rong .chu{top:44%;padding:4.2% 6% 4.5%}.the.gon .chu em{display:none}
+
 /* Thanh lọc */
-.loc{position:sticky;top:0;z-index:5;background:var(--trang);border-top:1px solid var(--vien);border-bottom:1px solid var(--vien)}
+.loc{position:sticky;top:0;z-index:5;background:var(--trang);border-bottom:1px solid var(--vien)}
 .loc .khung{display:flex;align-items:center;min-height:60px}
 .loc button{border:0;background:none;padding:0 2px;margin-right:26px;min-height:60px;font-weight:600;border-bottom:4px solid transparent;border-top:4px solid transparent}
 .loc button[aria-pressed=true]{border-bottom-color:var(--ds);color:var(--ds)}
@@ -139,8 +147,9 @@ footer b{color:#fff;font:800 18px/1.4 var(--fd)}footer p{max-width:46em}
 }
 @media(max-width:720px){
  #ve{height:250px}.conic h2{font-size:30px}.conic{margin-top:52px}
- .dau{min-height:560px;max-height:820px}.dau h1{font-size:22px}.dau h1 svg{width:27px;height:27px;margin-right:9px}.xuong{margin-left:12px;padding:9px 14px;font-size:15px}
- .loai button{margin-left:19px;font-size:15px;min-height:44px}.dia{height:50px}.lai{padding-bottom:16px}.lai button{margin:0 5px}.lai output{min-width:60px}
+ .dau{height:66vh;height:66svh;min-height:440px;max-height:540px}.xuong,.dia{display:none}
+ .san{margin-top:6px}.tua{padding-top:13px}.tua h2{font-size:21px}.dau h1{font-size:22px}.dau h1 svg{width:27px;height:27px;margin-right:9px}
+ .loai button{margin-left:19px;font-size:15px;min-height:44px}.lai{padding:6px 16px 32px}.lai button{margin:0 5px;width:46px;height:46px}.lai #chay .vong-gio{width:46px;height:46px}.lai output{min-width:60px}
  .loc .khung{flex-wrap:wrap}.tim{flex:none;width:100%;max-width:none;margin:10px 0 0}.loc button{min-height:48px}
  .muc{padding-top:48px}.muc>h2{font-size:29px;margin-bottom:16px}
  .tu{grid-template-columns:minmax(0,1fr);grid-gap:14px}
@@ -152,6 +161,7 @@ footer b{color:#fff;font:800 18px/1.4 var(--fd)}footer p{max-width:46em}
  .dang button{font-size:14px}.dk .so b{font-size:21px}
  .loc button{margin-right:20px}
 }
+@media(max-height:480px) and (orientation:landscape){.dau{height:430px;min-height:0}.dia{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.the *{animation:none!important}.dau,.the .toi{transition:none}}
 </style>
 </head>
@@ -177,6 +187,7 @@ footer b{color:#fff;font:800 18px/1.4 var(--fd)}footer p{max-width:46em}
 </header>
 
 <main id="danh-muc">
+  <div class="tua"><div class="khung"><a href="#on-tap"><h2>Toàn bộ học liệu</h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V20M5 13L12 20L19 13"/></svg></a></div></div>
   <div class="loc"><div class="khung" id="loc">
     <div class="tim">
       <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6.500"/><path d="M13.500 13.500L18.500 18.500"/></svg>
@@ -487,9 +498,10 @@ var HINH=(function(){
   const mod=function(a){return((a%N)+N)%N};
   function coKhac(a){return a-Math.sin(2*Math.PI*a)*.085}
   function do1(){
-    const W=san.clientWidth,H=san.clientHeight;ch=Math.min(H*.88,560);cw=Math.min(ch/1.36,W*.77);ch=Math.min(ch,cw*1.46);
+    const W=san.clientWidth,H=san.clientHeight;const rong=innerWidth<=720||H<400;san.classList.toggle('rong',rong);if(rong){ch=H*.94;cw=Math.min(W*.76,ch*1.16)}else{ch=Math.min(H*.88,560);cw=Math.min(ch/1.36,W*.77);ch=Math.min(ch,cw*1.46)}
     R=cw*.56/Math.tan(GOC/2*Math.PI/180);
-    THE.forEach(function(t){const s=t.a.style;s.width=cw+'px';s.height=ch+'px';s.left=(W-cw)/2+'px';s.top=(H-ch)/2+'px';s.fontSize=Math.max(13,Math.min(17.5,cw/20))+'px'});
+    THE.forEach(function(t){const s=t.a.style;s.width=cw+'px';s.height=ch+'px';s.left=(W-cw)/2+'px';s.top=(H-ch)/2+'px';s.fontSize=Math.max(13,Math.min(17.5,cw/20))+'px';s.display='';t.a.classList.remove('gon')});
+    THE.map(function(t){const c=t.a.querySelector('.chu'),e=c.querySelector('em'),i=c.querySelector('i');return e.offsetTop+e.offsetHeight+4>i.offsetTop||i.offsetTop+i.offsetHeight>c.clientHeight-8}).forEach(function(k,n){THE[n].a.classList.toggle('gon',k);THE[n].hien=null});
     const w=dia.clientWidth,h=dia.clientHeight;dia.setAttribute('viewBox','0 0 '+w+' '+h);ve2(true);
   }
   let vach=null,lay=null;
