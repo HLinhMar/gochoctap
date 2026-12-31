@@ -185,12 +185,12 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 .kn-doc{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:8px;font-size:16px;line-height:1.7;min-height:52px}
 .kn-doc b{color:var(--cd)}
 .kn-h text{font-family:var(--fb);font-weight:600;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;fill:var(--muc)}
-.kn-h .so{font-weight:400;font-size:12.5px;fill:#5b6d8d}
+.kn-h .so{font-weight:500;font-size:16px;fill:#41557d}
 .kn-h .l{stroke:#e6edf9;stroke-width:1;fill:none}.kn-h .t{stroke:#41557d;stroke-width:1.4;fill:none}.kn-h .tf{fill:#41557d}
 .kn-h .c{stroke:var(--c);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .kn-h .v{stroke:#d98200;stroke-width:2.6;fill:none;stroke-linecap:round}.kn-h .d{stroke:#c8391f;stroke-width:2.6;fill:none;stroke-linecap:round}
 .kn-h .m{stroke:#7d8fb0;stroke-width:1.6;fill:none}.kn-h .k{stroke:var(--muc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
+.kn-h .dam{stroke-width:6;stroke-opacity:.8}.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
 .kn-h .fc{fill:var(--c);fill-opacity:.13;stroke:none}.kn-h .fv{fill:#f8bd2f;fill-opacity:.38;stroke:none}.kn-h .fd{fill:#c8391f;fill-opacity:.16;stroke:none}.kn-h .fm{fill:#7d8fb0;fill-opacity:.12;stroke:none}
 .kn-h .pc{fill:var(--c);stroke:#fff;stroke-width:1.5}.kn-h .pv{fill:#d98200;stroke:#fff;stroke-width:1.5}.kn-h .pd{fill:#c8391f;stroke:#fff;stroke-width:1.5}.kn-h .pk{fill:var(--muc);stroke:#fff;stroke-width:1.5}.kn-h .pr{fill:#fff;stroke:var(--c);stroke-width:2}
 /* bài tập */
@@ -323,6 +323,31 @@ html{scroll-padding-top:58px}
  .bg .btn{width:auto;margin:8px 8px 0 0}
  .gd-mat{min-height:80px;max-height:96px;padding:8px}
 }
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+.kt-doi,.kt-de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:8px 0}.kt-de{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-doi>div{border:1.5px solid var(--cv);border-radius:6px;padding:10px 14px}.kt-doi>.am{border-color:#c8391f}.kt-doi>.am b{color:#b3301a}
+.kt-doi p,.kt-de p{margin:6px 0 0}.kt-de p{margin-top:9px}.kn-kt .kt-bang{width:100%}.kt-bang td{vertical-align:middle}
+.kt-muc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kt-muc button{background:#fff;border:1.5px solid var(--vien);border-radius:6px;min-height:40px;padding:0 13px;font:600 14.5px/1.2 var(--fb);color:var(--muc);cursor:pointer}
+.kt-muc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.kt-khung{border:1.5px solid var(--cv);border-radius:6px;padding:14px 16px}
+.kt-khung .de{font-size:17px;font-weight:600;margin:0 0 8px}.kt-khung .hoi{margin:10px 0 6px;font-weight:600}
+.kt-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:7px}.kt-chon.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt-khung .kn-o:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.kt-cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.kt-cuoi b{font-weight:600}
+.kt-cuoi button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+.kt-khung.canh::after{content:"";display:block;clear:both}.kt-khung.canh>.de{float:left;width:360px;margin:0 20px 0 0}.kt-khung.canh>*:not(.de):not(.kt-cuoi){display:flow-root}.kt-khung .de .kn-h{margin:0}.kt-khung.canh .kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-h3 .kn-h{margin:6px 0 0}
+.kt-canh{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-gap:24px;align-items:center}.kt-canh .n{font:800 16px/1.3 var(--fd);display:block;margin-bottom:4px}.kt-canh .kn-h,.kt-mau .kn-h{margin:0}
+.kt-mau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 20px}.kt-mau .kn-giai{margin-top:8px}
+.kt-hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:20px;align-items:start}.kt-hai .n{font:800 16px/1.3 var(--fd);color:var(--c);display:block;margin-bottom:4px}.kt-hai table{width:100%;margin:0}
+.co-hinh::after{content:"";display:block;clear:both}.co-hinh .kn-h{float:left;width:360px;margin:0 20px 0 0}.co-hinh>.kn-os.xep{overflow:hidden;grid-template-columns:minmax(0,1fr)!important}.kt-mau>.kn-k{margin:10px 0}.co-hinh>.kn-y{overflow:hidden}.co-hinh>.kn-g{display:flow-root}
+@media(max-width:860px){.kt-khung.canh>.de{float:none;width:auto;margin:0 0 8px}.kt-de.kt-h3,.kt-canh,.kt-mau,.kt-hai{grid-template-columns:minmax(0,1fr)}.kt-canh,.kt-hai{grid-gap:10px}.co-hinh .kn-h{float:none;width:auto;margin:0 0 8px}}
+@media(max-width:640px){.kt-de:not(.kt-h3){grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
+.kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
+.kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
+.kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="bg ds">
@@ -338,15 +363,14 @@ html{scroll-padding-top:58px}
 
 <div class="kn-k kn-kt"><span class="n">Tam thức bậc hai</span><p><strong>Tam thức bậc hai</strong> (đối với <span class="kn-nw">$x$)</span> là biểu thức có dạng <span class="kn-nw">$ax^2+bx+c$,</span> trong đó $a,b,c$ là các số thực cho trước và <span class="kn-nw">$a\ne 0$.</span></p>
 <p>Số $\Delta=b^2-4ac$ gọi là <strong>biệt thức</strong>, và $\Delta'=\left(\dfrac{b}{2}\right)^2-ac$ gọi là <strong>biệt thức thu gọn</strong> của tam thức. Nghiệm của phương trình $ax^2+bx+c=0$ cũng gọi là nghiệm của tam thức.</p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Đồ thị của <span class="kn-nw">$f(x)=x^2-2x-3$.</span> Trên trục hoành: đoạn xanh là nơi <span class="kn-nw">$f(x)&gt;0$,</span> đoạn đỏ là nơi <span class="kn-nw">$f(x)&lt;0$.</span></figcaption></figure>
-<div class="kn-k kn-hd"><span class="n">Hoạt động 1. Từ đồ thị đến dấu của tam thức</span><p>Mỗi điểm trên đồ thị có tung độ là <span class="kn-nw">$f(x)$.</span> Dùng hình trên:</p>
+<div class="kn-k kn-hd kt-canh"><div><span class="n">Hoạt động 1. Từ đồ thị đến dấu của tam thức</span><p>Mỗi điểm trên đồ thị có tung độ là <span class="kn-nw">$f(x)$.</span> Dùng hình:</p>
 <p>a) $f(x)$ dương, bằng 0, âm ứng với phần nào của đồ thị so với trục hoành?</p>
 <p>b) Nêu dấu của $f(x)$ trên từng khoảng <span class="kn-nw">$(-\infty;-1)$,</span> <span class="kn-nw">$(-1;3)$,</span> <span class="kn-nw">$(3;+\infty)$.</span></p>
 <p>c) So sánh các dấu đó với dấu của hệ số <span class="kn-nw">$a$.</span></p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>a) Phần nằm trên trục hoành cho <span class="kn-nw">$f(x)&gt;0$,</span> giao điểm với trục hoành cho <span class="kn-nw">$f(x)=0$,</span> phần nằm dưới cho <span class="kn-nw">$f(x)&lt;0$.</span></p>
 <p>b) Lần lượt là dương, âm, dương.</p>
-<p>c) Ở đây <span class="kn-nw">$a=1&gt;0$.</span> Bên ngoài hai nghiệm thì $f(x)$ cùng dấu với <span class="kn-nw">$a$,</span> giữa hai nghiệm thì trái dấu với <span class="kn-nw">$a$.</span></p></div></details></div>
+<p>c) Ở đây <span class="kn-nw">$a=1&gt;0$.</span> Bên ngoài hai nghiệm thì $f(x)$ cùng dấu với <span class="kn-nw">$a$,</span> giữa hai nghiệm thì trái dấu với <span class="kn-nw">$a$.</span></p></div></details></div><figure class="kn-h" id="h1"><figcaption class="tex"><span class="kn-nw">$f(x)=x^2-2x-3$.</span> Trên trục hoành: xanh là <span class="kn-nw">$f(x)&gt;0$,</span> đỏ là <span class="kn-nw">$f(x)&lt;0$.</span></figcaption></figure></div>
 <div class="kn-k kn-hd"><span class="n">Hoạt động 2. Khi parabol không cắt trục hoành thì sao?</span><p>Hình bên dưới xếp đủ các trường hợp theo dấu của $\Delta$ và dấu của <span class="kn-nw">$a$.</span> Trường hợp nào $f(x)$ giữ nguyên một dấu? Dấu đó là dấu của hệ số nào?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Khi <span class="kn-nw">$\Delta&lt;0$,</span> đồ thị nằm hẳn về một phía của trục hoành nên $f(x)$ luôn cùng dấu với <span class="kn-nw">$a$.</span> Khi $\Delta=0$ cũng vậy, trừ đúng một điểm mà <span class="kn-nw">$f(x)=0$.</span> Chỉ khi $\Delta&gt;0$ mới có đoạn mà $f(x)$ trái dấu với <span class="kn-nw">$a$.</span></p></div></details></div>
-<figure class="kn-h" id="h2"><figcaption class="tex">Hàng trên <span class="kn-nw">$a&gt;0$,</span> hàng dưới <span class="kn-nw">$a&lt;0$.</span> Dấu cộng, dấu trừ là dấu của $f(x)$ trên từng phần của trục hoành.</figcaption></figure>
+<figure class="kn-h" id="h2"><figcaption class="tex">Dấu cộng, dấu trừ là dấu của <span class="kn-nw">$f(x)$.</span></figcaption></figure>
 <div class="kn-k kn-kt"><span class="n">Định lí về dấu tam thức bậc hai</span><p>Cho tam thức $f(x)=ax^2+bx+c$ <span class="kn-nw">$(a\ne 0)$.</span></p>
 <ul><li>Nếu $\Delta&lt;0$ thì $f(x)$ <strong>cùng dấu với $a$</strong> với mọi <span class="kn-nw">$x\in\mathbb{R}$.</span></li><li>Nếu $\Delta=0$ thì $f(x)$ cùng dấu với $a$ với mọi <span class="kn-nw">$x\ne-\dfrac{b}{2a}$,</span> và <span class="kn-nw">$f\left(-\dfrac{b}{2a}\right)=0$.</span></li><li>Nếu $\Delta&gt;0$ thì $f(x)$ có hai nghiệm <span class="kn-nw">$x_1&lt;x_2$.</span> Khi đó $f(x)$ cùng dấu với $a$ trên $(-\infty;x_1)$ và <span class="kn-nw">$(x_2;+\infty)$,</span> trái dấu với $a$ trên <span class="kn-nw">$(x_1;x_2)$.</span></li></ul>
 <p>Cách nhớ cho trường hợp hai nghiệm: <strong>trong trái, ngoài cùng</strong>.</p></div>
@@ -359,6 +383,17 @@ html{scroll-padding-top:58px}
 <p>b) <span class="kn-nw">$\Delta=16-16=0$,</span> nghiệm kép <span class="kn-nw">$x=2$,</span> <span class="kn-nw">$a=-1&lt;0$.</span> Vậy $g(x)&lt;0$ với mọi <span class="kn-nw">$x\ne 2$.</span></p>
 <p>c) $\Delta=1-8=-7&lt;0$ và <span class="kn-nw">$a=2&gt;0$.</span> Vậy $h(x)&gt;0$ với mọi <span class="kn-nw">$x$.</span></p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Xét dấu tam thức <span class="kn-nw">$f(x)=-3x^2+2x+1$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$\Delta=4+12=16$,</span> hai nghiệm $-\dfrac13$ và <span class="kn-nw">$1$,</span> <span class="kn-nw">$a=-3&lt;0$.</span> "Trong trái": $f(x)&gt;0$ khi <span class="kn-nw">$-\dfrac13&lt;x&lt;1$.</span> "Ngoài cùng": $f(x)&lt;0$ khi $x&lt;-\dfrac13$ hoặc <span class="kn-nw">$x&gt;1$.</span></p></div></details></div>
+</div>
+<div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Xét dấu tam thức bậc hai</h2>
+<div class="kn-k kn-cy"><p><strong>Nhớ lại.</strong> Tìm nghiệm: tính <span class="kn-nw">$\Delta=b^2-4ac$,</span> hoặc bấm máy giải phương trình bậc hai.</p></div>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Bốn bước làm bài</span><ol><li>Tìm nghiệm của tam thức.</li><li>Kẻ bảng, ghi các nghiệm theo thứ tự từ bé đến lớn.</li><li>Ô ngoài cùng: ghi dấu của <span class="kn-nw">$a$.</span> Ô giữa hai nghiệm: ghi dấu ngược lại.</li><li>Vô nghiệm: cả hàng ghi dấu của <span class="kn-nw">$a$.</span> Nghiệm kép: hai bên đều ghi dấu của <span class="kn-nw">$a$.</span></li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Xét dấu <span class="kn-nw">$f(x)=x^2-4x+3$.</span></p><div class="kt-ngang"><table class="kt-bang"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td>$+$</td><td>$0$</td><td>$-$</td><td>$0$</td><td>$+$</td><td></td></tr></table></div><div class="kn-giai"><p>Dương khi $x&lt;1$ hoặc <span class="kn-nw">$x&gt;3$.</span></p><p>Âm khi <span class="kn-nw">$1&lt;x&lt;3$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c2"><p>1) $x^2-3x+2$ âm khi nào?</p><p>2) $x^2-9$ dương khi nào?</p><p>3) $-x^2+5x-6$ dương khi nào?</p><p>4) $-x^2-2x+8$ âm khi nào?</p><p>5) $x^2+x+1$</p><p>6) $-x^2+2x-1$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) Nghiệm <span class="kn-nw">$1;2$,</span> <span class="kn-nw">$a&gt;0$:</span> âm khi $1&lt;x&lt;2$</span> <span>2) $x&lt;-3$ hoặc $x&gt;3$</span> <span>3) Nghiệm <span class="kn-nw">$2;3$,</span> <span class="kn-nw">$a&lt;0$:</span> dương khi $2&lt;x&lt;3$</span> <span>4) Nghiệm <span class="kn-nw">$-4;2$:</span> âm khi $x&lt;-4$ hoặc $x&gt;2$</span> <span>5) <span class="kn-nw">$\Delta=-3&lt;0$,</span> <span class="kn-nw">$a&gt;0$:</span> luôn dương</span> <span>6) Nghiệm kép <span class="kn-nw">$1$,</span> <span class="kn-nw">$a&lt;0$:</span> âm với mọi $x\ne1$</span></p></div></details></div>
 </div>
 <div class="section-card" id="muc-2"><h2 class="section-title">2. Bất phương trình bậc hai</h2>
 
@@ -374,11 +409,16 @@ html{scroll-padding-top:58px}
 <p>c) $\Delta'=1-5=-4&lt;0$ và $a&gt;0$ nên $x^2-2x+5&gt;0$ với mọi <span class="kn-nw">$x$.</span> Bất phương trình vô nghiệm.</p></div></div>
 <div class="kn-k kn-cy"><span class="n">Lấy hay không lấy đầu mút</span><p>Dấu <span class="kn-nw">$\le$,</span> $\ge$ thì lấy cả nghiệm của tam thức, dùng ngoặc vuông. Dấu <span class="kn-nw">$&lt;$,</span> $&gt;$ thì không lấy, dùng ngoặc tròn. Bên cạnh $\pm\infty$ luôn là ngoặc tròn.</p></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Giải bất phương trình <span class="kn-nw">$x^2+6x+9\le 0$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Vế trái bằng <span class="kn-nw">$(x+3)^2$,</span> luôn không âm và chỉ bằng 0 khi <span class="kn-nw">$x=-3$.</span> Tập nghiệm <span class="kn-nw">$S=\{-3\}$.</span></p></div></details></div>
-<div class="kn-k kn-vd"><span class="n">Ví dụ 3. Bài toán chứa tham số</span><p>Tìm $m$ để $x^2+2mx+m+6&gt;0$ với mọi <span class="kn-nw">$x\in\mathbb{R}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Vì $a=1&gt;0$ nên yêu cầu tương đương với <span class="kn-nw">$\Delta'&lt;0$,</span> tức là <span class="kn-nw">$m^2-m-6&lt;0$.</span> Tam thức theo $m$ này có hai nghiệm $-2$ và $3$ nên <span class="kn-nw">$-2&lt;m&lt;3$.</span></p></div></div>
 </div>
-<div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
-
-<div class="kn-k kn-vdg"><span class="n">Vận dụng. Quả bóng trên cao</span><p>Một quả bóng được đá lên từ mặt đất, độ cao sau $t$ giây là $h(t)=-5t^2+15t$ (m). Trong khoảng thời gian nào bóng ở độ cao trên 10 m?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Cần <span class="kn-nw">$-5t^2+15t&gt;10$,</span> tức là <span class="kn-nw">$-5t^2+15t-10&gt;0$,</span> hay <span class="kn-nw">$t^2-3t+2&lt;0$.</span> Hai nghiệm là $1$ và $2$ nên <span class="kn-nw">$1&lt;t&lt;2$.</span> Bóng ở trên 10 m trong đúng 1 giây, từ giây thứ nhất đến giây thứ hai.</p></div></details></div>
+<div class="section-card" id="ki-thuat-2"><h2 class="section-title">Kĩ thuật. Giải bất phương trình bậc hai</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Bốn bước làm bài</span><ol><li>Chuyển hết sang vế trái, vế phải là <span class="kn-nw">$0$.</span></li><li>Lập bảng xét dấu.</li><li>Đề hỏi <span class="kn-nw">$&gt;0$,</span> $\ge0$ thì lấy phần dấu cộng. Đề hỏi <span class="kn-nw">$&lt;0$,</span> $\le0$ thì lấy phần dấu trừ.</li><li>Có dấu bằng thì lấy cả nghiệm, dùng ngoặc vuông.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Giải <span class="kn-nw">$x^2-4x\ge-3$.</span></p><div class="kn-giai"><p>Chuyển vế: <span class="kn-nw">$x^2-4x+3\ge0$.</span></p><p>Lấy phần dấu cộng, có dấu bằng.</p><p><span class="kn-nw">$S=(-\infty;1]\cup[3;+\infty)$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-2"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $x^2-6x+8&lt;0$</p><p>2) $x^2-x-2\ge0$</p><p>3) $x^2\le16$</p><p>4) $-x^2+3x&gt;0$</p><p>5) $x^2+2x&lt;15$</p><p>6) $x^2-2x+3&gt;0$</p><p>7) $x^2-4x+4\le0$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $(2;4)$</span> <span>2) $(-\infty;-1]\cup[2;+\infty)$</span> <span>3) $[-4;4]$</span> <span>4) $(0;3)$</span> <span>5) $(-5;3)$</span> <span>6) <span class="kn-nw">$\Delta'=-2&lt;0$,</span> <span class="kn-nw">$a&gt;0$:</span> $S=\mathbb R$</span> <span>7) $\{2\}$</span></p></div></details></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
 <p class="kn-pt">Phần I. Chọn một phương án đúng</p>
@@ -395,6 +435,11 @@ html{scroll-padding-top:58px}
 <div class="kn-cau" data-d="4"><div class="h"><b>Câu 2.</b> Tìm $m$ để tam thức $x^2-4x+m$ có nghiệm kép.</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 2"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p>$\Delta'=4-m=0$ nên <span class="kn-nw">$m=4$.</span></p></div></div>
 <div class="kn-cau" data-d="10"><div class="h"><b>Câu 3.</b> Lợi nhuận khi bán $x$ sản phẩm là $-x^2+60x-500$ (nghìn đồng). Cần bán ít nhất bao nhiêu sản phẩm để <strong>không lỗ</strong>?</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 3"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p>Hai nghiệm 10 và 50, tam thức không âm khi <span class="kn-nw">$10\le x\le 50$.</span></p></div></div>
 <div class="kn-diem"><b aria-live="polite"></b><button type="button" class="kn-lai">Làm lại</button></div>
+</div>
+<div class="section-card" id="nang-cao"><h2 class="section-title">Vận dụng và nâng cao</h2>
+<p>Làm phần này sau khi đã chắc các bài ở trên.</p>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng. Quả bóng trên cao</span><p>Một quả bóng được đá lên từ mặt đất, độ cao sau $t$ giây là $h(t)=-5t^2+15t$ (m). Trong khoảng thời gian nào bóng ở độ cao trên 10 m?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Cần <span class="kn-nw">$-5t^2+15t&gt;10$,</span> tức là <span class="kn-nw">$-5t^2+15t-10&gt;0$,</span> hay <span class="kn-nw">$t^2-3t+2&lt;0$.</span> Hai nghiệm là $1$ và $2$ nên <span class="kn-nw">$1&lt;t&lt;2$.</span> Bóng ở trên 10 m trong đúng 1 giây, từ giây thứ nhất đến giây thứ hai.</p></div></details></div>
+<div class="kn-k kn-vd"><span class="n">Nâng cao. Bài toán chứa tham số</span><p>Tìm $m$ để $x^2+2mx+m+6&gt;0$ với mọi <span class="kn-nw">$x\in\mathbb{R}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Vì $a=1&gt;0$ nên yêu cầu tương đương với <span class="kn-nw">$\Delta'&lt;0$,</span> tức là <span class="kn-nw">$m^2-m-6&lt;0$.</span> Tam thức theo $m$ này có hai nghiệm $-2$ và $3$ nên <span class="kn-nw">$-2&lt;m&lt;3$.</span></p></div></div>
 </div>
 </main></div>
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài trước<a href="BaiGiang10_B16_HamSoBacHai.html">Bài 16. Hàm số bậc hai</a></p><p>Bài tiếp theo<a href="BaiGiang10_B18_PTQuyVeBacHai.html">Bài 18. Phương trình quy về phương trình bậc hai</a></p></div></div></footer>
@@ -413,16 +458,17 @@ var K=(function(){
         var n=l.firstChild,i=l.lastChild,ghi=function(){n.innerHTML=t[1]+(t[6]===''?'':' = '+so(p[t[0]],t[4]<.1?2:t[4]<1?(t[4]*10%1?2:1):0)+(t[6]||''))};
         i.addEventListener('input',function(){p[t[0]]=+i.value;ghi();ve2()});i.addEventListener('change',function(){p[t[0]]=+i.value;ghi();ve2()});ghi();dk.appendChild(l);t.o=i;t.g=ghi})}
     if(c.doc!==0){doc=document.createElement('div');doc.className='kn-doc';doc.hidden=true;F.insertBefore(doc,cap)}
-    function ve2(){var W=Math.max(260,s.clientWidth||600),r=ve(W,p),t=r[2];s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
+    function ve2(){var W=Math.max(260,F.clientWidth||600),r=ve(W,p),t=r[2];if(r[3])W=Math.round(r[3]);s.style.width=r[3]?W+'px':'';s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
     ve2();addEventListener('resize',ve2);addEventListener('load',ve2);
     return {s:s,p:p,ve:ve2,dat:function(k,v){p[k]=v;c.thanh.forEach(function(t){if(t[0]===k){t.o.value=v;t.g()}});ve2()}};
   }
   /* Hình phẳng: c.x, c.y là khoảng nhìn, c.deu = 1 thì hai trục cùng tỉ lệ, c.truc = 0 thì bỏ trục */
   function dt(id,c){return khung(id,c,function(W,p){
     var x0=c.x[0],x1=c.x[1],y0=c.y[0],y1=c.y[1],u=W/(x1-x0),H=c.deu?(y1-y0)*u:Math.min(c.cao||380,Math.max(230,W*.68));
-    var tran=c.cao||460;if(c.truc!==0&&tran>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
-    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
-    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),i,b;
+    var tran=c.cao||360,W0=0;if(c.truc!==0&&c.cao>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
+    /* hai trục cùng tỉ lệ: khung hẹp lại vừa hình, không kéo dài trục để lấp chỗ trống */
+    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);W0=W=Math.max(260,u*(x1-x0));var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
+    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),nh='',i,b;
     o+='<defs><clipPath id="'+ma+'"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
     function buoc(k,q){b=q||1;while(b*k<(k===u?30:24))b*=(String(b).charAt(0)==='2'?2.5:2);return b}
     if(c.truc!==0){
@@ -431,10 +477,10 @@ var K=(function(){
       for(i=Math.ceil(y0/by);i*by<=y1;i++)o+='<path class="l" d="M0 '+f1(Y(i*by))+'H'+W+'"/>';
       var ax=Math.min(Math.max(y0,0),y1),ay=Math.min(Math.max(x0,0),x1);
       o+='<path class="t" d="M0 '+f1(Y(ax))+'H'+(W-2)+'M'+f1(X(ay))+' '+H+'V2"/><path class="tf" d="M'+W+' '+f1(Y(ax))+'l-9 -4v8zM'+f1(X(ay))+' 0l-4 9h8z"/>';
-      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)o+='<text class="so" text-anchor="middle" x="'+f1(X(n))+'" y="'+f1(Math.min(H-4,Y(ax)+15))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
-      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)o+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-6))+'" y="'+f1(Y(n)+4)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
-      if(x0<=0&&y0<=0)o+='<text class="so" text-anchor="end" x="'+f1(X(0)-5)+'" y="'+f1(Y(0)+15)+'">O</text>';
-      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+9)+'" y="13">'+(c.ty||'y')+'</text>';
+      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)nh+='<text class="so" text-anchor="middle" x="'+f1(X(n)-(n<0?4:0))+'" y="'+f1(Math.min(H-4,Y(ax)+19))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
+      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)nh+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-8))+'" y="'+f1(Y(n)+5)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
+      if(x0<=0&&y0<=0)nh+='<text class="so" text-anchor="end" x="'+f1(X(0)-7)+'" y="'+f1(Y(0)+19)+'">O</text>';
+      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+11)+'" y="16">'+(c.ty||'y')+'</text>';
     }
     var d='',chu='';
     function duong(ds,k){d+='<path class="'+(k||'c')+'" d="'+ds+'"/>'}
@@ -450,10 +496,10 @@ var K=(function(){
       da:function(ds,k){d+='<path class="'+(k||'fc')+'" d="M'+ds.map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L')+'Z"/>'},
       mien:function(f,a,b2,k,day){var t='',j,x;day=day||0;for(j=0;j<=80;j++){x=a+(b2-a)*j/80;t+='L'+f1(X(x))+' '+f1(Y(f(x)))}d+='<path class="'+(k||'fc')+'" d="M'+f1(X(a))+' '+f1(Y(day))+t+'L'+f1(X(b2))+' '+f1(Y(day))+'Z"/>'},
       diem:function(a,b2,t,k,dx,dy){chu+='<circle class="'+(k||'pk')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" r="5"/>';if(t)g.chu(a,b2,t,dx===undefined?9:dx,dy===undefined?-9:dy)},
-      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="15" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
+      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="19" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
       vuong:function(a,b2,e,f,k,l){/* góc vuông tại (a,b), hướng (e,f) */l=l||12/u;var n=Math.sqrt(e*e+f*f),ex=e/n*l,ey=f/n*l;duong('M'+[[a+ex,b2+ey],[a+ex-ey,b2+ey+ex],[a-ey,b2+ex]].map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L'),k||'m')}
     };
-    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+chu,H,t];
+    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+nh+chu,H,t,W0];
   })}
   /* Khối đa diện: c.d đỉnh, c.m mặt, c.th đoạn thêm, c.vg góc vuông, c.gc góc, c.to mặt tô. Cạnh khuất tự thành nét đứt */
   function kh(id,c){
@@ -515,6 +561,48 @@ var K=(function(){
 K.dt('h1',{x:[-3.4,5.4],y:[-5,6],cao:380,ve:function(g){g.ham(function(x){return x*x-2*x-3},'k');g.doan(-4,0,-1,0,'c');g.doan(-1,0,3,0,'d');g.doan(3,0,6,0,'c');g.diem(-1,0,'','pk');g.diem(3,0,'','pk')}});
 K.dt('h2',{x:[-1.1,9],y:[0,6.7],truc:0,cao:380,ve:function(g){var D=[.5,0,-.7],T=['Δ < 0','Δ = 0','Δ > 0'],i,j;for(i=0;i<3;i++){var m=1.5+3*i;g.chu(m,6.4,T[i].replace('<','&lt;'));for(j=0;j<2;j++)(function(s,y){var q=D[i];g.ham(function(x){return y+s*(.9*(x-m)*(x-m)+q)},'k',m-1.2,m+1.2);var a=s>0?'c':'d',b=s>0?'d':'c',A=s>0?'+':'−',B=s>0?'−':'+';if(q<0){var r=Math.sqrt(-q/.9);g.doan(m-1.35,y,m-r,y,a);g.doan(m-r,y,m+r,y,b);g.doan(m+r,y,m+1.35,y,a);g.diem(m-r,y,'','pk');g.diem(m+r,y,'','pk');g.chu(m-1.15,y-s*.32,A);g.chu(m+1.15,y-s*.32,A);g.chu(m,y+s*.32,B)}else{g.doan(m-1.35,y,m+1.35,y,a);g.chu(m-1,y-s*.32,A);g.chu(m+1,y-s*.32,A);if(q===0)g.diem(m,y,'','pk')}})(j?-1:1,j?2.2:3.9)}g.chu(-.55,4.7,'a > 0');g.chu(-.55,1.4,'a &lt; 0')}});
 K.bt();
+/* ===== Luyện lặp lại. bo = [{ten, tao}], tao() trả về {de, ve (hàm vẽ hình trong de, nếu có), buoc:[{hoi, chon:[đúng, sai, sai...], xep}], giai}. Phương án đúng luôn viết đầu, máy tự trộn, trừ khi có xep là thứ tự cố định ===== */
+function luyen(id,bo){
+  var g=document.getElementById(id),muc=document.createElement('div'),kh=document.createElement('div'),m=0,lien=0,lam=0,cho=Promise.resolve();
+  muc.className='kt-muc';kh.className='kt-khung';g.appendChild(muc);g.appendChild(kh);
+  bo.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent=b.ten;n.addEventListener('click',function(){m=i;lien=0;lam=0;moi()});muc.appendChild(n)});
+  function ve(x){if(window.MathJax&&MathJax.typesetPromise)cho=cho.then(function(){return MathJax.typesetPromise([x])}).catch(function(){})}
+  function the(l,h){var d=document.createElement('div');d.className=l;d.innerHTML=h;kh.appendChild(d);return d}
+  function moi(){
+    var c=bo[m].tao(),sai=0;if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([kh]);kh.innerHTML='';
+    [].forEach.call(muc.children,function(n,i){n.setAttribute('aria-pressed',i===m)});
+    kh.classList.toggle('canh',!!c.ve);the('de',c.de);if(c.ve)c.ve();buoc(0);
+    function buoc(k){
+      if(k===c.buoc.length){xong();return}
+      var b=c.buoc[k],h=the('','<p class="hoi">'+b.hoi+'</p><div class="kt-chon'+(b.chon.length===4?(b.dai?' b2':' b4'):'')+'"></div>'),o=h.lastChild,ds=b.chon.map(function(t,i){return [t,i===0]});
+      if(b.xep)ds.sort(function(p,q){return b.xep.indexOf(p[0])-b.xep.indexOf(q[0])});else for(var i=ds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ds[i];ds[i]=ds[j];ds[j]=t}
+      ds.forEach(function(d){var n=document.createElement('button');n.type='button';n.className='kn-o';n.innerHTML='<span>'+d[0]+'</span>';if(d[1])n.setAttribute('data-dung','');
+        n.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true;if(x.hasAttribute('data-dung'))x.classList.add('dung')});if(!d[1]){n.classList.add('sai');sai=1}buoc(k+1)});o.appendChild(n)});
+      ve(h)}
+    function xong(){lam++;lien=sai?0:lien+1;
+      ve(the('kn-g',c.giai));var qua=lien>=5&&m<bo.length-1,
+      d=the('kt-cuoi','<b role="status">'+(sai?'Xem lại lời giải rồi làm câu khác.':'Đúng '+lien+' câu liên tiếp'+(qua?', bạn đã vững mức này.':'.'))+' Đã làm '+lam+' câu.</b><button type="button">'+(qua?'Sang mức sau':'Câu mới')+'</button>');
+      d.lastChild.addEventListener('click',function(){if(qua){m++;lien=0;lam=0}moi()});if(d.lastChild.focus)d.lastChild.focus({preventScroll:true})}
+    ve(kh.firstChild)}
+  moi();
+}
+/* Các câu luyện của bài này, số liệu ngẫu nhiên */
+(function(){
+  function lay(d){return d[Math.floor(Math.random()*d.length)]}
+  function nn(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function M(s){return '$'+s+'$'}
+  function dth(h,x){x=x||'x';var s='',n=h.length-1;h.forEach(function(a,i){if(!a)return;var m=n-i,c=Math.abs(a);s+=(a<0?'-':s?'+':'')+(c===1&&m?'':c)+(m>1?x+'^{'+m+'}':m?x:'')});return s||'0'}
+  function C(d,s){var r=[d];s.forEach(function(x){if(r.indexOf(x)<0&&r.length<4)r.push(x)});return r}
+  function CM(d,s){return C(M(d),s.map(M))}
+  function Q(de,hoi,chon,giai){return {de:de,buoc:[{hoi:hoi,chon:chon}],giai:'<p>'+giai+'</p>'}}
+  /* dấu < trong công thức phải viết thành &lt; vì câu được chèn dưới dạng HTML; phương án dài thì xếp hai cột */
+  function an(s){return s.replace(/\$[^$]*\$/g,function(m){return m.replace(/</g,'&lt;')})}
+  function dai(s){return s.replace(/\\(left|right|overrightarrow|overline|vec|text)/g,'').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,function(m,a,b){return a.length>b.length?a:b}).replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$\\^_]/g,'').length>13}
+  function ba(id,ds){luyen(id,ds.map(function(d){return {ten:d[0],tao:function(){var c=d[1]();c.de=an(c.de);c.giai=an(c.giai);c.buoc.forEach(function(b){b.dai=b.chon.some(dai);b.hoi=an(b.hoi);b.chon=b.chon.map(an);if(b.xep)b.xep=b.xep.map(an)});return c}}}));
+    if(ds.length<2)document.querySelector('#'+id+' .kt-muc').style.display='none'}
+  ba('luyen-1',[['Dấu trong từng khoảng',function(){var x=nn(-6,4),y=x+nn(1,6),a=lay([1,1,-1,-1,2,-2]),o=lay([0,1,2]),k=['x<'+x,x+'<x<'+y,'x>'+y][o],d=(o===1)?-a:a,X=['Dương','Âm'];return {de:'Xét '+M('f(x)='+dth([a,-a*(x+y),a*x*y])),buoc:[{hoi:'Hai nghiệm là',chon:C(M(x)+' và '+M(y),[M(-y)+' và '+M(-x),M(x-1)+' và '+M(y),M(x)+' và '+M(y+1),M(x-1)+' và '+M(y+1)])},{hoi:'Khi '+M(k)+' thì $f(x)$',chon:d>0?X:[X[1],X[0]],xep:X}],giai:'<p>'+M('a='+a)+'. '+(o===1?'Giữa hai nghiệm: trái dấu với $a$':'Ngoài hai nghiệm: cùng dấu với $a$')+', nên $f(x)$ '+(d>0?'dương.':'âm.')+'</p>'}}]]);
+  ba('luyen-2',[['Giải bất phương trình',function(){var x=nn(-6,4),y=x+nn(1,6),a=lay([1,1,1,-1,-1]),r=lay(['>','<','\\ge','\\le']),b=r[0]==='\\',duong=r==='>'||r==='\\ge',ngoai=(a>0)===duong,T=function(e){return e?'['+x+';'+y+']':'('+x+';'+y+')'},N=function(e){return e?'(-\\infty;'+x+']\\cup['+y+';+\\infty)':'(-\\infty;'+x+')\\cup('+y+';+\\infty)'},d=(ngoai?N:T)(b);return Q('Giải '+M(dth([a,-a*(x+y),a*x*y])+r+' 0'),'Tập nghiệm là',CM(d,[(ngoai?T:N)(b),(ngoai?N:T)(!b),(ngoai?T:N)(!b)]),'Hai nghiệm '+M(x)+', '+M(y)+'; '+M('a='+a)+'. Cần dấu '+(duong?'cộng':'trừ')+' nên lấy '+(ngoai?'bên ngoài hai nghiệm':'giữa hai nghiệm')+', '+(b?'lấy':'không lấy')+' hai nghiệm: '+M('S='+d)+'.')}]]);
+})();
 </script>
 <script>
 

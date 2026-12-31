@@ -185,12 +185,12 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 .kn-doc{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:8px;font-size:16px;line-height:1.7;min-height:52px}
 .kn-doc b{color:var(--cd)}
 .kn-h text{font-family:var(--fb);font-weight:600;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;fill:var(--muc)}
-.kn-h .so{font-weight:400;font-size:12.5px;fill:#5b6d8d}
+.kn-h .so{font-weight:500;font-size:16px;fill:#41557d}
 .kn-h .l{stroke:#e6edf9;stroke-width:1;fill:none}.kn-h .t{stroke:#41557d;stroke-width:1.4;fill:none}.kn-h .tf{fill:#41557d}
 .kn-h .c{stroke:var(--c);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .kn-h .v{stroke:#d98200;stroke-width:2.6;fill:none;stroke-linecap:round}.kn-h .d{stroke:#c8391f;stroke-width:2.6;fill:none;stroke-linecap:round}
 .kn-h .m{stroke:#7d8fb0;stroke-width:1.6;fill:none}.kn-h .k{stroke:var(--muc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
+.kn-h .dam{stroke-width:6;stroke-opacity:.8}.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
 .kn-h .fc{fill:var(--c);fill-opacity:.13;stroke:none}.kn-h .fv{fill:#f8bd2f;fill-opacity:.38;stroke:none}.kn-h .fd{fill:#c8391f;fill-opacity:.16;stroke:none}.kn-h .fm{fill:#7d8fb0;fill-opacity:.12;stroke:none}
 .kn-h .pc{fill:var(--c);stroke:#fff;stroke-width:1.5}.kn-h .pv{fill:#d98200;stroke:#fff;stroke-width:1.5}.kn-h .pd{fill:#c8391f;stroke:#fff;stroke-width:1.5}.kn-h .pk{fill:var(--muc);stroke:#fff;stroke-width:1.5}.kn-h .pr{fill:#fff;stroke:var(--c);stroke-width:2}
 /* bài tập */
@@ -323,6 +323,31 @@ html{scroll-padding-top:58px}
  .bg .btn{width:auto;margin:8px 8px 0 0}
  .gd-mat{min-height:80px;max-height:96px;padding:8px}
 }
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+.kt-doi,.kt-de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:8px 0}.kt-de{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-doi>div{border:1.5px solid var(--cv);border-radius:6px;padding:10px 14px}.kt-doi>.am{border-color:#c8391f}.kt-doi>.am b{color:#b3301a}
+.kt-doi p,.kt-de p{margin:6px 0 0}.kt-de p{margin-top:9px}.kn-kt .kt-bang{width:100%}.kt-bang td{vertical-align:middle}
+.kt-muc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kt-muc button{background:#fff;border:1.5px solid var(--vien);border-radius:6px;min-height:40px;padding:0 13px;font:600 14.5px/1.2 var(--fb);color:var(--muc);cursor:pointer}
+.kt-muc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.kt-khung{border:1.5px solid var(--cv);border-radius:6px;padding:14px 16px}
+.kt-khung .de{font-size:17px;font-weight:600;margin:0 0 8px}.kt-khung .hoi{margin:10px 0 6px;font-weight:600}
+.kt-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:7px}.kt-chon.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt-khung .kn-o:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.kt-cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.kt-cuoi b{font-weight:600}
+.kt-cuoi button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+.kt-khung.canh::after{content:"";display:block;clear:both}.kt-khung.canh>.de{float:left;width:360px;margin:0 20px 0 0}.kt-khung.canh>*:not(.de):not(.kt-cuoi){display:flow-root}.kt-khung .de .kn-h{margin:0}.kt-khung.canh .kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-h3 .kn-h{margin:6px 0 0}
+.kt-canh{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-gap:24px;align-items:center}.kt-canh .n{font:800 16px/1.3 var(--fd);display:block;margin-bottom:4px}.kt-canh .kn-h,.kt-mau .kn-h{margin:0}
+.kt-mau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 20px}.kt-mau .kn-giai{margin-top:8px}
+.kt-hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:20px;align-items:start}.kt-hai .n{font:800 16px/1.3 var(--fd);color:var(--c);display:block;margin-bottom:4px}.kt-hai table{width:100%;margin:0}
+.co-hinh::after{content:"";display:block;clear:both}.co-hinh .kn-h{float:left;width:360px;margin:0 20px 0 0}.co-hinh>.kn-os.xep{overflow:hidden;grid-template-columns:minmax(0,1fr)!important}.kt-mau>.kn-k{margin:10px 0}.co-hinh>.kn-y{overflow:hidden}.co-hinh>.kn-g{display:flow-root}
+@media(max-width:860px){.kt-khung.canh>.de{float:none;width:auto;margin:0 0 8px}.kt-de.kt-h3,.kt-canh,.kt-mau,.kt-hai{grid-template-columns:minmax(0,1fr)}.kt-canh,.kt-hai{grid-gap:10px}.co-hinh .kn-h{float:none;width:auto;margin:0 0 8px}}
+@media(max-width:640px){.kt-de:not(.kt-h3){grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
+.kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
+.kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
+.kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="bg ds">
@@ -366,7 +391,17 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>a) Tính $16^{\frac34}$ và <span class="kn-nw">$27^{-\frac23}$.</span></p>
 <p>b) Viết $P=\sqrt[3]{x^2\sqrt x}$ $(x&gt;0)$ dưới dạng luỹ thừa của <span class="kn-nw">$x$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) <span class="kn-nw">$16^{\frac34}=\sqrt[4]{16^3}=\left(\sqrt[4]{16}\right)^3=2^3=8$.</span> <span class="kn-nw">$27^{-\frac23}=\dfrac1{27^{\frac23}}=\dfrac1{3^2}=\dfrac19$.</span></p>
 <p>b) $x^2\sqrt x=x^{2+\frac12}=x^{\frac52}$ nên <span class="kn-nw">$P=\left(x^{\frac52}\right)^{\frac13}=x^{\frac56}$.</span></p></div></div>
-<div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Rút gọn $Q=\dfrac{a^{\frac43}\left(a^{-\frac13}+a^{\frac23}\right)}{a^{\frac14}\left(a^{\frac34}+a^{-\frac14}\right)}$ với <span class="kn-nw">$a&gt;0$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Tử: <span class="kn-nw">$a^{1}+a^{2}=a(1+a)$.</span> Mẫu: <span class="kn-nw">$a^1+a^0=a+1$.</span> Vậy <span class="kn-nw">$Q=a$.</span></p></div></details></div>
+</div>
+<div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Tính luỹ thừa với số mũ âm, số mũ phân số</h2>
+<div class="kn-k kn-cy"><p><strong>Nhớ lại.</strong> <span class="kn-nw">$a^{-n}=\dfrac1{a^n}$,</span> $a^{\frac mn}=\sqrt[n]{a^m}$ <span class="kn-nw">$(a&gt;0)$,</span> $a^0=1$ <span class="kn-nw">$(a\ne0)$.</span></p></div>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Viết cơ số thành luỹ thừa của số nhỏ hơn, ví dụ <span class="kn-nw">$8=2^3$.</span></li><li>Nhân hai số mũ: <span class="kn-nw">$\left(2^3\right)^{\frac23}=2^2$.</span></li><li>Số mũ âm thì nghịch đảo.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Tính <span class="kn-nw">$8^{-\frac23}$.</span></p><div class="kn-giai"><p><span class="kn-nw">$8^{-\frac23}=\left(2^3\right)^{-\frac23}=2^{-2}=\dfrac14$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $2^{-3}$</p><p>2) $\left(\dfrac23\right)^{-2}$</p><p>3) $9^{\frac12}$</p><p>4) $27^{\frac23}$</p><p>5) $16^{-\frac14}$</p><p>6) $32^{\frac35}$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $\dfrac18$</span> <span>2) $\dfrac94$</span> <span>3) $3$</span> <span>4) $3^2=9$</span> <span>5) $2^{-1}=\dfrac12$</span> <span>6) $2^3=8$</span></p></div></details></div>
 </div>
 <div class="section-card" id="muc-3"><h2 class="section-title">3. Luỹ thừa với số mũ thực</h2>
 
@@ -376,11 +411,28 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>a) Rút gọn $A=\dfrac{a^{\sqrt5+1}\cdot a^{2-\sqrt5}}{\left(a^{\sqrt2-1}\right)^{\sqrt2+1}}$ với <span class="kn-nw">$a&gt;0$.</span></p>
 <p>b) Không dùng máy tính, so sánh $5^{2\sqrt3}$ và <span class="kn-nw">$5^{3\sqrt2}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) Tử: <span class="kn-nw">$a^{\sqrt5+1+2-\sqrt5}=a^3$.</span> Mẫu: <span class="kn-nw">$a^{(\sqrt2-1)(\sqrt2+1)}=a^{1}$.</span> Vậy <span class="kn-nw">$A=a^2$.</span></p>
 <p>b) <span class="kn-nw">$2\sqrt3=\sqrt{12}$,</span> $3\sqrt2=\sqrt{18}$ nên <span class="kn-nw">$2\sqrt3&lt;3\sqrt2$.</span> Cơ số $5&gt;1$ nên <span class="kn-nw">$5^{2\sqrt3}&lt;5^{3\sqrt2}$.</span></p></div></div>
-<div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>So sánh $\left(\dfrac34\right)^{\sqrt7}$ và <span class="kn-nw">$\left(\dfrac34\right)^{\sqrt5}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\sqrt7&gt;\sqrt5$ nhưng cơ số $\dfrac34$ nhỏ hơn 1 nên <span class="kn-nw">$\left(\dfrac34\right)^{\sqrt7}&lt;\left(\dfrac34\right)^{\sqrt5}$.</span></p></div></details></div>
+<div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>So sánh $\left(\dfrac34\right)^{\sqrt7}$ và <span class="kn-nw">$\left(\dfrac34\right)^{\sqrt5}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\sqrt7&gt;\sqrt5$ nhưng cơ số $\dfrac34$ nhỏ hơn 1 nên <span class="kn-nw">$\left(\dfrac34\right)^{\sqrt7}&lt;\left(\dfrac34\right)^{\sqrt5}$.</span></p></div></details></div>
 </div>
-<div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
-
-<div class="kn-k kn-vdg"><span class="n">Vận dụng. Lãi kép</span><p>Gửi số tiền $P$ với lãi suất $r$ mỗi năm, tính lãi $n$ kì trong một năm, thì sau $N$ kì số tiền là <span class="kn-nw">$A=P\left(1+\dfrac rn\right)^N$.</span> Bác An gửi 120 triệu đồng, kì hạn 12 tháng, lãi suất 5% một năm. Sau 3 năm bác nhận được bao nhiêu (làm tròn đến nghìn đồng)?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$n=1$,</span> <span class="kn-nw">$N=3$:</span> $A=120\cdot1{,}05^3=138{,}915$ triệu đồng, tức 138 915 000 đồng.</p></div></details></div>
+<div class="section-card" id="ki-thuat-2"><h2 class="section-title">Kĩ thuật. Rút gọn về một luỹ thừa</h2>
+<div class="kn-k"><table class="kt-bang"><tr><th>Nhân cùng cơ số</th><th>Chia cùng cơ số</th><th>Luỹ thừa của luỹ thừa</th></tr><tr><td>$a^m\cdot a^n=a^{m+n}$</td><td>$\dfrac{a^m}{a^n}=a^{m-n}$</td><td>$\left(a^m\right)^n=a^{mn}$</td></tr></table></div>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Đổi mọi căn thành số mũ phân số: <span class="kn-nw">$\sqrt a=a^{\frac12}$,</span> <span class="kn-nw">$\sqrt[3]{a^2}=a^{\frac23}$.</span></li><li>Làm trong ngoặc trước: nhân thì cộng mũ, chia thì trừ mũ.</li><li>Cuối cùng tính số mũ.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Rút gọn $a^2\cdot\sqrt a$ <span class="kn-nw">$(a&gt;0)$.</span></p><div class="kn-giai"><p><span class="kn-nw">$a^2\cdot a^{\frac12}=a^{2+\frac12}=a^{\frac52}$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-2"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $a^{\frac13}\cdot a^{\frac23}$</p><p>2) $\dfrac{a^3}{\sqrt a}$</p><p>3) $\left(a^{\frac34}\right)^8$</p><p>4) $\sqrt[3]a\cdot\sqrt[6]a$</p><p>5) $\sqrt{a\sqrt a}$</p><p>6) $a^{\sqrt2}\cdot a^{1-\sqrt2}$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $a$</span> <span>2) $a^{\frac52}$</span> <span>3) $a^6$</span> <span>4) $a^{\frac12}$</span> <span>5) $a^{\frac34}$</span> <span>6) $a$</span></p></div></details></div>
+</div>
+<div class="section-card" id="ki-thuat-3"><h2 class="section-title">Kĩ thuật. So sánh hai luỹ thừa cùng cơ số</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Nhìn cơ số. Lớn hơn $1$ thì giữ chiều, từ $0$ đến $1$ thì đổi chiều.</li><li>So sánh hai số mũ.</li><li>Kết luận.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>So sánh $0{,}7^{3}$ và <span class="kn-nw">$0{,}7^{\sqrt5}$.</span></p><div class="kn-giai"><p>Cơ số $0{,}7&lt;1$ nên đổi chiều.</p><p>$3&gt;\sqrt5$ nên <span class="kn-nw">$0{,}7^3&lt;0{,}7^{\sqrt5}$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-3"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $2^{\sqrt3}$ và $2^{2}$</p><p>2) $\left(\dfrac12\right)^{4}$ và $\left(\dfrac12\right)^{3}$</p><p>3) $5^{-1}$ và $5^{-2}$</p><p>4) $0{,}3^{\sqrt7}$ và $0{,}3^{3}$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) <span class="kn-nw">$\sqrt3&lt;2$:</span> $2^{\sqrt3}&lt;2^2$</span> <span>2) Đổi chiều: $\left(\dfrac12\right)^4&lt;\left(\dfrac12\right)^3$</span> <span>3) $5^{-1}&gt;5^{-2}$</span> <span>4) <span class="kn-nw">$\sqrt7&lt;3$,</span> đổi chiều: $0{,}3^{\sqrt7}&gt;0{,}3^3$</span></p></div></details></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
 <p class="kn-pt">Phần I. Chọn một phương án đúng</p>
@@ -397,6 +449,11 @@ html{scroll-padding-top:58px}
 <div class="kn-cau" data-d="0,75"><div class="h"><b>Câu 2.</b> Biết $\sqrt{a\sqrt a}=a^k$ với mọi <span class="kn-nw">$a&gt;0$.</span> Tìm <span class="kn-nw">$k$.</span></div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 2"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$\left(a^{\frac32}\right)^{\frac12}=a^{\frac34}$.</span></p></div></div>
 <div class="kn-cau" data-d="5,7"><div class="h"><b>Câu 3.</b> Một quần thể vi khuẩn cứ 3 giờ lại tăng gấp đôi. Sau 7 giờ rưỡi, số vi khuẩn gấp bao nhiêu lần ban đầu? Làm tròn đến hàng phần chục.</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 3"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$2^{\frac{7{,}5}3}=2^{2{,}5}=4\sqrt2\approx5{,}7$.</span></p></div></div>
 <div class="kn-diem"><b aria-live="polite"></b><button type="button" class="kn-lai">Làm lại</button></div>
+</div>
+<div class="section-card" id="nang-cao"><h2 class="section-title">Vận dụng và nâng cao</h2>
+<p>Làm phần này sau khi đã chắc các bài ở trên.</p>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng. Lãi kép</span><p>Gửi số tiền $P$ với lãi suất $r$ mỗi năm, tính lãi $n$ kì trong một năm, thì sau $N$ kì số tiền là <span class="kn-nw">$A=P\left(1+\dfrac rn\right)^N$.</span> Bác An gửi 120 triệu đồng, kì hạn 12 tháng, lãi suất 5% một năm. Sau 3 năm bác nhận được bao nhiêu (làm tròn đến nghìn đồng)?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$n=1$,</span> <span class="kn-nw">$N=3$:</span> $A=120\cdot1{,}05^3=138{,}915$ triệu đồng, tức 138 915 000 đồng.</p></div></details></div>
+<div class="kn-k kn-lt"><span class="n">Nâng cao</span><p>Rút gọn $Q=\dfrac{a^{\frac43}\left(a^{-\frac13}+a^{\frac23}\right)}{a^{\frac14}\left(a^{\frac34}+a^{-\frac14}\right)}$ với <span class="kn-nw">$a&gt;0$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Tử: <span class="kn-nw">$a^{1}+a^{2}=a(1+a)$.</span> Mẫu: <span class="kn-nw">$a^1+a^0=a+1$.</span> Vậy <span class="kn-nw">$Q=a$.</span></p></div></details></div>
 </div>
 </main></div>
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài tiếp theo<a href="BaiGiang11_B19_Logarit.html">Bài 19. Lôgarit</a></p></div></div></footer>
@@ -415,16 +472,17 @@ var K=(function(){
         var n=l.firstChild,i=l.lastChild,ghi=function(){n.innerHTML=t[1]+(t[6]===''?'':' = '+so(p[t[0]],t[4]<.1?2:t[4]<1?(t[4]*10%1?2:1):0)+(t[6]||''))};
         i.addEventListener('input',function(){p[t[0]]=+i.value;ghi();ve2()});i.addEventListener('change',function(){p[t[0]]=+i.value;ghi();ve2()});ghi();dk.appendChild(l);t.o=i;t.g=ghi})}
     if(c.doc!==0){doc=document.createElement('div');doc.className='kn-doc';doc.hidden=true;F.insertBefore(doc,cap)}
-    function ve2(){var W=Math.max(260,s.clientWidth||600),r=ve(W,p),t=r[2];s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
+    function ve2(){var W=Math.max(260,F.clientWidth||600),r=ve(W,p),t=r[2];if(r[3])W=Math.round(r[3]);s.style.width=r[3]?W+'px':'';s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
     ve2();addEventListener('resize',ve2);addEventListener('load',ve2);
     return {s:s,p:p,ve:ve2,dat:function(k,v){p[k]=v;c.thanh.forEach(function(t){if(t[0]===k){t.o.value=v;t.g()}});ve2()}};
   }
   /* Hình phẳng: c.x, c.y là khoảng nhìn, c.deu = 1 thì hai trục cùng tỉ lệ, c.truc = 0 thì bỏ trục */
   function dt(id,c){return khung(id,c,function(W,p){
     var x0=c.x[0],x1=c.x[1],y0=c.y[0],y1=c.y[1],u=W/(x1-x0),H=c.deu?(y1-y0)*u:Math.min(c.cao||380,Math.max(230,W*.68));
-    var tran=c.cao||460;if(c.truc!==0&&tran>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
-    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
-    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),i,b;
+    var tran=c.cao||360,W0=0;if(c.truc!==0&&c.cao>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
+    /* hai trục cùng tỉ lệ: khung hẹp lại vừa hình, không kéo dài trục để lấp chỗ trống */
+    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);W0=W=Math.max(260,u*(x1-x0));var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
+    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),nh='',i,b;
     o+='<defs><clipPath id="'+ma+'"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
     function buoc(k,q){b=q||1;while(b*k<(k===u?30:24))b*=(String(b).charAt(0)==='2'?2.5:2);return b}
     if(c.truc!==0){
@@ -433,10 +491,10 @@ var K=(function(){
       for(i=Math.ceil(y0/by);i*by<=y1;i++)o+='<path class="l" d="M0 '+f1(Y(i*by))+'H'+W+'"/>';
       var ax=Math.min(Math.max(y0,0),y1),ay=Math.min(Math.max(x0,0),x1);
       o+='<path class="t" d="M0 '+f1(Y(ax))+'H'+(W-2)+'M'+f1(X(ay))+' '+H+'V2"/><path class="tf" d="M'+W+' '+f1(Y(ax))+'l-9 -4v8zM'+f1(X(ay))+' 0l-4 9h8z"/>';
-      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)o+='<text class="so" text-anchor="middle" x="'+f1(X(n))+'" y="'+f1(Math.min(H-4,Y(ax)+15))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
-      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)o+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-6))+'" y="'+f1(Y(n)+4)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
-      if(x0<=0&&y0<=0)o+='<text class="so" text-anchor="end" x="'+f1(X(0)-5)+'" y="'+f1(Y(0)+15)+'">O</text>';
-      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+9)+'" y="13">'+(c.ty||'y')+'</text>';
+      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)nh+='<text class="so" text-anchor="middle" x="'+f1(X(n)-(n<0?4:0))+'" y="'+f1(Math.min(H-4,Y(ax)+19))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
+      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)nh+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-8))+'" y="'+f1(Y(n)+5)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
+      if(x0<=0&&y0<=0)nh+='<text class="so" text-anchor="end" x="'+f1(X(0)-7)+'" y="'+f1(Y(0)+19)+'">O</text>';
+      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+11)+'" y="16">'+(c.ty||'y')+'</text>';
     }
     var d='',chu='';
     function duong(ds,k){d+='<path class="'+(k||'c')+'" d="'+ds+'"/>'}
@@ -452,10 +510,10 @@ var K=(function(){
       da:function(ds,k){d+='<path class="'+(k||'fc')+'" d="M'+ds.map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L')+'Z"/>'},
       mien:function(f,a,b2,k,day){var t='',j,x;day=day||0;for(j=0;j<=80;j++){x=a+(b2-a)*j/80;t+='L'+f1(X(x))+' '+f1(Y(f(x)))}d+='<path class="'+(k||'fc')+'" d="M'+f1(X(a))+' '+f1(Y(day))+t+'L'+f1(X(b2))+' '+f1(Y(day))+'Z"/>'},
       diem:function(a,b2,t,k,dx,dy){chu+='<circle class="'+(k||'pk')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" r="5"/>';if(t)g.chu(a,b2,t,dx===undefined?9:dx,dy===undefined?-9:dy)},
-      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="15" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
+      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="19" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
       vuong:function(a,b2,e,f,k,l){/* góc vuông tại (a,b), hướng (e,f) */l=l||12/u;var n=Math.sqrt(e*e+f*f),ex=e/n*l,ey=f/n*l;duong('M'+[[a+ex,b2+ey],[a+ex-ey,b2+ey+ex],[a-ey,b2+ex]].map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L'),k||'m')}
     };
-    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+chu,H,t];
+    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+nh+chu,H,t,W0];
   })}
   /* Khối đa diện: c.d đỉnh, c.m mặt, c.th đoạn thêm, c.vg góc vuông, c.gc góc, c.to mặt tô. Cạnh khuất tự thành nét đứt */
   function kh(id,c){
@@ -516,6 +574,51 @@ var K=(function(){
 
 
 K.bt();
+/* ===== Luyện lặp lại. bo = [{ten, tao}], tao() trả về {de, ve (hàm vẽ hình trong de, nếu có), buoc:[{hoi, chon:[đúng, sai, sai...], xep}], giai}. Phương án đúng luôn viết đầu, máy tự trộn, trừ khi có xep là thứ tự cố định ===== */
+function luyen(id,bo){
+  var g=document.getElementById(id),muc=document.createElement('div'),kh=document.createElement('div'),m=0,lien=0,lam=0,cho=Promise.resolve();
+  muc.className='kt-muc';kh.className='kt-khung';g.appendChild(muc);g.appendChild(kh);
+  bo.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent=b.ten;n.addEventListener('click',function(){m=i;lien=0;lam=0;moi()});muc.appendChild(n)});
+  function ve(x){if(window.MathJax&&MathJax.typesetPromise)cho=cho.then(function(){return MathJax.typesetPromise([x])}).catch(function(){})}
+  function the(l,h){var d=document.createElement('div');d.className=l;d.innerHTML=h;kh.appendChild(d);return d}
+  function moi(){
+    var c=bo[m].tao(),sai=0;if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([kh]);kh.innerHTML='';
+    [].forEach.call(muc.children,function(n,i){n.setAttribute('aria-pressed',i===m)});
+    kh.classList.toggle('canh',!!c.ve);the('de',c.de);if(c.ve)c.ve();buoc(0);
+    function buoc(k){
+      if(k===c.buoc.length){xong();return}
+      var b=c.buoc[k],h=the('','<p class="hoi">'+b.hoi+'</p><div class="kt-chon'+(b.chon.length===4?(b.dai?' b2':' b4'):'')+'"></div>'),o=h.lastChild,ds=b.chon.map(function(t,i){return [t,i===0]});
+      if(b.xep)ds.sort(function(p,q){return b.xep.indexOf(p[0])-b.xep.indexOf(q[0])});else for(var i=ds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ds[i];ds[i]=ds[j];ds[j]=t}
+      ds.forEach(function(d){var n=document.createElement('button');n.type='button';n.className='kn-o';n.innerHTML='<span>'+d[0]+'</span>';if(d[1])n.setAttribute('data-dung','');
+        n.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true;if(x.hasAttribute('data-dung'))x.classList.add('dung')});if(!d[1]){n.classList.add('sai');sai=1}buoc(k+1)});o.appendChild(n)});
+      ve(h)}
+    function xong(){lam++;lien=sai?0:lien+1;
+      ve(the('kn-g',c.giai));var qua=lien>=5&&m<bo.length-1,
+      d=the('kt-cuoi','<b role="status">'+(sai?'Xem lại lời giải rồi làm câu khác.':'Đúng '+lien+' câu liên tiếp'+(qua?', bạn đã vững mức này.':'.'))+' Đã làm '+lam+' câu.</b><button type="button">'+(qua?'Sang mức sau':'Câu mới')+'</button>');
+      d.lastChild.addEventListener('click',function(){if(qua){m++;lien=0;lam=0}moi()});if(d.lastChild.focus)d.lastChild.focus({preventScroll:true})}
+    ve(kh.firstChild)}
+  moi();
+}
+/* Các câu luyện của bài này, số liệu ngẫu nhiên */
+(function(){
+  function lay(d){return d[Math.floor(Math.random()*d.length)]}
+  function nn(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function k0(a,b){var x;do{x=nn(a,b)}while(!x);return x}
+  function M(s){return '$'+s+'$'}
+  function uc(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+  function ps(p,q){if(q<0){p=-p;q=-q}var d=uc(p,q);p/=d;q/=d;return q===1?''+p:(p<0?'-':'')+'\\dfrac{'+Math.abs(p)+'}{'+q+'}'}
+  function C(d,s){var r=[d];s.forEach(function(x){if(r.indexOf(x)<0&&r.length<4)r.push(x)});return r}
+  function CM(d,s){return C(M(d),s.map(M))}
+  function Q(de,hoi,chon,giai){return {de:de,buoc:[{hoi:hoi,chon:chon}],giai:'<p>'+giai+'</p>'}}
+  /* dấu < trong công thức phải viết thành &lt; vì câu được chèn dưới dạng HTML; phương án dài thì xếp hai cột */
+  function an(s){return s.replace(/\$[^$]*\$/g,function(m){return m.replace(/</g,'&lt;')})}
+  function dai(s){return s.replace(/\\(left|right|overrightarrow|overline|vec|text)/g,'').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,function(m,a,b){return a.length>b.length?a:b}).replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$\\^_]/g,'').length>13}
+  function ba(id,ds){luyen(id,ds.map(function(d){return {ten:d[0],tao:function(){var c=d[1]();c.de=an(c.de);c.giai=an(c.giai);c.buoc.forEach(function(b){b.dai=b.chon.some(dai);b.hoi=an(b.hoi);b.chon=b.chon.map(an);if(b.xep)b.xep=b.xep.map(an)});return c}}}));
+    if(ds.length<2)document.querySelector('#'+id+' .kt-muc').style.display='none'}
+  ba('luyen-1',[['Tính luỹ thừa',function(){var t=lay([[2,2],[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[5,2],[5,3],[7,2]]),a=t[0],n=t[1],p=nn(1,3),am=nn(0,1);while(a>3&&p>2)p=nn(1,3);var B=Math.pow(a,n),v=Math.pow(a,p),r=am?'\\dfrac1{'+v+'}':''+v,e=ps(am?-p:p,n);return Q('Tính '+M(B+'^{'+e.replace('\\dfrac','\\frac')+'}'),'Kết quả là',CM(r,[am?''+v:'\\dfrac1{'+v+'}',am?'-'+v:''+v*a,am?'\\dfrac1{'+v*a+'}':'-'+v]),M(B+'='+a+'^'+n)+', nên bằng '+M(a+'^{'+(am?-p:p)+'}='+r)+'.')}]]);
+  ba('luyen-2',[['Gộp về một luỹ thừa',function(){var a=nn(2,5),b=nn(2,4),c=nn(1,3),o=nn(0,2),q=function(p,m){return 'a^{'+ps(p,m).replace('\\dfrac','\\frac')+'}'},x=c*2-1,y=b,r=o===0?[a*b+1,b]:o===1?[a*b-1,b]:[a*x,2];return Q('Rút gọn '+M(o===0?'a^{'+a+'}\\cdot '+q(1,b):o===1?'\\dfrac{a^{'+a+'}}{'+q(1,b)+'}':'\\left(a^{'+a+'}\\right)^{'+ps(x,2).replace('\\dfrac','\\frac')+'}')+' $(a>0)$','Kết quả là',CM(q(r[0],r[1]),o===2?[q(2*a+x,2),q(2*a-x,2),q(a*x+2,2),q(a*x+1,2)]:[q(a,b),q(o?a*b+1:a*b-1,b),q(a*b+2,b),q(a*b+3,b)]),['Nhân thì cộng số mũ.','Chia thì trừ số mũ.','Luỹ thừa của luỹ thừa thì nhân số mũ.'][o]+' Kết quả '+M(q(r[0],r[1]))+'.')}]]);
+  ba('luyen-3',[['So sánh',function(){var t=lay([['2',1],['5',1],['\\dfrac12',0],['0{,}3',0],['\\dfrac53',1],['\\dfrac25',0],['0{,}9',0],['\\sqrt2',1]]),m=k0(-6,6),n=m+k0(-3,3),X=['$>$','$<$'],b=t[0].length>1?'\\left('+t[0]+'\\right)':t[0],k=(m>n)===!!t[1];return {de:'So sánh '+M(b+'^{'+m+'}')+' và '+M(b+'^{'+n+'}'),buoc:[{hoi:'Cơ số '+M(t[0])+' cho biết',chon:t[1]?['Giữ chiều','Đổi chiều']:['Đổi chiều','Giữ chiều'],xep:['Giữ chiều','Đổi chiều']},{hoi:'Dấu cần điền giữa hai số là',chon:k?X:[X[1],X[0]],xep:X}],giai:'<p>'+M(m+(m>n?'>':'<')+' '+n)+', cơ số '+(t[1]?'lớn hơn 1 nên giữ chiều.':'nhỏ hơn 1 nên đổi chiều.')+' '+M(b+'^{'+m+'}'+(k?'>':'<')+' '+b+'^{'+n+'}')+'.</p>'}}]]);
+})();
 </script>
 <script>
 

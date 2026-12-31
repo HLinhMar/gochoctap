@@ -492,6 +492,65 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 </style>
 <style>.gd-chan .hai{display:flex;flex-wrap:wrap}.gd-chan .hai p{margin-right:44px}</style>
+<style>
+/* ===== Bài giảng theo cấu trúc sách giáo khoa: mở đầu, mục, hoạt động, kiến thức, ví dụ, luyện tập ===== */
+.kn-k{margin:26px 0}.kn-k>.n{display:block;font:800 19px/1.3 var(--fd);color:var(--c);margin:0 0 6px}
+.kn-k p{margin:0 0 10px}.kn-k p:last-child{margin-bottom:0}
+.kn-k ul,.kn-k ol,.bg .section-card>ul{margin:8px 0 10px;padding-left:24px}.kn-k li,.bg .section-card li{margin:5px 0;line-height:1.65}
+.kn-hd{border-top:1px dashed var(--c);border-bottom:1px dashed var(--c);padding:16px 0}
+.kn-kt{background:var(--ct);border-radius:6px;padding:20px 24px;box-shadow:inset 0 0 0 1.5px var(--cv)}
+.kn-cy{background:#fff6dc;border-radius:6px;padding:14px 20px}.kn-cy>.n{color:#7a5200;font-size:17px}
+.kn-vd>.n,.kn-lt>.n,.kn-vdg>.n{color:var(--muc)}
+.kn-k details{margin-top:10px}
+.kn-k summary{cursor:pointer;color:var(--c);font-weight:600;padding:10px 0;min-height:44px;-webkit-tap-highlight-color:transparent}
+.kn-k details[open] summary{color:var(--phu)}
+.kn-giai{border-left:3px solid var(--cv);padding:2px 0 2px 18px;margin:2px 0 8px}
+.kn-k table,.bg .section-card>table,.kn-cau table{border-collapse:collapse;margin:14px 0;background:#fff;max-width:100%}
+.kn-k td,.kn-k th,.kn-cau td,.kn-cau th{border:1px solid var(--vien);padding:9px 14px;text-align:center}.kn-k th{background:var(--ct);color:var(--muc)}
+/* hình vẽ và mô hình */
+.kn-h{margin:26px 0;padding:0}
+.kn-h svg{display:block;width:100%;touch-action:pan-y;background:#fff;border:1px solid var(--vien);border-radius:6px}
+.kn-h figcaption{font-size:15px;line-height:1.55;color:var(--phu);margin:10px 0 0}
+.kn-dk{display:flex;flex-wrap:wrap;margin:12px -10px 0}
+.kn-dk label{flex:1 1 200px;margin:0 10px 6px;font-weight:600;font-size:15.5px}
+.kn-dk input{display:block;width:100%;height:36px;margin:0}
+.kn-doc{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:8px;font-size:16px;line-height:1.7;min-height:52px}
+.kn-doc b{color:var(--cd)}
+.kn-h text{font-family:var(--fb);font-weight:600;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;fill:var(--muc)}
+.kn-h .so{font-weight:500;font-size:16px;fill:#41557d}
+.kn-h .l{stroke:#e6edf9;stroke-width:1;fill:none}.kn-h .t{stroke:#41557d;stroke-width:1.4;fill:none}.kn-h .tf{fill:#41557d}
+.kn-h .c{stroke:var(--c);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kn-h .v{stroke:#d98200;stroke-width:2.6;fill:none;stroke-linecap:round}.kn-h .d{stroke:#c8391f;stroke-width:2.6;fill:none;stroke-linecap:round}
+.kn-h .m{stroke:#7d8fb0;stroke-width:1.6;fill:none}.kn-h .k{stroke:var(--muc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.kn-h .dam{stroke-width:6;stroke-opacity:.8}.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
+.kn-h .fc{fill:var(--c);fill-opacity:.13;stroke:none}.kn-h .fv{fill:#f8bd2f;fill-opacity:.38;stroke:none}.kn-h .fd{fill:#c8391f;fill-opacity:.16;stroke:none}.kn-h .fm{fill:#7d8fb0;fill-opacity:.12;stroke:none}
+.kn-h .pc{fill:var(--c);stroke:#fff;stroke-width:1.5}.kn-h .pv{fill:#d98200;stroke:#fff;stroke-width:1.5}.kn-h .pd{fill:#c8391f;stroke:#fff;stroke-width:1.5}.kn-h .pk{fill:var(--muc);stroke:#fff;stroke-width:1.5}.kn-h .pr{fill:#fff;stroke:var(--c);stroke-width:2}
+/* bài tập */
+.kn-pt{font:800 20px/1.35 var(--fd);margin:34px 0 4px}.kn-pt+p{margin:0 0 6px;color:var(--phu)}
+.kn-cau{border-top:1px solid var(--vien);padding:20px 0 22px}
+.kn-cau .h{font-weight:600;margin:0 0 12px;line-height:1.65}.kn-cau .h b{color:var(--c)}
+.kn-o{display:flex;align-items:center;width:100%;text-align:left;background:#fff;border:1.5px solid var(--vien);border-radius:6px;padding:9px 14px;margin:0 0 9px;min-height:50px;font:400 16.5px/1.55 var(--fb);color:var(--muc);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.kn-o>i{flex:none;font-style:normal;font-weight:700;color:var(--c);width:28px}.kn-o>span{flex:1;min-width:0}
+.kn-o:hover{border-color:var(--c)}.kn-o.dung{border-color:#0f7350;background:#e2f5ec}.kn-o.sai{border-color:#bd3220;background:#fff1ee}
+.kn-o.dung::after{content:"Đúng";color:#0f7350;font-weight:700;margin-left:10px}.kn-o.sai::after{content:"Sai";color:#bd3220;font-weight:700;margin-left:10px}
+.kn-xong .kn-o{cursor:default}
+.kn-y{display:flex;align-items:center;border-bottom:1px solid #e3ebf8;padding:9px 0}.kn-y>span{flex:1;min-width:0;padding-right:14px;line-height:1.6}
+.kn-y button{flex:none;width:64px;min-height:44px;margin-left:8px;background:#fff;border:1.5px solid var(--vien);border-radius:6px;font:600 15.5px/1 var(--fb);color:var(--muc);cursor:pointer}
+.kn-y button.dung{border-color:#0f7350;background:#0f7350;color:#fff}.kn-y button.sai{border-color:#bd3220;background:#bd3220;color:#fff}
+.kn-tl{display:flex;align-items:center;flex-wrap:wrap}.kn-tl input{width:150px;height:48px;border:1.5px solid var(--vien);border-radius:6px;font:600 18px/1 var(--fb);padding:0 14px;color:var(--muc);margin:0 10px 0 0;-webkit-appearance:none;appearance:none}
+.kn-tl button,.kn-lai{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 16px/1 var(--fb);min-height:48px;padding:0 22px;cursor:pointer}
+.kn-tl output{margin-left:14px;font-weight:700}.kn-tl.dung output{color:#0f7350}.kn-tl.sai output{color:#bd3220}
+.kn-tl.dung input{border-color:#0f7350;background:#e2f5ec}.kn-tl.sai input{border-color:#bd3220;background:#fff1ee}
+.kn-g{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:12px;line-height:1.7}.kn-g p{margin:0 0 6px}.kn-g p:last-child{margin:0}
+.kn-diem{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;border-top:3px solid var(--c);padding-top:18px;margin-top:8px}.kn-diem b{font:800 24px/1.3 var(--fd)}
+@media(max-width:640px){
+.kn-nw{white-space:nowrap}
+.kn-ct{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.kn-ct label{display:flex;align-items:center;gap:8px}.kn-ct input{width:160px;padding:0 12px}
+.kn-ct button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+.kn-nhac{font-weight:600;margin-top:8px!important}
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+@media(max-width:640px){.kt-de:not(.kt-h3){grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
+</style>
 <style id="gon-chu">
 /* ===== Lớp cỡ chữ và khoảng cách gọn, áp cho mọi bài giảng ===== */
 body.bg{font-size:15px;line-height:1.58}
@@ -593,6 +652,31 @@ html{scroll-padding-top:58px}
  .bg .btn{width:auto;margin:8px 8px 0 0}
  .gd-mat{min-height:80px;max-height:96px;padding:8px}
 }
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+.kt-doi,.kt-de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:8px 0}.kt-de{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-doi>div{border:1.5px solid var(--cv);border-radius:6px;padding:10px 14px}.kt-doi>.am{border-color:#c8391f}.kt-doi>.am b{color:#b3301a}
+.kt-doi p,.kt-de p{margin:6px 0 0}.kt-de p{margin-top:9px}.kn-kt .kt-bang{width:100%}.kt-bang td{vertical-align:middle}
+.kt-muc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kt-muc button{background:#fff;border:1.5px solid var(--vien);border-radius:6px;min-height:40px;padding:0 13px;font:600 14.5px/1.2 var(--fb);color:var(--muc);cursor:pointer}
+.kt-muc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.kt-khung{border:1.5px solid var(--cv);border-radius:6px;padding:14px 16px}
+.kt-khung .de{font-size:17px;font-weight:600;margin:0 0 8px}.kt-khung .hoi{margin:10px 0 6px;font-weight:600}
+.kt-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:7px}.kt-chon.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt-khung .kn-o:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.kt-cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.kt-cuoi b{font-weight:600}
+.kt-cuoi button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+.kt-khung.canh::after{content:"";display:block;clear:both}.kt-khung.canh>.de{float:left;width:360px;margin:0 20px 0 0}.kt-khung.canh>*:not(.de):not(.kt-cuoi){display:flow-root}.kt-khung .de .kn-h{margin:0}.kt-khung.canh .kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-h3 .kn-h{margin:6px 0 0}
+.kt-canh{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-gap:24px;align-items:center}.kt-canh .n{font:800 16px/1.3 var(--fd);display:block;margin-bottom:4px}.kt-canh .kn-h,.kt-mau .kn-h{margin:0}
+.kt-mau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 20px}.kt-mau .kn-giai{margin-top:8px}
+.kt-hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:20px;align-items:start}.kt-hai .n{font:800 16px/1.3 var(--fd);color:var(--c);display:block;margin-bottom:4px}.kt-hai table{width:100%;margin:0}
+.co-hinh::after{content:"";display:block;clear:both}.co-hinh .kn-h{float:left;width:360px;margin:0 20px 0 0}.co-hinh>.kn-os.xep{overflow:hidden;grid-template-columns:minmax(0,1fr)!important}.kt-mau>.kn-k{margin:10px 0}.co-hinh>.kn-y{overflow:hidden}.co-hinh>.kn-g{display:flow-root}
+@media(max-width:860px){.kt-khung.canh>.de{float:none;width:auto;margin:0 0 8px}.kt-de.kt-h3,.kt-canh,.kt-mau,.kt-hai{grid-template-columns:minmax(0,1fr)}.kt-canh,.kt-hai{grid-gap:10px}.co-hinh .kn-h{float:none;width:auto;margin:0 0 8px}}
+@media(max-width:640px){.kt-de:not(.kt-h3){grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
+.kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
+.kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
+.kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="bg lg">
@@ -860,7 +944,37 @@ html{scroll-padding-top:58px}
             </div>
         </div>
 
-        <div class="section-card" id="quiz-section">
+        <div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Giải sin u = m, cos u = m</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Bốn bước làm bài</span><ol><li>Xem $m$ có nằm trong $[-1;1]$ không. Không thì kết luận vô nghiệm.</li><li>Tìm góc $\alpha$ có giá trị lượng giác bằng $m$ (bảng góc đặc biệt hoặc bấm máy).</li><li>Viết hai họ nghiệm: "sin bù, cos đối". Cộng <span class="kn-nw">$k2\pi$.</span></li><li>Nếu <span class="kn-nw">$u=2x$,</span> $u=x+\ldots$ thì giải tiếp ra <span class="kn-nw">$x$.</span> Chia thì chia cả <span class="kn-nw">$k2\pi$.</span></li></ol><table class="kt-bang"><tr><th>$\sin u=\sin\alpha$</th><th>$\cos u=\cos\alpha$</th></tr><tr><td>$u=\alpha+k2\pi$ hoặc $u=\pi-\alpha+k2\pi$</td><td>$u=\alpha+k2\pi$ hoặc $u=-\alpha+k2\pi$</td></tr></table></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Giải <span class="kn-nw">$\cos2x=\dfrac12$.</span></p><div class="kn-giai"><p><span class="kn-nw">$\cos2x=\cos\dfrac\pi3$.</span></p><p><span class="kn-nw">$2x=\pm\dfrac\pi3+k2\pi$,</span> nên $x=\pm\dfrac\pi6+k\pi$ <span class="kn-nw">$(k\in\mathbb Z)$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $\sin x=\dfrac{\sqrt3}2$</p><p>2) $\cos x=\dfrac{\sqrt2}2$</p><p>3) $\sin x=-\dfrac12$</p><p>4) $\cos x=-\dfrac12$</p><p>5) $\sin2x=\dfrac12$</p><p>6) $\cos x=\dfrac32$</p><p>7) $\sin x=\dfrac13$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $x=\dfrac\pi3+k2\pi$ hoặc $x=\dfrac{2\pi}3+k2\pi$</span> <span>2) $x=\pm\dfrac\pi4+k2\pi$</span> <span>3) $x=-\dfrac\pi6+k2\pi$ hoặc $x=\dfrac{7\pi}6+k2\pi$</span> <span>4) $x=\pm\dfrac{2\pi}3+k2\pi$</span> <span>5) $x=\dfrac\pi{12}+k\pi$ hoặc $x=\dfrac{5\pi}{12}+k\pi$</span> <span>6) Vô nghiệm</span> <span>7) $x=\alpha+k2\pi$ hoặc <span class="kn-nw">$x=\pi-\alpha+k2\pi$,</span> với $\sin\alpha=\dfrac13$ <span class="kn-nw">($\alpha\approx0{,}34$)</span></span></p></div></details></div>
+</div>
+<div class="section-card" id="ki-thuat-2"><h2 class="section-title">Kĩ thuật. Giải tan u = m, cot u = m</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Tìm <span class="kn-nw">$\alpha$.</span> Phương trình này luôn có nghiệm.</li><li>Chỉ một họ nghiệm: <span class="kn-nw">$u=\alpha+k\pi$.</span></li><li>Giải ra <span class="kn-nw">$x$.</span></li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Giải <span class="kn-nw">$\tan3x=1$.</span></p><div class="kn-giai"><p><span class="kn-nw">$3x=\dfrac\pi4+k\pi$,</span> nên <span class="kn-nw">$x=\dfrac\pi{12}+k\dfrac\pi3$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-2"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $\tan x=\sqrt3$</p><p>2) $\tan x=-1$</p><p>3) $\cot x=\sqrt3$</p><p>4) $\tan2x=\dfrac{\sqrt3}3$</p><p>5) $\tan\left(x-\dfrac\pi6\right)=0$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $x=\dfrac\pi3+k\pi$</span> <span>2) $x=-\dfrac\pi4+k\pi$</span> <span>3) $x=\dfrac\pi6+k\pi$</span> <span>4) $x=\dfrac\pi{12}+k\dfrac\pi2$</span> <span>5) $x=\dfrac\pi6+k\pi$</span></p></div></details></div>
+</div>
+<div class="section-card" id="ki-thuat-3"><h2 class="section-title">Kĩ thuật. Đưa về dạng cơ bản</h2>
+<div class="kn-k kn-cy"><p><strong>Nhớ lại.</strong> Coi $\sin x$ (hoặc <span class="kn-nw">$\cos x$,</span> <span class="kn-nw">$\tan x$)</span> như một ẩn, giải phương trình bậc nhất.</p></div>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Chuyển số tự do sang vế phải.</li><li>Chia hai vế cho hệ số đứng trước.</li><li>Giải phương trình cơ bản vừa có.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p><span class="kn-nw">$2\sin x-1=0$.</span></p><div class="kn-giai"><p><span class="kn-nw">$\sin x=\dfrac12$.</span></p><p>$x=\dfrac\pi6+k2\pi$ hoặc <span class="kn-nw">$x=\dfrac{5\pi}6+k2\pi$.</span></p></div></div>
+</div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) <span class="kn-nw">$2\cos x+1=0$:</span> đưa về</p><p>2) <span class="kn-nw">$\sqrt3\tan x-3=0$:</span> đưa về</p><p>3) <span class="kn-nw">$2\sin x+\sqrt2=0$:</span> đưa về</p><p>4) <span class="kn-nw">$3\cos x-3=0$:</span> nghiệm</p><p>5) <span class="kn-nw">$2\sin x-5=0$:</span> nghiệm</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $\cos x=-\dfrac12$</span> <span>2) $\tan x=\sqrt3$</span> <span>3) $\sin x=-\dfrac{\sqrt2}2$</span> <span>4) <span class="kn-nw">$\cos x=1$,</span> $x=k2\pi$</span> <span>5) <span class="kn-nw">$\sin x=\dfrac52$,</span> vô nghiệm</span></p></div></details></div>
+</div>
+<div class="section-card" id="quiz-section">
             <h2 class="section-title"><i class="fa-solid fa-dumbbell"></i> V. Bài tập rèn luyện (10 câu)</h2>
             <p>Hệ thống trắc nghiệm nhằm kiểm tra kỹ năng nhận diện công thức, điều kiện có nghiệm và nghiệm đặc biệt.</p>
 
@@ -1110,6 +1224,54 @@ html{scroll-padding-top:58px}
             });
         }
     </script>
+<script>
+/* ===== Luyện lặp lại. bo = [{ten, tao}], tao() trả về {de, ve (hàm vẽ hình trong de, nếu có), buoc:[{hoi, chon:[đúng, sai, sai...], xep}], giai}. Phương án đúng luôn viết đầu, máy tự trộn, trừ khi có xep là thứ tự cố định ===== */
+function luyen(id,bo){
+  var g=document.getElementById(id),muc=document.createElement('div'),kh=document.createElement('div'),m=0,lien=0,lam=0,cho=Promise.resolve();
+  muc.className='kt-muc';kh.className='kt-khung';g.appendChild(muc);g.appendChild(kh);
+  bo.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent=b.ten;n.addEventListener('click',function(){m=i;lien=0;lam=0;moi()});muc.appendChild(n)});
+  function ve(x){if(window.MathJax&&MathJax.typesetPromise)cho=cho.then(function(){return MathJax.typesetPromise([x])}).catch(function(){})}
+  function the(l,h){var d=document.createElement('div');d.className=l;d.innerHTML=h;kh.appendChild(d);return d}
+  function moi(){
+    var c=bo[m].tao(),sai=0;if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([kh]);kh.innerHTML='';
+    [].forEach.call(muc.children,function(n,i){n.setAttribute('aria-pressed',i===m)});
+    kh.classList.toggle('canh',!!c.ve);the('de',c.de);if(c.ve)c.ve();buoc(0);
+    function buoc(k){
+      if(k===c.buoc.length){xong();return}
+      var b=c.buoc[k],h=the('','<p class="hoi">'+b.hoi+'</p><div class="kt-chon'+(b.chon.length===4?(b.dai?' b2':' b4'):'')+'"></div>'),o=h.lastChild,ds=b.chon.map(function(t,i){return [t,i===0]});
+      if(b.xep)ds.sort(function(p,q){return b.xep.indexOf(p[0])-b.xep.indexOf(q[0])});else for(var i=ds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ds[i];ds[i]=ds[j];ds[j]=t}
+      ds.forEach(function(d){var n=document.createElement('button');n.type='button';n.className='kn-o';n.innerHTML='<span>'+d[0]+'</span>';if(d[1])n.setAttribute('data-dung','');
+        n.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true;if(x.hasAttribute('data-dung'))x.classList.add('dung')});if(!d[1]){n.classList.add('sai');sai=1}buoc(k+1)});o.appendChild(n)});
+      ve(h)}
+    function xong(){lam++;lien=sai?0:lien+1;
+      ve(the('kn-g',c.giai));var qua=lien>=5&&m<bo.length-1,
+      d=the('kt-cuoi','<b role="status">'+(sai?'Xem lại lời giải rồi làm câu khác.':'Đúng '+lien+' câu liên tiếp'+(qua?', bạn đã vững mức này.':'.'))+' Đã làm '+lam+' câu.</b><button type="button">'+(qua?'Sang mức sau':'Câu mới')+'</button>');
+      d.lastChild.addEventListener('click',function(){if(qua){m++;lien=0;lam=0}moi()});if(d.lastChild.focus)d.lastChild.focus({preventScroll:true})}
+    ve(kh.firstChild)}
+  moi();
+}
+/* Các câu luyện của bài này, số liệu ngẫu nhiên */
+(function(){
+  function lay(d){return d[Math.floor(Math.random()*d.length)]}
+  function nn(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function M(s){return '$'+s+'$'}
+  function uc(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t}return a||1}
+  function C(d,s){var r=[d];s.forEach(function(x){if(r.indexOf(x)<0&&r.length<4)r.push(x)});return r}
+  function CM(d,s){return C(M(d),s.map(M))}
+  function Q(de,hoi,chon,giai){return {de:de,buoc:[{hoi:hoi,chon:chon}],giai:'<p>'+giai+'</p>'}}
+  /* dấu < trong công thức phải viết thành &lt; vì câu được chèn dưới dạng HTML; phương án dài thì xếp hai cột */
+  function an(s){return s.replace(/\$[^$]*\$/g,function(m){return m.replace(/</g,'&lt;')})}
+  function dai(s){return s.replace(/\\(left|right|overrightarrow|overline|vec|text)/g,'').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,function(m,a,b){return a.length>b.length?a:b}).replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$\\^_]/g,'').length>13}
+  function ba(id,ds){luyen(id,ds.map(function(d){return {ten:d[0],tao:function(){var c=d[1]();c.de=an(c.de);c.giai=an(c.giai);c.buoc.forEach(function(b){b.dai=b.chon.some(dai);b.hoi=an(b.hoi);b.chon=b.chon.map(an);if(b.xep)b.xep=b.xep.map(an)});return c}}}));
+    if(ds.length<2)document.querySelector('#'+id+' .kt-muc').style.display='none'}
+  ba('luyen-1',(function(){var S=[['\\dfrac12',[1,6],[1,3]],['\\dfrac{\\sqrt2}2',[1,4],[1,4]],['\\dfrac{\\sqrt3}2',[1,3],[1,6]],['-\\dfrac12',[-1,6],[2,3]],['-\\dfrac{\\sqrt2}2',[-1,4],[3,4]],['-\\dfrac{\\sqrt3}2',[-1,3],[5,6]]];
+function R(p,q){var d=uc(p,q);p/=d;q/=d;var t=(Math.abs(p)===1?'':Math.abs(p))+'\\pi';return (p<0?'-':'')+(q===1?t:'\\dfrac{'+t+'}{'+q+'}')}
+function sin(){var s=lay(S),p=s[1][0],q=s[1][1],v=function(a,b,k){return '$x='+a+'+'+k+'$ hoặc $x='+b+'+'+k+'$'},A=R(p,q),B=R(q-p,q);return Q('Giải '+M('\\sin x='+s[0]),'Nghiệm là $(k\\in\\mathbb Z)$',C(v(A,B,'k2\\pi'),[v(A,R(-p,q),'k2\\pi'),v(A,B,'k\\pi'),'$x='+A+'+k2\\pi$']),'$\\sin$ thì bù: '+M(A)+' và '+M('\\pi-'+(p<0?'\\left('+A+'\\right)':A)+'='+B)+', cộng $k2\\pi$.')}
+function cos(){var s=lay(S),A=R(s[2][0],s[2][1]),B=R(s[2][1]-s[2][0],s[2][1]);return Q('Giải '+M('\\cos x='+s[0]),'Nghiệm là $(k\\in\\mathbb Z)$',C('$x=\\pm'+A+'+k2\\pi$',['$x=\\pm'+A+'+k\\pi$','$x='+A+'+k2\\pi$ hoặc $x='+B+'+k2\\pi$','$x='+A+'+k2\\pi$']),'$\\cos$ thì đối: '+M('\\pm'+A)+', cộng $k2\\pi$.')}
+return [['1. Sin',sin],['2. Cos',cos],['3. Trộn hai loại',function(){return nn(0,1)?sin():cos()}]]})());
+  ba('luyen-2',[['Tan',function(){var s=lay([['\\sqrt3',1,3],['1',1,4],['\\dfrac{\\sqrt3}3',1,6],['-1',-1,4],['-\\sqrt3',-1,3],['-\\dfrac{\\sqrt3}3',-1,6]]),n=lay([1,1,2,3]),R=function(p,q){return (p<0?'-':'')+'\\dfrac{\\pi}{'+q+'}'},K=n===1?'k\\pi':'k\\dfrac{\\pi}{'+n+'}',A=R(s[1],s[2]*n);return Q('Giải '+M('\\tan '+(n===1?'':n)+'x='+s[0]),'Nghiệm là $(k\\in\\mathbb Z)$',CM('x='+A+'+'+K,['x='+A+'+k2\\pi','x='+R(-s[1],s[2]*n)+'+'+K,n===1?'x=\\pm'+(s[1]<0?R(1,s[2]):A)+'+k\\pi':'x='+A+'+k\\pi']),(n===1?'':M(n+'x='+R(s[1],s[2])+'+k\\pi')+', chia cả hai số hạng cho '+M(n)+'. ')+'Nghiệm '+M('x='+A+'+'+K)+'.')}]]);
+})();
+</script>
 <script>
 /* ===== Phần dùng chung: mục lục, chạm để đặt thẻ, ảnh dự phòng ===== */
 (function(){

@@ -185,12 +185,12 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 .kn-doc{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:8px;font-size:16px;line-height:1.7;min-height:52px}
 .kn-doc b{color:var(--cd)}
 .kn-h text{font-family:var(--fb);font-weight:600;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;fill:var(--muc)}
-.kn-h .so{font-weight:400;font-size:12.5px;fill:#5b6d8d}
+.kn-h .so{font-weight:500;font-size:16px;fill:#41557d}
 .kn-h .l{stroke:#e6edf9;stroke-width:1;fill:none}.kn-h .t{stroke:#41557d;stroke-width:1.4;fill:none}.kn-h .tf{fill:#41557d}
 .kn-h .c{stroke:var(--c);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .kn-h .v{stroke:#d98200;stroke-width:2.6;fill:none;stroke-linecap:round}.kn-h .d{stroke:#c8391f;stroke-width:2.6;fill:none;stroke-linecap:round}
 .kn-h .m{stroke:#7d8fb0;stroke-width:1.6;fill:none}.kn-h .k{stroke:var(--muc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
+.kn-h .dam{stroke-width:6;stroke-opacity:.8}.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
 .kn-h .fc{fill:var(--c);fill-opacity:.13;stroke:none}.kn-h .fv{fill:#f8bd2f;fill-opacity:.38;stroke:none}.kn-h .fd{fill:#c8391f;fill-opacity:.16;stroke:none}.kn-h .fm{fill:#7d8fb0;fill-opacity:.12;stroke:none}
 .kn-h .pc{fill:var(--c);stroke:#fff;stroke-width:1.5}.kn-h .pv{fill:#d98200;stroke:#fff;stroke-width:1.5}.kn-h .pd{fill:#c8391f;stroke:#fff;stroke-width:1.5}.kn-h .pk{fill:var(--muc);stroke:#fff;stroke-width:1.5}.kn-h .pr{fill:#fff;stroke:var(--c);stroke-width:2}
 /* bài tập */
@@ -323,6 +323,31 @@ html{scroll-padding-top:58px}
  .bg .btn{width:auto;margin:8px 8px 0 0}
  .gd-mat{min-height:80px;max-height:96px;padding:8px}
 }
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+.kt-doi,.kt-de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:8px 0}.kt-de{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-doi>div{border:1.5px solid var(--cv);border-radius:6px;padding:10px 14px}.kt-doi>.am{border-color:#c8391f}.kt-doi>.am b{color:#b3301a}
+.kt-doi p,.kt-de p{margin:6px 0 0}.kt-de p{margin-top:9px}.kn-kt .kt-bang{width:100%}.kt-bang td{vertical-align:middle}
+.kt-muc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kt-muc button{background:#fff;border:1.5px solid var(--vien);border-radius:6px;min-height:40px;padding:0 13px;font:600 14.5px/1.2 var(--fb);color:var(--muc);cursor:pointer}
+.kt-muc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.kt-khung{border:1.5px solid var(--cv);border-radius:6px;padding:14px 16px}
+.kt-khung .de{font-size:17px;font-weight:600;margin:0 0 8px}.kt-khung .hoi{margin:10px 0 6px;font-weight:600}
+.kt-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:7px}.kt-chon.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt-khung .kn-o:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.kt-cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.kt-cuoi b{font-weight:600}
+.kt-cuoi button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+.kt-khung.canh::after{content:"";display:block;clear:both}.kt-khung.canh>.de{float:left;width:360px;margin:0 20px 0 0}.kt-khung.canh>*:not(.de):not(.kt-cuoi){display:flow-root}.kt-khung .de .kn-h{margin:0}.kt-khung.canh .kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-h3 .kn-h{margin:6px 0 0}
+.kt-canh{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-gap:24px;align-items:center}.kt-canh .n{font:800 16px/1.3 var(--fd);display:block;margin-bottom:4px}.kt-canh .kn-h,.kt-mau .kn-h{margin:0}
+.kt-mau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 20px}.kt-mau .kn-giai{margin-top:8px}
+.kt-hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:20px;align-items:start}.kt-hai .n{font:800 16px/1.3 var(--fd);color:var(--c);display:block;margin-bottom:4px}.kt-hai table{width:100%;margin:0}
+.co-hinh::after{content:"";display:block;clear:both}.co-hinh .kn-h{float:left;width:360px;margin:0 20px 0 0}.co-hinh>.kn-os.xep{overflow:hidden;grid-template-columns:minmax(0,1fr)!important}.kt-mau>.kn-k{margin:10px 0}.co-hinh>.kn-y{overflow:hidden}.co-hinh>.kn-g{display:flow-root}
+@media(max-width:860px){.kt-khung.canh>.de{float:none;width:auto;margin:0 0 8px}.kt-de.kt-h3,.kt-canh,.kt-mau,.kt-hai{grid-template-columns:minmax(0,1fr)}.kt-canh,.kt-hai{grid-gap:10px}.co-hinh .kn-h{float:none;width:auto;margin:0 0 8px}}
+@media(max-width:640px){.kt-de:not(.kt-h3){grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
+.kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
+.kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
+.kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="bg hh">
@@ -346,13 +371,22 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-kt"><span class="n">Định nghĩa tích vô hướng</span><p>Tích vô hướng của hai vectơ <span class="kn-nw">$\vec u$,</span> $\vec v$ khác $\vec0$ là một <strong>số</strong>:</p>
 <p>$$\vec u\cdot\vec v=|\vec u|\cdot|\vec v|\cdot\cos(\vec u,\vec v).$$</p>
 <p>Quy ước tích bằng 0 nếu $\vec u=\vec0$ hoặc <span class="kn-nw">$\vec v=\vec0$.</span></p></div>
-<div class="kn-k kn-hd"><span class="n">Hoạt động 1. Dấu của tích vô hướng</span><p>Kéo thanh trượt để đổi góc giữa hai vectơ. Khi nào tích vô hướng dương, âm, bằng 0? Khi nào lớn nhất?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Góc nhọn: dương. Góc tù: âm. Góc vuông: bằng 0. Lớn nhất khi hai vectơ cùng hướng, nhỏ nhất khi ngược hướng.</p></div></details></div>
-<figure class="kn-h" id="h1"><figcaption class="tex"><span class="kn-nw"><span class="kn-nw">$|\vec u|=4$,</span></span> <span class="kn-nw"><span class="kn-nw">$|\vec v|=3$.</span></span> Đoạn màu đỏ là hình chiếu của $\vec v$ lên giá của <span class="kn-nw"><span class="kn-nw">$\vec u$.</span></span></figcaption></figure>
+<div class="kn-k kn-hd kt-canh"><div><span class="n">Hoạt động 1. Dấu của tích vô hướng</span><p>Kéo thanh trượt để đổi góc giữa hai vectơ. Khi nào tích vô hướng dương, âm, bằng 0? Khi nào lớn nhất?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Góc nhọn: dương. Góc tù: âm. Góc vuông: bằng 0. Lớn nhất khi hai vectơ cùng hướng, nhỏ nhất khi ngược hướng.</p></div></details></div><figure class="kn-h" id="h1"><figcaption class="tex"><span class="kn-nw">$|\vec u|=4$,</span> <span class="kn-nw">$|\vec v|=3$.</span> Đỏ: hình chiếu của <span class="kn-nw">$\vec v$.</span></figcaption></figure></div>
 <div class="kn-k kn-kt"><span class="n">Hệ quả</span><p>$\vec u\perp\vec v\Leftrightarrow\vec u\cdot\vec v=0$ (với <span class="kn-nw">$\vec u$,</span> $\vec v$ khác <span class="kn-nw">$\vec0$).</span></p>
 <p>$\vec u\cdot\vec u$ viết là <span class="kn-nw">$\vec u^{\,2}$,</span> gọi là <strong>bình phương vô hướng</strong>: <span class="kn-nw">$\vec u^{\,2}=|\vec u|^2$.</span></p></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 1</span><p>Cho tam giác đều $ABC$ cạnh bằng 4. Tính $\overrightarrow{AB}\cdot\overrightarrow{AC}$ và <span class="kn-nw">$\overrightarrow{AB}\cdot\overrightarrow{BC}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$\overrightarrow{AB}\cdot\overrightarrow{AC}=4\cdot4\cdot\cos60^\circ=8$.</span></p>
 <p><span class="kn-nw">$\overrightarrow{AB}\cdot\overrightarrow{BC}=4\cdot4\cdot\cos120^\circ=-8$.</span></p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Cho tam giác $ABC$ vuông tại <span class="kn-nw">$A$,</span> <span class="kn-nw">$AB=3$,</span> <span class="kn-nw">$BC=5$.</span> Tính <span class="kn-nw">$\overrightarrow{BA}\cdot\overrightarrow{BC}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\cos B=\dfrac{BA}{BC}=\dfrac35$ nên <span class="kn-nw">$\overrightarrow{BA}\cdot\overrightarrow{BC}=3\cdot5\cdot\dfrac35=9$.</span></p></div></details></div>
+</div>
+<div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Tính tích vô hướng bằng độ dài và góc</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Kiểm tra hai vectơ có chung điểm đầu chưa.</li><li>Nếu chưa, đổi một vectơ bằng cách đảo chữ và thêm dấu trừ.</li><li>Nhân hai độ dài với $\cos$ của góc.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Tam giác đều $ABC$ cạnh <span class="kn-nw">$2$.</span> Tính <span class="kn-nw">$\overrightarrow{AB}\cdot\overrightarrow{BC}$.</span></p><div class="kn-giai"><p>Chưa chung điểm đầu.</p><p>$\overrightarrow{AB}=-\overrightarrow{BA}$ nên tích bằng <span class="kn-nw">$-\overrightarrow{BA}\cdot\overrightarrow{BC}=-2\cdot2\cdot\cos60^\circ=-2$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c2"><p>1) <span class="kn-nw">$|\vec u|=3$,</span> <span class="kn-nw">$|\vec v|=4$,</span> góc $60^\circ$</p><p>2) <span class="kn-nw">$|\vec u|=2$,</span> <span class="kn-nw">$|\vec v|=5$,</span> góc $120^\circ$</p><p>3) <span class="kn-nw">$|\vec u|=6$,</span> <span class="kn-nw">$|\vec v|=7$,</span> góc $90^\circ$</p><p>4) Hình vuông $ABCD$ cạnh <span class="kn-nw">$3$:</span> $\overrightarrow{AB}\cdot\overrightarrow{AC}$</p><p>5) Tam giác đều cạnh <span class="kn-nw">$6$:</span> $\overrightarrow{CA}\cdot\overrightarrow{CB}$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $3\cdot4\cdot\dfrac12=6$</span> <span>2) $-5$</span> <span>3) $0$</span> <span>4) $3\cdot3\sqrt2\cdot\dfrac{\sqrt2}2=9$</span> <span>5) $18$</span></p></div></details></div>
 </div>
 <div class="section-card" id="muc-3"><h2 class="section-title">3. Biểu thức toạ độ và tính chất</h2>
 <div class="kn-k kn-kt"><span class="n">Biểu thức toạ độ</span><p>Với $\vec u=(x;y)$ và <span class="kn-nw">$\vec v=(x';y')$:</span></p>
@@ -369,14 +403,17 @@ html{scroll-padding-top:58px}
 <p>b) Tìm điểm $D$ thuộc trục $Ox$ để tam giác $ABD$ vuông tại <span class="kn-nw">$A$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) <span class="kn-nw">$\overrightarrow{AB}=(3;1)$,</span> <span class="kn-nw">$\overrightarrow{AC}=(1;3)$.</span> <span class="kn-nw">$\overrightarrow{AB}\cdot\overrightarrow{AC}=3+3=6$.</span></p>
 <p><span class="kn-nw">$\cos A=\dfrac6{\sqrt{10}\cdot\sqrt{10}}=\dfrac35$.</span></p>
 <p>b) <span class="kn-nw">$D(d;0)$,</span> <span class="kn-nw">$\overrightarrow{AD}=(d-1;-1)$.</span> <span class="kn-nw">$\overrightarrow{AB}\cdot\overrightarrow{AD}=3(d-1)-1=0\Leftrightarrow d=\dfrac43$.</span> Vậy <span class="kn-nw">$D\left(\dfrac43;0\right)$.</span></p></div></div>
-<div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Cho <span class="kn-nw">$|\vec u|=2$,</span> $|\vec v|=3$ và <span class="kn-nw">$(\vec u,\vec v)=120^\circ$.</span> Tính <span class="kn-nw">$|\vec u+\vec v|$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$\vec u\cdot\vec v=2\cdot3\cdot\left(-\dfrac12\right)=-3$.</span></p>
-<p>$|\vec u+\vec v|^2=\vec u^{\,2}+2\vec u\cdot\vec v+\vec v^{\,2}=4-6+9=7$ nên <span class="kn-nw">$|\vec u+\vec v|=\sqrt7$.</span></p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>Tìm $m$ để $\vec u=(2;m)$ và $\vec v=(6;-3)$ vuông góc.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$2\cdot6+m\cdot(-3)=0\Leftrightarrow m=4$.</span></p></div></details></div>
 </div>
-<div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
-<div class="kn-k kn-vdg"><span class="n">Vận dụng 1. Công của lực kéo</span><p>Kéo một xe hàng đi 50 m trên đường nằm ngang bằng lực 80 N, dây kéo tạo với mặt đường góc <span class="kn-nw">$30^\circ$.</span> Tính công của lực kéo (làm tròn đến jun).</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$A=\vec F\cdot\vec s=80\cdot50\cdot\cos30^\circ=2000\sqrt3\approx3464$ J.</p></div></details></div>
-<div class="kn-k kn-vdg"><span class="n">Vận dụng 2. Hai đường chéo vuông góc</span><p>Cho <span class="kn-nw">$A(0;0)$,</span> <span class="kn-nw">$B(4;1)$,</span> <span class="kn-nw">$C(5;5)$,</span> <span class="kn-nw">$D(1;4)$.</span> Chứng minh $ABCD$ là hình thoi.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\overrightarrow{AB}=(4;1)=\overrightarrow{DC}$ nên $ABCD$ là hình bình hành <span class="kn-nw">($A$,</span> <span class="kn-nw">$B$,</span> $D$ không thẳng hàng).</p>
-<p><span class="kn-nw">$\overrightarrow{AC}=(5;5)$,</span> <span class="kn-nw">$\overrightarrow{BD}=(-3;3)$,</span> $\overrightarrow{AC}\cdot\overrightarrow{BD}=-15+15=0$ nên hai đường chéo vuông góc. Vậy $ABCD$ là hình thoi.</p></div></details></div>
+<div class="section-card" id="ki-thuat-2"><h2 class="section-title">Kĩ thuật. Tính tích vô hướng và góc bằng toạ độ</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Nhân hoành với hoành, nhân tung với tung, rồi cộng lại.</li><li>Tính hai độ dài.</li><li>Lấy tích vô hướng chia cho tích hai độ dài, được $\cos$ của góc.</li></ol><p><strong>Chú ý.</strong> Tích vô hướng bằng $0$ thì hai vectơ (khác <span class="kn-nw">$\vec0$)</span> vuông góc.</p></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p><span class="kn-nw">$\vec a=(3;1)$,</span> <span class="kn-nw">$\vec b=(1;2)$.</span> Tính góc <span class="kn-nw">$(\vec a,\vec b)$.</span></p><div class="kn-giai"><p><span class="kn-nw">$\vec a\cdot\vec b=3+2=5$;</span> <span class="kn-nw">$|\vec a|=\sqrt{10}$;</span> <span class="kn-nw">$|\vec b|=\sqrt5$.</span></p><p><span class="kn-nw">$\cos=\dfrac5{\sqrt{50}}=\dfrac{\sqrt2}2$,</span> góc <span class="kn-nw">$45^\circ$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-2"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Đúng 5 câu liên tiếp thì sang mức sau.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c2"><p>1) $(2;3)\cdot(4;1)$</p><p>2) $(-1;5)\cdot(3;2)$</p><p>3) $(4;-2)$ và $(1;2)$ có vuông góc không?</p><p>4) Góc giữa $(1;0)$ và $(1;1)$</p><p>5) Tìm $m$ để $(m;2)\perp(3;-6)$</p><p>6) Tìm $m$ để $(1;m)\perp(4;2)$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $8+3=11$</span> <span>2) $-3+10=7$</span> <span>3) <span class="kn-nw">$4-4=0$:</span> có</span> <span>4) <span class="kn-nw">$\cos=\dfrac1{\sqrt2}$,</span> góc $45^\circ$</span> <span>5) <span class="kn-nw">$3m-12=0$,</span> $m=4$</span> <span>6) <span class="kn-nw">$4+2m=0$,</span> $m=-2$</span></p></div></details></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
 <p class="kn-pt">Phần I. Chọn một phương án đúng</p>
@@ -393,6 +430,14 @@ html{scroll-padding-top:58px}
 <div class="kn-cau" data-d="7"><div class="h"><b>Câu 2.</b> Cho <span class="kn-nw">$|\vec a|=3$,</span> $|\vec b|=5$ và <span class="kn-nw">$(\vec a,\vec b)=60^\circ$.</span> Tính <span class="kn-nw">$|\vec a+\vec b|$.</span></div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 2"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$9+2\cdot\dfrac{15}2+25=49$.</span></p></div></div>
 <div class="kn-cau" data-d="16"><div class="h"><b>Câu 3.</b> Cho tam giác $ABC$ vuông tại $A$ có <span class="kn-nw">$AC=4$,</span> <span class="kn-nw">$BC=5$.</span> Tính <span class="kn-nw">$\overrightarrow{CA}\cdot\overrightarrow{CB}$.</span></div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 3"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p>$\cos C=\dfrac45$ nên tích bằng <span class="kn-nw">$4\cdot5\cdot\dfrac45=16$.</span></p></div></div>
 <div class="kn-diem"><b aria-live="polite"></b><button type="button" class="kn-lai">Làm lại</button></div>
+</div>
+<div class="section-card" id="nang-cao"><h2 class="section-title">Vận dụng và nâng cao</h2>
+<p>Làm phần này sau khi đã chắc các bài ở trên.</p>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng 1. Công của lực kéo</span><p>Kéo một xe hàng đi 50 m trên đường nằm ngang bằng lực 80 N, dây kéo tạo với mặt đường góc <span class="kn-nw">$30^\circ$.</span> Tính công của lực kéo (làm tròn đến jun).</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$A=\vec F\cdot\vec s=80\cdot50\cdot\cos30^\circ=2000\sqrt3\approx3464$ J.</p></div></details></div>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng 2. Hai đường chéo vuông góc</span><p>Cho <span class="kn-nw">$A(0;0)$,</span> <span class="kn-nw">$B(4;1)$,</span> <span class="kn-nw">$C(5;5)$,</span> <span class="kn-nw">$D(1;4)$.</span> Chứng minh $ABCD$ là hình thoi.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\overrightarrow{AB}=(4;1)=\overrightarrow{DC}$ nên $ABCD$ là hình bình hành <span class="kn-nw">($A$,</span> <span class="kn-nw">$B$,</span> $D$ không thẳng hàng).</p>
+<p><span class="kn-nw">$\overrightarrow{AC}=(5;5)$,</span> <span class="kn-nw">$\overrightarrow{BD}=(-3;3)$,</span> $\overrightarrow{AC}\cdot\overrightarrow{BD}=-15+15=0$ nên hai đường chéo vuông góc. Vậy $ABCD$ là hình thoi.</p></div></details></div>
+<div class="kn-k kn-vd"><span class="n">Nâng cao</span><p>Cho <span class="kn-nw">$|\vec u|=2$,</span> $|\vec v|=3$ và <span class="kn-nw">$(\vec u,\vec v)=120^\circ$.</span> Tính <span class="kn-nw">$|\vec u+\vec v|$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$\vec u\cdot\vec v=2\cdot3\cdot\left(-\dfrac12\right)=-3$.</span></p>
+<p>$|\vec u+\vec v|^2=\vec u^{\,2}+2\vec u\cdot\vec v+\vec v^{\,2}=4-6+9=7$ nên <span class="kn-nw">$|\vec u+\vec v|=\sqrt7$.</span></p></div></div>
 </div>
 </main></div>
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài trước<a href="BaiGiangToadovecto.html">Bài 10. Vectơ trong mặt phẳng toạ độ</a></p><p>Bài tiếp theo<a href="BaiGiang10_B12_SoGanDungSaiSo.html">Bài 12. Số gần đúng và sai số</a></p></div></div></footer>
@@ -411,16 +456,17 @@ var K=(function(){
         var n=l.firstChild,i=l.lastChild,ghi=function(){n.innerHTML=t[1]+(t[6]===''?'':' = '+so(p[t[0]],t[4]<.1?2:t[4]<1?(t[4]*10%1?2:1):0)+(t[6]||''))};
         i.addEventListener('input',function(){p[t[0]]=+i.value;ghi();ve2()});i.addEventListener('change',function(){p[t[0]]=+i.value;ghi();ve2()});ghi();dk.appendChild(l);t.o=i;t.g=ghi})}
     if(c.doc!==0){doc=document.createElement('div');doc.className='kn-doc';doc.hidden=true;F.insertBefore(doc,cap)}
-    function ve2(){var W=Math.max(260,s.clientWidth||600),r=ve(W,p),t=r[2];s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
+    function ve2(){var W=Math.max(260,F.clientWidth||600),r=ve(W,p),t=r[2];if(r[3])W=Math.round(r[3]);s.style.width=r[3]?W+'px':'';s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
     ve2();addEventListener('resize',ve2);addEventListener('load',ve2);
     return {s:s,p:p,ve:ve2,dat:function(k,v){p[k]=v;c.thanh.forEach(function(t){if(t[0]===k){t.o.value=v;t.g()}});ve2()}};
   }
   /* Hình phẳng: c.x, c.y là khoảng nhìn, c.deu = 1 thì hai trục cùng tỉ lệ, c.truc = 0 thì bỏ trục */
   function dt(id,c){return khung(id,c,function(W,p){
     var x0=c.x[0],x1=c.x[1],y0=c.y[0],y1=c.y[1],u=W/(x1-x0),H=c.deu?(y1-y0)*u:Math.min(c.cao||380,Math.max(230,W*.68));
-    var tran=c.cao||460;if(c.truc!==0&&tran>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
-    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
-    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),i,b;
+    var tran=c.cao||360,W0=0;if(c.truc!==0&&c.cao>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
+    /* hai trục cùng tỉ lệ: khung hẹp lại vừa hình, không kéo dài trục để lấp chỗ trống */
+    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);W0=W=Math.max(260,u*(x1-x0));var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
+    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),nh='',i,b;
     o+='<defs><clipPath id="'+ma+'"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
     function buoc(k,q){b=q||1;while(b*k<(k===u?30:24))b*=(String(b).charAt(0)==='2'?2.5:2);return b}
     if(c.truc!==0){
@@ -429,10 +475,10 @@ var K=(function(){
       for(i=Math.ceil(y0/by);i*by<=y1;i++)o+='<path class="l" d="M0 '+f1(Y(i*by))+'H'+W+'"/>';
       var ax=Math.min(Math.max(y0,0),y1),ay=Math.min(Math.max(x0,0),x1);
       o+='<path class="t" d="M0 '+f1(Y(ax))+'H'+(W-2)+'M'+f1(X(ay))+' '+H+'V2"/><path class="tf" d="M'+W+' '+f1(Y(ax))+'l-9 -4v8zM'+f1(X(ay))+' 0l-4 9h8z"/>';
-      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)o+='<text class="so" text-anchor="middle" x="'+f1(X(n))+'" y="'+f1(Math.min(H-4,Y(ax)+15))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
-      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)o+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-6))+'" y="'+f1(Y(n)+4)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
-      if(x0<=0&&y0<=0)o+='<text class="so" text-anchor="end" x="'+f1(X(0)-5)+'" y="'+f1(Y(0)+15)+'">O</text>';
-      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+9)+'" y="13">'+(c.ty||'y')+'</text>';
+      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)nh+='<text class="so" text-anchor="middle" x="'+f1(X(n)-(n<0?4:0))+'" y="'+f1(Math.min(H-4,Y(ax)+19))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
+      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)nh+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-8))+'" y="'+f1(Y(n)+5)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
+      if(x0<=0&&y0<=0)nh+='<text class="so" text-anchor="end" x="'+f1(X(0)-7)+'" y="'+f1(Y(0)+19)+'">O</text>';
+      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+11)+'" y="16">'+(c.ty||'y')+'</text>';
     }
     var d='',chu='';
     function duong(ds,k){d+='<path class="'+(k||'c')+'" d="'+ds+'"/>'}
@@ -448,10 +494,10 @@ var K=(function(){
       da:function(ds,k){d+='<path class="'+(k||'fc')+'" d="M'+ds.map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L')+'Z"/>'},
       mien:function(f,a,b2,k,day){var t='',j,x;day=day||0;for(j=0;j<=80;j++){x=a+(b2-a)*j/80;t+='L'+f1(X(x))+' '+f1(Y(f(x)))}d+='<path class="'+(k||'fc')+'" d="M'+f1(X(a))+' '+f1(Y(day))+t+'L'+f1(X(b2))+' '+f1(Y(day))+'Z"/>'},
       diem:function(a,b2,t,k,dx,dy){chu+='<circle class="'+(k||'pk')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" r="5"/>';if(t)g.chu(a,b2,t,dx===undefined?9:dx,dy===undefined?-9:dy)},
-      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="15" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
+      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="19" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
       vuong:function(a,b2,e,f,k,l){/* góc vuông tại (a,b), hướng (e,f) */l=l||12/u;var n=Math.sqrt(e*e+f*f),ex=e/n*l,ey=f/n*l;duong('M'+[[a+ex,b2+ey],[a+ex-ey,b2+ey+ex],[a-ey,b2+ex]].map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L'),k||'m')}
     };
-    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+chu,H,t];
+    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+nh+chu,H,t,W0];
   })}
   /* Khối đa diện: c.d đỉnh, c.m mặt, c.th đoạn thêm, c.vg góc vuông, c.gc góc, c.to mặt tô. Cạnh khuất tự thành nét đứt */
   function kh(id,c){
@@ -513,6 +559,53 @@ var K=(function(){
 K.dt('h1',{x:[-4,5],y:[-.8,3.5],deu:1,cao:320,truc:0,thanh:[['g','Góc giữa u và v',0,180,10,60,'°']],ve:function(g,p){var t=p.g*Math.PI/180,x=3*Math.cos(t),y=p.g===180?0:3*Math.sin(t),q=[[0,0]],i;for(i=0;i<=30;i++)q.push([.6*Math.cos(t*i/30),.6*Math.sin(t*i/30)]);g.da(q,'fv');g.doan(-9,0,9,0,'l');g.vt(0,0,4,0,'c');g.vt(0,0,x,y,'v');g.doan(x,y,x,0,'m x');g.doan(0,0,x,0,'d');g.chu(3.6,0,'u',0,16);g.chu(x*.7,y*.7,'v',-12,-10);g.diem(0,0,'','pk');
 return 'u · v = 4 · 3 · cos '+p.g+'° = <b>'+g.so(12*Math.cos(t),2)+'</b>'}});
 K.bt();
+/* ===== Luyện lặp lại. bo = [{ten, tao}], tao() trả về {de, ve (hàm vẽ hình trong de, nếu có), buoc:[{hoi, chon:[đúng, sai, sai...], xep}], giai}. Phương án đúng luôn viết đầu, máy tự trộn, trừ khi có xep là thứ tự cố định ===== */
+function luyen(id,bo){
+  var g=document.getElementById(id),muc=document.createElement('div'),kh=document.createElement('div'),m=0,lien=0,lam=0,cho=Promise.resolve();
+  muc.className='kt-muc';kh.className='kt-khung';g.appendChild(muc);g.appendChild(kh);
+  bo.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent=b.ten;n.addEventListener('click',function(){m=i;lien=0;lam=0;moi()});muc.appendChild(n)});
+  function ve(x){if(window.MathJax&&MathJax.typesetPromise)cho=cho.then(function(){return MathJax.typesetPromise([x])}).catch(function(){})}
+  function the(l,h){var d=document.createElement('div');d.className=l;d.innerHTML=h;kh.appendChild(d);return d}
+  function moi(){
+    var c=bo[m].tao(),sai=0;if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([kh]);kh.innerHTML='';
+    [].forEach.call(muc.children,function(n,i){n.setAttribute('aria-pressed',i===m)});
+    kh.classList.toggle('canh',!!c.ve);the('de',c.de);if(c.ve)c.ve();buoc(0);
+    function buoc(k){
+      if(k===c.buoc.length){xong();return}
+      var b=c.buoc[k],h=the('','<p class="hoi">'+b.hoi+'</p><div class="kt-chon'+(b.chon.length===4?(b.dai?' b2':' b4'):'')+'"></div>'),o=h.lastChild,ds=b.chon.map(function(t,i){return [t,i===0]});
+      if(b.xep)ds.sort(function(p,q){return b.xep.indexOf(p[0])-b.xep.indexOf(q[0])});else for(var i=ds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ds[i];ds[i]=ds[j];ds[j]=t}
+      ds.forEach(function(d){var n=document.createElement('button');n.type='button';n.className='kn-o';n.innerHTML='<span>'+d[0]+'</span>';if(d[1])n.setAttribute('data-dung','');
+        n.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true;if(x.hasAttribute('data-dung'))x.classList.add('dung')});if(!d[1]){n.classList.add('sai');sai=1}buoc(k+1)});o.appendChild(n)});
+      ve(h)}
+    function xong(){lam++;lien=sai?0:lien+1;
+      ve(the('kn-g',c.giai));var qua=lien>=5&&m<bo.length-1,
+      d=the('kt-cuoi','<b role="status">'+(sai?'Xem lại lời giải rồi làm câu khác.':'Đúng '+lien+' câu liên tiếp'+(qua?', bạn đã vững mức này.':'.'))+' Đã làm '+lam+' câu.</b><button type="button">'+(qua?'Sang mức sau':'Câu mới')+'</button>');
+      d.lastChild.addEventListener('click',function(){if(qua){m++;lien=0;lam=0}moi()});if(d.lastChild.focus)d.lastChild.focus({preventScroll:true})}
+    ve(kh.firstChild)}
+  moi();
+}
+/* Các câu luyện của bài này, số liệu ngẫu nhiên */
+(function(){
+  function lay(d){return d[Math.floor(Math.random()*d.length)]}
+  function nn(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function k0(a,b){var x;do{x=nn(a,b)}while(!x);return x}
+  function M(s){return '$'+s+'$'}
+  function tp(x,n){n=n===undefined?4:n;return String(Math.round(x*Math.pow(10,n))/Math.pow(10,n)).replace('.','{,}')}
+  function sg(b){return b>0?'+'+b:b<0?''+b:''}
+  function ngo(b){return b<0?'('+b+')':''+b}
+  function dth(h,x){x=x||'x';var s='',n=h.length-1;h.forEach(function(a,i){if(!a)return;var m=n-i,c=Math.abs(a);s+=(a<0?'-':s?'+':'')+(c===1&&m?'':c)+(m>1?x+'^{'+m+'}':m?x:'')});return s||'0'}
+  function C(d,s){var r=[d];s.forEach(function(x){if(r.indexOf(x)<0&&r.length<4)r.push(x)});return r}
+  function CM(d,s){return C(M(d),s.map(M))}
+  function Q(de,hoi,chon,giai){return {de:de,buoc:[{hoi:hoi,chon:chon}],giai:'<p>'+giai+'</p>'}}
+  /* dấu < trong công thức phải viết thành &lt; vì câu được chèn dưới dạng HTML; phương án dài thì xếp hai cột */
+  function an(s){return s.replace(/\$[^$]*\$/g,function(m){return m.replace(/</g,'&lt;')})}
+  function dai(s){return s.replace(/\\(left|right|overrightarrow|overline|vec|text)/g,'').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,function(m,a,b){return a.length>b.length?a:b}).replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$\\^_]/g,'').length>13}
+  function ba(id,ds){luyen(id,ds.map(function(d){return {ten:d[0],tao:function(){var c=d[1]();c.de=an(c.de);c.giai=an(c.giai);c.buoc.forEach(function(b){b.dai=b.chon.some(dai);b.hoi=an(b.hoi);b.chon=b.chon.map(an);if(b.xep)b.xep=b.xep.map(an)});return c}}}));
+    if(ds.length<2)document.querySelector('#'+id+' .kt-muc').style.display='none'}
+  ba('luyen-1',[['Biết độ dài và góc',function(){var a=nn(2,9),b=nn(2,9),g=lay([60,60,120,120,90,180,0]),c={60:.5,120:-.5,90:0,180:-1,0:1}[g],r=a*b*c;return Q('Cho '+M('|\\vec u|='+a)+', '+M('|\\vec v|='+b)+', góc giữa hai vectơ là '+M(g+'^\\circ')+'. Tính $\\vec u\\cdot\\vec v$','Kết quả là',CM(tp(r),[r?tp(-r):tp(a*b),tp(a*b),tp(a*b/2),tp(a+b),tp(-a*b)]),M(a+'\\cdot'+b+'\\cdot\\cos'+g+'^\\circ='+tp(r))+'.')}]]);
+  ba('luyen-2',[['1. Tính tích',function(){var a=k0(-6,6),b=k0(-6,6),c=k0(-6,6),d=k0(-6,6),r=a*c+b*d;return Q('Cho '+M('\\vec u=('+a+';'+b+')')+', '+M('\\vec v=('+c+';'+d+')')+'. Tính $\\vec u\\cdot\\vec v$','Kết quả là',CM(''+r,[''+(a*c-b*d),''+(a*d+b*c),''+(-r),''+(r+2),''+(r-3)]),M(ngo(a)+'\\cdot'+ngo(c)+'+'+ngo(b)+'\\cdot'+ngo(d)+'='+a*c+sg(b*d)+'='+r)+'.')}],
+['2. Tìm m để vuông góc',function(){var a=k0(-4,4),m=k0(-6,6),d=k0(-4,4),k=k0(-3,3),b=-a*m*k,c=d*k;/* (m;c)... */var p=k0(-5,5),q=lay([1,2,3,-1,-2]),t=q*k0(-4,4);/* (m;q).(p;t)=0 */var r0=-q*t;while(r0%p){p=k0(-5,5)}var r=r0/p;return Q('Tìm $m$ để '+M('\\vec u=(m;'+q+')')+' vuông góc với '+M('\\vec v=('+p+';'+t+')'),'Kết quả là',CM('m='+r,['m='+(-r),'m='+(r+1),'m='+(r-2),'m='+(2*r+1)]),M(dth([p,0],'m')+sg(q*t)+'=0')+', nên '+M('m='+r)+'.')}]]);
+})();
 </script>
 <script>
 

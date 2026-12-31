@@ -185,12 +185,12 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 .kn-doc{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:8px;font-size:16px;line-height:1.7;min-height:52px}
 .kn-doc b{color:var(--cd)}
 .kn-h text{font-family:var(--fb);font-weight:600;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;fill:var(--muc)}
-.kn-h .so{font-weight:400;font-size:12.5px;fill:#5b6d8d}
+.kn-h .so{font-weight:500;font-size:16px;fill:#41557d}
 .kn-h .l{stroke:#e6edf9;stroke-width:1;fill:none}.kn-h .t{stroke:#41557d;stroke-width:1.4;fill:none}.kn-h .tf{fill:#41557d}
 .kn-h .c{stroke:var(--c);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .kn-h .v{stroke:#d98200;stroke-width:2.6;fill:none;stroke-linecap:round}.kn-h .d{stroke:#c8391f;stroke-width:2.6;fill:none;stroke-linecap:round}
 .kn-h .m{stroke:#7d8fb0;stroke-width:1.6;fill:none}.kn-h .k{stroke:var(--muc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
+.kn-h .dam{stroke-width:6;stroke-opacity:.8}.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
 .kn-h .fc{fill:var(--c);fill-opacity:.13;stroke:none}.kn-h .fv{fill:#f8bd2f;fill-opacity:.38;stroke:none}.kn-h .fd{fill:#c8391f;fill-opacity:.16;stroke:none}.kn-h .fm{fill:#7d8fb0;fill-opacity:.12;stroke:none}
 .kn-h .pc{fill:var(--c);stroke:#fff;stroke-width:1.5}.kn-h .pv{fill:#d98200;stroke:#fff;stroke-width:1.5}.kn-h .pd{fill:#c8391f;stroke:#fff;stroke-width:1.5}.kn-h .pk{fill:var(--muc);stroke:#fff;stroke-width:1.5}.kn-h .pr{fill:#fff;stroke:var(--c);stroke-width:2}
 /* bài tập */
@@ -323,6 +323,31 @@ html{scroll-padding-top:58px}
  .bg .btn{width:auto;margin:8px 8px 0 0}
  .gd-mat{min-height:80px;max-height:96px;padding:8px}
 }
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+.kt-doi,.kt-de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:8px 0}.kt-de{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-doi>div{border:1.5px solid var(--cv);border-radius:6px;padding:10px 14px}.kt-doi>.am{border-color:#c8391f}.kt-doi>.am b{color:#b3301a}
+.kt-doi p,.kt-de p{margin:6px 0 0}.kt-de p{margin-top:9px}.kn-kt .kt-bang{width:100%}.kt-bang td{vertical-align:middle}
+.kt-muc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kt-muc button{background:#fff;border:1.5px solid var(--vien);border-radius:6px;min-height:40px;padding:0 13px;font:600 14.5px/1.2 var(--fb);color:var(--muc);cursor:pointer}
+.kt-muc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.kt-khung{border:1.5px solid var(--cv);border-radius:6px;padding:14px 16px}
+.kt-khung .de{font-size:17px;font-weight:600;margin:0 0 8px}.kt-khung .hoi{margin:10px 0 6px;font-weight:600}
+.kt-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:7px}.kt-chon.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt-khung .kn-o:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.kt-cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.kt-cuoi b{font-weight:600}
+.kt-cuoi button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+.kt-khung.canh::after{content:"";display:block;clear:both}.kt-khung.canh>.de{float:left;width:360px;margin:0 20px 0 0}.kt-khung.canh>*:not(.de):not(.kt-cuoi){display:flow-root}.kt-khung .de .kn-h{margin:0}.kt-khung.canh .kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-h3 .kn-h{margin:6px 0 0}
+.kt-canh{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-gap:24px;align-items:center}.kt-canh .n{font:800 16px/1.3 var(--fd);display:block;margin-bottom:4px}.kt-canh .kn-h,.kt-mau .kn-h{margin:0}
+.kt-mau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 20px}.kt-mau .kn-giai{margin-top:8px}
+.kt-hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:20px;align-items:start}.kt-hai .n{font:800 16px/1.3 var(--fd);color:var(--c);display:block;margin-bottom:4px}.kt-hai table{width:100%;margin:0}
+.co-hinh::after{content:"";display:block;clear:both}.co-hinh .kn-h{float:left;width:360px;margin:0 20px 0 0}.co-hinh>.kn-os.xep{overflow:hidden;grid-template-columns:minmax(0,1fr)!important}.kt-mau>.kn-k{margin:10px 0}.co-hinh>.kn-y{overflow:hidden}.co-hinh>.kn-g{display:flow-root}
+@media(max-width:860px){.kt-khung.canh>.de{float:none;width:auto;margin:0 0 8px}.kt-de.kt-h3,.kt-canh,.kt-mau,.kt-hai{grid-template-columns:minmax(0,1fr)}.kt-canh,.kt-hai{grid-gap:10px}.co-hinh .kn-h{float:none;width:auto;margin:0 0 8px}}
+@media(max-width:640px){.kt-de:not(.kt-h3){grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
+.kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
+.kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
+.kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="bg ds">
@@ -347,17 +372,26 @@ html{scroll-padding-top:58px}
 <div class="section-card" id="muc-2"><h2 class="section-title">2. Miền nghiệm của hệ</h2>
 <div class="kn-k kn-kt"><span class="n">Miền nghiệm</span><p><strong>Miền nghiệm</strong> của hệ là phần giao các miền nghiệm của từng bất phương trình.</p>
 <p>Cách làm: trên cùng một mặt phẳng toạ độ, với mỗi bất phương trình, vẽ đường bờ rồi <strong>gạch bỏ</strong> nửa mặt phẳng không thuộc miền nghiệm. Phần không bị gạch là miền nghiệm của hệ.</p></div>
-<div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>Biểu diễn miền nghiệm của hệ $\begin{cases}x+y\le6\\x\le4\\x\ge0\\y\ge0\end{cases}$ và tìm toạ độ các đỉnh.</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Hai điều kiện <span class="kn-nw">$x\ge0$,</span> $y\ge0$ cho góc phần tư thứ nhất, kể cả hai trục.</p>
+<div class="kn-k kn-vd kt-canh"><div><span class="n">Ví dụ 2</span><p>Biểu diễn miền nghiệm của hệ $\begin{cases}x+y\le6\\x\le4\\x\ge0\\y\ge0\end{cases}$ và tìm toạ độ các đỉnh.</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Hai điều kiện <span class="kn-nw">$x\ge0$,</span> $y\ge0$ cho góc phần tư thứ nhất, kể cả hai trục.</p>
 <p>$x\le4$ cho phần bên trái đường thẳng <span class="kn-nw">$x=4$.</span> $x+y\le6$ cho phần chứa gốc toạ độ của đường thẳng <span class="kn-nw">$x+y=6$.</span></p>
-<p>Đường thẳng $x=4$ cắt $x+y=6$ tại <span class="kn-nw">$(4;2)$.</span> Miền nghiệm là miền tứ giác $OABC$ với <span class="kn-nw">$O(0;0)$,</span> <span class="kn-nw">$A(4;0)$,</span> <span class="kn-nw">$B(4;2)$,</span> <span class="kn-nw">$C(0;6)$.</span></p></div></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Phần tô màu là miền nghiệm. Giao của các miền nghiệm trong ví dụ này là một miền đa giác.</figcaption></figure>
+<p>Đường thẳng $x=4$ cắt $x+y=6$ tại <span class="kn-nw">$(4;2)$.</span> Miền nghiệm là miền tứ giác $OABC$ với <span class="kn-nw">$O(0;0)$,</span> <span class="kn-nw">$A(4;0)$,</span> <span class="kn-nw">$B(4;2)$,</span> <span class="kn-nw">$C(0;6)$.</span></p></div></div><figure class="kn-h" id="h1"><figcaption class="tex">Miền nghiệm: phần tô màu.</figcaption></figure></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Tìm các đỉnh của miền nghiệm của hệ <span class="kn-nw">$\begin{cases}x+2y\le8\\x-y\le2\\x\ge0\\y\ge0\end{cases}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Đường thẳng $x+2y=8$ cắt $Oy$ tại <span class="kn-nw">$(0;4)$.</span> Đường thẳng $x-y=2$ cắt $Ox$ tại <span class="kn-nw">$(2;0)$.</span></p>
 <p>Hai đường thẳng cắt nhau: từ $x=y+2$ có <span class="kn-nw">$y+2+2y=8$,</span> <span class="kn-nw">$y=2$,</span> <span class="kn-nw">$x=4$.</span></p>
 <p>Các đỉnh: <span class="kn-nw">$(0;0)$,</span> <span class="kn-nw">$(2;0)$,</span> <span class="kn-nw">$(4;2)$,</span> <span class="kn-nw">$(0;4)$.</span></p></div></details></div>
 </div>
+<div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Tìm đỉnh của miền nghiệm</h2>
+<div class="kn-k kn-cy"><p><strong>Nhớ lại.</strong> Mỗi đỉnh là giao của hai đường thẳng. Giải hệ hai phương trình bậc nhất hai ẩn (lớp 9) để có toạ độ.</p></div>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Bốn bước làm bài</span><ol><li>Đổi mọi dấu <span class="kn-nw">$\le$,</span> $\ge$ thành dấu $=$ để có các đường thẳng.</li><li>Nhìn hình, xem đỉnh là giao của hai đường nào.</li><li>Giải hệ hai phương trình đó.</li><li>Thay toạ độ tìm được vào các bất phương trình còn lại. Không thoả mãn thì loại.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Tìm giao của $x+y=5$ và <span class="kn-nw">$x-y=1$.</span></p><div class="kn-giai"><p>Cộng hai vế: <span class="kn-nw">$2x=6$,</span> <span class="kn-nw">$x=3$,</span> rồi <span class="kn-nw">$y=2$.</span></p><p>Giao điểm <span class="kn-nw">$(3;2)$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $x+y=6$ và $x=2$</p><p>2) $x+y=7$ và $x-y=3$</p><p>3) $2x+y=8$ và $y=2$</p><p>4) $x+2y=8$ và $x=0$</p><p>5) $2x+y=7$ và $x+y=4$</p><p>6) $x+2y=10$ và $3x-2y=6$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $(2;4)$</span> <span>2) $(5;2)$</span> <span>3) $(3;2)$</span> <span>4) $(0;4)$</span> <span>5) $(3;1)$</span> <span>6) $(4;3)$</span></p></div></details></div>
+</div>
 <div class="section-card" id="muc-3"><h2 class="section-title">3. Tìm giá trị lớn nhất, nhỏ nhất trên miền đa giác</h2>
-<div class="kn-k kn-hd"><span class="n">Hoạt động 2. Đẩy một đường thẳng</span><p>Trên miền $OABC$ ở ví dụ trên, xét <span class="kn-nw">$F=2x+3y$.</span> Các điểm có cùng giá trị $F$ nằm trên một đường thẳng <span class="kn-nw">$2x+3y=F$.</span> Kéo thanh trượt để tăng $F$ và xem đường thẳng rời khỏi miền đa giác ở đâu.</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Các đường thẳng song song với nhau và đi dần lên trên. Lần cuối cùng còn chạm vào miền là tại đỉnh <span class="kn-nw">$C(0;6)$,</span> khi <span class="kn-nw">$F=18$.</span> Tương tự, giá trị nhỏ nhất là $F=0$ tại <span class="kn-nw">$O$.</span></p></div></details></div>
-<figure class="kn-h" id="h2"><figcaption class="tex">Đường màu cam là <span class="kn-nw">$2x+3y=F$.</span> Nó chạm miền đa giác lần cuối tại một đỉnh.</figcaption></figure>
+<div class="kn-k kn-hd kt-canh"><div><span class="n">Hoạt động 2. Đẩy một đường thẳng</span><p>Trên miền $OABC$ ở ví dụ trên, xét <span class="kn-nw">$F=2x+3y$.</span> Các điểm có cùng giá trị $F$ nằm trên một đường thẳng <span class="kn-nw">$2x+3y=F$.</span> Kéo thanh trượt để tăng $F$ và xem đường thẳng rời khỏi miền đa giác ở đâu.</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Các đường thẳng song song với nhau và đi dần lên trên. Lần cuối cùng còn chạm vào miền là tại đỉnh <span class="kn-nw">$C(0;6)$,</span> khi <span class="kn-nw">$F=18$.</span> Tương tự, giá trị nhỏ nhất là $F=0$ tại <span class="kn-nw">$O$.</span></p></div></details></div><figure class="kn-h" id="h2"><figcaption class="tex">Đường cam: <span class="kn-nw">$2x+3y=F$.</span></figcaption></figure></div>
 <div class="kn-k kn-kt"><span class="n">Giá trị lớn nhất, nhỏ nhất đạt tại đỉnh</span><p>Biểu thức $F(x;y)=ax+by$ xác định trên một <strong>miền đa giác</strong> đạt giá trị lớn nhất hoặc nhỏ nhất tại một trong các đỉnh của đa giác.</p>
 <p>Vì thế chỉ cần tính $F$ tại các đỉnh rồi so sánh.</p></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 3. May túi vải</span><p>Mỗi túi loại I cần 1 m vải và 2 giờ may, lãi 40 nghìn đồng. Mỗi túi loại II cần 1 m vải và 1 giờ may, lãi 30 nghìn đồng. Xưởng có 50 m vải và 80 giờ công. Nên may mỗi loại bao nhiêu chiếc để lãi nhiều nhất?</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Gọi <span class="kn-nw">$x$,</span> $y$ là số túi loại I và loại II. Ta có hệ <span class="kn-nw">$\begin{cases}x+y\le50\\2x+y\le80\\x\ge0\\y\ge0\end{cases}$.</span></p>
@@ -368,13 +402,15 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Tìm giá trị lớn nhất và nhỏ nhất của $F=x-2y$ trên miền nghiệm của hệ ở Luyện tập 1.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Tại <span class="kn-nw">$(0;0)$:</span> <span class="kn-nw">$F=0$.</span> Tại <span class="kn-nw">$(2;0)$:</span> <span class="kn-nw">$F=2$.</span> Tại <span class="kn-nw">$(4;2)$:</span> <span class="kn-nw">$F=0$.</span> Tại <span class="kn-nw">$(0;4)$:</span> <span class="kn-nw">$F=-8$.</span></p>
 <p>Giá trị lớn nhất là 2 tại <span class="kn-nw">$(2;0)$,</span> giá trị nhỏ nhất là $-8$ tại <span class="kn-nw">$(0;4)$.</span></p></div></details></div>
 </div>
-<div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
-<div class="kn-k kn-vdg"><span class="n">Vận dụng 1. Khẩu phần ăn</span><p>Một người cần ít nhất 60 đơn vị vitamin A và 40 đơn vị vitamin C mỗi ngày. Mỗi hộp sữa chua có 10 đơn vị A, 20 đơn vị C, giá 8 nghìn đồng. Mỗi ly nước ép có 30 đơn vị A, 10 đơn vị C, giá 12 nghìn đồng. Người đó dùng không quá 6 hộp sữa chua và không quá 6 ly nước ép mỗi ngày. Tìm cách mua rẻ nhất.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Gọi <span class="kn-nw">$x$,</span> $y$ là số hộp sữa chua và số ly nước ép, <span class="kn-nw">$0\le x\le6$,</span> <span class="kn-nw">$0\le y\le6$.</span></p>
-<p><span class="kn-nw">$10x+30y\ge60\Leftrightarrow x+3y\ge6$;</span> <span class="kn-nw">$20x+10y\ge40\Leftrightarrow2x+y\ge4$.</span> Chi phí <span class="kn-nw">$F=8x+12y$.</span></p>
-<p>Hai đường thẳng $x+3y=6$ và $2x+y=4$ cắt nhau tại <span class="kn-nw">$\left(\dfrac65;\dfrac85\right)$.</span> Miền nghiệm là miền đa giác có các đỉnh <span class="kn-nw">$(6;0)$,</span> <span class="kn-nw">$(6;6)$,</span> <span class="kn-nw">$(0;6)$,</span> $(0;4)$ và <span class="kn-nw">$\left(\dfrac65;\dfrac85\right)$,</span> với $F$ lần lượt là 48, 120, 72, 48 và 28,8.</p>
-<p>Đỉnh cho $F$ nhỏ nhất không nguyên, mà số hộp và số ly phải nguyên. Các cặp số nguyên có $F$ dưới 36 là những cặp có <span class="kn-nw">$2x+3y\le8$.</span> Trong các cặp đó chỉ có $(1;2)$ thoả mãn cả hai điều kiện: $1+6=7\ge6$ và <span class="kn-nw">$2+2=4\ge4$,</span> với <span class="kn-nw">$F=32$.</span></p>
-<p>Vậy mua 1 hộp sữa chua và 2 ly nước ép, hết 32 nghìn đồng.</p></div></details></div>
-<div class="kn-k kn-cy"><span class="n">Đỉnh không nguyên</span><p>Khi <span class="kn-nw">$x$,</span> $y$ là số lượng mà đỉnh tối ưu lại không nguyên, không được làm tròn tuỳ ý. Phải kiểm tra các điểm nguyên gần đó có thuộc miền nghiệm không.</p></div>
+<div class="section-card" id="ki-thuat-2"><h2 class="section-title">Kĩ thuật. Tìm giá trị lớn nhất, nhỏ nhất tại các đỉnh</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Lập bảng: hàng trên ghi các đỉnh, hàng dưới ghi giá trị của <span class="kn-nw">$F$.</span></li><li>Thay từng đỉnh vào <span class="kn-nw">$F$.</span></li><li>Số lớn nhất là giá trị lớn nhất, số nhỏ nhất là giá trị nhỏ nhất.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Miền nghiệm có các đỉnh <span class="kn-nw">$(0;0)$,</span> <span class="kn-nw">$(4;0)$,</span> <span class="kn-nw">$(3;2)$,</span> <span class="kn-nw">$(0;3)$.</span> Tìm giá trị lớn nhất của <span class="kn-nw">$F=2x+3y$.</span></p><div class="kt-ngang"><table class="kt-bang"><tr><th>Đỉnh</th><th>$(0;0)$</th><th>$(4;0)$</th><th>$(3;2)$</th><th>$(0;3)$</th></tr><tr><td>$F$</td><td>$0$</td><td>$8$</td><td>$12$</td><td>$9$</td></tr></table></div><div class="kn-giai"><p>Giá trị lớn nhất là <span class="kn-nw">$12$,</span> khi <span class="kn-nw">$x=3$,</span> <span class="kn-nw">$y=2$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-2"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c2"><p>1) Vẫn bốn đỉnh đó, <span class="kn-nw">$F=x+y$.</span> Giá trị lớn nhất?</p><p>2) <span class="kn-nw">$F=5x+y$.</span> Giá trị lớn nhất?</p><p>3) <span class="kn-nw">$F=x+4y$.</span> Giá trị lớn nhất?</p><p>4) <span class="kn-nw">$F=x-y$.</span> Giá trị nhỏ nhất?</p><p>5) <span class="kn-nw">$F=-2x+y$.</span> Giá trị nhỏ nhất?</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) <span class="kn-nw">$0;4;5;3$.</span> Lớn nhất là $5$ tại $(3;2)$</span> <span>2) <span class="kn-nw">$0;20;17;3$.</span> Lớn nhất là $20$ tại $(4;0)$</span> <span>3) <span class="kn-nw">$0;4;11;12$.</span> Lớn nhất là $12$ tại $(0;3)$</span> <span>4) <span class="kn-nw">$0;4;1;-3$.</span> Nhỏ nhất là $-3$ tại $(0;3)$</span> <span>5) <span class="kn-nw">$0;-8;-4;3$.</span> Nhỏ nhất là $-8$ tại $(4;0)$</span></p></div></details></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
 <p class="kn-pt">Phần I. Chọn một phương án đúng</p>
@@ -391,6 +427,16 @@ html{scroll-padding-top:58px}
 <div class="kn-cau" data-d="8"><div class="h"><b>Câu 2.</b> Tính diện tích miền nghiệm của hệ <span class="kn-nw">$\begin{cases}x+y\le4\\x\ge0\\y\ge0\end{cases}$.</span></div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 2"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p>Tam giác vuông có hai cạnh góc vuông bằng 4: <span class="kn-nw">$\dfrac12\cdot4\cdot4=8$.</span></p></div></div>
 <div class="kn-cau" data-d="26"><div class="h"><b>Câu 3.</b> Một cửa hàng bán $x$ bó hoa hồng lãi 3 chục nghìn đồng mỗi bó và $y$ bó hoa cúc lãi 2 chục nghìn đồng mỗi bó. Mỗi ngày gói không quá 10 bó, trong đó hoa hồng không quá 6 bó. Lãi lớn nhất mỗi ngày là bao nhiêu chục nghìn đồng?</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 3"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p>$F=3x+2y$ với <span class="kn-nw">$x+y\le10$,</span> <span class="kn-nw">$0\le x\le6$,</span> <span class="kn-nw">$y\ge0$.</span> Tại đỉnh <span class="kn-nw">$(6;4)$:</span> <span class="kn-nw">$F=18+8=26$.</span></p></div></div>
 <div class="kn-diem"><b aria-live="polite"></b><button type="button" class="kn-lai">Làm lại</button></div>
+</div>
+<div class="section-card" id="nang-cao"><h2 class="section-title">Vận dụng</h2>
+<p>Làm phần này sau khi đã chắc các bài ở trên.</p>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng 1. Khẩu phần ăn</span><p>Một người cần ít nhất 60 đơn vị vitamin A và 40 đơn vị vitamin C mỗi ngày. Mỗi hộp sữa chua có 10 đơn vị A, 20 đơn vị C, giá 8 nghìn đồng. Mỗi ly nước ép có 30 đơn vị A, 10 đơn vị C, giá 12 nghìn đồng. Người đó dùng không quá 6 hộp sữa chua và không quá 6 ly nước ép mỗi ngày. Tìm cách mua rẻ nhất.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Gọi <span class="kn-nw">$x$,</span> $y$ là số hộp sữa chua và số ly nước ép, <span class="kn-nw">$0\le x\le6$,</span> <span class="kn-nw">$0\le y\le6$.</span></p>
+<p><span class="kn-nw">$10x+30y\ge60\Leftrightarrow x+3y\ge6$;</span> <span class="kn-nw">$20x+10y\ge40\Leftrightarrow2x+y\ge4$.</span> Chi phí <span class="kn-nw">$F=8x+12y$.</span></p>
+<p>Hai đường thẳng $x+3y=6$ và $2x+y=4$ cắt nhau tại <span class="kn-nw">$\left(\dfrac65;\dfrac85\right)$.</span> Miền nghiệm là miền đa giác có các đỉnh <span class="kn-nw">$(6;0)$,</span> <span class="kn-nw">$(6;6)$,</span> <span class="kn-nw">$(0;6)$,</span> $(0;4)$ và <span class="kn-nw">$\left(\dfrac65;\dfrac85\right)$,</span> với $F$ lần lượt là 48, 120, 72, 48 và 28,8.</p>
+<p>Đỉnh cho $F$ nhỏ nhất không nguyên, mà số hộp và số ly phải nguyên. Các cặp số nguyên có $F$ dưới 36 là những cặp có <span class="kn-nw">$2x+3y\le8$.</span> Trong các cặp đó chỉ có $(1;2)$ thoả mãn cả hai điều kiện: $1+6=7\ge6$ và <span class="kn-nw">$2+2=4\ge4$,</span> với <span class="kn-nw">$F=32$.</span></p>
+<p>Vậy mua 1 hộp sữa chua và 2 ly nước ép, hết 32 nghìn đồng.</p></div></details></div>
+<div class="kn-k kn-cy"><span class="n">Đỉnh không nguyên</span><p>Khi <span class="kn-nw">$x$,</span> $y$ là số lượng mà đỉnh tối ưu lại không nguyên, không được làm tròn tuỳ ý. Phải kiểm tra các điểm nguyên gần đó có thuộc miền nghiệm không.</p></div>
+
 </div>
 </main></div>
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài trước<a href="BaiGiang10_B03_BPTBacNhatHaiAn.html">Bài 3. Bất phương trình bậc nhất hai ẩn</a></p><p>Bài tiếp theo<a href="BaiGiang10_B05_GTLGGoc0Den180.html">Bài 5. Giá trị lượng giác của một góc từ 0° đến 180°</a></p></div></div></footer>
@@ -409,16 +455,17 @@ var K=(function(){
         var n=l.firstChild,i=l.lastChild,ghi=function(){n.innerHTML=t[1]+(t[6]===''?'':' = '+so(p[t[0]],t[4]<.1?2:t[4]<1?(t[4]*10%1?2:1):0)+(t[6]||''))};
         i.addEventListener('input',function(){p[t[0]]=+i.value;ghi();ve2()});i.addEventListener('change',function(){p[t[0]]=+i.value;ghi();ve2()});ghi();dk.appendChild(l);t.o=i;t.g=ghi})}
     if(c.doc!==0){doc=document.createElement('div');doc.className='kn-doc';doc.hidden=true;F.insertBefore(doc,cap)}
-    function ve2(){var W=Math.max(260,s.clientWidth||600),r=ve(W,p),t=r[2];s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
+    function ve2(){var W=Math.max(260,F.clientWidth||600),r=ve(W,p),t=r[2];if(r[3])W=Math.round(r[3]);s.style.width=r[3]?W+'px':'';s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
     ve2();addEventListener('resize',ve2);addEventListener('load',ve2);
     return {s:s,p:p,ve:ve2,dat:function(k,v){p[k]=v;c.thanh.forEach(function(t){if(t[0]===k){t.o.value=v;t.g()}});ve2()}};
   }
   /* Hình phẳng: c.x, c.y là khoảng nhìn, c.deu = 1 thì hai trục cùng tỉ lệ, c.truc = 0 thì bỏ trục */
   function dt(id,c){return khung(id,c,function(W,p){
     var x0=c.x[0],x1=c.x[1],y0=c.y[0],y1=c.y[1],u=W/(x1-x0),H=c.deu?(y1-y0)*u:Math.min(c.cao||380,Math.max(230,W*.68));
-    var tran=c.cao||460;if(c.truc!==0&&tran>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
-    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
-    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),i,b;
+    var tran=c.cao||360,W0=0;if(c.truc!==0&&c.cao>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
+    /* hai trục cùng tỉ lệ: khung hẹp lại vừa hình, không kéo dài trục để lấp chỗ trống */
+    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);W0=W=Math.max(260,u*(x1-x0));var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
+    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),nh='',i,b;
     o+='<defs><clipPath id="'+ma+'"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
     function buoc(k,q){b=q||1;while(b*k<(k===u?30:24))b*=(String(b).charAt(0)==='2'?2.5:2);return b}
     if(c.truc!==0){
@@ -427,10 +474,10 @@ var K=(function(){
       for(i=Math.ceil(y0/by);i*by<=y1;i++)o+='<path class="l" d="M0 '+f1(Y(i*by))+'H'+W+'"/>';
       var ax=Math.min(Math.max(y0,0),y1),ay=Math.min(Math.max(x0,0),x1);
       o+='<path class="t" d="M0 '+f1(Y(ax))+'H'+(W-2)+'M'+f1(X(ay))+' '+H+'V2"/><path class="tf" d="M'+W+' '+f1(Y(ax))+'l-9 -4v8zM'+f1(X(ay))+' 0l-4 9h8z"/>';
-      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)o+='<text class="so" text-anchor="middle" x="'+f1(X(n))+'" y="'+f1(Math.min(H-4,Y(ax)+15))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
-      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)o+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-6))+'" y="'+f1(Y(n)+4)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
-      if(x0<=0&&y0<=0)o+='<text class="so" text-anchor="end" x="'+f1(X(0)-5)+'" y="'+f1(Y(0)+15)+'">O</text>';
-      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+9)+'" y="13">'+(c.ty||'y')+'</text>';
+      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)nh+='<text class="so" text-anchor="middle" x="'+f1(X(n)-(n<0?4:0))+'" y="'+f1(Math.min(H-4,Y(ax)+19))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
+      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)nh+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-8))+'" y="'+f1(Y(n)+5)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
+      if(x0<=0&&y0<=0)nh+='<text class="so" text-anchor="end" x="'+f1(X(0)-7)+'" y="'+f1(Y(0)+19)+'">O</text>';
+      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+11)+'" y="16">'+(c.ty||'y')+'</text>';
     }
     var d='',chu='';
     function duong(ds,k){d+='<path class="'+(k||'c')+'" d="'+ds+'"/>'}
@@ -446,10 +493,10 @@ var K=(function(){
       da:function(ds,k){d+='<path class="'+(k||'fc')+'" d="M'+ds.map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L')+'Z"/>'},
       mien:function(f,a,b2,k,day){var t='',j,x;day=day||0;for(j=0;j<=80;j++){x=a+(b2-a)*j/80;t+='L'+f1(X(x))+' '+f1(Y(f(x)))}d+='<path class="'+(k||'fc')+'" d="M'+f1(X(a))+' '+f1(Y(day))+t+'L'+f1(X(b2))+' '+f1(Y(day))+'Z"/>'},
       diem:function(a,b2,t,k,dx,dy){chu+='<circle class="'+(k||'pk')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" r="5"/>';if(t)g.chu(a,b2,t,dx===undefined?9:dx,dy===undefined?-9:dy)},
-      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="15" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
+      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="19" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
       vuong:function(a,b2,e,f,k,l){/* góc vuông tại (a,b), hướng (e,f) */l=l||12/u;var n=Math.sqrt(e*e+f*f),ex=e/n*l,ey=f/n*l;duong('M'+[[a+ex,b2+ey],[a+ex-ey,b2+ey+ex],[a-ey,b2+ex]].map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L'),k||'m')}
     };
-    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+chu,H,t];
+    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+nh+chu,H,t,W0];
   })}
   /* Khối đa diện: c.d đỉnh, c.m mặt, c.th đoạn thêm, c.vg góc vuông, c.gc góc, c.to mặt tô. Cạnh khuất tự thành nét đứt */
   function kh(id,c){
@@ -508,9 +555,53 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-1.5,8],y:[-1.2,7.2],deu:1,cao:360,ve:function(g){g.da([[0,0],[4,0],[4,2],[0,6]],'fc');g.dt(1,1,-6,'c');g.dt(1,0,-4,'v');g.diem(4,0,'A','pk',10,-10);g.diem(4,2,'B','pk',10,-8);g.diem(0,6,'C','pk',10,-8);g.chu(5.7,.6,'x + y = 6',22,-12);g.chu(4,6.3,'x = 4',8,0)}});
+K.dt('h1',{x:[-1.5,8],y:[-1.2,7.2],deu:1,cao:360,ve:function(g){g.da([[0,0],[4,0],[4,2],[0,6]],'fc');g.dt(1,1,-6,'c');g.dt(1,0,-4,'v');g.diem(4,0,'A','pk',10,-10);g.diem(4,2,'B','pk',10,-8);g.diem(0,6,'C','pk',10,-8);g.chu(5.7,.6,'x + y = 6',-8,-46,'start');g.chu(4,6.3,'x = 4',8,0)}});
 K.dt('h2',{x:[-1.5,8],y:[-1.2,7.2],deu:1,cao:360,thanh:[['F','F',0,22,1,8]],ve:function(g,p){g.da([[0,0],[4,0],[4,2],[0,6]],'fc');g.doan(0,0,4,0,'c');g.doan(4,0,4,2,'c');g.doan(4,2,0,6,'c');g.doan(0,6,0,0,'c');g.dt(2,3,-p.F,'v');g.diem(4,0,'A','pk',10,-10);g.diem(4,2,'B','pk',10,-8);g.diem(0,6,'C','pk',10,-8);return p.F===0?'F = 0: đường thẳng chỉ chạm miền tại <b>O</b>':p.F<18?'Đường thẳng còn cắt miền đa giác, F còn tăng được':p.F===18?'F = 18: đường thẳng chỉ còn chạm miền tại <b>C(0; 6)</b>':'Đường thẳng đã ra ngoài miền: không có điểm nào của miền cho F = '+p.F}});
 K.bt();
+/* ===== Luyện lặp lại. bo = [{ten, tao}], tao() trả về {de, ve (hàm vẽ hình trong de, nếu có), buoc:[{hoi, chon:[đúng, sai, sai...], xep}], giai}. Phương án đúng luôn viết đầu, máy tự trộn, trừ khi có xep là thứ tự cố định ===== */
+function luyen(id,bo){
+  var g=document.getElementById(id),muc=document.createElement('div'),kh=document.createElement('div'),m=0,lien=0,lam=0,cho=Promise.resolve();
+  muc.className='kt-muc';kh.className='kt-khung';g.appendChild(muc);g.appendChild(kh);
+  bo.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent=b.ten;n.addEventListener('click',function(){m=i;lien=0;lam=0;moi()});muc.appendChild(n)});
+  function ve(x){if(window.MathJax&&MathJax.typesetPromise)cho=cho.then(function(){return MathJax.typesetPromise([x])}).catch(function(){})}
+  function the(l,h){var d=document.createElement('div');d.className=l;d.innerHTML=h;kh.appendChild(d);return d}
+  function moi(){
+    var c=bo[m].tao(),sai=0;if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([kh]);kh.innerHTML='';
+    [].forEach.call(muc.children,function(n,i){n.setAttribute('aria-pressed',i===m)});
+    kh.classList.toggle('canh',!!c.ve);the('de',c.de);if(c.ve)c.ve();buoc(0);
+    function buoc(k){
+      if(k===c.buoc.length){xong();return}
+      var b=c.buoc[k],h=the('','<p class="hoi">'+b.hoi+'</p><div class="kt-chon'+(b.chon.length===4?(b.dai?' b2':' b4'):'')+'"></div>'),o=h.lastChild,ds=b.chon.map(function(t,i){return [t,i===0]});
+      if(b.xep)ds.sort(function(p,q){return b.xep.indexOf(p[0])-b.xep.indexOf(q[0])});else for(var i=ds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ds[i];ds[i]=ds[j];ds[j]=t}
+      ds.forEach(function(d){var n=document.createElement('button');n.type='button';n.className='kn-o';n.innerHTML='<span>'+d[0]+'</span>';if(d[1])n.setAttribute('data-dung','');
+        n.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true;if(x.hasAttribute('data-dung'))x.classList.add('dung')});if(!d[1]){n.classList.add('sai');sai=1}buoc(k+1)});o.appendChild(n)});
+      ve(h)}
+    function xong(){lam++;lien=sai?0:lien+1;
+      ve(the('kn-g',c.giai));var qua=lien>=5&&m<bo.length-1,
+      d=the('kt-cuoi','<b role="status">'+(sai?'Xem lại lời giải rồi làm câu khác.':'Đúng '+lien+' câu liên tiếp'+(qua?', bạn đã vững mức này.':'.'))+' Đã làm '+lam+' câu.</b><button type="button">'+(qua?'Sang mức sau':'Câu mới')+'</button>');
+      d.lastChild.addEventListener('click',function(){if(qua){m++;lien=0;lam=0}moi()});if(d.lastChild.focus)d.lastChild.focus({preventScroll:true})}
+    ve(kh.firstChild)}
+  moi();
+}
+/* Các câu luyện của bài này, số liệu ngẫu nhiên */
+(function(){
+  function lay(d){return d[Math.floor(Math.random()*d.length)]}
+  function nn(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function k0(a,b){var x;do{x=nn(a,b)}while(!x);return x}
+  function M(s){return '$'+s+'$'}
+  function sg(b){return b>0?'+'+b:b<0?''+b:''}
+  function hai(a,b,c){var s='';[[a,'x'],[b,'y'],[c||0,'']].forEach(function(t){if(!t[0])return;var k=Math.abs(t[0]);s+=(t[0]<0?'-':s?'+':'')+(k===1&&t[1]?'':k)+t[1]});return s||'0'}
+  function C(d,s){var r=[d];s.forEach(function(x){if(r.indexOf(x)<0&&r.length<4)r.push(x)});return r}
+  function CM(d,s){return C(M(d),s.map(M))}
+  function Q(de,hoi,chon,giai){return {de:de,buoc:[{hoi:hoi,chon:chon}],giai:'<p>'+giai+'</p>'}}
+  /* dấu < trong công thức phải viết thành &lt; vì câu được chèn dưới dạng HTML; phương án dài thì xếp hai cột */
+  function an(s){return s.replace(/\$[^$]*\$/g,function(m){return m.replace(/</g,'&lt;')})}
+  function dai(s){return s.replace(/\\(left|right|overrightarrow|overline|vec|text)/g,'').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,function(m,a,b){return a.length>b.length?a:b}).replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$\\^_]/g,'').length>13}
+  function ba(id,ds){luyen(id,ds.map(function(d){return {ten:d[0],tao:function(){var c=d[1]();c.de=an(c.de);c.giai=an(c.giai);c.buoc.forEach(function(b){b.dai=b.chon.some(dai);b.hoi=an(b.hoi);b.chon=b.chon.map(an);if(b.xep)b.xep=b.xep.map(an)});return c}}}));
+    if(ds.length<2)document.querySelector('#'+id+' .kt-muc').style.display='none'}
+  ba('luyen-1',[['Tìm giao điểm',function(){var x=nn(0,7),y=nn(0,7),a,b,c,d;do{a=nn(1,3);b=k0(-2,3);c=nn(1,3);d=k0(-3,3)}while(a*d===b*c);return Q('Tìm giao của '+M(hai(a,b)+'='+(a*x+b*y))+' và '+M(hai(c,d)+'='+(c*x+d*y)),'Giao điểm là',CM('('+x+';'+y+')',['('+y+';'+x+')','('+(x+1)+';'+y+')','('+x+';'+(y+1)+')','('+(x+1)+';'+(y+1)+')']),'Giải hệ hai phương trình được '+M('x='+x)+', '+M('y='+y)+'. Thay lại: '+M(a+'\\cdot'+x+sg(b)+'\\cdot'+y+'='+(a*x+b*y))+'.')}]]);
+  ba('luyen-2',[['Tính F tại các đỉnh',function(){var D=lay([[[0,0],[5,0],[3,4],[0,6]],[[0,0],[6,0],[4,3],[0,5]],[[1,1],[7,1],[4,5],[1,6]],[[0,2],[4,0],[6,4],[2,6]]]),a,b,v,lon=nn(0,1);do{a=k0(-4,5);b=k0(-4,5);v=D.map(function(p){return a*p[0]+b*p[1]})}while(v.slice().sort().some(function(x,i,s){return i&&x===s[i-1]}));var m=lon?Math.max.apply(0,v):Math.min.apply(0,v),i=v.indexOf(m);return Q('Miền nghiệm có các đỉnh '+D.map(function(p){return '$('+p[0]+';'+p[1]+')$'}).join(', ')+'. Tìm giá trị '+(lon?'lớn nhất':'nhỏ nhất')+' của '+M('F='+hai(a,b)),'Giá trị đó là',CM(''+m,v.map(String)),'Các giá trị lần lượt là '+M(v.join(';\\ '))+'. '+(lon?'Lớn nhất':'Nhỏ nhất')+' là '+M(m)+' tại '+M('('+D[i][0]+';'+D[i][1]+')')+'.')}]]);
+})();
 </script>
 <script>
 

@@ -185,12 +185,12 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 .kn-doc{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:8px;font-size:16px;line-height:1.7;min-height:52px}
 .kn-doc b{color:var(--cd)}
 .kn-h text{font-family:var(--fb);font-weight:600;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;fill:var(--muc)}
-.kn-h .so{font-weight:400;font-size:12.5px;fill:#5b6d8d}
+.kn-h .so{font-weight:500;font-size:16px;fill:#41557d}
 .kn-h .l{stroke:#e6edf9;stroke-width:1;fill:none}.kn-h .t{stroke:#41557d;stroke-width:1.4;fill:none}.kn-h .tf{fill:#41557d}
 .kn-h .c{stroke:var(--c);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .kn-h .v{stroke:#d98200;stroke-width:2.6;fill:none;stroke-linecap:round}.kn-h .d{stroke:#c8391f;stroke-width:2.6;fill:none;stroke-linecap:round}
 .kn-h .m{stroke:#7d8fb0;stroke-width:1.6;fill:none}.kn-h .k{stroke:var(--muc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
+.kn-h .dam{stroke-width:6;stroke-opacity:.8}.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
 .kn-h .fc{fill:var(--c);fill-opacity:.13;stroke:none}.kn-h .fv{fill:#f8bd2f;fill-opacity:.38;stroke:none}.kn-h .fd{fill:#c8391f;fill-opacity:.16;stroke:none}.kn-h .fm{fill:#7d8fb0;fill-opacity:.12;stroke:none}
 .kn-h .pc{fill:var(--c);stroke:#fff;stroke-width:1.5}.kn-h .pv{fill:#d98200;stroke:#fff;stroke-width:1.5}.kn-h .pd{fill:#c8391f;stroke:#fff;stroke-width:1.5}.kn-h .pk{fill:var(--muc);stroke:#fff;stroke-width:1.5}.kn-h .pr{fill:#fff;stroke:var(--c);stroke-width:2}
 /* bài tập */
@@ -323,6 +323,31 @@ html{scroll-padding-top:58px}
  .bg .btn{width:auto;margin:8px 8px 0 0}
  .gd-mat{min-height:80px;max-height:96px;padding:8px}
 }
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+.kt-doi,.kt-de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:8px 0}.kt-de{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-doi>div{border:1.5px solid var(--cv);border-radius:6px;padding:10px 14px}.kt-doi>.am{border-color:#c8391f}.kt-doi>.am b{color:#b3301a}
+.kt-doi p,.kt-de p{margin:6px 0 0}.kt-de p{margin-top:9px}.kn-kt .kt-bang{width:100%}.kt-bang td{vertical-align:middle}
+.kt-muc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kt-muc button{background:#fff;border:1.5px solid var(--vien);border-radius:6px;min-height:40px;padding:0 13px;font:600 14.5px/1.2 var(--fb);color:var(--muc);cursor:pointer}
+.kt-muc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.kt-khung{border:1.5px solid var(--cv);border-radius:6px;padding:14px 16px}
+.kt-khung .de{font-size:17px;font-weight:600;margin:0 0 8px}.kt-khung .hoi{margin:10px 0 6px;font-weight:600}
+.kt-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:7px}.kt-chon.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt-khung .kn-o:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.kt-cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.kt-cuoi b{font-weight:600}
+.kt-cuoi button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+.kt-khung.canh::after{content:"";display:block;clear:both}.kt-khung.canh>.de{float:left;width:360px;margin:0 20px 0 0}.kt-khung.canh>*:not(.de):not(.kt-cuoi){display:flow-root}.kt-khung .de .kn-h{margin:0}.kt-khung.canh .kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-h3 .kn-h{margin:6px 0 0}
+.kt-canh{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-gap:24px;align-items:center}.kt-canh .n{font:800 16px/1.3 var(--fd);display:block;margin-bottom:4px}.kt-canh .kn-h,.kt-mau .kn-h{margin:0}
+.kt-mau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 20px}.kt-mau .kn-giai{margin-top:8px}
+.kt-hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:20px;align-items:start}.kt-hai .n{font:800 16px/1.3 var(--fd);color:var(--c);display:block;margin-bottom:4px}.kt-hai table{width:100%;margin:0}
+.co-hinh::after{content:"";display:block;clear:both}.co-hinh .kn-h{float:left;width:360px;margin:0 20px 0 0}.co-hinh>.kn-os.xep{overflow:hidden;grid-template-columns:minmax(0,1fr)!important}.kt-mau>.kn-k{margin:10px 0}.co-hinh>.kn-y{overflow:hidden}.co-hinh>.kn-g{display:flow-root}
+@media(max-width:860px){.kt-khung.canh>.de{float:none;width:auto;margin:0 0 8px}.kt-de.kt-h3,.kt-canh,.kt-mau,.kt-hai{grid-template-columns:minmax(0,1fr)}.kt-canh,.kt-hai{grid-gap:10px}.co-hinh .kn-h{float:none;width:auto;margin:0 0 8px}}
+@media(max-width:640px){.kt-de:not(.kt-h3){grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
+.kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
+.kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
+.kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="bg tk">
@@ -347,6 +372,16 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Tính số trung bình của mẫu số liệu:</p>
 <table><tr><th>Nhóm</th><th>$[0;4)$</th><th>$[4;8)$</th><th>$[8;12)$</th></tr><tr><th>Tần số</th><td>3</td><td>5</td><td>2</td></tr></table><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$\overline x=\dfrac{3\cdot2+5\cdot6+2\cdot10}{10}=5{,}6$.</span></p></div></details></div>
 </div>
+<div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Tính số trung bình của mẫu ghép nhóm</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Thêm một hàng: giá trị đại diện $\dfrac{a+b}2$ của mỗi nhóm.</li><li>Nhân giá trị đại diện với tần số, cộng lại.</li><li>Chia cho <span class="kn-nw">$n$.</span></li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Tính số trung bình.</p><table class="kt-bang"><tr><th>Nhóm</th><td>$[0;10)$</td><td>$[10;20)$</td><td>$[20;30)$</td></tr><tr><th>Tần số</th><td>$4$</td><td>$10$</td><td>$6$</td></tr><tr><th>Đại diện</th><td>$5$</td><td>$15$</td><td>$25$</td></tr></table><div class="kn-giai"><p><span class="kn-nw">$\overline x=\dfrac{4\cdot5+10\cdot15+6\cdot25}{20}=\dfrac{320}{20}=16$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c2"><p>1) <span class="kn-nw">$[0;2)$:</span> 3, <span class="kn-nw">$[2;4)$:</span> 7</p><p>2) <span class="kn-nw">$[10;20)$:</span> 5, <span class="kn-nw">$[20;30)$:</span> 5</p><p>3) <span class="kn-nw">$[0;4)$:</span> 2, <span class="kn-nw">$[4;8)$:</span> 6, <span class="kn-nw">$[8;12)$:</span> 2</p><p>4) <span class="kn-nw">$[50;60)$:</span> 1, <span class="kn-nw">$[60;70)$:</span> 2, <span class="kn-nw">$[70;80)$:</span> 2</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $\dfrac{3\cdot1+7\cdot3}{10}=2{,}4$</span> <span>2) $20$</span> <span>3) $6$</span> <span>4) $\dfrac{55+130+150}5=67$</span></p></div></details></div>
+</div>
 <div class="section-card" id="muc-2"><h2 class="section-title">2. Trung vị của mẫu số liệu ghép nhóm</h2>
 <div class="kn-k kn-hd"><span class="n">Hoạt động 1. Người đứng giữa nằm ở nhóm nào?</span><p>Với bảng cân nặng ở Ví dụ 1, xếp 40 bạn từ nhẹ đến nặng. Bạn đứng ở giữa hàng (sau 20 bạn đầu) thuộc nhóm nào? Đã đi vào nhóm đó được bao nhiêu phần?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Hai nhóm đầu có $6+12=18$ bạn, nên phải lấy thêm 2 bạn trong 10 bạn của nhóm <span class="kn-nw">$[50;55)$.</span> Nếu các bạn trải đều thì đã đi được $\dfrac2{10}$ của nhóm.</p>
 <p>Trung vị khoảng $50+\dfrac2{10}\cdot5=51$ kg.</p></div></details></div>
@@ -360,14 +395,23 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Tính trung vị của mẫu số liệu ở Luyện tập 1.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$\dfrac n2=5$;</span> nhóm chứa trung vị là <span class="kn-nw">$[4;8)$.</span> <span class="kn-nw">$M_e=4+\dfrac{5-3}5\cdot4=5{,}6$.</span></p></div></details></div>
 </div>
 <div class="section-card" id="muc-3"><h2 class="section-title">3. Tứ phân vị của mẫu số liệu ghép nhóm</h2>
-<div class="kn-k kn-kt"><span class="n">Tứ phân vị</span><p><span class="kn-nw">$Q_2=M_e$.</span> Để tính <span class="kn-nw">$Q_1$,</span> làm như trung vị nhưng thay $\dfrac n2$ bằng <span class="kn-nw">$\dfrac n4$.</span> Để tính <span class="kn-nw">$Q_3$,</span> thay bằng <span class="kn-nw">$\dfrac{3n}4$:</span></p>
+<div class="kn-k kn-kt kt-canh"><div><span class="n">Tứ phân vị</span><p><span class="kn-nw">$Q_2=M_e$.</span> Để tính <span class="kn-nw">$Q_1$,</span> làm như trung vị nhưng thay $\dfrac n2$ bằng <span class="kn-nw">$\dfrac n4$.</span> Để tính <span class="kn-nw">$Q_3$,</span> thay bằng <span class="kn-nw">$\dfrac{3n}4$:</span></p>
 <p>$$Q_1=a_p+\frac{\dfrac n4-(m_1+\cdots+m_{p-1})}{m_p}(a_{p+1}-a_p);$$</p>
 <p>$$Q_3=a_p+\frac{\dfrac{3n}4-(m_1+\cdots+m_{p-1})}{m_p}(a_{p+1}-a_p).$$</p>
 <p>Ở mỗi công thức, $[a_p;a_{p+1})$ là nhóm chứa tứ phân vị tương ứng.</p>
-<p>Ba số <span class="kn-nw">$Q_1$,</span> <span class="kn-nw">$Q_2$,</span> $Q_3$ chia mẫu số liệu thành bốn phần, mỗi phần có khoảng 25% số liệu.</p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Đường gấp khúc cho biết có bao nhiêu học sinh nhẹ hơn một mức cân nặng (bảng ở Ví dụ 1, <span class="kn-nw">$n=40$).</span> Đi từ mức 10, 20, 30 học sinh ngang sang rồi hạ xuống thì gặp <span class="kn-nw">$Q_1$,</span> <span class="kn-nw">$Q_2$,</span> <span class="kn-nw">$Q_3$.</span></figcaption></figure>
+<p>Ba số <span class="kn-nw">$Q_1$,</span> <span class="kn-nw">$Q_2$,</span> $Q_3$ chia mẫu số liệu thành bốn phần, mỗi phần có khoảng 25% số liệu.</p></div><figure class="kn-h" id="h1"><figcaption class="tex">Đường gấp khúc cho biết số học sinh nhẹ hơn mỗi mức cân nặng (bảng ở Ví dụ 1).</figcaption></figure></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Tính $Q_1$ và $Q_3$ của bảng cân nặng ở Ví dụ 1.</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$\dfrac n4=10$:</span> nhóm chứa $Q_1$ là <span class="kn-nw">$[45;50)$.</span> <span class="kn-nw">$Q_1=45+\dfrac{10-6}{12}\cdot5\approx46{,}67$.</span></p>
 <p><span class="kn-nw">$\dfrac{3n}4=30$:</span> tần số tích luỹ đến $[50;55)$ là 28, nên nhóm chứa $Q_3$ là <span class="kn-nw">$[55;60)$.</span> <span class="kn-nw">$Q_3=55+\dfrac{30-28}8\cdot5=56{,}25$.</span></p></div></div>
+</div>
+<div class="section-card" id="ki-thuat-2"><h2 class="section-title">Kĩ thuật. Tính trung vị và tứ phân vị</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Bốn bước làm bài</span><ol><li>Thêm hàng tần số tích luỹ: cộng dồn từ trái sang.</li><li>Tìm mốc: $\dfrac n2$ cho <span class="kn-nw">$M_e$,</span> $\dfrac n4$ cho <span class="kn-nw">$Q_1$,</span> $\dfrac{3n}4$ cho <span class="kn-nw">$Q_3$.</span></li><li>Chọn nhóm đầu tiên có tần số tích luỹ từ mốc trở lên.</li><li>Kết quả = đầu trái + $\dfrac{\text{mốc}-\text{tích luỹ của nhóm trước}}{\text{tần số nhóm}}\cdot$ độ dài nhóm.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Vẫn bảng trên <span class="kn-nw">($n=20$),</span> tính <span class="kn-nw">$M_e$.</span></p><table class="kt-bang"><tr><th>Nhóm</th><td>$[0;10)$</td><td>$[10;20)$</td><td>$[20;30)$</td></tr><tr><th>Tần số</th><td>$4$</td><td>$10$</td><td>$6$</td></tr><tr><th>Tích luỹ</th><td>$4$</td><td>$14$</td><td>$20$</td></tr></table><div class="kn-giai"><p>Mốc <span class="kn-nw">$10$.</span></p><p>Nhóm $[10;20)$ có tích luỹ <span class="kn-nw">$14\ge10$.</span></p><p><span class="kn-nw">$M_e=10+\dfrac{10-4}{10}\cdot10=16$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-2"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c2"><p>1) Vẫn bảng đó, tính $Q_1$</p><p>2) Vẫn bảng đó, tính $Q_3$</p><p>3) <span class="kn-nw">$[0;5)$:</span> 6, <span class="kn-nw">$[5;10)$:</span> 10, <span class="kn-nw">$[10;15)$:</span> 4. Tính $M_e$</p><p>4) Vẫn mẫu này, tính $Q_1$</p><p>5) Vẫn mẫu này, tính $Q_3$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) Mốc <span class="kn-nw">$5$:</span> $10+\dfrac{5-4}{10}\cdot10=11$</span> <span>2) Mốc <span class="kn-nw">$15$:</span> $20+\dfrac{15-14}6\cdot10\approx21{,}7$</span> <span>3) $5+\dfrac{10-6}{10}\cdot5=7$</span> <span>4) Mốc <span class="kn-nw">$5$:</span> $0+\dfrac56\cdot5\approx4{,}2$</span> <span>5) Mốc <span class="kn-nw">$15$:</span> $5+\dfrac{15-6}{10}\cdot5=9{,}5$</span></p></div></details></div>
 </div>
 <div class="section-card" id="muc-4"><h2 class="section-title">4. Mốt của mẫu số liệu ghép nhóm</h2>
 <div class="kn-k kn-kt"><span class="n">Mốt</span><p>Nhóm chứa mốt là nhóm $[a_j;a_{j+1})$ có tần số $m_j$ lớn nhất. Khi các nhóm có độ dài bằng nhau và bằng <span class="kn-nw">$h$:</span></p>
@@ -378,12 +422,15 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>Tính mốt của thời gian đi đến trường ở phần mở đầu.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Nhóm <span class="kn-nw">$[10;20)$:</span> $M_o=10+\dfrac{10-5}{(10-5)+(10-3)}\cdot10=10+\dfrac{50}{12}\approx14{,}17$ phút.</p></div></details></div>
 <div class="kn-k kn-cy"><span class="n">Chọn số nào để nói về "mức chung"?</span><p>Số trung bình bị kéo lệch bởi vài giá trị rất lớn hoặc rất nhỏ. Trung vị ít bị ảnh hưởng. Mốt cho biết giá trị hay gặp nhất, có ích khi chọn mặt hàng, cỡ áo, khung giờ.</p></div>
 </div>
-<div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
-<div class="kn-k kn-vdg"><span class="n">Vận dụng 1. Lương của nhân viên</span><p>Lương tháng (triệu đồng) của 50 nhân viên:</p>
-<table><tr><th>Lương</th><th>$[5;10)$</th><th>$[10;15)$</th><th>$[15;20)$</th><th>$[20;25)$</th><th>$[25;30)$</th></tr><tr><th>Số người</th><td>10</td><td>22</td><td>10</td><td>4</td><td>4</td></tr></table>
-<p>Tính số trung bình và trung vị. Nếu muốn nói "một nửa nhân viên có lương dưới ...", nên dùng số nào?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\overline x=\dfrac{10\cdot7{,}5+22\cdot12{,}5+10\cdot17{,}5+4\cdot22{,}5+4\cdot27{,}5}{50}=\dfrac{725}{50}=14{,}5$ triệu đồng.</p>
-<p><span class="kn-nw">$\dfrac n2=25$:</span> $M_e=10+\dfrac{25-10}{22}\cdot5\approx13{,}41$ triệu đồng.</p>
-<p>Dùng trung vị: khoảng một nửa nhân viên có lương dưới 13,41 triệu đồng.</p></div></details></div>
+<div class="section-card" id="ki-thuat-3"><h2 class="section-title">Kĩ thuật. Tính mốt</h2>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Chọn nhóm có tần số lớn nhất, đầu trái là <span class="kn-nw">$a_j$.</span></li><li>Tính hiệu với nhóm trước và hiệu với nhóm sau. Không có nhóm thì coi tần số là <span class="kn-nw">$0$.</span></li><li>$M_o$ = $a_j$ + $\dfrac{\text{hiệu trước}}{\text{hiệu trước}+\text{hiệu sau}}\cdot$ độ dài nhóm.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Vẫn bảng ở kĩ thuật đầu tiên.</p><div class="kn-giai"><p>Nhóm <span class="kn-nw">$[10;20)$.</span></p><p>Hiệu trước <span class="kn-nw">$10-4=6$,</span> hiệu sau <span class="kn-nw">$10-6=4$.</span></p><p><span class="kn-nw">$M_o=10+\dfrac6{10}\cdot10=16$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-3"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c2"><p>1) <span class="kn-nw">$[0;5)$:</span> 6, <span class="kn-nw">$[5;10)$:</span> 10, <span class="kn-nw">$[10;15)$:</span> 4</p><p>2) <span class="kn-nw">$[0;2)$:</span> 3, <span class="kn-nw">$[2;4)$:</span> 8, <span class="kn-nw">$[4;6)$:</span> 3</p><p>3) <span class="kn-nw">$[10;20)$:</span> 9, <span class="kn-nw">$[20;30)$:</span> 6, <span class="kn-nw">$[30;40)$:</span> 2</p><p>4) <span class="kn-nw">$[40;50)$:</span> 5, <span class="kn-nw">$[50;60)$:</span> 7, <span class="kn-nw">$[60;70)$:</span> 13</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $5+\dfrac4{4+6}\cdot5=7$</span> <span>2) $3$</span> <span>3) $10+\dfrac9{9+3}\cdot10=17{,}5$</span> <span>4) $60+\dfrac6{6+13}\cdot10\approx63{,}2$</span></p></div></details></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
 <p class="kn-pt">Phần I. Chọn một phương án đúng</p>
@@ -400,6 +447,15 @@ html{scroll-padding-top:58px}
 <div class="kn-cau" data-d="24"><div class="h"><b>Câu 2.</b> Mẫu số liệu có các nhóm <span class="kn-nw">$[10;20)$,</span> <span class="kn-nw">$[20;30)$,</span> $[30;40)$ với tần số 8; 12; 6. Tính mốt.</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 2"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$M_o=20+\dfrac{12-8}{(12-8)+(12-6)}\cdot10=20+\dfrac4{10}\cdot10=24$.</span></p></div></div>
 <div class="kn-cau" data-d="9"><div class="h"><b>Câu 3.</b> Mẫu số liệu có các nhóm <span class="kn-nw">$[0;6)$,</span> <span class="kn-nw">$[6;12)$,</span> $[12;18)$ với tần số 5; 10; 5. Tính số trung bình.</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 3"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$\overline x=\dfrac{5\cdot3+10\cdot9+5\cdot15}{20}=9$.</span></p></div></div>
 <div class="kn-diem"><b aria-live="polite"></b><button type="button" class="kn-lai">Làm lại</button></div>
+</div>
+<div class="section-card" id="nang-cao"><h2 class="section-title">Vận dụng</h2>
+<p>Làm phần này sau khi đã chắc các bài ở trên.</p>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng 1. Lương của nhân viên</span><p>Lương tháng (triệu đồng) của 50 nhân viên:</p>
+<table><tr><th>Lương</th><th>$[5;10)$</th><th>$[10;15)$</th><th>$[15;20)$</th><th>$[20;25)$</th><th>$[25;30)$</th></tr><tr><th>Số người</th><td>10</td><td>22</td><td>10</td><td>4</td><td>4</td></tr></table>
+<p>Tính số trung bình và trung vị. Nếu muốn nói "một nửa nhân viên có lương dưới ...", nên dùng số nào?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\overline x=\dfrac{10\cdot7{,}5+22\cdot12{,}5+10\cdot17{,}5+4\cdot22{,}5+4\cdot27{,}5}{50}=\dfrac{725}{50}=14{,}5$ triệu đồng.</p>
+<p><span class="kn-nw">$\dfrac n2=25$:</span> $M_e=10+\dfrac{25-10}{22}\cdot5\approx13{,}41$ triệu đồng.</p>
+<p>Dùng trung vị: khoảng một nửa nhân viên có lương dưới 13,41 triệu đồng.</p></div></details></div>
+
 </div>
 </main></div>
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài trước<a href="BaiGiang11_B08_MauSoLieuGhepNhom.html">Bài 8. Mẫu số liệu ghép nhóm</a></p><p>Bài tiếp theo<a href="BaiGiang_DiemDuongMat.html">Bài 10. Đường thẳng và mặt phẳng trong không gian</a></p></div></div></footer>
@@ -418,16 +474,17 @@ var K=(function(){
         var n=l.firstChild,i=l.lastChild,ghi=function(){n.innerHTML=t[1]+(t[6]===''?'':' = '+so(p[t[0]],t[4]<.1?2:t[4]<1?(t[4]*10%1?2:1):0)+(t[6]||''))};
         i.addEventListener('input',function(){p[t[0]]=+i.value;ghi();ve2()});i.addEventListener('change',function(){p[t[0]]=+i.value;ghi();ve2()});ghi();dk.appendChild(l);t.o=i;t.g=ghi})}
     if(c.doc!==0){doc=document.createElement('div');doc.className='kn-doc';doc.hidden=true;F.insertBefore(doc,cap)}
-    function ve2(){var W=Math.max(260,s.clientWidth||600),r=ve(W,p),t=r[2];s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
+    function ve2(){var W=Math.max(260,F.clientWidth||600),r=ve(W,p),t=r[2];if(r[3])W=Math.round(r[3]);s.style.width=r[3]?W+'px':'';s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
     ve2();addEventListener('resize',ve2);addEventListener('load',ve2);
     return {s:s,p:p,ve:ve2,dat:function(k,v){p[k]=v;c.thanh.forEach(function(t){if(t[0]===k){t.o.value=v;t.g()}});ve2()}};
   }
   /* Hình phẳng: c.x, c.y là khoảng nhìn, c.deu = 1 thì hai trục cùng tỉ lệ, c.truc = 0 thì bỏ trục */
   function dt(id,c){return khung(id,c,function(W,p){
     var x0=c.x[0],x1=c.x[1],y0=c.y[0],y1=c.y[1],u=W/(x1-x0),H=c.deu?(y1-y0)*u:Math.min(c.cao||380,Math.max(230,W*.68));
-    var tran=c.cao||460;if(c.truc!==0&&tran>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
-    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
-    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),i,b;
+    var tran=c.cao||360,W0=0;if(c.truc!==0&&c.cao>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
+    /* hai trục cùng tỉ lệ: khung hẹp lại vừa hình, không kéo dài trục để lấp chỗ trống */
+    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);W0=W=Math.max(260,u*(x1-x0));var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
+    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),nh='',i,b;
     o+='<defs><clipPath id="'+ma+'"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
     function buoc(k,q){b=q||1;while(b*k<(k===u?30:24))b*=(String(b).charAt(0)==='2'?2.5:2);return b}
     if(c.truc!==0){
@@ -436,10 +493,10 @@ var K=(function(){
       for(i=Math.ceil(y0/by);i*by<=y1;i++)o+='<path class="l" d="M0 '+f1(Y(i*by))+'H'+W+'"/>';
       var ax=Math.min(Math.max(y0,0),y1),ay=Math.min(Math.max(x0,0),x1);
       o+='<path class="t" d="M0 '+f1(Y(ax))+'H'+(W-2)+'M'+f1(X(ay))+' '+H+'V2"/><path class="tf" d="M'+W+' '+f1(Y(ax))+'l-9 -4v8zM'+f1(X(ay))+' 0l-4 9h8z"/>';
-      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)o+='<text class="so" text-anchor="middle" x="'+f1(X(n))+'" y="'+f1(Math.min(H-4,Y(ax)+15))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
-      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)o+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-6))+'" y="'+f1(Y(n)+4)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
-      if(x0<=0&&y0<=0)o+='<text class="so" text-anchor="end" x="'+f1(X(0)-5)+'" y="'+f1(Y(0)+15)+'">O</text>';
-      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+9)+'" y="13">'+(c.ty||'y')+'</text>';
+      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)nh+='<text class="so" text-anchor="middle" x="'+f1(X(n)-(n<0?4:0))+'" y="'+f1(Math.min(H-4,Y(ax)+19))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
+      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)nh+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-8))+'" y="'+f1(Y(n)+5)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
+      if(x0<=0&&y0<=0)nh+='<text class="so" text-anchor="end" x="'+f1(X(0)-7)+'" y="'+f1(Y(0)+19)+'">O</text>';
+      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+11)+'" y="16">'+(c.ty||'y')+'</text>';
     }
     var d='',chu='';
     function duong(ds,k){d+='<path class="'+(k||'c')+'" d="'+ds+'"/>'}
@@ -455,10 +512,10 @@ var K=(function(){
       da:function(ds,k){d+='<path class="'+(k||'fc')+'" d="M'+ds.map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L')+'Z"/>'},
       mien:function(f,a,b2,k,day){var t='',j,x;day=day||0;for(j=0;j<=80;j++){x=a+(b2-a)*j/80;t+='L'+f1(X(x))+' '+f1(Y(f(x)))}d+='<path class="'+(k||'fc')+'" d="M'+f1(X(a))+' '+f1(Y(day))+t+'L'+f1(X(b2))+' '+f1(Y(day))+'Z"/>'},
       diem:function(a,b2,t,k,dx,dy){chu+='<circle class="'+(k||'pk')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" r="5"/>';if(t)g.chu(a,b2,t,dx===undefined?9:dx,dy===undefined?-9:dy)},
-      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="15" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
+      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="19" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
       vuong:function(a,b2,e,f,k,l){/* góc vuông tại (a,b), hướng (e,f) */l=l||12/u;var n=Math.sqrt(e*e+f*f),ex=e/n*l,ey=f/n*l;duong('M'+[[a+ex,b2+ey],[a+ex-ey,b2+ey+ex],[a-ey,b2+ex]].map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L'),k||'m')}
     };
-    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+chu,H,t];
+    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+nh+chu,H,t,W0];
   })}
   /* Khối đa diện: c.d đỉnh, c.m mặt, c.th đoạn thêm, c.vg góc vuông, c.gc góc, c.to mặt tô. Cạnh khuất tự thành nét đứt */
   function kh(id,c){
@@ -519,6 +576,49 @@ var K=(function(){
 
 K.dt('h1',{x:[36.5,67],y:[-5,45],cao:320,lx:5,ly:10,tx:'kg',ty:'n',ve:function(g){var a=[40,45,50,55,60,65],c=[0,6,18,28,36,40],i;for(i=0;i<5;i++)g.doan(a[i],c[i],a[i+1],c[i+1],'c');for(i=0;i<6;i++)g.diem(a[i],c[i],'','pc');[[46.667,10,'Q₁'],[51,20,'Q₂'],[56.25,30,'Q₃']].forEach(function(q){g.doan(0,q[1],q[0],q[1],'v x');g.doan(q[0],q[1],q[0],0,'v x');g.diem(q[0],q[1],'','pv');g.chu(q[0],3,q[2],14,0)})}});
 K.bt();
+/* ===== Luyện lặp lại. bo = [{ten, tao}], tao() trả về {de, ve (hàm vẽ hình trong de, nếu có), buoc:[{hoi, chon:[đúng, sai, sai...], xep}], giai}. Phương án đúng luôn viết đầu, máy tự trộn, trừ khi có xep là thứ tự cố định ===== */
+function luyen(id,bo){
+  var g=document.getElementById(id),muc=document.createElement('div'),kh=document.createElement('div'),m=0,lien=0,lam=0,cho=Promise.resolve();
+  muc.className='kt-muc';kh.className='kt-khung';g.appendChild(muc);g.appendChild(kh);
+  bo.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent=b.ten;n.addEventListener('click',function(){m=i;lien=0;lam=0;moi()});muc.appendChild(n)});
+  function ve(x){if(window.MathJax&&MathJax.typesetPromise)cho=cho.then(function(){return MathJax.typesetPromise([x])}).catch(function(){})}
+  function the(l,h){var d=document.createElement('div');d.className=l;d.innerHTML=h;kh.appendChild(d);return d}
+  function moi(){
+    var c=bo[m].tao(),sai=0;if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([kh]);kh.innerHTML='';
+    [].forEach.call(muc.children,function(n,i){n.setAttribute('aria-pressed',i===m)});
+    kh.classList.toggle('canh',!!c.ve);the('de',c.de);if(c.ve)c.ve();buoc(0);
+    function buoc(k){
+      if(k===c.buoc.length){xong();return}
+      var b=c.buoc[k],h=the('','<p class="hoi">'+b.hoi+'</p><div class="kt-chon'+(b.chon.length===4?(b.dai?' b2':' b4'):'')+'"></div>'),o=h.lastChild,ds=b.chon.map(function(t,i){return [t,i===0]});
+      if(b.xep)ds.sort(function(p,q){return b.xep.indexOf(p[0])-b.xep.indexOf(q[0])});else for(var i=ds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ds[i];ds[i]=ds[j];ds[j]=t}
+      ds.forEach(function(d){var n=document.createElement('button');n.type='button';n.className='kn-o';n.innerHTML='<span>'+d[0]+'</span>';if(d[1])n.setAttribute('data-dung','');
+        n.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true;if(x.hasAttribute('data-dung'))x.classList.add('dung')});if(!d[1]){n.classList.add('sai');sai=1}buoc(k+1)});o.appendChild(n)});
+      ve(h)}
+    function xong(){lam++;lien=sai?0:lien+1;
+      ve(the('kn-g',c.giai));var qua=lien>=5&&m<bo.length-1,
+      d=the('kt-cuoi','<b role="status">'+(sai?'Xem lại lời giải rồi làm câu khác.':'Đúng '+lien+' câu liên tiếp'+(qua?', bạn đã vững mức này.':'.'))+' Đã làm '+lam+' câu.</b><button type="button">'+(qua?'Sang mức sau':'Câu mới')+'</button>');
+      d.lastChild.addEventListener('click',function(){if(qua){m++;lien=0;lam=0}moi()});if(d.lastChild.focus)d.lastChild.focus({preventScroll:true})}
+    ve(kh.firstChild)}
+  moi();
+}
+/* Các câu luyện của bài này, số liệu ngẫu nhiên */
+(function(){
+  function lay(d){return d[Math.floor(Math.random()*d.length)]}
+  function nn(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function M(s){return '$'+s+'$'}
+  function tp(x,n){n=n===undefined?4:n;return String(Math.round(x*Math.pow(10,n))/Math.pow(10,n)).replace('.','{,}')}
+  function C(d,s){var r=[d];s.forEach(function(x){if(r.indexOf(x)<0&&r.length<4)r.push(x)});return r}
+  function CM(d,s){return C(M(d),s.map(M))}
+  function Q(de,hoi,chon,giai){return {de:de,buoc:[{hoi:hoi,chon:chon}],giai:'<p>'+giai+'</p>'}}
+  /* dấu < trong công thức phải viết thành &lt; vì câu được chèn dưới dạng HTML; phương án dài thì xếp hai cột */
+  function an(s){return s.replace(/\$[^$]*\$/g,function(m){return m.replace(/</g,'&lt;')})}
+  function dai(s){return s.replace(/\\(left|right|overrightarrow|overline|vec|text)/g,'').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,function(m,a,b){return a.length>b.length?a:b}).replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$\\^_]/g,'').length>13}
+  function ba(id,ds){luyen(id,ds.map(function(d){return {ten:d[0],tao:function(){var c=d[1]();c.de=an(c.de);c.giai=an(c.giai);c.buoc.forEach(function(b){b.dai=b.chon.some(dai);b.hoi=an(b.hoi);b.chon=b.chon.map(an);if(b.xep)b.xep=b.xep.map(an)});return c}}}));
+    if(ds.length<2)document.querySelector('#'+id+' .kt-muc').style.display='none'}
+  ba('luyen-1',[['Số trung bình',function(){var d=lay([2,4,10]),a=d*nn(0,4),f,s,n;do{f=[nn(1,6),nn(2,8),nn(1,6)];n=f[0]+f[1]+f[2];s=f.reduce(function(t,x,i){return t+x*(a+d*i+d/2)},0)}while(s*10%n);return Q('Các nhóm '+[0,1,2].map(function(i){return M('['+(a+i*d)+';'+(a+i*d+d)+')')+' có tần số '+f[i]}).join(', ')+'. Tính số trung bình','Kết quả là',CM(tp(s/n),[tp(s/n-d/2),tp(a+1.5*d),tp(s/n+d/2),tp(s/n+1)]),'Giá trị đại diện: '+M([0,1,2].map(function(i){return tp(a+i*d+d/2)}).join(';\\ '))+'. '+M('\\overline x=\\dfrac{'+tp(s)+'}{'+n+'}='+tp(s/n))+'.')}]]);
+  ba('luyen-2',[['Trung vị',function(){var d=lay([5,10]),a=d*nn(0,4),f,n,k,c,r;do{f=[nn(1,8),nn(4,12),nn(4,12),nn(1,8)];n=f[0]+f[1]+f[2]+f[3];c=0;k=0;while(c+f[k]<n/2){c+=f[k];k++}r=a+k*d+(n/2-c)/f[k]*d}while(n%2||Math.abs(r*10-Math.round(r*10))>1e-9||c+f[k]===n/2);var v=function(i){return M('['+(a+i*d)+';'+(a+i*d+d)+')')};return {de:'Các nhóm '+[0,1,2,3].map(v).join(', ')+' có tần số '+M(f.join(';\\ '))+'. Tính trung vị',buoc:[{hoi:M('\\dfrac n2='+n/2)+'. Nhóm chứa trung vị là',chon:C(v(k),[0,1,2,3].map(v)),xep:[0,1,2,3].map(v)},{hoi:'Trung vị là',chon:CM(tp(r),[tp(a+k*d+d/2),tp(a+k*d),tp(r+1),tp(r-1)])}],giai:'<p>'+M('M_e='+(a+k*d)+'+\\dfrac{'+n/2+'-'+c+'}{'+f[k]+'}\\cdot'+d+'='+tp(r))+'.</p>'}}]]);
+  ba('luyen-3',[['Mốt',function(){var d=lay([5,10]),a=d*nn(0,4),x,y,m,r;do{x=nn(1,9);y=nn(1,9);m=nn(Math.max(x,y)+1,16);r=a+d+(m-x)/(2*m-x-y)*d}while(Math.abs(r*10-Math.round(r*10))>1e-9);return Q('Các nhóm '+[0,1,2].map(function(i){return M('['+(a+i*d)+';'+(a+i*d+d)+')')}).join(', ')+' có tần số '+M([x,m,y].join(';\\ '))+'. Tính mốt','Kết quả là',CM(tp(r),[tp(a+1.5*d),tp(2*a+3*d-r),''+(a+d),tp(r+1),''+m]),'Hiệu trước '+M(m-x)+', hiệu sau '+M(m-y)+'. '+M('M_o='+(a+d)+'+\\dfrac{'+(m-x)+'}{'+(2*m-x-y)+'}\\cdot'+d+'='+tp(r))+'.')}]]);
+})();
 </script>
 <script>
 
