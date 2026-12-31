@@ -230,6 +230,20 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 #taxi input:focus-visible{outline:3px solid var(--vang);outline-offset:1px}
 #taxi input.dung{border-color:#0f7350;background:#e2f5ec}#taxi input.sai{border-color:#bd3220;background:#fff1ee}
 .kn-nhac{font-weight:600;margin-top:8px!important}
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+.kt-doi,.kt-de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:8px 0}.kt-de{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-doi>div{border:1.5px solid var(--cv);border-radius:6px;padding:10px 14px}.kt-doi>.am{border-color:#c8391f}.kt-doi>.am b{color:#b3301a}
+.kt-doi p,.kt-de p{margin:6px 0 0}.kt-de p{margin-top:9px}.kn-kt .kt-bang{width:100%}.kt-bang td{vertical-align:middle}
+.kt-muc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kt-muc button{background:#fff;border:1.5px solid var(--vien);border-radius:6px;min-height:40px;padding:0 13px;font:600 14.5px/1.2 var(--fb);color:var(--muc);cursor:pointer}
+.kt-muc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.kt-khung{border:1.5px solid var(--cv);border-radius:6px;padding:14px 16px}
+.kt-khung .de{font-size:17px;font-weight:600;margin:0 0 8px}.kt-khung .hoi{margin:10px 0 6px;font-weight:600}
+.kt-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:7px}.kt-chon.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt-khung .kn-o:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.kt-cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.kt-cuoi b{font-weight:600}
+.kt-cuoi button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+@media(max-width:640px){.kt-de{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
 </style>
 <style id="gon-chu">
 /* ===== Lớp cỡ chữ và khoảng cách gọn, áp cho mọi bài giảng ===== */
@@ -364,12 +378,29 @@ html{scroll-padding-top:58px}
 <ul><li>$x$ là <strong>biến số</strong>, $y$ là <strong>hàm số</strong> của <span class="kn-nw">$x$,</span> viết <span class="kn-nw">$y=f(x)$.</span></li><li>$D$ là <strong>tập xác định</strong> của hàm số.</li><li>Tập hợp $T$ gồm tất cả các giá trị $y$ tương ứng với $x$ thuộc $D$ là <strong>tập giá trị</strong> của hàm số.</li></ul>
 <p>Khi hàm số cho bằng công thức mà không nói gì thêm, tập xác định là tập hợp mọi số thực $x$ làm cho công thức có nghĩa.</p>
 <p>Ở Hoạt động 1, $h$ là hàm số của <span class="kn-nw">$t$,</span> tập xác định $D=[0;3]$ và tập giá trị <span class="kn-nw">$T=[0;45]$.</span></p></div>
-<div class="kn-k kn-vd"><span class="n">Ví dụ 1</span><p>Tìm tập xác định của mỗi hàm số:</p>
-<p>a) <span class="kn-nw">$y=\dfrac{2x+1}{x-3}$.</span></p>
-<p>b) <span class="kn-nw">$y=\sqrt{2x-6}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) Phân thức có nghĩa khi mẫu khác 0, tức là <span class="kn-nw">$x-3\ne 0$,</span> hay <span class="kn-nw">$x\ne 3$.</span> Vậy <span class="kn-nw">$D=\mathbb{R}\setminus\{3\}$.</span></p>
-<p>b) Căn bậc hai có nghĩa khi biểu thức dưới căn không âm: <span class="kn-nw">$2x-6\ge 0$,</span> hay <span class="kn-nw">$x\ge 3$.</span> Vậy <span class="kn-nw">$D=[3;+\infty)$.</span></p></div></div>
-<div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Tìm tập xác định của hàm số <span class="kn-nw">$y=\dfrac{\sqrt{x+2}}{x-1}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Cần đồng thời $x+2\ge 0$ và <span class="kn-nw">$x-1\ne 0$,</span> tức là $x\ge -2$ và <span class="kn-nw">$x\ne 1$.</span> Vậy <span class="kn-nw">$D=[-2;+\infty)\setminus\{1\}$.</span></p></div></details></div>
+<div class="kn-k kn-vd"><span class="n">Ví dụ 1. Tính giá trị của hàm số</span><p>Cho <span class="kn-nw">$f(x)=x^2-3x+1$.</span> Tính $f(2)$ và <span class="kn-nw">$f(-1)$.</span></p><div class="kn-giai"><p>Thay $x$ bằng số đã cho. Số âm thì đặt trong ngoặc.</p><p><span class="kn-nw">$f(2)=2^2-3\cdot 2+1=-1$.</span></p><p><span class="kn-nw">$f(-1)=(-1)^2-3\cdot(-1)+1=5$.</span></p></div></div>
+<div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Cho <span class="kn-nw">$f(x)=2x^2+x-4$.</span> Tính $f(1)$ và <span class="kn-nw">$f(-2)$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$f(1)=2\cdot 1^2+1-4=-1$.</span></p><p><span class="kn-nw">$f(-2)=2\cdot(-2)^2+(-2)-4=2$.</span></p></div></details></div>
 <div class="kn-k kn-cy"><span class="n">Cách cho một hàm số</span><p>Ta chủ yếu học hàm số cho bằng <strong>công thức</strong>, có khi mỗi khoảng một công thức như giá cước xe. Ngoài ra, hàm số còn có thể cho bằng bảng hoặc biểu đồ.</p></div>
+</div>
+<div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Tìm tập xác định</h2>
+<div class="kn-k"><span class="n">Nhớ lại lớp 9: giải bất phương trình bậc nhất</span><p>Chuyển số sang vế phải, rồi chia hai vế cho số đứng trước <span class="kn-nw">$x$.</span></p>
+<div class="kt-doi"><div><b>Chia cho số dương: giữ chiều</b><p>$2x-6\ge 0$</p><p>$2x\ge 6$</p><p>$x\ge 3$</p></div><div class="am"><b>Chia cho số âm: đổi chiều</b><p>$-2x+6\ge 0$</p><p>$-2x\ge -6$</p><p>$x\le 3$</p></div></div></div>
+<div class="kn-k kn-kt"><span class="n">Nhìn dạng, viết điều kiện</span>
+<table class="kt-bang"><tr><th>Hàm số có</th><th>Điều kiện</th><th>Ví dụ</th></tr>
+<tr><td>Mẫu: $\dfrac{A}{B}$</td><td><strong>$B\ne 0$</strong></td><td>$\dfrac{1}{x-3}$ cần <span class="kn-nw">$x-3\ne 0$</span></td></tr>
+<tr><td>Căn: $\sqrt{A}$</td><td><strong>$A\ge 0$</strong></td><td>$\sqrt{x-3}$ cần <span class="kn-nw">$x-3\ge 0$</span></td></tr>
+<tr><td>Căn dưới mẫu: $\dfrac{1}{\sqrt{A}}$</td><td><strong>$A&gt;0$</strong></td><td>$\dfrac{1}{\sqrt{x-3}}$ cần <span class="kn-nw">$x-3&gt;0$</span></td></tr></table>
+<p>Căn dưới mẫu không có dấu bằng, vì mẫu phải khác 0.</p></div>
+<div class="kn-k"><span class="n">Ba bước làm bài</span><ol><li>Nhìn xem hàm số có mẫu, có căn, hay căn dưới mẫu.</li><li>Viết điều kiện rồi giải.</li><li>Viết tập xác định theo bảng sau.</li></ol>
+<table class="kt-bang"><tr><th>Giải ra</th><th>Viết</th></tr><tr><td>$x\ne 3$</td><td>$D=\mathbb{R}\setminus\{3\}$</td></tr><tr><td>$x\ge 3$</td><td>$D=[3;+\infty)$</td></tr><tr><td>$x&gt;3$</td><td>$D=(3;+\infty)$</td></tr><tr><td>$x\le 3$</td><td>$D=(-\infty;3]$</td></tr><tr><td>$x&lt;3$</td><td>$D=(-\infty;3)$</td></tr></table>
+<p>Có dấu bằng thì dùng ngoặc vuông. Bên cạnh vô cực luôn là ngoặc tròn.</p></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu 1. Có mẫu</span><p>Tìm tập xác định của <span class="kn-nw">$y=\dfrac{2x+1}{x-3}$.</span></p><div class="kn-giai"><p>Điều kiện: <span class="kn-nw">$x-3\ne 0$</span></p><p><span class="kn-nw">$x\ne 3$</span></p><p>Vậy <span class="kn-nw">$D=\mathbb{R}\setminus\{3\}$.</span></p></div></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu 2. Có căn</span><p>Tìm tập xác định của <span class="kn-nw">$y=\sqrt{2x-6}$.</span></p><div class="kn-giai"><p>Điều kiện: <span class="kn-nw">$2x-6\ge 0$</span></p><p><span class="kn-nw">$2x\ge 6$</span></p><p><span class="kn-nw">$x\ge 3$</span></p><p>Vậy <span class="kn-nw">$D=[3;+\infty)$.</span></p></div></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu 3. Có căn, số trước x âm</span><p>Tìm tập xác định của <span class="kn-nw">$y=\sqrt{-2x+8}$.</span></p><div class="kn-giai"><p>Điều kiện: <span class="kn-nw">$-2x+8\ge 0$</span></p><p><span class="kn-nw">$-2x\ge -8$</span></p><p><span class="kn-nw">$x\le 4$</span> (chia cho $-2$ nên đổi chiều)</p><p>Vậy <span class="kn-nw">$D=(-\infty;4]$.</span></p></div></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu 4. Căn dưới mẫu</span><p>Tìm tập xác định của <span class="kn-nw">$y=\dfrac{1}{\sqrt{x+5}}$.</span></p><div class="kn-giai"><p>Điều kiện: <span class="kn-nw">$x+5&gt;0$</span></p><p><span class="kn-nw">$x&gt;-5$</span></p><p>Vậy <span class="kn-nw">$D=(-5;+\infty)$.</span></p></div></div>
+<div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Đúng 5 câu liên tiếp thì sang mức sau.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Tìm tập xác định của mỗi hàm số, trình bày như bài mẫu.</p>
+<div class="kt-de"><div><b>Có mẫu</b><p>1) $y=\dfrac{5}{x-4}$</p><p>2) $y=\dfrac{x+1}{2x+6}$</p><p>3) $y=\dfrac{3}{-2x+10}$</p></div><div><b>Có căn</b><p>4) $y=\sqrt{x-7}$</p><p>5) $y=\sqrt{3x+12}$</p><p>6) $y=\sqrt{-3x+6}$</p></div><div><b>Căn dưới mẫu</b><p>7) $y=\dfrac{1}{\sqrt{x-2}}$</p><p>8) $y=\dfrac{4}{\sqrt{2x+10}}$</p><p>9) $y=\dfrac{1}{\sqrt{-3x+9}}$</p></div></div><details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p>Có mẫu: <span class="kn-nw">1) $D=\mathbb{R}\setminus\{4\}$;</span> <span class="kn-nw">2) $D=\mathbb{R}\setminus\{-3\}$;</span> <span class="kn-nw">3) $D=\mathbb{R}\setminus\{5\}$.</span></p><p>Có căn: <span class="kn-nw">4) $D=[7;+\infty)$;</span> <span class="kn-nw">5) $D=[-4;+\infty)$;</span> <span class="kn-nw">6) $D=(-\infty;2]$.</span></p><p>Căn dưới mẫu: <span class="kn-nw">7) $D=(2;+\infty)$;</span> <span class="kn-nw">8) $D=(-5;+\infty)$;</span> <span class="kn-nw">9) $D=(-\infty;3)$.</span></p></div></details></div>
 </div>
 <div class="section-card" id="muc-2"><h2 class="section-title">2. Đồ thị của hàm số</h2>
 
@@ -388,26 +419,15 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-hd"><span class="n">Hoạt động 3. Đồ thị đi lên hay đi xuống</span><p>Trên hình ở mục 2, cho $x$ tăng dần từ $-3$ đến $0$ rồi từ $0$ đến <span class="kn-nw">$3$.</span> Giá trị $y$ thay đổi thế nào trên từng đoạn?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Khi $x$ tăng từ $-3$ đến $0$ thì $y$ giảm, đồ thị đi xuống. Khi $x$ tăng từ $0$ đến $3$ thì $y$ tăng, đồ thị đi lên.</p></div></details></div>
 <div class="kn-k kn-kt"><span class="n">Đồng biến, nghịch biến</span><p>Cho hàm số $y=f(x)$ xác định trên khoảng <span class="kn-nw">$(a;b)$.</span></p>
 <ul><li>Hàm số <strong>đồng biến</strong> (tăng) trên $(a;b)$ nếu với mọi $x_1,x_2\in(a;b)$ mà $x_1&lt;x_2$ thì <span class="kn-nw">$f(x_1)&lt;f(x_2)$.</span> Đồ thị đi lên từ trái sang phải.</li><li>Hàm số <strong>nghịch biến</strong> (giảm) trên $(a;b)$ nếu với mọi $x_1,x_2\in(a;b)$ mà $x_1&lt;x_2$ thì <span class="kn-nw">$f(x_1)&gt;f(x_2)$.</span> Đồ thị đi xuống từ trái sang phải.</li></ul></div>
-<div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Chứng tỏ hàm số $f(x)=\dfrac{2}{x}$ nghịch biến trên khoảng <span class="kn-nw">$(0;+\infty)$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Lấy $x_1,x_2$ dương với <span class="kn-nw">$x_1&lt;x_2$.</span> Xét hiệu:</p>
-<p>$$f(x_1)-f(x_2)=\frac{2}{x_1}-\frac{2}{x_2}=\frac{2(x_2-x_1)}{x_1x_2}.$$</p>
-<p>Vì $x_2-x_1&gt;0$ và $x_1x_2&gt;0$ nên hiệu dương, tức là <span class="kn-nw">$f(x_1)&gt;f(x_2)$.</span> Vậy hàm số nghịch biến trên <span class="kn-nw">$(0;+\infty)$.</span></p></div></div>
+<div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Hàm số $f(x)=2x-1$ đồng biến hay nghịch biến trên <span class="kn-nw">$\mathbb{R}$?</span></p><div class="kn-giai"><p>Lấy hai số bất kì <span class="kn-nw">$x_1&lt;x_2$.</span></p><p>Nhân hai vế với 2 (số dương, giữ chiều): <span class="kn-nw">$2x_1&lt;2x_2$.</span></p><p>Trừ hai vế cho 1: <span class="kn-nw">$2x_1-1&lt;2x_2-1$,</span> tức là <span class="kn-nw">$f(x_1)&lt;f(x_2)$.</span></p><p>Vậy hàm số đồng biến trên <span class="kn-nw">$\mathbb{R}$.</span></p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>Hàm số $y=-3x+5$ đồng biến hay nghịch biến trên <span class="kn-nw">$\mathbb{R}$?</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Với $x_1&lt;x_2$ thì $-3x_1&gt;-3x_2$ nên <span class="kn-nw">$f(x_1)&gt;f(x_2)$.</span> Hàm số nghịch biến trên <span class="kn-nw">$\mathbb{R}$.</span> Tổng quát, $y=ax+b$ đồng biến khi $a&gt;0$ và nghịch biến khi <span class="kn-nw">$a&lt;0$.</span></p></div></details></div>
-</div>
-<div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
-
-<div class="kn-k kn-vdg"><span class="n">Vận dụng. Cước xe công nghệ</span><p>Một hãng xe tính 12 nghìn đồng cho 2 km đầu tiên (đi ít hơn 2 km vẫn trả 12 nghìn đồng), sau đó mỗi kilômét tiếp theo giá 5 nghìn đồng. Gọi $x$ (km) là quãng đường, $y$ (nghìn đồng) là số tiền.</p>
-<p>a) Viết công thức tính $y$ theo <span class="kn-nw">$x$.</span></p>
-<p>b) Đi 7 km trả bao nhiêu?</p>
-<p>c) Có 50 nghìn đồng thì đi được xa nhất bao nhiêu kilômét?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>a) $y=12$ khi $0&lt;x\le 2$ và $y=12+5(x-2)=5x+2$ khi <span class="kn-nw">$x&gt;2$.</span></p>
-<p>b) $5\cdot 7+2=37$ (nghìn đồng).</p>
-<p>c) $5x+2\le 50$ khi <span class="kn-nw">$x\le 9{,}6$.</span> Đi được xa nhất 9,6 km.</p></div></details></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
 <p class="kn-pt">Phần I. Chọn một phương án đúng</p>
-<div class="kn-cau" data-d="3"><div class="h"><b>Câu 1.</b> Tập xác định của hàm số $y=\sqrt{4-2x}$ là</div><button type="button" class="kn-o"><i>A</i><span>$\mathbb{R}\setminus\{2\}$</span></button><button type="button" class="kn-o"><i>B</i><span>$(-\infty;2)$</span></button><button type="button" class="kn-o"><i>C</i><span>$[2;+\infty)$</span></button><button type="button" class="kn-o"><i>D</i><span>$(-\infty;2]$</span></button><div class="kn-g" hidden><p>$4-2x\ge 0$ khi <span class="kn-nw">$x\le 2$.</span></p></div></div>
-<div class="kn-cau" data-d="0"><div class="h"><b>Câu 2.</b> Tập xác định của hàm số $y=\dfrac{x+1}{x^2-4}$ là</div><button type="button" class="kn-o"><i>A</i><span>$\mathbb{R}\setminus\{-2;2\}$</span></button><button type="button" class="kn-o"><i>B</i><span>$\mathbb{R}\setminus\{-1\}$</span></button><button type="button" class="kn-o"><i>C</i><span>$\mathbb{R}\setminus\{2\}$</span></button><button type="button" class="kn-o"><i>D</i><span>$\mathbb{R}\setminus\{4\}$</span></button><div class="kn-g" hidden><p>$x^2-4\ne 0$ khi $x\ne 2$ và <span class="kn-nw">$x\ne -2$.</span></p></div></div>
-<div class="kn-cau" data-d="1"><div class="h"><b>Câu 3.</b> Điểm nào thuộc đồ thị hàm số <span class="kn-nw">$y=x^2-3x$?</span></div><button type="button" class="kn-o"><i>A</i><span>$(-1;-2)$</span></button><button type="button" class="kn-o"><i>B</i><span>$(-1;4)$</span></button><button type="button" class="kn-o"><i>C</i><span>$(1;2)$</span></button><button type="button" class="kn-o"><i>D</i><span>$(2;2)$</span></button><div class="kn-g" hidden><p><span class="kn-nw">$f(-1)=1+3=4$.</span> Hai điểm <span class="kn-nw">$(1;2)$,</span> $(2;2)$ sai vì <span class="kn-nw">$f(1)=f(2)=-2$.</span></p></div></div>
-<div class="kn-cau" data-d="3"><div class="h"><b>Câu 4.</b> Hàm số nào đồng biến trên <span class="kn-nw">$\mathbb{R}$?</span></div><button type="button" class="kn-o"><i>A</i><span>$y=5$</span></button><button type="button" class="kn-o"><i>B</i><span>$y=x^2$</span></button><button type="button" class="kn-o"><i>C</i><span>$y=-x+4$</span></button><button type="button" class="kn-o"><i>D</i><span>$y=2x-7$</span></button><div class="kn-g" hidden><p>Hàm số $y=ax+b$ đồng biến khi <span class="kn-nw">$a&gt;0$.</span> Hàm số $y=x^2$ chỉ đồng biến trên <span class="kn-nw">$(0;+\infty)$.</span></p></div></div>
+<div class="kn-cau" data-d="3"><div class="h"><b>Câu 1.</b> Tập xác định của hàm số $y=\sqrt{4-2x}$ là</div><button type="button" class="kn-o"><i>A</i><span>$\mathbb{R}\setminus\{2\}$</span></button><button type="button" class="kn-o"><i>B</i><span>$(-\infty;2)$</span></button><button type="button" class="kn-o"><i>C</i><span>$[2;+\infty)$</span></button><button type="button" class="kn-o"><i>D</i><span>$(-\infty;2]$</span></button><div class="kn-g" hidden><p>Có căn nên cần <span class="kn-nw">$4-2x\ge 0$,</span> tức là <span class="kn-nw">$-2x\ge -4$.</span> Chia cho $-2$ nên đổi chiều: <span class="kn-nw">$x\le 2$.</span></p></div></div>
+<div class="kn-cau" data-d="1"><div class="h"><b>Câu 2.</b> Điểm nào thuộc đồ thị hàm số <span class="kn-nw">$y=x^2-3x$?</span></div><button type="button" class="kn-o"><i>A</i><span>$(-1;-2)$</span></button><button type="button" class="kn-o"><i>B</i><span>$(-1;4)$</span></button><button type="button" class="kn-o"><i>C</i><span>$(1;2)$</span></button><button type="button" class="kn-o"><i>D</i><span>$(2;2)$</span></button><div class="kn-g" hidden><p><span class="kn-nw">$f(-1)=1+3=4$.</span> Hai điểm <span class="kn-nw">$(1;2)$,</span> $(2;2)$ sai vì <span class="kn-nw">$f(1)=f(2)=-2$.</span></p></div></div>
+<div class="kn-cau" data-d="3"><div class="h"><b>Câu 3.</b> Hàm số nào đồng biến trên <span class="kn-nw">$\mathbb{R}$?</span></div><button type="button" class="kn-o"><i>A</i><span>$y=5$</span></button><button type="button" class="kn-o"><i>B</i><span>$y=x^2$</span></button><button type="button" class="kn-o"><i>C</i><span>$y=-x+4$</span></button><button type="button" class="kn-o"><i>D</i><span>$y=2x-7$</span></button><div class="kn-g" hidden><p>Hàm số $y=ax+b$ đồng biến khi <span class="kn-nw">$a&gt;0$.</span> Hàm số $y=x^2$ chỉ đồng biến trên <span class="kn-nw">$(0;+\infty)$.</span></p></div></div>
+<div class="kn-cau" data-d="0"><div class="h"><b>Câu 4.</b> Tập xác định của hàm số $y=\dfrac{x+1}{x^2-4}$ là</div><button type="button" class="kn-o"><i>A</i><span>$\mathbb{R}\setminus\{-2;2\}$</span></button><button type="button" class="kn-o"><i>B</i><span>$\mathbb{R}\setminus\{-1\}$</span></button><button type="button" class="kn-o"><i>C</i><span>$\mathbb{R}\setminus\{2\}$</span></button><button type="button" class="kn-o"><i>D</i><span>$\mathbb{R}\setminus\{4\}$</span></button><div class="kn-g" hidden><p>$x^2-4\ne 0$ khi $x\ne 2$ và <span class="kn-nw">$x\ne -2$.</span></p></div></div>
 <div class="kn-cau" data-d="0"><div class="h"><b>Câu 5.</b> Cho hàm số <span class="kn-nw">$f(x)=\begin{cases}2x+1 & \text{khi } x\ge 0\\ x^2 & \text{khi } x&lt;0\end{cases}$.</span> Giá trị $f(-3)+f(3)$ bằng</div><button type="button" class="kn-o"><i>A</i><span>$16$</span></button><button type="button" class="kn-o"><i>B</i><span>$4$</span></button><button type="button" class="kn-o"><i>C</i><span>$14$</span></button><button type="button" class="kn-o"><i>D</i><span>$2$</span></button><div class="kn-g" hidden><p>$f(-3)=9$ (dùng công thức dưới), $f(3)=7$ (dùng công thức trên). Tổng bằng 16.</p></div></div>
 <p class="kn-pt">Phần II. Chọn đúng hoặc sai cho từng ý</p>
 <div class="kn-cau"><div class="h"><b>Câu 1.</b> Cho hàm số <span class="kn-nw">$y=f(x)=x^2-2x$.</span></div><div class="kn-y" data-y="1"><span>a) Tập xác định của hàm số là <span class="kn-nw">$\mathbb{R}$.</span></span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div><div class="kn-y" data-y="1"><span>b) Đồ thị đi qua gốc toạ độ.</span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div><div class="kn-y" data-y="0"><span>c) Điểm $(3;9)$ thuộc đồ thị hàm số.</span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div><div class="kn-y" data-y="0"><span>d) Hàm số đồng biến trên khoảng <span class="kn-nw">$(0;+\infty)$.</span></span><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div><div class="kn-g" hidden><p>c) <span class="kn-nw">$f(3)=9-6=3$,</span> không phải 9.</p>
@@ -417,6 +437,18 @@ html{scroll-padding-top:58px}
 <div class="kn-cau" data-d="-5"><div class="h"><b>Câu 2.</b> Đồ thị hàm số $y=2x+b$ đi qua điểm <span class="kn-nw">$A(3;1)$.</span> Tìm <span class="kn-nw">$b$.</span></div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 2"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p>$1=2\cdot 3+b$ nên <span class="kn-nw">$b=-5$.</span></p></div></div>
 <div class="kn-cau" data-d="90"><div class="h"><b>Câu 3.</b> Tiền điện của một hộ: 50 kWh đầu giá 2 nghìn đồng mỗi kWh, từ kWh thứ 51 giá 2,5 nghìn đồng mỗi kWh. Tháng này hộ đó trả 200 nghìn đồng. Hỏi đã dùng bao nhiêu kWh?</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 3"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p>50 kWh đầu hết 100 nghìn đồng. Còn 100 nghìn đồng ứng với $100:2{,}5=40$ kWh. Tổng 90 kWh.</p></div></div>
 <div class="kn-diem"><b aria-live="polite"></b><button type="button" class="kn-lai">Làm lại</button></div>
+</div>
+<div class="section-card" id="nang-cao"><h2 class="section-title">Vận dụng và nâng cao</h2>
+<p>Làm phần này sau khi đã chắc các bài ở trên.</p>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng. Cước xe công nghệ</span><p>Một hãng xe tính 12 nghìn đồng cho 2 km đầu tiên (đi ít hơn 2 km vẫn trả 12 nghìn đồng), sau đó mỗi kilômét tiếp theo giá 5 nghìn đồng. Gọi $x$ (km) là quãng đường, $y$ (nghìn đồng) là số tiền.</p>
+<p>a) Viết công thức tính $y$ theo <span class="kn-nw">$x$.</span></p>
+<p>b) Đi 7 km trả bao nhiêu?</p>
+<p>c) Có 50 nghìn đồng thì đi được xa nhất bao nhiêu kilômét?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>a) $y=12$ khi $0&lt;x\le 2$ và $y=12+5(x-2)=5x+2$ khi <span class="kn-nw">$x&gt;2$.</span></p>
+<p>b) $5\cdot 7+2=37$ (nghìn đồng).</p>
+<p>c) $5x+2\le 50$ khi <span class="kn-nw">$x\le 9{,}6$.</span> Đi được xa nhất 9,6 km.</p></div></details></div>
+<div class="kn-k kn-lt"><span class="n">Nâng cao 1. Vừa có căn vừa có mẫu</span><p>Tìm tập xác định của hàm số <span class="kn-nw">$y=\dfrac{\sqrt{x+2}}{x-1}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Cần đồng thời $x+2\ge 0$ và <span class="kn-nw">$x-1\ne 0$,</span> tức là $x\ge -2$ và <span class="kn-nw">$x\ne 1$.</span></p><p>Vậy <span class="kn-nw">$D=[-2;+\infty)\setminus\{1\}$.</span></p></div></details></div>
+<div class="kn-k kn-lt"><span class="n">Nâng cao 2. Hai căn</span><p>Tìm tập xác định của hàm số <span class="kn-nw">$y=\sqrt{x+1}+\sqrt{5-x}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Cần đồng thời $x+1\ge 0$ và <span class="kn-nw">$5-x\ge 0$,</span> tức là $x\ge -1$ và <span class="kn-nw">$x\le 5$.</span></p><p>Vậy <span class="kn-nw">$D=[-1;5]$.</span></p></div></details></div>
+<div class="kn-k kn-lt"><span class="n">Nâng cao 3. Chứng minh nghịch biến</span><p>Chứng tỏ hàm số $f(x)=\dfrac{2}{x}$ nghịch biến trên khoảng <span class="kn-nw">$(0;+\infty)$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Lấy $x_1,x_2$ dương với <span class="kn-nw">$x_1&lt;x_2$.</span> Xét hiệu:</p><p>$$f(x_1)-f(x_2)=\frac{2}{x_1}-\frac{2}{x_2}=\frac{2(x_2-x_1)}{x_1x_2}.$$</p><p>Vì $x_2-x_1&gt;0$ và $x_1x_2&gt;0$ nên hiệu dương, tức là <span class="kn-nw">$f(x_1)&gt;f(x_2)$.</span> Vậy hàm số nghịch biến trên <span class="kn-nw">$(0;+\infty)$.</span></p></div></details></div>
 </div>
 </main></div>
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài tiếp theo<a href="BaiGiang10_B16_HamSoBacHai.html">Bài 16. Hàm số bậc hai</a></p></div></div></footer>
@@ -536,6 +568,57 @@ var K=(function(){
 
 K.dt('h1',{x:[-3.6,3.6],y:[-1.2,6.2],deu:1,ve:function(g){g.ham(function(x){return x*x/2});g.doan(2,0,2,2,'v x');g.doan(0,2,2,2,'v x');g.diem(2,0,'','pv');g.diem(0,2,'','pv');g.diem(2,2,'M','pc')}});
 K.bt();
+/* ===== Luyện lặp lại. bo = [{ten, tao}], tao() trả về {de, buoc:[{hoi, chon:[đúng, sai, sai...], xep}], giai}. Phương án đúng luôn viết đầu, máy tự trộn, trừ khi có xep là thứ tự cố định ===== */
+function luyen(id,bo){
+  var g=document.getElementById(id),muc=document.createElement('div'),kh=document.createElement('div'),m=0,lien=0,lam=0,cho=Promise.resolve();
+  muc.className='kt-muc';kh.className='kt-khung';g.appendChild(muc);g.appendChild(kh);
+  bo.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent=b.ten;n.addEventListener('click',function(){m=i;lien=0;lam=0;moi()});muc.appendChild(n)});
+  function ve(x){if(window.MathJax&&MathJax.typesetPromise)cho=cho.then(function(){return MathJax.typesetPromise([x])}).catch(function(){})}
+  function the(l,h){var d=document.createElement('div');d.className=l;d.innerHTML=h;kh.appendChild(d);return d}
+  function moi(){
+    var c=bo[m].tao(),sai=0;if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([kh]);kh.innerHTML='';
+    [].forEach.call(muc.children,function(n,i){n.setAttribute('aria-pressed',i===m)});
+    the('de',c.de);buoc(0);
+    function buoc(k){
+      if(k===c.buoc.length){xong();return}
+      var b=c.buoc[k],h=the('','<p class="hoi">'+b.hoi+'</p><div class="kt-chon'+(b.chon.length===4?' b4':'')+'"></div>'),o=h.lastChild,ds=b.chon.map(function(t,i){return [t,i===0]});
+      if(b.xep)ds.sort(function(p,q){return b.xep.indexOf(p[0])-b.xep.indexOf(q[0])});else for(var i=ds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ds[i];ds[i]=ds[j];ds[j]=t}
+      ds.forEach(function(d){var n=document.createElement('button');n.type='button';n.className='kn-o';n.innerHTML='<span>'+d[0]+'</span>';if(d[1])n.setAttribute('data-dung','');
+        n.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true;if(x.hasAttribute('data-dung'))x.classList.add('dung')});if(!d[1]){n.classList.add('sai');sai=1}buoc(k+1)});o.appendChild(n)});
+      ve(h)}
+    function xong(){lam++;lien=sai?0:lien+1;
+      ve(the('kn-g',c.giai));var qua=lien>=5&&m<bo.length-1,
+      d=the('kt-cuoi','<b role="status">'+(sai?'Xem lại lời giải rồi làm câu khác.':'Đúng '+lien+' câu liên tiếp'+(qua?', bạn đã vững mức này.':'.'))+' Đã làm '+lam+' câu.</b><button type="button">'+(qua?'Sang mức sau':'Câu mới')+'</button>');
+      d.lastChild.addEventListener('click',function(){if(qua){m++;lien=0;lam=0}moi()});if(d.lastChild.focus)d.lastChild.focus({preventScroll:true})}
+    ve(kh.firstChild)}
+  moi();
+}
+/* Các dạng tìm tập xác định, nghiệm luôn là số nguyên */
+(function(){
+  function lay(d){return d[Math.floor(Math.random()*d.length)]}
+  function bac1(a,b){return (a===1?'':a===-1?'-':a)+'x'+(b?(b>0?'+':'')+b:'')}
+  var DAU={ge:'\\ge',gt:'&gt;',le:'\\le',lt:'&lt;',ne:'\\ne'},DOI={ge:'le',gt:'lt',le:'ge',lt:'gt',ne:'ne'};
+  function so(){return lay([-6,-5,-4,-3,-2,-1,1,2,3,4,5,6])}
+  function tap(d,r){return '$'+{ge:'['+r+';+\\infty)',gt:'('+r+';+\\infty)',le:'(-\\infty;'+r+']',lt:'(-\\infty;'+r+')',ne:'\\mathbb{R}\\setminus\\{'+r+'\\}'}[d]+'$'}
+  /* các dòng giải ax+b (dấu) 0 */
+  function giai(a,r,d){var b=-a*r,x=a<0?DOI[d]:d,t='$'+bac1(a,b)+DAU[d]+' 0$';
+    if(a!==1)t+=', tức là $'+bac1(a,0)+DAU[d]+' '+(-b)+'$. Chia cho $'+a+'$'+(d==='ne'?'':a<0?' (số âm) nên đổi chiều':' (số dương) nên giữ chiều')+': $x'+DAU[x]+' '+r+'$.';
+    else t+=', tức là $x'+DAU[x]+' '+r+'$.';return t}
+  function bpt(){var a=lay([-5,-4,-3,-2,-1,2,3,4,5]),r=so(),d=lay(['ge','gt','le','lt']),x=a<0?DOI[d]:d,v=function(e,n){return '$x'+DAU[e]+' '+n+'$'};
+    return {de:'Giải $'+bac1(a,-a*r)+DAU[d]+' 0$',buoc:[
+      {hoi:'Chuyển vế được $'+bac1(a,0)+DAU[d]+' '+a*r+'$. Khi chia cho $'+a+'$, dấu bất phương trình thế nào?',chon:a<0?['Đổi chiều','Giữ chiều']:['Giữ chiều','Đổi chiều'],xep:['Giữ chiều','Đổi chiều']},
+      {hoi:'Nghiệm là',chon:[v(x,r),v(DOI[x],r),v(x,-r),v(DOI[x],-r)]}],giai:'<p>'+giai(a,r,d)+'</p>'}}
+  function txd(k){return function(){
+    var kk=k||lay(['mau','can','canmau']),a=lay([-4,-3,-2,-1,1,1,2,3,4,5]),r=so(),B=bac1(a,-a*r),d={mau:'ne',can:'ge',canmau:'gt'}[kk],x=a<0?DOI[d]:d,n=lay([1,2,3,4,5,6,7]),c=so();
+    if(c===-r)c=r;var tu=Math.random()<.5?n:'x'+(c>0?'+':'')+c;
+    var y={mau:'\\dfrac{'+tu+'}{'+B+'}',can:'\\sqrt{'+B+'}',canmau:'\\dfrac{'+n+'}{\\sqrt{'+B+'}}'}[kk],dk=function(e){return '$'+B+DAU[e]+' 0$'},xep=['ne','ge','gt'].map(dk);
+    var kin={ge:'gt',gt:'ge',le:'lt',lt:'le'};
+    return {de:'Tìm tập xác định của $y='+y+'$',buoc:[
+      {hoi:'Bước 1. Điều kiện là',chon:[dk(d)].concat(xep.filter(function(t){return t!==dk(d)})),xep:xep},
+      {hoi:'Bước 2. Tập xác định là',chon:d==='ne'?[tap('ne',r),tap('ne',-r),tap('gt',r),tap('lt',r)]:[tap(x,r),tap(DOI[x],r),tap(kin[x],r),tap(x,-r)]}],
+      giai:'<p>'+{mau:'Có mẫu, cần mẫu khác 0.',can:'Có căn, cần biểu thức dưới căn không âm.',canmau:'Căn nằm dưới mẫu, cần biểu thức dưới căn dương.'}[kk]+'</p><p>'+giai(a,r,d)+' Vậy $D='+tap(x,r).slice(1)+'.</p>'}}}
+  luyen('luyen-1',[{ten:'1. Bất phương trình',tao:bpt},{ten:'2. Có mẫu',tao:txd('mau')},{ten:'3. Có căn',tao:txd('can')},{ten:'4. Căn dưới mẫu',tao:txd('canmau')},{ten:'5. Trộn cả ba',tao:txd()}]);
+})();
 /* Mở đầu: chấm bảng tiền taxi và công thức học sinh tự lập */
 (function(){
   var g=document.getElementById('taxi'),o=[].slice.call(g.querySelectorAll('td input')),ct=g.querySelector('.kn-ct input'),nhac=g.querySelector('.kn-nhac'),da=g.querySelector('details');
