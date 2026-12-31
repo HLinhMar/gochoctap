@@ -224,6 +224,10 @@ footer{margin-top:36px;font-size:13.5px}footer .khung{padding-top:16px;padding-b
  .lai{position:absolute;right:10px;top:4px;padding:0}.lai #lui,.lai #toi{display:none}.lai button{margin:0 2px}.lai output{font-size:12.5px;min-width:50px}
  .tua{box-shadow:0 -3px 9px rgba(0,0,0,.2)}
 }
+/* ===== Trò chơi: ảnh lớn, trên điện thoại ảnh nằm bên trái ===== */
+#tro-choi .tamluoi{grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:18px}
+#tro-choi .tam img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;transition:filter .2s}#tro-choi .tam:hover img{filter:brightness(1.1)}#tro-choi .tam h3{font-size:16.5px;margin-top:9px}
+@media(max-width:720px){#tro-choi .tamluoi{grid-template-columns:minmax(0,1fr);grid-gap:10px}#tro-choi .tam{display:grid;grid-template-columns:136px minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-column-gap:12px}#tro-choi .tam img{grid-row:1/4;height:85px}#tro-choi .tam h3{font-size:15px;margin:10px 0 0}#tro-choi .tam p{font-size:13px;margin-top:2px}}
 </style>
 </head>
 <body>
@@ -269,7 +273,6 @@ footer{margin-top:36px;font-size:13.5px}footer .khung{padding-top:16px;padding-b
   </div></section>
   <section class="khung muc" id="mo-phong"><h2>Mô phỏng và công cụ</h2><div class="tamluoi"></div></section>
   <section class="khung muc" id="tro-choi"><h2>Trò chơi</h2><div class="tamluoi"></div></section>
-  <section class="khung muc" id="trac-nghiem"><h2>Trắc nghiệm nhanh</h2><div class="tamluoi"></div></section>
   <div class="khung trong" id="trong" hidden><p>Chưa có học liệu nào khớp với từ khóa này.</p><button type="button">Xem lại toàn bộ</button></div>
 </main>
 
@@ -280,7 +283,7 @@ footer{margin-top:36px;font-size:13.5px}footer .khung{padding-top:16px;padding-b
    DANH SÁCH HỌC LIỆU: muốn thêm bài mới, chép một dòng, dán xuống
    dưới rồi sửa nội dung trong ngoặc { }.
 
-   loai : "on-tap" | "bai-giang" | "mo-phong" | "tro-choi" | "trac-nghiem"
+   loai : "on-tap" | "bai-giang" | "mo-phong" | "tro-choi"
    lop  : 10 hoặc 11
    mach : "ds" Đại số và giải tích (xanh dương)
           "lg" Lượng giác (tím)
@@ -291,6 +294,7 @@ footer{margin-top:36px;font-size:13.5px}footer .khung{padding-top:16px;padding-b
           daoham taphop zeno hslg ptlg daugt thuytrieu tdvecto vecto
           ddm songsong giaotuyen ttam ptan qtdem hct newton kgm xs
           xucxac euler euler2 hinhchop onthi olympic
+   anh  : ảnh đại diện (không bắt buộc), thay cho hình minh họa, hợp với trò chơi
    chuong, bai : số chương (số La Mã) và số bài trong sách, chỉ cần cho bài giảng
    mota : một câu giới thiệu ngắn, hiện trên thẻ ở vòng xoay
    ============================================================ */
@@ -363,13 +367,11 @@ const DANH_SACH_HOC_LIEU = [
   { loai: "mo-phong", lop: 11, mach: "hh", hinh: "hinhchop",  title: "Tìm giao tuyến, bài 2", url: "HLTT_BT2_GiaoTuyen.html", mota: "Xoay hình chóp S.ABC, điểm D và E trên cạnh đáy" },
 
   // TRÒ CHƠI
-  { loai: "tro-choi", lop: 10, mach: "hh", hinh: "vecto",  title: "Hải trình an toàn", url: "TroChoiVecTo.html", mota: "Cộng vectơ để lái tàu về bến" },
-  { loai: "tro-choi", lop: 10, mach: "tk", hinh: "xucxac", title: "Hiệu hai xúc xắc", url: "Game_ Hiệu Hai Xúc Xắc.html", mota: "Gieo nhiều lần, so tần suất với xác suất" },
-  { loai: "tro-choi", lop: 11, mach: "lg", hinh: "euler",  title: "Đường đi Euler", url: "HLTT_DDEuler_v2.html", mota: "Năm màn vẽ một nét qua mọi cạnh" },
+  { loai: "tro-choi", lop: 10, mach: "hh", hinh: "vecto",  title: "Hải trình an toàn", anh: "anh/hai-trinh.jpg", url: "TroChoiVecTo.html", mota: "Cộng vectơ để lái tàu về bến" },
+  { loai: "tro-choi", lop: 10, mach: "tk", hinh: "xucxac", title: "Hiệu hai xúc xắc", anh: "anh/xuc-xac.jpg", url: "Game_ Hiệu Hai Xúc Xắc.html", mota: "Gieo nhiều lần, so tần suất với xác suất" },
+  { loai: "tro-choi", lop: 11, mach: "lg", hinh: "euler",  title: "Đường đi Euler", anh: "anh/euler.jpg", url: "HLTT_DDEuler_v2.html", mota: "Đi qua mọi cây cầu, mỗi cầu một lần" },
 
   // TRẮC NGHIỆM
-  { loai: "trac-nghiem", lop: 11, mach: "lg", hinh: "daugt",  title: "Dấu của giá trị lượng giác", url: "BT_TrNg_DauGTLG.html", mota: "Mười câu, có chấm điểm" },
-  { loai: "trac-nghiem", lop: 11, mach: "ds", hinh: "daoham", title: "Đạo hàm", url: "BT_TrNg_DaoHam.html", mota: "Mười câu quy tắc và công thức" },
 ];
 
 /* ========== TỪ ĐÂY TRỞ XUỐNG TRANG TỰ XỬ LÍ, KHÔNG CẦN SỬA ========== */
@@ -465,8 +467,8 @@ var HINH=(function(){
     return '<div class="lop-nhom"><h3>Lớp '+l+'</h3><div class="vo">'+LAMA.map(function(c){
       const b=chi('bai-giang').filter(function(x){return x.lop===l&&x.chuong===c}).sort(function(p,q){return p.bai-q.bai}); if(!b.length)return '';
       return '<div class="nhom c-'+b[0].mach+'"><h4>Chương '+c+'. '+TEN_CHUONG[l][c]+'</h4>'+b.map(function(x){return '<a href="'+duong(x)+'"'+nhan(x)+'><span class="o '+x.mach+'">'+hinh(x)+'</span><b><small>Bài '+x.bai+'</small>'+x.title+'</b></a>'}).join('')+'</div>'}).join('')+'</div></div>'}).join('');
-  ['mo-phong','tro-choi','trac-nghiem'].forEach(function(l){
-    $('#'+l+' .tamluoi').innerHTML=chi(l).map(function(x){return '<a class="tam" href="'+duong(x)+'"'+nhan(x)+'><span class="o luoi '+x.mach+'">'+hinh(x)+'</span><h3>'+x.title+'</h3><p>'+(x.mota?x.mota+'. ':'')+'<span>Lớp '+x.lop+'</span></p></a>'}).join('')});
+  ['mo-phong','tro-choi'].forEach(function(l){
+    $('#'+l+' .tamluoi').innerHTML=chi(l).map(function(x){return '<a class="tam" href="'+duong(x)+'"'+nhan(x)+'>'+(x.anh?'<img class="o" src="'+x.anh+'" alt="" loading="lazy" width="720" height="450">':'<span class="o luoi '+x.mach+'">'+hinh(x)+'</span>')+'<h3>'+x.title+'</h3><p>'+(x.mota?x.mota+'. ':'')+'<span>Lớp '+x.lop+'</span></p></a>'}).join('')});
 
   /* Tìm kiếm và lọc theo lớp */
   let lop='';
@@ -524,13 +526,13 @@ var HINH=(function(){
 
   (function(){
   /* ===== VÒNG XOAY: các thẻ nằm trên mặt trụ, xoay quanh trục đứng, có khấc như bánh cóc ===== */
-  const NHOM=[['on-tap','Ôn tập'],['bai-giang','Bài giảng'],['mo-phong','Mô phỏng'],['tro-choi','Trò chơi'],['trac-nghiem','Trắc nghiệm']];
-  const MO={'on-tap':'Vào ôn','bai-giang':'Mở bài','mo-phong':'Mở ra thử','tro-choi':'Chơi ngay','trac-nghiem':'Làm bài'};
+  const NHOM=[['on-tap','Ôn tập'],['bai-giang','Bài giảng'],['mo-phong','Mô phỏng'],['tro-choi','Trò chơi']];
+  const MO={'on-tap':'Vào ôn','bai-giang':'Mở bài','mo-phong':'Mở ra thử','tro-choi':'Chơi ngay'};
   const DS=[];NHOM.forEach(function(n){chi(n[0]).forEach(function(x){DS.push(x)})});
   const N=DS.length,GOC=25,tinhLang=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
   const dau=$('#dau'),vong=$('#vong'),san=$('.san'),truc=$('#truc'),dia=$('#dia');
   const cau=function(t){return t&&!/[.?!”]$/.test(t)?t+'.':t||''};
-  truc.innerHTML=DS.map(function(x,i){return '<a class="the" draggable="false" href="'+duong(x)+'" data-i="'+i+'"><span class="giay"><span class="do"></span></span><span class="tranh luoi '+x.mach+'"></span><span class="net">'+hinh(x)+'</span><span class="chu"><strong>'+x.title+'</strong><em>'+cau(x.mota)+'</em><i>'+(x.bai?'Bài '+x.bai:NHOM.filter(function(n){return n[0]===x.loai})[0][1])+', lớp '+x.lop+'<b class="'+x.mach+'">'+MO[x.loai]+'</b></i></span><span class="toi"></span></a>'}).join('');
+  truc.innerHTML=DS.map(function(x,i){return '<a class="the" draggable="false" href="'+duong(x)+'" data-i="'+i+'"><span class="giay"><span class="do"></span></span><span class="tranh '+(x.anh?'':'luoi ')+x.mach+'"'+(x.anh?' style="background:url('+x.anh+') center/cover"':'')+'></span><span class="net">'+(x.anh?'':hinh(x))+'</span><span class="chu"><strong>'+x.title+'</strong><em>'+cau(x.mota)+'</em><i>'+(x.bai?'Bài '+x.bai:NHOM.filter(function(n){return n[0]===x.loai})[0][1])+', lớp '+x.lop+'<b class="'+x.mach+'">'+MO[x.loai]+'</b></i></span><span class="toi"></span></a>'}).join('');
   $('#loai').innerHTML=NHOM.map(function(n){return '<button type="button" value="'+n[0]+'">'+n[1]+'</button>'}).join('');
   const THE=het('.the').map(function(a){return{a:a,net:$('.net',a),toi:$('.toi',a),bong:$('.do',a),noi:0,dich:0,nx:0,ny:0,hx:0,hy:0,hien:true}});
   /* nét vàng tự kẻ lại mỗi khi thẻ về giữa */
