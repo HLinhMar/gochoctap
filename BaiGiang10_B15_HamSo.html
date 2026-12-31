@@ -356,18 +356,20 @@ html{scroll-padding-top:58px}
 </div>
 <div class="section-card" id="muc-1"><h2 class="section-title">1. Khái niệm hàm số</h2>
 
-<div class="kn-k kn-hd"><span class="n">Hoạt động 1. Đọc một bảng nhiệt độ</span><p>Nhiệt độ đo tại sân trường trong một buổi sáng:</p>
-<table><tr><th>Giờ</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr><tr><th>Nhiệt độ (°C)</th><td>25</td><td>26</td><td>28</td><td>30</td><td>31</td><td>31</td></tr></table>
-<p>Lúc 8 giờ nhiệt độ là bao nhiêu? Có giờ nào ứng với hai nhiệt độ khác nhau không? Có nhiệt độ nào ứng với hai giờ khác nhau không?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Lúc 8 giờ là 28 °C. Mỗi giờ chỉ ứng với <strong>một</strong> nhiệt độ. Riêng 31 °C xuất hiện ở cả 10 giờ và 11 giờ, điều đó không sao: quy định chỉ đòi hỏi mỗi giờ có đúng một nhiệt độ.</p></div></details></div>
+<div class="kn-k kn-hd"><span class="n">Hoạt động 1. Viên bi rơi</span><p>Thả một viên bi từ độ cao 45 m. Sau $t$ giây, viên bi cách mặt đất <span class="kn-nw">$h=45-5t^2$ (mét).</span></p>
+<p>a) Sau 1 giây, viên bi ở độ cao nào? Có thể cùng lúc ở hai độ cao không?</p>
+<p>b) Khi nào viên bi chạm đất? Vậy $t$ được lấy những giá trị nào?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>a) $h=45-5\cdot 1^2=40$ (m). Không: mỗi $t$ chỉ cho <strong>một</strong> giá trị <span class="kn-nw">$h$.</span></p>
+<p>b) $45-5t^2=0$ khi <span class="kn-nw">$t^2=9$,</span> mà $t\ge 0$ nên <span class="kn-nw">$t=3$.</span> Viên bi chỉ rơi trong 3 giây, vậy <span class="kn-nw">$0\le t\le 3$.</span></p></div></details></div>
 <div class="kn-k kn-kt"><span class="n">Hàm số</span><p>Nếu với mỗi giá trị của $x$ thuộc tập hợp số $D$ có <strong>một và chỉ một</strong> giá trị tương ứng của $y$ thuộc tập số thực $\mathbb{R}$ thì ta có một <strong>hàm số</strong>.</p>
 <ul><li>$x$ là <strong>biến số</strong>, $y$ là <strong>hàm số</strong> của <span class="kn-nw">$x$,</span> viết <span class="kn-nw">$y=f(x)$.</span></li><li>$D$ là <strong>tập xác định</strong> của hàm số.</li><li>Tập hợp $T$ gồm tất cả các giá trị $y$ tương ứng với $x$ thuộc $D$ là <strong>tập giá trị</strong> của hàm số.</li></ul>
-<p>Khi hàm số cho bằng công thức mà không nói gì thêm, tập xác định là tập hợp mọi số thực $x$ làm cho công thức có nghĩa.</p></div>
+<p>Khi hàm số cho bằng công thức mà không nói gì thêm, tập xác định là tập hợp mọi số thực $x$ làm cho công thức có nghĩa.</p>
+<p>Ở Hoạt động 1, $h$ là hàm số của <span class="kn-nw">$t$,</span> tập xác định $D=[0;3]$ và tập giá trị <span class="kn-nw">$T=[0;45]$.</span></p></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 1</span><p>Tìm tập xác định của mỗi hàm số:</p>
 <p>a) <span class="kn-nw">$y=\dfrac{2x+1}{x-3}$.</span></p>
 <p>b) <span class="kn-nw">$y=\sqrt{2x-6}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) Phân thức có nghĩa khi mẫu khác 0, tức là <span class="kn-nw">$x-3\ne 0$,</span> hay <span class="kn-nw">$x\ne 3$.</span> Vậy <span class="kn-nw">$D=\mathbb{R}\setminus\{3\}$.</span></p>
 <p>b) Căn bậc hai có nghĩa khi biểu thức dưới căn không âm: <span class="kn-nw">$2x-6\ge 0$,</span> hay <span class="kn-nw">$x\ge 3$.</span> Vậy <span class="kn-nw">$D=[3;+\infty)$.</span></p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Tìm tập xác định của hàm số <span class="kn-nw">$y=\dfrac{\sqrt{x+2}}{x-1}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Cần đồng thời $x+2\ge 0$ và <span class="kn-nw">$x-1\ne 0$,</span> tức là $x\ge -2$ và <span class="kn-nw">$x\ne 1$.</span> Vậy <span class="kn-nw">$D=[-2;+\infty)\setminus\{1\}$.</span></p></div></details></div>
-<div class="kn-k kn-cy"><span class="n">Một hàm số có thể cho bằng nhiều cách</span><p>Bảng, biểu đồ, công thức hay lời văn đều được, miễn mỗi $x$ cho đúng một <span class="kn-nw">$y$.</span> Có hàm số cho bằng nhiều công thức trên từng khoảng, như bảng giá điện hay giá cước xe.</p></div>
+<div class="kn-k kn-cy"><span class="n">Cách cho một hàm số</span><p>Ta chủ yếu học hàm số cho bằng <strong>công thức</strong>, có khi mỗi khoảng một công thức như giá cước xe. Ngoài ra, hàm số còn có thể cho bằng bảng hoặc biểu đồ.</p></div>
 </div>
 <div class="section-card" id="muc-2"><h2 class="section-title">2. Đồ thị của hàm số</h2>
 
