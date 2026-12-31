@@ -166,7 +166,6 @@ footer b{color:#fff;font:800 18px/1.4 var(--fd)}footer p{max-width:46em}
 
 /* ===== Cỡ chữ và khoảng cách gọn ===== */
 body{font-size:15px;line-height:1.5}
-.dau{min-height:440px;max-height:640px}
 .dau .dong{min-height:54px}.dau h1{font-size:21px}.dau h1 svg{width:26px;height:26px;margin-right:9px}
 .loai button{font-size:14.5px;min-height:42px}.xuong{font-size:14.5px;padding:8px 14px;margin-left:26px}
 .lai{padding-bottom:30px}.lai button{width:42px;height:42px}.lai #chay .vong-gio{width:42px;height:42px}.lai button svg{width:20px;height:20px}
@@ -192,7 +191,7 @@ footer{margin-top:36px;font-size:13.5px}footer .khung{padding-top:16px;padding-b
 @media(max-width:980px){.vo{columns:2}.tamluoi{grid-template-columns:repeat(4,minmax(0,1fr))}.dau .dong{padding-top:6px}}
 @media(max-width:720px){
  .khung{padding-left:16px;padding-right:16px}
- .dau{min-height:400px;max-height:480px;height:60vh;height:60svh}.dau h1{font-size:18.5px}.dau h1 svg{width:23px;height:23px}
+ .dau h1{font-size:18.5px}.dau h1 svg{width:23px;height:23px}
  .loai button{font-size:14px;min-height:38px;margin-left:16px}.san{margin-top:4px}
  .lai{padding:4px 16px 28px}.lai button{width:40px;height:40px}.lai #chay .vong-gio{width:40px;height:40px}
  .tua h2{font-size:17px}.tim{margin-top:4px}.loc button{min-height:40px}.loc .khung{min-height:0}
@@ -203,7 +202,28 @@ footer{margin-top:36px;font-size:13.5px}footer .khung{padding-top:16px;padding-b
  .tamluoi{grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:13px 10px}.tam .hinh{padding:5px 14%}.tam h3{font-size:13.5px;margin-top:5px}.tam p{font-size:12px;line-height:1.35}
  .conic{margin-top:24px}.conic h2{font-size:19px}.conic p{font-size:14px;margin-bottom:4px}#ve{height:200px}
 }
-@media(max-height:480px) and (orientation:landscape){.dau{height:390px}}
+/* ===== Đầu trang thấp: thẻ nằm ngang, hình bên trái, chữ bên phải ===== */
+.dau{height:auto!important;min-height:0!important;max-height:none!important}
+.dau .dong{min-height:50px}.dau h1{font-size:19px}.dau h1 svg{width:24px;height:24px;margin-right:8px}
+.loai button{font-size:14px;min-height:38px}.xuong{font-size:13.5px;padding:6px 13px}
+#vong{flex:none}.san{flex:none;height:176px;margin:0}
+.the,.the .giay,.the .toi,.the .do{border-radius:10px}
+.the .tranh,.the .net{top:0;bottom:0;height:auto;right:auto;width:33%}.the .tranh{border-radius:10px 0 0 10px}
+.the .net .hinh{width:84%;max-height:80%}
+.the .chu{top:0;left:33%;padding:12px 14px 11px 16px}
+.the .chu strong{font-size:1.25em;line-height:1.18}.the .chu em{font-size:.93em;line-height:1.38;margin-top:.25em}
+.the .chu i{font-size:.88em}.the .chu i b{padding:.42em .9em;border-radius:5px;font-size:1em}.the.gon .chu em{display:none}
+.dia{height:36px;max-width:440px}
+.lai{padding:2px 16px 28px}.lai button,.lai #chay .vong-gio{width:34px;height:34px}.lai button{margin:0 5px;border-width:1.5px}.lai #chay .vong-gio{left:-1.5px;top:-1.5px}.lai button svg{width:17px;height:17px}.lai output{font-size:13.5px;min-width:52px}
+@media(max-width:720px){
+ .dau .dong{min-height:0;padding-top:0}.dau h1{font-size:16.5px;min-height:42px}.dau h1 svg{width:21px;height:21px;margin-right:7px}
+ .loai{justify-content:space-between}.loai button{font-size:13px;min-height:32px;margin-left:7px;border-top-width:0;border-bottom-width:2px}
+ .san{height:124px;margin:8px 0 26px}
+ .the .chu{padding:9px 11px 9px 13px}
+ /* nút điều khiển lên cạnh tên trang, lùi và tới thì vuốt thẻ */
+ .lai{position:absolute;right:10px;top:4px;padding:0}.lai #lui,.lai #toi{display:none}.lai button{margin:0 2px}.lai output{font-size:12.5px;min-width:50px}
+ .tua{box-shadow:0 -3px 9px rgba(0,0,0,.2)}
+}
 </style>
 </head>
 <body>
@@ -539,9 +559,9 @@ var HINH=(function(){
   const mod=function(a){return((a%N)+N)%N};
   function coKhac(a){return a-Math.sin(2*Math.PI*a)*.085}
   function do1(){
-    const W=san.clientWidth,H=san.clientHeight;const rong=innerWidth<=720||H<400;san.classList.toggle('rong',rong);if(rong){ch=H*.94;cw=Math.min(W*.76,ch*1.16)}else{ch=Math.min(H*.88,560);cw=Math.min(ch/1.36,W*.77);ch=Math.min(ch,cw*1.46)}
+    const W=san.clientWidth,H=san.clientHeight;const hep=innerWidth<=720;ch=H-(hep?8:18);cw=Math.min(W*.8,ch*(hep?2.8:2.6));
     R=cw*.56/Math.tan(GOC/2*Math.PI/180);
-    THE.forEach(function(t){const s=t.a.style;s.width=cw+'px';s.height=ch+'px';s.left=(W-cw)/2+'px';s.top=(H-ch)/2+'px';s.fontSize=Math.max(13,Math.min(17.5,cw/20))+'px';s.display='';t.a.classList.remove('gon')});
+    THE.forEach(function(t){const s=t.a.style;s.width=cw+'px';s.height=ch+'px';s.left=(W-cw)/2+'px';s.top=(H-ch)/2+'px';s.fontSize=hep?'12.5px':'14px';s.display='';t.a.classList.remove('gon')});
     THE.map(function(t){const c=t.a.querySelector('.chu'),e=c.querySelector('em'),i=c.querySelector('i');return e.offsetTop+e.offsetHeight+4>i.offsetTop||i.offsetTop+i.offsetHeight>c.clientHeight-8}).forEach(function(k,n){THE[n].a.classList.toggle('gon',k);THE[n].hien=null});
     const w=dia.clientWidth,h=dia.clientHeight;dia.setAttribute('viewBox','0 0 '+w+' '+h);ve2(true);
   }
@@ -552,10 +572,10 @@ var HINH=(function(){
     dia.firstChild.setAttribute('d','M'+w*.04+' '+(h-3)+'H'+w*.96);
     const g=Math.round(a*moi);
     for(let i=0;i<vach.length;i++){const j=g+i-K,u=(j/moi-a)*15.500*Math.PI/180,l=vach[i];if(Math.abs(u)>1.5){l.setAttribute('opacity',0);continue}
-      const X=w/2+w*.46*Math.sin(u),lon=((j%moi)+moi)%moi===0,c=Math.cos(u);l.setAttribute('x1',X);l.setAttribute('x2',X);l.setAttribute('y1',h-6);l.setAttribute('y2',h-6-(lon?20:10));l.setAttribute('stroke-width',(lon?3.4:1.8)*(.4+.6*c));l.setAttribute('opacity',(lon?1:.6)*c)}
+      const X=w/2+w*.46*Math.sin(u),lon=((j%moi)+moi)%moi===0,c=Math.cos(u);l.setAttribute('x1',X);l.setAttribute('x2',X);l.setAttribute('y1',h-6);l.setAttribute('y2',h-6-(lon?14:7));l.setAttribute('stroke-width',(lon?3.4:1.8)*(.4+.6*c));l.setAttribute('opacity',(lon?1:.6)*c)}
     /* lẫy vàng bật lên khi răng đi qua */
     const f=a-Math.floor(a),nghieng=-Math.sin(2*Math.PI*f)*22*Math.min(1,Math.abs(v)*1.6);
-    lay.setAttribute('d','M'+(w/2-9)+' 2H'+(w/2+9)+'L'+w/2+' '+(h-31)+'Z');lay.setAttribute('transform','rotate('+nghieng.toFixed(2)+' '+w/2+' 2)');
+    lay.setAttribute('d','M'+(w/2-7)+' 2H'+(w/2+7)+'L'+w/2+' '+(h-21)+'Z');lay.setAttribute('transform','rotate('+nghieng.toFixed(2)+' '+w/2+' 2)');
   }
   function ve2(ep){
     const a=coKhac(x);
