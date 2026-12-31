@@ -669,6 +669,7 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
 </style>
 <style>.gd-chan .hai{display:flex;flex-wrap:wrap}.gd-chan .hai p{margin-right:44px}</style>
+<style>.bg .card svg{overflow:visible}</style>
 <style>.bg .tc-item,.bg .tc-card,.bg .tc{display:block!important}</style>
 </head>
 <body class="bg hh">
@@ -800,7 +801,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
       <div class="box box-in">
         <div class="box-ttl"><i class="fas fa-star"></i> Tính chất cơ bản (không định nghĩa)</div>
         <ul>
-          <li><strong>Không có bề dày</strong> — chỉ có chiều dài và chiều rộng</li>
+          <li><strong>Không có bề dày</strong></li>
           <li><strong>Vô hạn về mọi phía</strong> — trải dài mãi mãi</li>
           <li>Ta chỉ vẽ <em>một phần nhỏ</em> để biểu diễn</li>
         </ul>
@@ -1587,7 +1588,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
 
     <!-- Control panel -->
     <div class="panel3d">
-      <h4><i class="fas fa-shapes"></i> Chọn hình khối</h4>
+      <h4>Chọn hình khối</h4>
       <div class="shape-list">
         <button class="shape-btn active" id="sb0" onclick="selectShape(0)">
           <i class="fas fa-mountain"></i> Hình chóp S.ABCD
@@ -1605,7 +1606,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
         <div class="legend-row"><span class="l-dash"></span> Cạnh bị khuất (nét đứt)</div>
       </div>
 
-      <div class="stats3d">
+      <div class="stats3d" hidden style="display:none">
         <div class="stat-row"><span>Góc X:</span><span class="stat-val" id="sv-ax">20°</span></div>
         <div class="stat-row"><span>Góc Y:</span><span class="stat-val" id="sv-ay">45°</span></div>
         <div class="stat-row"><span>Hiện (liền):</span><span class="stat-val" id="sv-vis">–</span></div>
@@ -1613,9 +1614,8 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
       </div>
 
       <div class="btns3d">
-        <button class="btn3d" onclick="resetCam()"><i class="fas fa-undo"></i> Reset</button>
-        <button class="btn3d" id="autoBtn" onclick="toggleAuto()"><i class="fas fa-play"></i> Auto</button>
-        <button class="btn3d" onclick="toggleAxes()"><i class="fas fa-arrows-to-dot"></i> Trục</button>
+        <button class="btn3d" onclick="resetCam()"><i class="fas fa-undo"></i> Về ban đầu</button>
+        <button class="btn3d" id="autoBtn" onclick="toggleAuto()"><i class="fas fa-play"></i> Tự xoay</button>
       </div>
       <div class="auto-chip" id="autoChip" style="display:none;">⟳ Đang tự xoay</div>
     </div>
@@ -1641,7 +1641,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
   <!-- VD1: Giao tuyến -->
   <div class="acc">
     <div class="acc-hdr" onclick="accOpen(this)">
-      <span><span style="display:inline-flex;width:20px;justify-content:center;margin-right:8px"><i class="fas fa-layer-group" style="color:var(--cyan)"></i></span><strong>Ví dụ 1 (Dạng 1):</strong> Tìm giao tuyến của hai mặt phẳng trong hình chóp S.ABCD</span>
+      <span><span style="display:inline-flex;width:20px;justify-content:center;margin-right:8px"><i class="fas fa-layer-group" style="color:var(--cyan)"></i></span><strong>Ví dụ 1.</strong> Tìm giao tuyến của hai mặt phẳng trong hình chóp S.ABCD</span>
       <i class="fas fa-chevron-down acc-arr"></i>
     </div>
     <div class="acc-body">
@@ -1720,7 +1720,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
   <!-- VD2: Giao điểm đường thẳng và mp -->
   <div class="acc">
     <div class="acc-hdr" onclick="accOpen(this)">
-      <span><span style="display:inline-flex;width:20px;justify-content:center;margin-right:8px"><i class="fas fa-arrow-pointer" style="color:var(--amber)"></i></span><strong>Ví dụ 2 (Dạng 3):</strong> Tìm giao điểm đường thẳng với mặt phẳng — Tứ diện ABCD</span>
+      <span><span style="display:inline-flex;width:20px;justify-content:center;margin-right:8px"><i class="fas fa-arrow-pointer" style="color:var(--amber)"></i></span><strong>Ví dụ 2.</strong> Tìm giao điểm đường thẳng với mặt phẳng — Tứ diện ABCD</span>
       <i class="fas fa-chevron-down acc-arr"></i>
     </div>
     <div class="acc-body">
@@ -1729,7 +1729,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
           <div class="box-ttl"><i class="fas fa-diagram-project"></i> Phương pháp</div>
           <p>Để tìm giao điểm của đường thẳng $d$ với mp$(P)$: tìm trong mp$(P)$ một đường thẳng $a$ sao cho $a$ và $d$ <strong>cùng trong một mp phụ $(Q)$</strong> và chúng cắt nhau. Giao điểm đó nằm trên cả $d$ và $(P)$.</p>
         </div>
-        <p><strong>Bài toán:</strong> Tứ diện $ABCD$. $M$ trên $AB$, $N$ trên $AC$ (không trùng đỉnh). Tìm giao điểm của đường thẳng $MN$ với mp$(BCD)$.</p>
+        <p><strong>Bài toán:</strong> Tứ diện $ABCD$. $M$ trên $AB$, $N$ trên $AC$, không trùng đỉnh, và $MN$ không song song với $BC$. Tìm giao điểm của đường thẳng $MN$ với mp$(BCD)$.</p>
         <div class="svg-w">
           <svg viewBox="0 0 360 295" xmlns="http://www.w3.org/2000/svg" style="max-width:400px">
   <!-- Tọa độ:
@@ -1787,9 +1787,9 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
   <!-- Nhãn mp(BCD) -->
   <text x="180" y="288" font-size="11" text-anchor="middle" fill="#127467" font-weight="700" font-family="sans-serif">mp(BCD)</text>
 </svg>
-          <p class="svg-cap">Hình 9 – Điểm I = MN ∩ mp(BCD) nằm trên cạnh BC</p>
+          <p class="svg-cap">Hình 9 – Điểm I = MN ∩ mp(BCD) nằm trên đường thẳng BC</p>
         </div>
-        <div class="step"><div class="sn">1</div><div class="sc">Trong mp$(ABC)$: kéo dài $MN$ và $BC$ — chúng đều ∈ mp$(ABC)$ → cắt nhau. Gọi $I = MN \cap BC$.</div></div>
+        <div class="step"><div class="sn">1</div><div class="sc">Hai đường thẳng $MN$ và $BC$ cùng nằm trong mp$(ABC)$ và không song song nên cắt nhau. Gọi $I = MN \cap BC$.</div></div>
         <div class="step"><div class="sn">2</div><div class="sc">$I \in MN$ (hiển nhiên).<br>$I \in BC$ mà $BC \subset \text{mp}(BCD)$ → $I \in \text{mp}(BCD)$.</div></div>
         <div class="step"><div class="sn">3</div><div class="sc"><strong>Kết luận:</strong> $I$ vừa thuộc đường thẳng $MN$, vừa thuộc mp$(BCD)$ → $I = MN \cap \text{mp}(BCD)$. ✓</div></div>
       </div>
@@ -1799,7 +1799,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
   <!-- VD3: Ba điểm thẳng hàng -->
   <div class="acc">
     <div class="acc-hdr" onclick="accOpen(this)">
-      <span><span style="display:inline-flex;width:20px;justify-content:center;margin-right:8px"><i class="fas fa-ruler" style="color:var(--green)"></i></span><strong>Ví dụ 3 (Dạng 2):</strong> Chứng minh ba điểm thẳng hàng</span>
+      <span><span style="display:inline-flex;width:20px;justify-content:center;margin-right:8px"><i class="fas fa-ruler" style="color:var(--green)"></i></span><strong>Ví dụ 3.</strong> Chứng minh ba điểm thẳng hàng</span>
       <i class="fas fa-chevron-down acc-arr"></i>
     </div>
     <div class="acc-body">
@@ -1808,11 +1808,11 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
           <div class="box-ttl"><i class="fas fa-lightbulb"></i> Chìa khóa vàng</div>
           <p>Chứng minh ba điểm đó <strong>cùng là điểm chung</strong> của hai mặt phẳng phân biệt. Theo tính chất giao tuyến, mọi điểm chung đều nằm trên giao tuyến duy nhất → ba điểm thẳng hàng.</p>
         </div>
-        <p><strong>Bài toán (mẫu):</strong> Hình chóp $S.ABCD$. $E = SA \cap (BCD)$ (nếu tồn tại), $F = SB \cap (ACD)$. Chứng minh $E$, $F$, và giao điểm của $EF$ với một cạnh nào đó là thẳng hàng.</p>
-        <p style="color:var(--muted);font-size:.85rem">(Bài toán đầy đủ ở phần bài tập. Đây là minh họa phương pháp.)</p>
-        <div class="step"><div class="sn">1</div><div class="sc">Tìm hai mặt phẳng $(P)$ và $(Q)$ phân biệt sao cho tất cả các điểm cần CM đều $\in (P)$ và $\in (Q)$.</div></div>
-        <div class="step"><div class="sn">2</div><div class="sc">Theo tính chất giao tuyến: mọi điểm chung của $(P)$ và $(Q)$ nằm trên giao tuyến $d = (P) \cap (Q)$.</div></div>
-        <div class="step"><div class="sn">3</div><div class="sc">Vì các điểm đó đều là điểm chung của $(P)$ và $(Q)$ → chúng cùng nằm trên $d$ → <strong>thẳng hàng</strong>. ✓</div></div>
+        <p><strong>Bài toán:</strong> Cho hình chóp $S.ABC$. Lấy $M$, $N$, $P$ lần lượt trên các cạnh $SA$, $SB$, $SC$ sao cho $MN$ cắt $AB$ tại $E$, $NP$ cắt $BC$ tại $F$, $MP$ cắt $AC$ tại $G$. Chứng minh $E$, $F$, $G$ thẳng hàng.</p>
+<svg viewBox="40 0 370 292" style="display:block;width:100%;max-width:440px;margin:12px auto" role="img" aria-label="Ba điểm E, G, F thẳng hàng"><g fill="none" stroke-linecap="round"><path d="M190 18L70 170" stroke="#10254a" stroke-width="1.8"/><path d="M190 18L185 235" stroke="#10254a" stroke-width="1.8"/><path d="M190 18L300 150" stroke="#10254a" stroke-width="1.8"/><path d="M70 170L185 235" stroke="#10254a" stroke-width="1.8"/><path d="M185 235L300 150" stroke="#10254a" stroke-width="1.8"/><path d="M70 170L300 150" stroke="#10254a" stroke-width="1.6" stroke-dasharray="5 5"/><path d="M185 235L247 270" stroke="#7d8fb0" stroke-width="1.4"/><path d="M300 150L379 92" stroke="#7d8fb0" stroke-width="1.4"/><path d="M300 150L338 147" stroke="#7d8fb0" stroke-width="1.4"/><path d="M154 64L247 270" stroke="#0e6f63" stroke-width="2"/><path d="M187 137L379 92" stroke="#0e6f63" stroke-width="2"/><path d="M154 64L338 147" stroke="#0e6f63" stroke-width="2" stroke-dasharray="5 5"/><path d="M247 270L379 92" stroke="#c8391f" stroke-width="2.4"/></g><g font-family="serif" font-style="italic" font-size="16" fill="#10254a"><circle cx="190" cy="18" r="3.6" fill="#10254a"/><text x="190" y="12" text-anchor="middle">S</text><circle cx="70" cy="170" r="3.6" fill="#10254a"/><text x="58" y="176" text-anchor="middle">A</text><circle cx="185" cy="235" r="3.6" fill="#10254a"/><text x="177" y="253" text-anchor="middle">B</text><circle cx="300" cy="150" r="3.6" fill="#10254a"/><text x="298" y="170" text-anchor="middle">C</text><circle cx="154" cy="64" r="3.6" fill="#0e6f63"/><text x="140" y="62" text-anchor="middle">M</text><circle cx="187" cy="137" r="3.6" fill="#0e6f63"/><text x="172" y="141" text-anchor="middle">N</text><circle cx="272" cy="117" r="3.6" fill="#0e6f63"/><text x="274" y="108" text-anchor="middle">P</text><circle cx="247" cy="270" r="3.6" fill="#c8391f"/><text x="257" y="284" text-anchor="middle">E</text><circle cx="379" cy="92" r="3.6" fill="#c8391f"/><text x="391" y="92" text-anchor="middle">F</text><circle cx="338" cy="147" r="3.6" fill="#c8391f"/><text x="350" y="159" text-anchor="middle">G</text></g></svg>
+<div class="step"><div class="sn">1</div><div class="sc">$E \in MN \subset (MNP)$ và $E \in AB \subset (ABC)$, nên $E$ là điểm chung của $(MNP)$ và $(ABC)$.</div></div>
+<div class="step"><div class="sn">2</div><div class="sc">Tương tự, $F \in NP$ và $F \in BC$, còn $G \in MP$ và $G \in AC$. Vậy $F$ và $G$ cũng là điểm chung của hai mặt phẳng đó.</div></div>
+<div class="step"><div class="sn">3</div><div class="sc">Hai mặt phẳng $(MNP)$ và $(ABC)$ phân biệt nên mọi điểm chung của chúng nằm trên một giao tuyến. Vậy $E$, $F$, $G$ <strong>thẳng hàng</strong>.</div></div>
       </div>
     </div>
   </div>
@@ -1820,7 +1820,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
   <!-- VD4: Chứng minh điểm thuộc mp -->
   <div class="acc">
     <div class="acc-hdr" onclick="accOpen(this)">
-      <span><span style="display:inline-flex;width:20px;justify-content:center;margin-right:8px"><i class="fas fa-circle-dot" style="color:var(--indigo-m)"></i></span><strong>Ví dụ 4 (Dạng 3):</strong> Chứng minh điểm thuộc mặt phẳng</span>
+      <span><span style="display:inline-flex;width:20px;justify-content:center;margin-right:8px"><i class="fas fa-circle-dot" style="color:var(--indigo-m)"></i></span><strong>Ví dụ 4.</strong> Chứng minh điểm thuộc mặt phẳng</span>
       <i class="fas fa-chevron-down acc-arr"></i>
     </div>
     <div class="acc-body">

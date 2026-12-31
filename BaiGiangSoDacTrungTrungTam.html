@@ -524,6 +524,7 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 </style>
 <style>.gd-chan .hai{display:flex;flex-wrap:wrap}.gd-chan .hai p{margin-right:44px}</style>
+<style>.bg .concept-header{display:block}.bg .concept-header .concept-icon{display:inline-flex;vertical-align:middle;margin-right:10px}</style>
 </head>
 <body class="bg tk">
 <div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><button type="button" aria-expanded="false">Mục lục</button></div><i></i></div>
@@ -598,10 +599,10 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
             <div class="applet-container">
                 <h3 style="color: var(--primary); margin-top: 0;">Trải nghiệm Tương tác: Một giá trị bất thường làm thay đổi điều gì?</h3>
-                <p style="text-align: justify;">Tại sao có Số trung bình rồi mà Toán học còn sinh ra Trung vị? Hãy xem bài toán lương thưởng này: Có 5 nhân viên nhận lương (triệu VNĐ) lần lượt là: 5, 6, 7, 7, và một người Quản lý. Em hãy kéo thanh trượt để thay đổi mức lương của người Quản lý và quan sát <strong>Số trung bình</strong> và <strong>Trung vị</strong> ai bị ảnh hưởng nhiều hơn nhé!</p>
+                <p style="text-align: justify;">Đã có số trung bình, vì sao còn cần trung vị? Một nhóm có 4 nhân viên nhận lương 5; 6; 7; 7 (triệu đồng) và một quản lí. Kéo thanh trượt để tăng lương của người quản lí. Số nào chạy theo, số nào đứng yên?</p>
                 
                 <div class="slider-container">
-                    <label style="font-weight: bold;">Lương Quản lý:</label>
+                    <label style="font-weight: bold;">Lương quản lí:</label>
                     <input type="range" id="outlierSlider" min="7" max="50" value="8" oninput="updateOutlier()">
                     <span id="sliderVal" style="font-weight: bold; color: var(--accent); font-size: 1.2rem;">8</span>
                 </div>
@@ -609,7 +610,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                 <canvas id="appletCanvas" width="800" height="150"></canvas>
                 
                 <div style="margin-top: 15px;">
-                    <div class="stat-value mean-val">Số trung bình $\bar{x}$ = <span id="meanText">6.6</span></div>
+                    <div class="stat-value mean-val">Số trung bình $\bar{x}$ = <span id="meanText">6,6</span></div>
                     <div class="stat-value median-val">Trung vị $M_e$ = <span id="medianText">7</span></div>
                 </div>
                 
@@ -632,9 +633,20 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
                 <ul style="line-height: 2;">
                     <li><strong>$Q_2$ (Tứ phân vị thứ hai):</strong> Chính là Trung vị $M_e$ của toàn bộ dữ liệu (cắt đôi 50%).</li>
-                    <li><strong>$Q_1$ (Tứ phân vị thứ nhất):</strong> Là Trung vị của <em>nửa dữ liệu bên trái</em> $Q_2$ (mốc 25%).</li>
+                    <li><strong>$Q_1$ (Tứ phân vị thứ nhất):</strong> Là Trung vị của <em>nửa dữ liệu bên trái</em> $Q_2$ (mốc 25%). Khi $n$ lẻ thì không tính $Q_2$ vào hai nửa.</li>
                     <li><strong>$Q_3$ (Tứ phân vị thứ ba):</strong> Là Trung vị của <em>nửa dữ liệu bên phải</em> $Q_2$ (mốc 75%).</li>
                 </ul>
+                <style>.vd-tpv li{margin:12px 0;line-height:1.9}</style>
+                <div class="note-box vd-tpv" style="text-align:left;margin-top:20px">
+                    <strong>Ví dụ 1 (n lẻ).</strong> Điểm của 9 bạn: 7; 5; 8; 6; 9; 4; 7; 10; 6.
+                    <ul><li>Sắp xếp: 4; 5; 6; 6; 7; 7; 8; 9; 10. Số thứ 5 đứng giữa nên $Q_2=M_e=7$.</li>
+                    <li>Nửa trái 4; 5; 6; 6 cho $Q_1=\dfrac{5+6}{2}=5{,}5$.</li>
+                    <li>Nửa phải 7; 8; 9; 10 cho $Q_3=\dfrac{8+9}{2}=8{,}5$.</li>
+                    <li>Số trung bình $\bar{x}=\dfrac{62}{9}\approx6{,}9$.</li></ul>
+                    <strong>Ví dụ 2 (n chẵn).</strong> Thêm một bạn được 3 điểm.
+                    <ul><li>Sắp xếp: 3; 4; 5; 6; 6; 7; 7; 8; 9; 10. Hai số đứng giữa là 6 và 7 nên $M_e=6{,}5$.</li>
+                    <li>Nửa trái 3; 4; 5; 6; 6 cho $Q_1=5$. Nửa phải 7; 7; 8; 9; 10 cho $Q_3=8$.</li></ul>
+                </div>
             </div>
 
             <div class="concept-box">
@@ -694,7 +706,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             let median = currentData[2]; // Vì n=5 lẻ, vị trí thứ 3 (index 2)
             
             // Update Text
-            document.getElementById('meanText').innerText = mean.toFixed(1);
+            document.getElementById('meanText').innerText = mean.toFixed(1).replace('.', ',');
             document.getElementById('medianText').innerText = median;
             
             // Yêu cầu MathJax cập nhật lại số nếu cần (không bắt buộc vì không bọc trong $)
@@ -821,10 +833,10 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                 explain: "Theo định nghĩa, số lần lặp lại gọi là tần số."
             },
             {
-                q: "Tổng các tần suất trong một bảng phân bố tần suất luôn bằng bao nhiêu?",
-                options: ["10%", "50%", "100%", "Cỡ mẫu n"],
-                correct: 2,
-                explain: "Tổng các tần suất tương đối luôn bằng 100% (hoặc bằng 1)."
+                q: "Cho mẫu số liệu đã sắp xếp: 2; 4; 5; 7; 8; 9; 11. Tứ phân vị thứ nhất $Q_1$ bằng:",
+                options: ["2", "4", "5", "7"],
+                correct: 1,
+                explain: "Mẫu có 7 số nên $Q_2 = 7$. Nửa bên trái là 2; 4; 5, trung vị của nửa này là 4."
             },
             {
                 q: "Đại lượng nào sau đây được dùng làm đại diện cho các số liệu của mẫu?",

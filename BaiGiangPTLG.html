@@ -509,8 +509,12 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
         <div class="section-card">
             <h2 class="section-title"><i class="fa-solid fa-wave-square"></i> I. Phương trình $\sin x = m$</h2>
             
-            <p><strong>Điều kiện có nghiệm:</strong> Vì đồ thị hàm sin luôn dao động trong khoảng từ $-1$ đến $1$, nên phương trình chỉ có nghiệm khi và chỉ khi <strong>$|m| \le 1$</strong> (hay $-1 \le m \le 1$).</p>
+            <p><strong>Điều kiện có nghiệm:</strong> Vì đồ thị hàm sin luôn dao động trong khoảng từ $-1$ đến $1$, nên phương trình có nghiệm khi và chỉ khi <strong>$|m| \le 1$</strong> (hay $-1 \le m \le 1$).</p>
             
+            <h3 style="color: var(--primary); margin-top: 0;">Vì sao có hai họ nghiệm?</h3>
+<p><strong>Nhắc lại:</strong> điểm biểu diễn góc $x$ trên đường tròn lượng giác có tung độ bằng $\sin x$. Vì vậy giải $\sin x=\dfrac12$ là tìm các điểm trên đường tròn có tung độ bằng $\dfrac12$.</p>
+<svg viewBox="-165 -135 330 270" style="display:block;width:100%;max-width:380px;margin:14px auto" role="img" aria-label="Hai điểm M và N trên đường tròn lượng giác"><g fill="none" stroke-linecap="round"><path d="M-150 0H146M0 125V-122" stroke="#41557d" stroke-width="1.4"/><circle r="100" stroke="#5f3aa6" stroke-width="2.4"/><path d="M-140 -50.0H140" stroke="#d98200" stroke-width="2.2"/><path d="M0 0L86.6 -50.0" stroke="#c8391f" stroke-width="2"/><path d="M0 0L-86.6 -50.0" stroke="#c8391f" stroke-width="2"/></g><path d="M150 0l-9 -4v8zM0 -126l-4 9h8z" fill="#41557d"/><g fill="#c8391f"><circle cx="86.6" cy="-50.0" r="5"/><circle cx="-86.6" cy="-50.0" r="5"/></g><g font-family="Be Vietnam Pro,Segoe UI,sans-serif" font-weight="600" font-size="15" fill="#10254a"><text x="96.6" y="-59.0" text-anchor="start">M</text><text x="-96.6" y="-59.0" text-anchor="end">N</text><text x="-8.0" y="-56.0" text-anchor="end">1/2</text><text x="-7" y="17" text-anchor="end" font-weight="400">O</text></g></svg>
+<p>Đường thẳng $y=\dfrac12$ cắt đường tròn tại hai điểm $M$ và $N$, đối xứng nhau qua trục tung. $M$ ứng với góc $\dfrac{\pi}{6}$, $N$ ứng với góc bù với nó là $\pi-\dfrac{\pi}{6}=\dfrac{5\pi}{6}$. Quay thêm $k$ vòng thì điểm không đổi, nên mỗi góc được cộng thêm $k2\pi$. Đường thẳng $y=m$ với $|m|>1$ không cắt đường tròn, nên khi đó phương trình vô nghiệm.</p>
             <div class="formula-box">
                 <div class="badge">Công thức tổng quát</div>
                 <p>Nếu $|m| \le 1$, gọi $\alpha$ là góc (radian) sao cho $\sin \alpha = m$. Ta có:</p>
@@ -575,6 +579,10 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             
             <p><strong>Điều kiện có nghiệm:</strong> Tương tự hàm $\sin$, phương trình chỉ có nghiệm khi <strong>$|m| \le 1$</strong>.</p>
             
+            <h3 style="color: var(--primary); margin-top: 0;">Đọc nghiệm trên đường tròn</h3>
+<p><strong>Nhắc lại:</strong> $\cos x$ là hoành độ của điểm biểu diễn góc $x$. Giải $\cos x=\dfrac12$ là tìm các điểm trên đường tròn có hoành độ bằng $\dfrac12$.</p>
+<svg viewBox="-165 -135 330 270" style="display:block;width:100%;max-width:380px;margin:14px auto" role="img" aria-label="Hai điểm M và N trên đường tròn lượng giác"><g fill="none" stroke-linecap="round"><path d="M-150 0H146M0 125V-122" stroke="#41557d" stroke-width="1.4"/><circle r="100" stroke="#5f3aa6" stroke-width="2.4"/><path d="M50.0 -118V118" stroke="#d98200" stroke-width="2.2"/><path d="M0 0L50.0 -86.6" stroke="#c8391f" stroke-width="2"/><path d="M0 0L50.0 86.6" stroke="#c8391f" stroke-width="2"/></g><path d="M150 0l-9 -4v8zM0 -126l-4 9h8z" fill="#41557d"/><g fill="#c8391f"><circle cx="50.0" cy="-86.6" r="5"/><circle cx="50.0" cy="86.6" r="5"/></g><g font-family="Be Vietnam Pro,Segoe UI,sans-serif" font-weight="600" font-size="15" fill="#10254a"><text x="60.0" y="-92.6" text-anchor="start">M</text><text x="60.0" y="102.6" text-anchor="start">N</text><text x="44.0" y="17.0" text-anchor="end">1/2</text><text x="-7" y="17" text-anchor="end" font-weight="400">O</text></g></svg>
+<p>Đường thẳng $x=\dfrac12$ cắt đường tròn tại $M$ và $N$, đối xứng nhau qua trục hoành. Chúng ứng với hai góc đối nhau $\dfrac{\pi}{3}$ và $-\dfrac{\pi}{3}$, mỗi góc cộng thêm $k2\pi$.</p>
             <div class="formula-box">
                 <div class="badge">Công thức tổng quát</div>
                 <p>Gọi $\alpha$ là góc sao cho $\cos \alpha = m$. Ta có:</p>
@@ -635,6 +643,10 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             
             <p><strong>Điều kiện xác định:</strong> $\cos x \neq 0 \Leftrightarrow x \neq \dfrac{\pi}{2} + k\pi$. Tuy nhiên, phương trình $\tan x = m$ <strong>luôn có nghiệm</strong> với mọi giá trị của $m \in \mathbb{R}$.</p>
             
+            <h3 style="color: var(--primary); margin-top: 0;">Vì sao chỉ cộng $k\pi$?</h3>
+<p><strong>Nhắc lại:</strong> $\tan x$ là tung độ của giao điểm $T$ giữa đường thẳng $OM$ và trục tang (tiếp tuyến của đường tròn tại $A$). Giải $\tan x=1$ là tìm $M$ sao cho đường thẳng $OM$ đi qua $T(1;1)$.</p>
+<svg viewBox="-165 -135 330 270" style="display:block;width:100%;max-width:380px;margin:14px auto" role="img" aria-label="Hai điểm M và N trên đường tròn lượng giác"><g fill="none" stroke-linecap="round"><path d="M-150 0H146M0 125V-122" stroke="#41557d" stroke-width="1.4"/><circle r="100" stroke="#5f3aa6" stroke-width="2.4"/><path d="M-98 98L118 -118" stroke="#d98200" stroke-width="2.2"/><path d="M100 118V-118" stroke="#7d8fb0" stroke-width="1.6"/></g><path d="M150 0l-9 -4v8zM0 -126l-4 9h8z" fill="#41557d"/><g fill="#c8391f"><circle cx="70.7" cy="-70.7" r="5"/><circle cx="-70.7" cy="70.7" r="5"/><circle cx="100" cy="-100" r="5" fill="#d98200"/></g><g font-family="Be Vietnam Pro,Segoe UI,sans-serif" font-weight="600" font-size="15" fill="#10254a"><text x="80.7" y="-53.7" text-anchor="start">M</text><text x="-66.7" y="94.7" text-anchor="start">N</text><text x="110.0" y="-96.0" text-anchor="start">T</text><text x="107.0" y="17.0" text-anchor="start">A</text><text x="-7" y="17" text-anchor="end" font-weight="400">O</text></g></svg>
+<p>Đường thẳng $OT$ cắt đường tròn tại hai điểm $M$ và $N$ đối xứng nhau qua $O$, ứng với $\dfrac{\pi}{4}$ và $\dfrac{\pi}{4}+\pi$. Hai điểm này cách nhau nửa vòng nên gộp lại thành một họ $\dfrac{\pi}{4}+k\pi$.</p>
             <div class="formula-box">
                 <div class="badge">Công thức tổng quát</div>
                 <p>Gọi $\alpha$ là góc sao cho $\tan \alpha = m$. Chu kỳ của $\tan$ là $\pi$ (không phải $2\pi$ nhé):</p>
@@ -914,26 +926,26 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                         <div class="opt-label">C</div> <span>$x = k\pi$</span>
                     </div>
                     <div class="quiz-option" onclick="checkQuiz(this, false, 'Sai.')">
-                        <div class="opt-label">D</div> <span>$x = \pm \dfrac{\pi}{2} + k\pi$</span>
+                        <div class="opt-label">D</div> <span>$x = \pm \dfrac{\pi}{4} + k\pi$</span>
                     </div>
                 </div>
                 <div class="quiz-explanation"></div>
             </div>
 
             <div class="quiz-question">
-                <div class="quiz-question-text">Câu 10: (Lý thuyết nâng cao) Tại sao trong phương trình $\tan x = m$, ta <strong>không cần</strong> ghi thêm điều kiện $\cos x \neq 0$?</div>
+                <div class="quiz-question-text">Câu 10: Phương trình $\sin x=\dfrac12$ có bao nhiêu nghiệm thuộc đoạn $[0;\pi]$?</div>
                 <div class="quiz-options">
-                    <div class="quiz-option" onclick="checkQuiz(this, false, 'Sai. Có những bài toán phụ phải xét điều kiện rất nghiêm ngặt.')">
-                        <div class="opt-label">A</div> <span>Vì trong tự luận, giáo viên thường bỏ qua bước này để học sinh làm nhanh.</span>
+                    <div class="quiz-option" onclick="checkQuiz(this, false, 'Chưa đúng. Lấy hai họ nghiệm $\\dfrac{\\pi}{6}+k2\\pi$ và $\\dfrac{5\\pi}{6}+k2\\pi$ rồi xem nghiệm nào thuộc $[0;\\pi]$.')">
+                        <div class="opt-label">A</div> <span>0</span>
                     </div>
-                    <div class="quiz-option" onclick="checkQuiz(this, false, 'Sai. Hàm $\\tan$ không phải lúc nào cũng xác định, nó không xác định khi $\\cos x = 0$.')">
-                        <div class="opt-label">B</div> <span>Vì hàm $\tan x$ luôn xác định trên toàn bộ trục số thực $\mathbb{R}$.</span>
+                    <div class="quiz-option" onclick="checkQuiz(this, false, 'Chưa đúng. Lấy hai họ nghiệm $\\dfrac{\\pi}{6}+k2\\pi$ và $\\dfrac{5\\pi}{6}+k2\\pi$ rồi xem nghiệm nào thuộc $[0;\\pi]$.')">
+                        <div class="opt-label">B</div> <span>1</span>
                     </div>
-                    <div class="quiz-option" onclick="checkQuiz(this, true, 'Chính xác! Khi $\\tan x = m$ (một số thực hữu hạn), thì hiển nhiên tỉ số $\\dfrac{\\sin x}{\\cos x}$ có giá trị thực, suy ra $\\cos x$ chắc chắn đã khác 0. Do đó điều kiện này tự động thỏa mãn.')">
-                        <div class="opt-label">C</div> <span>Vì khi $\tan x$ bằng một số hữu hạn $m$, thì tự động $\cos x \neq 0$ đã được thỏa mãn.</span>
+                    <div class="quiz-option" onclick="checkQuiz(this, true, 'Đúng. Trên nửa đường tròn phía trên có hai điểm có tung độ $\\dfrac12$, ứng với $x=\\dfrac{\\pi}{6}$ và $x=\\dfrac{5\\pi}{6}$.')">
+                        <div class="opt-label">C</div> <span>2</span>
                     </div>
-                    <div class="quiz-option" onclick="checkQuiz(this, false, 'Sai.')">
-                        <div class="opt-label">D</div> <span>Vì $m$ là số nguyên.</span>
+                    <div class="quiz-option" onclick="checkQuiz(this, false, 'Chưa đúng. Lấy hai họ nghiệm $\\dfrac{\\pi}{6}+k2\\pi$ và $\\dfrac{5\\pi}{6}+k2\\pi$ rồi xem nghiệm nào thuộc $[0;\\pi]$.')">
+                        <div class="opt-label">D</div> <span>4</span>
                     </div>
                 </div>
                 <div class="quiz-explanation"></div>

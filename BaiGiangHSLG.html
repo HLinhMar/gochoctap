@@ -541,7 +541,14 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
         <div class="section-card">
             <h2 class="section-title"><i class="fa-solid fa-book-open"></i> II. Các hàm số lượng giác cơ bản</h2>
-            <p>Dưới đây là 4 hàm số lượng giác cơ bản. Để làm chủ được bài này, em cần nắm vững sự biến thiên và hình dáng đồ thị của từng hàm số trên hệ trục tọa độ.</p>
+            <h3 style="color: var(--primary); margin-top: 0;">Nhắc lại, rồi đặt tên</h3>
+<p>Từ các công thức đã học ở Bài 1:</p>
+<ul><li>$\sin(-x)=-\sin x$, $\cos(-x)=\cos x$, $\tan(-x)=-\tan x$</li><li>$\sin(x+2\pi)=\sin x$, $\cos(x+2\pi)=\cos x$, $\tan(x+\pi)=\tan x$</li></ul>
+<p>Mỗi nhóm công thức cho biết một tính chất của đồ thị. Cho hàm số $y=f(x)$ có tập xác định $D$.</p>
+<ul><li>$f$ là <strong>hàm số chẵn</strong> nếu với mọi $x\in D$ thì $-x\in D$ và $f(-x)=f(x)$. Đồ thị đối xứng qua trục tung.</li>
+<li>$f$ là <strong>hàm số lẻ</strong> nếu với mọi $x\in D$ thì $-x\in D$ và $f(-x)=-f(x)$. Đồ thị đối xứng qua gốc toạ độ.</li>
+<li>$f$ là <strong>hàm số tuần hoàn</strong> nếu có số $T\ne0$ sao cho với mọi $x\in D$ thì $x+T\in D$, $x-T\in D$ và $f(x+T)=f(x)$. Số $T$ dương nhỏ nhất (nếu có) gọi là <strong>chu kì</strong>. Đồ thị lặp lại sau mỗi đoạn dài $T$.</li></ul>
+<p>Nhờ vậy chỉ cần vẽ đồ thị trên một đoạn có độ dài bằng một chu kì, rồi tịnh tiến sang hai bên.</p>
             
             <div style="background: white; border: 1px solid #dee6f4; border-top: 5px solid var(--secondary); border-radius: 12px; padding: 2rem; margin-bottom: 2.5rem; box-shadow:none;">
                 <h3 style="color: var(--secondary); font-size: 1.8rem; margin-bottom: 1.5rem; border-bottom: 2px solid #dee6f4; padding-bottom: 10px;">1. Hàm số $y = \sin x$</h3>
@@ -551,7 +558,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                         <ul style="list-style-type: none; padding-left: 0; line-height: 2;">
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tập xác định:</strong> $D = \mathbb{R}$</li>
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tập giá trị:</strong> $T = [-1; 1]$</li>
-                            <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính tuần hoàn:</strong> Chu kỳ $T = 2\pi$</li>
+                            <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính tuần hoàn:</strong> Chu kì $2\pi$</li>
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính chẵn lẻ:</strong> Là hàm số <strong>lẻ</strong>. Đồ thị nhận gốc tọa độ $O$ làm tâm đối xứng.</li>
                         </ul>
                     </div>
@@ -576,7 +583,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                         <ul style="list-style-type: none; padding-left: 0; line-height: 2;">
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tập xác định:</strong> $D = \mathbb{R}$</li>
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tập giá trị:</strong> $T = [-1; 1]$</li>
-                            <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính tuần hoàn:</strong> Chu kỳ $T = 2\pi$</li>
+                            <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính tuần hoàn:</strong> Chu kì $2\pi$</li>
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính chẵn lẻ:</strong> Là hàm số <strong>chẵn</strong> (Duy nhất!). Đồ thị nhận trục $Oy$ làm trục đối xứng.</li>
                         </ul>
                     </div>
@@ -601,7 +608,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                         <ul style="list-style-type: none; padding-left: 0; line-height: 2;">
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tập xác định:</strong> $D = \mathbb{R} \setminus \left\{\dfrac{\pi}{2} + k\pi, k \in \mathbb{Z}\right\}$</li>
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tập giá trị:</strong> $T = \mathbb{R}$</li>
-                            <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính tuần hoàn:</strong> Chu kỳ $T = \pi$</li>
+                            <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính tuần hoàn:</strong> Chu kì $\pi$</li>
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính chẵn lẻ:</strong> Là hàm số <strong>lẻ</strong>.</li>
                         </ul>
                     </div>
@@ -626,7 +633,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                         <ul style="list-style-type: none; padding-left: 0; line-height: 2;">
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tập xác định:</strong> $D = \mathbb{R} \setminus \{k\pi, k \in \mathbb{Z}\}$</li>
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tập giá trị:</strong> $T = \mathbb{R}$</li>
-                            <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính tuần hoàn:</strong> Chu kỳ $T = \pi$</li>
+                            <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính tuần hoàn:</strong> Chu kì $\pi$</li>
                             <li><i class="fa-solid fa-check" style="color: var(--success); width: 25px;"></i><strong>Tính chẵn lẻ:</strong> Là hàm số <strong>lẻ</strong>.</li>
                         </ul>
                     </div>

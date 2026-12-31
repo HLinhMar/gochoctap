@@ -1189,9 +1189,9 @@ body.bg{--indigo-900:var(--c);--indigo-700:var(--c);--indigo-600:var(--c);}
             <li class="step">
               <div class="sn">3</div>
               <div class="step-content">
-                <strong>Tìm điểm thứ 2 trên giao tuyến:</strong><br>
-                Giao tuyến đi qua $S$ và song song $AB$. Vậy giao tuyến là đường thẳng $Sm$ với $m$ trên $AD$ sao cho $Sm \parallel AB$. Cụ thể: giao tuyến chính là đường thẳng $SI$ với $I$ là trung điểm $AD$ → Nhưng đơn giản hơn: giao tuyến đi qua $S$ và song song $AB$.
-              </div>
+                <strong>Giao tuyến đã xác định:</strong><br>
+Theo <em>Định lí 1</em>, qua $S$ chỉ có một đường thẳng song song với $AB$. Đường thẳng đó chính là giao tuyến, không cần tìm thêm điểm thứ hai.
+</div>
             </li>
             <li class="step">
               <div class="sn">4</div>
@@ -1215,29 +1215,14 @@ body.bg{--indigo-900:var(--c);--indigo-700:var(--c);--indigo-600:var(--c);}
           <div class="box box-am" style="margin-bottom:16px;">
             <span class="box-icon"><i class="fa-solid fa-question-circle"></i></span>
             <div>
-              <strong>Đề bài:</strong> Cho hình lăng trụ $ABC.A'B'C'$. Chứng minh $AA' \parallel BB'$.
-            </div>
-          </div>
-          <ul class="steps">
-            <li class="step">
-              <div class="sn">1</div>
-              <div class="step-content">
-                Trong lăng trụ tam giác $ABC.A'B'C'$, theo định nghĩa: các cạnh bên $AA'$, $BB'$, $CC'$ đều song song nhau và bằng nhau.
-              </div>
-            </li>
-            <li class="step">
-              <div class="sn">2</div>
-              <div class="step-content">
-                Ta có: $AA' \parallel CC'$ (cạnh bên song song) và $BB' \parallel CC'$ (cạnh bên song song).
-              </div>
-            </li>
-            <li class="step">
-              <div class="sn">3</div>
-              <div class="step-content">
-                <strong>Áp dụng Định lí 3:</strong> Hai đường thẳng phân biệt $AA'$ và $BB'$ cùng song song với $CC'$, suy ra $AA' \parallel BB'$. $\blacksquare$
-              </div>
-            </li>
-          </ul>
+              <strong>Đề bài:</strong> Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành. Gọi $M$, $N$ lần lượt là trung điểm của $SA$, $SB$. Chứng minh $MN \parallel CD$.
+</div>
+</div>
+<ul class="steps">
+<li class="step"><div class="sn">1</div><div class="step-content">$MN$ và $CD$ không cùng nằm trong một mặt đã biết, nên ta tìm một đường thẳng thứ ba song song với cả hai.</div></li>
+<li class="step"><div class="sn">2</div><div class="step-content">Trong tam giác $SAB$, $MN$ là đường trung bình nên $MN \parallel AB$. Đáy là hình bình hành nên $CD \parallel AB$.</div></li>
+<li class="step"><div class="sn">3</div><div class="step-content">$MN$ và $CD$ phân biệt, cùng song song với $AB$. Theo Định lí 3, $MN \parallel CD$. $\blacksquare$</div></li>
+</ul>
         </div>
       </div>
     </div>
@@ -1368,14 +1353,9 @@ const quizData = [
   },
   {
     q: 'Trong không gian, cho $a \\parallel b$ và mặt phẳng $(P)$ cắt $a$ tại $A$. Kết luận nào đúng?',
-    opts: [
-      '$(P)$ không cắt $b$',
-      '$(P)$ cắt $b$ tại điểm $B$ sao cho $AB \\parallel$ giao tuyến nào đó',
-      '$(P)$ chứa $b$',
-      '$(P)$ cắt $b$ hoặc chứa $b$'
-    ],
-    ans: 3,
-    exp: 'Nếu $a \\parallel b$ và mặt phẳng $(P)$ cắt $a$, thì $(P)$ <strong>cắt $b$ hoặc chứa $b$</strong>. Không thể xảy ra trường hợp $(P)$ không cắt và cũng không chứa $b$, vì điều đó dẫn đến $b$ song song với $(P)$, mâu thuẫn.'
+    opts: ['$(P)$ song song với $b$', '$(P)$ chứa $b$', '$(P)$ cắt $b$', '$(P)$ cắt $b$ hoặc song song với $b$'],
+ ans: 2,
+ exp: 'Mặt phẳng chứa $a$ và $b$ cắt $(P)$ theo một giao tuyến $d$ đi qua $A$. Trong mặt phẳng đó, $d$ cắt $a$ mà $a \\parallel b$ nên $d$ cắt $b$. Giao điểm của $d$ và $b$ thuộc $(P)$, vậy <strong>$(P)$ cắt $b$</strong>.'
   },
   {
     q: 'Trong hình lập phương $ABCD.A\'B\'C\'D\'$, đường thẳng $AB$ và $C\'D\'$ có vị trí tương đối là:',
@@ -1403,7 +1383,7 @@ const quizData = [
       '$c$ vuông góc với $b$'
     ],
     ans: 2,
-    exp: 'Nếu $c$ cắt $a$ tại $M$, thì $c$ và $a$ đồng phẳng, nhưng $b \\parallel a$ → $c$ không song song $b$ (vì $c$ cắt $a$, mà mặt phẳng chứa $a$ và $b$ không chứa $c$). Tùy vị trí không gian, $c$ có thể <strong>cắt hoặc chéo</strong> với $b$.'
+    exp: 'Nếu $c \\parallel b$ thì qua $M$ có hai đường thẳng $a$ và $c$ cùng song song với $b$, trái với Định lí 1. Vậy $c$ không song song với $b$. Nếu $c$ nằm trong mặt phẳng chứa $a$ và $b$ thì $c$ <strong>cắt</strong> $b$, nếu không thì $c$ <strong>chéo</strong> $b$.'
   }
 ];
 

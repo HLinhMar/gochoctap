@@ -649,6 +649,7 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 </style>
 <style>.gd-chan .hai{display:flex;flex-wrap:wrap}.gd-chan .hai p{margin-right:44px}</style>
+<style>.bg .concept-header{display:block}.bg .concept-header .concept-icon{display:inline-flex;vertical-align:middle;margin-right:10px}</style>
 </head>
 <body class="bg tk">
 <div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><button type="button" aria-expanded="false">Mục lục</button></div><i></i></div>
@@ -730,27 +731,15 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             </div>
         </div>
 
-        <div class="applet-container">
-            <h3 style="color: var(--primary); margin-top: 0;">Trải nghiệm Tương tác: Ai ổn định hơn?</h3>
-            <p style="text-align: justify; margin-bottom: 1.5rem;">Điểm trung bình $\bar{x}$ luôn cố định là <strong>7,0</strong>. Hãy kéo thanh trượt để thay đổi "Độ biến động". Quan sát $s^2$, $s$ và $R$ thay đổi như thế nào!</p>
-
-            <div class="slider-container">
-                <label style="font-weight: bold;"><i class="fa-solid fa-arrows-left-right"></i> Độ biến động:</label>
-                <input type="range" id="spreadSlider" min="0" max="4" value="1" step="0.5" oninput="updateDispersion()">
-                <span id="spreadLabel" style="font-weight:bold; color: var(--secondary); min-width: 40px;">Thấp</span>
-            </div>
-
-            <canvas id="dispersionCanvas" width="800" height="230"></canvas>
-
-            <div style="margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;">
-                <div class="stat-value std-val">Độ lệch chuẩn $s \approx$ <span id="stdText">1.00</span></div>
-                <div class="stat-value var-val">Phương sai $s^2 \approx$ <span id="varText">1.00</span></div>
-                <div class="stat-value range-val">Khoảng biến thiên $R =$ <span id="rangeText">3.00</span></div>
-            </div>
-
-            <div class="note-box" style="text-align: left; margin-top: 20px;">
-                <i class="fa-solid fa-lightbulb"></i> <strong>Bài học rút ra:</strong> $s^2$, $s$ và $R$ đều tăng khi dữ liệu rải rộng hơn. Tuy nhiên $R$ tăng nhanh và mạnh hơn nhiều vì nó phụ thuộc vào đúng 2 điểm cực trị.
-            </div>
+        <div class="applet-container" style="text-align:left">
+            <h3 style="color: var(--primary); margin-top: 0;">Dùng cả năm số để đo độ phân tán</h3>
+            <p>$R$ chỉ nhìn hai số ở hai đầu. Muốn dùng mọi số liệu, ta xét <strong>độ lệch</strong> của từng số so với số trung bình $\bar{x}=7$.</p>
+            <svg viewBox="0 0 540 240" style="display:block;width:100%;max-width:640px;margin:14px auto" role="img" aria-label="Điểm của bạn A đều bằng 7, điểm của bạn B nằm xa số trung bình 7"><g font-family="Be Vietnam Pro,Segoe UI,sans-serif" font-weight="600" font-size="15" fill="#10254a"><path d="M290 12V212" stroke="#c8391f" stroke-width="1.6" stroke-dasharray="5 5"/><text x="4" y="54">Bạn A</text><path d="M20 80H520" stroke="#7d8fb0" stroke-width="1.6"/><text x="4" y="134">Bạn B</text><path d="M20 160H520" stroke="#7d8fb0" stroke-width="1.6"/><path d="M90 178H290M90 173v10" stroke="#d98200" stroke-width="2" fill="none"/><text x="190" y="175" font-size="13" text-anchor="middle" fill="#8a4f00">4</text><path d="M140 194H290M140 189v10" stroke="#d98200" stroke-width="2" fill="none"/><text x="215" y="191" font-size="13" text-anchor="middle" fill="#8a4f00">3</text><path d="M440 194H290M440 189v10" stroke="#d98200" stroke-width="2" fill="none"/><text x="365" y="191" font-size="13" text-anchor="middle" fill="#8a4f00">3</text><path d="M490 178H290M490 173v10" stroke="#d98200" stroke-width="2" fill="none"/><text x="390" y="175" font-size="13" text-anchor="middle" fill="#8a4f00">4</text><circle cx="290" cy="80" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="290" cy="67" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="290" cy="54" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="290" cy="41" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="290" cy="28" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="90" cy="160" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="140" cy="160" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="290" cy="160" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="440" cy="160" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><circle cx="490" cy="160" r="6" fill="#c8391f" stroke="#fff" stroke-width="1.5"/><text x="90" y="232" text-anchor="middle" font-size="13" font-weight="400">3</text><text x="140" y="232" text-anchor="middle" font-size="13" font-weight="400">4</text><text x="190" y="232" text-anchor="middle" font-size="13" font-weight="400">5</text><text x="240" y="232" text-anchor="middle" font-size="13" font-weight="400">6</text><text x="290" y="232" text-anchor="middle" font-size="13" font-weight="400">7</text><text x="340" y="232" text-anchor="middle" font-size="13" font-weight="400">8</text><text x="390" y="232" text-anchor="middle" font-size="13" font-weight="400">9</text><text x="440" y="232" text-anchor="middle" font-size="13" font-weight="400">10</text><text x="490" y="232" text-anchor="middle" font-size="13" font-weight="400">11</text></g></svg>
+            <ol><li>Độ lệch của bạn B lần lượt là $-4;\ -3;\ 0;\ 3;\ 4$.</li>
+            <li>Cộng lại được 0. Với mẫu nào cũng vậy, vì phần âm và phần dương triệt tiêu nhau. Tổng độ lệch không đo được gì.</li>
+            <li>Bình phương từng độ lệch thì không còn số âm: $16;\ 9;\ 0;\ 9;\ 16$. Trung bình cộng của chúng là $\dfrac{50}{5}=10$.</li>
+            <li>Làm như vậy với bạn A được 0, vì điểm nào cũng bằng số trung bình.</li></ol>
+            <p>Số 10 và số 0 đó gọi là <strong>phương sai</strong> của hai mẫu.</p>
         </div>
 
         <div class="concept-box">
@@ -939,112 +928,7 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 // ==========================================
 // 1. CANVAS MÔ PHỎNG
 // ==========================================
-let spreadFactor = 1;
 
-function updateDispersion() {
-    spreadFactor = parseFloat(document.getElementById('spreadSlider').value);
-    const labels = ['Không', 'Thấp', 'Trung bình', 'Cao', 'Rất cao', 'Cực cao', 'Tối đa'];
-    const labelEl = document.getElementById('spreadLabel');
-    const idx = Math.round(spreadFactor / 0.5);
-    labelEl.textContent = labels[Math.min(idx, labels.length - 1)];
-    drawDispersionCanvas();
-}
-
-function drawDispersionCanvas() {
-    const canvas = document.getElementById('dispersionCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const w = canvas.width, h = canvas.height;
-    const cy = h / 2 + 20;
-
-    ctx.clearRect(0, 0, w, h);
-
-    const data = [
-        7 - spreadFactor * 1.5,
-        7 - spreadFactor * 0.5,
-        7,
-        7 + spreadFactor * 0.5,
-        7 + spreadFactor * 1.5
-    ];
-
-    let sumSq = 0;
-    data.forEach(v => { sumSq += Math.pow(v - 7, 2); });
-    const variance = sumSq / data.length;
-    const stdDev = Math.sqrt(variance);
-    const range = data[data.length - 1] - data[0];
-
-    document.getElementById('varText').textContent = variance.toFixed(2);
-    document.getElementById('stdText').textContent = stdDev.toFixed(2);
-    document.getElementById('rangeText').textContent = range.toFixed(2);
-
-    const minAxis = Math.min(data[0] - 1, 0);
-    const maxAxis = Math.max(data[data.length - 1] + 1, 14);
-    const scaleX = (w - 80) / (maxAxis - minAxis);
-    const padL = 40;
-    const getX = v => padL + (v - minAxis) * scaleX;
-
-    ctx.beginPath();
-    ctx.moveTo(padL, cy); ctx.lineTo(w - 20, cy);
-    ctx.strokeStyle = '#849dc8'; ctx.lineWidth = 3; ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(w - 20, cy - 6); ctx.lineTo(w - 10, cy); ctx.lineTo(w - 20, cy + 6);
-    ctx.fillStyle = '#849dc8'; ctx.fill();
-
-    ctx.fillStyle = '#4e6da1'; ctx.font = '13px Arial'; ctx.textAlign = 'center';
-    for (let i = Math.ceil(minAxis); i <= Math.floor(maxAxis); i += 2) {
-        let xp = getX(i);
-        if (xp < padL || xp > w - 20) continue;
-        ctx.beginPath(); ctx.moveTo(xp, cy - 5); ctx.lineTo(xp, cy + 5);
-        ctx.strokeStyle = '#849dc8'; ctx.lineWidth = 1.5; ctx.stroke();
-        ctx.fillText(i, xp, cy + 22);
-    }
-
-    const meanX = getX(7);
-    ctx.beginPath();
-    ctx.moveTo(meanX, cy - 55); ctx.lineTo(meanX, cy + 15);
-    ctx.strokeStyle = '#de3b1e'; ctx.setLineDash([5, 5]); ctx.lineWidth = 2; ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#de3b1e'; ctx.textAlign = 'center'; ctx.font = 'bold 13px Arial';
-    ctx.fillText('x̄ = 7', meanX, cy - 62);
-
-    if (range > 0) {
-        const x0 = getX(data[0]), x1 = getX(data[data.length - 1]);
-        const ry = cy + 38;
-        ctx.beginPath();
-        ctx.moveTo(x0, ry); ctx.lineTo(x1, ry);
-        ctx.strokeStyle = '#4775ea'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.beginPath();
-        ctx.moveTo(x0 + 8, ry - 5); ctx.lineTo(x0, ry); ctx.lineTo(x0 + 8, ry + 5);
-        ctx.moveTo(x1 - 8, ry - 5); ctx.lineTo(x1, ry); ctx.lineTo(x1 - 8, ry + 5);
-        ctx.strokeStyle = '#4775ea'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#295fe7'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
-        ctx.fillText('R = ' + range.toFixed(1), (x0 + x1) / 2, ry - 8);
-    }
-
-    if (stdDev > 0) {
-        const sLeft = getX(7 - stdDev), sRight = getX(7 + stdDev);
-        ctx.fillStyle = 'rgba(19,125,111,0.15)';
-        ctx.fillRect(sLeft, cy - 50, sRight - sLeft, 48);
-        ctx.beginPath();
-        ctx.moveTo(meanX, cy - 20); ctx.lineTo(sRight, cy - 20);
-        ctx.strokeStyle = '#158677'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#116b5f'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
-        ctx.fillText('s', meanX + (sRight - meanX) / 2, cy - 26);
-    }
-
-    data.forEach(v => {
-        const xp = getX(v);
-        ctx.beginPath(); ctx.arc(xp, cy, 10, 0, 2 * Math.PI);
-        ctx.fillStyle = '#3861ca'; ctx.fill();
-        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#1b294b'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
-        ctx.fillText(v.toFixed(1), xp, cy - 16);
-    });
-}
-
-window.addEventListener('load', () => {
-    updateDispersion();
-});
 
 // ==========================================
 // 2. ACCORDION
@@ -1122,7 +1006,7 @@ const quizData = [
         q: "Một giá trị $x$ được coi là giá trị bất thường nếu nó nằm ngoài khoảng nào?",
         options: ["$(Q_1 ; Q_3)$", "$(Q_1 - 1{,}5\\Delta_Q \\;; Q_3 + 1{,}5\\Delta_Q)$", "$(Q_1 - \\Delta_Q \\;; Q_3 + \\Delta_Q)$", "$(x_{\\min} \\;; x_{\\max})$"],
         correct: 1,
-        explain: "Theo quy tắc hàng rào Tukey, giá trị bất thường bé hơn $Q_1 - 1{,}5\\Delta_Q$ hoặc lớn hơn $Q_3 + 1{,}5\\Delta_Q$."
+        explain: "Giá trị bất thường bé hơn $Q_1 - 1{,}5\\Delta_Q$ hoặc lớn hơn $Q_3 + 1{,}5\\Delta_Q$."
     },
     {
         q: "Cho mẫu số liệu: 2; 5; 8; 10; 15. Khoảng biến thiên $R$ bằng bao nhiêu?",
@@ -1155,10 +1039,10 @@ const quizData = [
         explain: "$\\Delta_Q = Q_3 - Q_1 = 20 - 12 = 8$."
     },
     {
-        q: "Công thức tính phương sai mẫu hiệu chỉnh thường dùng mẫu số là:",
-        options: ["$n$", "$n + 1$", "$n - 1$", "$n^2$"],
-        correct: 2,
-        explain: "Trong thống kê, phương sai hiệu chỉnh ($\\hat{s}^2$) chia cho $n-1$ để kết quả ước lượng chính xác hơn cho tổng thể."
+        q: "Mẫu số liệu 1; 3; 5; 7 có số trung bình bằng 4. Phương sai của mẫu bằng:",
+        options: ["$4$", "$5$", "$20$", "$\\sqrt{5}$"],
+        correct: 1,
+        explain: "$s^2 = \\dfrac{(1-4)^2+(3-4)^2+(5-4)^2+(7-4)^2}{4} = \\dfrac{9+1+1+9}{4} = 5$."
     },
     {
         q: "Độ phân tán của mẫu số liệu càng nhỏ thì:",
