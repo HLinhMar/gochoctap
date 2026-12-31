@@ -221,6 +221,15 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 }
 .kn-nw{white-space:nowrap}
 mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!important;transform:translateX(-30px)}
+/* mở đầu: bài toán taxi */
+#taxi .kn-h{max-width:480px}
+#taxi input{height:42px;border:1.5px solid var(--vien);border-radius:6px;background:#fff;color:var(--muc);font:600 16px/1 var(--fb);margin:0;-webkit-appearance:none;appearance:none}
+#taxi td{padding:5px}#taxi td input{width:62px;text-align:center;padding:0 4px}
+.kn-ct{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.kn-ct label{display:flex;align-items:center;gap:8px}.kn-ct input{width:160px;padding:0 12px}
+.kn-ct button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+#taxi input:focus-visible{outline:3px solid var(--vang);outline-offset:1px}
+#taxi input.dung{border-color:#0f7350;background:#e2f5ec}#taxi input.sai{border-color:#bd3220;background:#fff1ee}
+.kn-nhac{font-weight:600;margin-top:8px!important}
 </style>
 <style id="gon-chu">
 /* ===== Lớp cỡ chữ và khoảng cách gọn, áp cho mọi bài giảng ===== */
@@ -330,9 +339,20 @@ html{scroll-padding-top:58px}
 <header class="gd-bia"><div><div><h1>Hàm số</h1><p>Mỗi giá trị của x cho đúng một giá trị của y.</p><p>Toán 10, chương VI, bài 15</p></div><svg class="hinh" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 68H114M18 76V6" class="m"/><path d="M18 60L46 44L74 34L110 10"/><circle class="d" cx="46" cy="44" r="3.2"/><circle class="d" cx="74" cy="34" r="3.2"/><path d="M46 68V44H18M74 68V34H18" class="v"/></svg></div></header>
 <div class="gd-than"><nav class="gd-muc" aria-label="Mục lục bài học"></nav>
 <main class="container">
-<div class="section-card" id="mo-dau"><h2 class="section-title">Mở đầu</h2>
-<p>Đi xe công nghệ, quãng đường càng dài thì tiền càng nhiều. Biết số kilômét, ta tính được <strong>đúng một</strong> số tiền phải trả. Trong đời sống có rất nhiều cặp đại lượng phụ thuộc nhau kiểu này: thời gian và nhiệt độ, lượng điện dùng và tiền điện, cạnh hình vuông và diện tích.</p>
-<p>Bài này gọi tên mối phụ thuộc đó, rồi học cách đọc nó từ công thức, từ bảng và từ đồ thị.</p>
+<div class="section-card" id="mo-dau"><h2 class="section-title">Mở đầu. Đi taxi hết bao nhiêu tiền?</h2>
+<div class="kn-k" id="taxi"><p>Lên xe trả <strong>10 nghìn đồng</strong> tiền mở cửa, rồi mỗi kilômét trả thêm <strong>15 nghìn đồng</strong>.</p>
+<figure class="kn-h"><svg viewBox="0 0 360 132" role="img" aria-label="Xe taxi ở đầu đường: mở cửa 10 nghìn đồng, sau đó mỗi kilômét cộng thêm 15 nghìn đồng"><path d="M0 84H360" stroke="#41557d" stroke-width="16"/><path d="M4 84H360" stroke="#fff" stroke-width="2" stroke-dasharray="12 10"/>
+<path class="v" d="M52 66C70 34 124 34 142 66M142 66C160 34 214 34 232 66M232 66C250 34 304 34 322 66"/>
+<g text-anchor="middle" font-size="16"><text x="97" y="32">+15</text><text x="187" y="32">+15</text><text x="277" y="32">+15</text></g>
+<g class="kn-xe"><path d="M10 78V66q0-5 5-6l7-1 8-12h24l10 12 7 2q5 1 5 6v11z" fill="#f8bd2f" stroke="#10254a" stroke-width="2" stroke-linejoin="round"/><path d="M28 58l5-7h8v7zM45 51h7l6 7H45z" fill="#fff" stroke="#10254a" stroke-width="1.4"/><rect x="34" y="39" width="16" height="7" rx="2" fill="#c8391f"/><circle cx="25" cy="79" r="6.5" fill="#10254a"/><circle cx="61" cy="79" r="6.5" fill="#10254a"/><circle cx="25" cy="79" r="2.4" fill="#fff"/><circle cx="61" cy="79" r="2.4" fill="#fff"/></g>
+<g text-anchor="middle" font-size="14"><text x="43" y="112">Mở cửa: 10</text><text x="142" y="112">1 km</text><text x="232" y="112">2 km</text><text x="322" y="112">3 km</text></g></svg><figcaption>Số tiền tính bằng nghìn đồng.</figcaption></figure>
+<p><b>a)</b> Điền số tiền phải trả.</p>
+<table><tr><th>Quãng đường (km)</th><th>1</th><th>2</th><th>5</th></tr><tr><th>Số tiền (nghìn đồng)</th><td><input inputmode="decimal" autocomplete="off" data-t="25" aria-label="Số tiền khi đi 1 km"></td><td><input inputmode="decimal" autocomplete="off" data-t="40" aria-label="Số tiền khi đi 2 km"></td><td><input inputmode="decimal" autocomplete="off" data-t="85" aria-label="Số tiền khi đi 5 km"></td></tr></table>
+<p><b>b)</b> Đi $x$ km thì trả $y$ nghìn đồng. Viết công thức tính <span class="kn-nw">$y$ theo $x$.</span></p>
+<div class="kn-ct"><label><span>$y=$</span><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Công thức tính y theo x"></label><button type="button">Kiểm tra</button></div>
+<p class="kn-nhac" role="status" hidden></p>
+<details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>a) Số tiền lần lượt là 25, 40 và 85 nghìn đồng.</p><p>b) $x$ kilômét hết $15x$ nghìn đồng, cộng 10 nghìn đồng mở cửa: <span class="kn-nw">$y=15x+10$.</span></p></div>
+<div class="kn-k kn-cy"><p>Mỗi quãng đường $x$ cho <strong>đúng một</strong> số tiền <span class="kn-nw">$y$.</span> Ta nói $y$ là một <strong>hàm số</strong> của <span class="kn-nw">$x$.</span> Công thức $y=15x+10$ là hàm số bậc nhất em đã học ở lớp 8.</p></div></details></div>
 </div>
 <div class="section-card" id="muc-1"><h2 class="section-title">1. Khái niệm hàm số</h2>
 
@@ -514,6 +534,35 @@ var K=(function(){
 
 K.dt('h1',{x:[-3.6,3.6],y:[-1.2,6.2],deu:1,ve:function(g){g.ham(function(x){return x*x/2});g.doan(2,0,2,2,'v x');g.doan(0,2,2,2,'v x');g.diem(2,0,'','pv');g.diem(0,2,'','pv');g.diem(2,2,'M','pc')}});
 K.bt();
+/* Mở đầu: chấm bảng tiền taxi và công thức học sinh tự lập */
+(function(){
+  var g=document.getElementById('taxi'),o=[].slice.call(g.querySelectorAll('td input')),ct=g.querySelector('.kn-ct input'),nhac=g.querySelector('.kn-nhac'),da=g.querySelector('details');
+  function tien(s){s=s.replace(/[^\d.,]/g,'').replace(/[.,](?=\d{3}$)/,'').replace(',','.');var v=s?+s:NaN;return v>=1000?v/1000:v}
+  /* đọc biểu thức bậc nhất, trả về [hệ số của x, số hạng tự do], không đọc được thì null */
+  function doc(s){
+    s=s.toLowerCase().replace(/\s/g,'').replace(/[\u2212\u2013]/g,'-').replace(/^y=/,'').replace(/[*\u00b7\u00d7]/g,'.').replace(/,/g,'.');
+    var h=s.match(/[+-]?[^+-]+/g),a=0,b=0,i,m;if(!h||h.join('')!==s)return null;
+    for(i=0;i<h.length;i++){
+      if(m=h[i].match(/^([+-]?)(\d+(?:\.\d+)?)?\.?x$/))a+=(m[1]==='-'?-1:1)*(m[2]===undefined?1:+m[2]);
+      else if(m=h[i].match(/^([+-]?)x\.(\d+(?:\.\d+)?)$/))a+=(m[1]==='-'?-1:1)*m[2];
+      else if(/^[+-]?\d+(\.\d+)?$/.test(h[i]))b+=+h[i];
+      else return null}
+    return [a,b]}
+  function to(i,k){i.classList.toggle('dung',k===1);i.classList.toggle('sai',k===0);if(k===0)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid')}
+  function cham(){
+    var sai=0,trong=0,t='',f=ct.value.trim(),q,ok=false;
+    o.forEach(function(i){if(!i.value.trim()){trong++;to(i);return}var d=Math.abs(tien(i.value)-i.getAttribute('data-t'))<1e-9;if(!d)sai++;to(i,d?1:0)});
+    if(f){q=doc(f);ok=!!q&&q[0]===15&&q[1]===10;to(ct,ok?1:0)}else to(ct);
+    if(sai)t='Xem lại ô màu đỏ: tiền mở cửa cộng với 15 nghìn đồng nhân số kilômét.';
+    else if(f&&!ok)t=!q?'Viết công thức gọn theo x, dạng số nhân x cộng số.':q[0]===15?(q[1]===0?'Còn thiếu tiền mở cửa.':'Xem lại tiền mở cửa.'):q[0]===10&&q[1]===15?'Hai số đang đổi chỗ: số nào được nhân với số kilômét?':'Thử thay x = 1, x = 2 vào công thức, có ra 25 và 40 không?';
+    else if(trong===o.length&&!f)t='Điền thử một ô trước đã.';
+    else if(trong)t=ok?'Công thức đúng. Dùng nó để điền nốt bảng.':'Đúng rồi, điền tiếp các ô còn trống.';
+    else if(!f)t='Bảng đúng cả. Giờ thay số kilômét bằng x để viết công thức.';
+    else{t='Chính xác!';da.open=true}
+    nhac.textContent=t;nhac.hidden=false}
+  g.querySelector('.kn-ct button').addEventListener('click',cham);
+  o.concat(ct).forEach(function(i){i.addEventListener('input',function(){to(i)});i.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();cham()}})});
+})();
 </script>
 <script>
 
