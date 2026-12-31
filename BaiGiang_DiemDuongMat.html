@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Điểm, Đường thẳng và Mặt phẳng trong Không gian | Toán 11</title>
+<title>Điểm, đường thẳng và mặt phẳng trong không gian, Toán 11</title>
+<meta name="description" content="Bài mở đầu của hình học không gian, có mô hình xoay được.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e6f63'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>
 window.MathJax = {
@@ -20,30 +22,30 @@ window.MathJax = {
    DESIGN SYSTEM
 ═══════════════════════════════════════════════════ */
 :root {
-  --indigo:    #312e81;
-  --indigo-d:  #1e1b4b;
-  --indigo-m:  #4338ca;
-  --indigo-l:  #818cf8;
-  --indigo-p:  #eef2ff;
-  --cyan:      #0891b2;
-  --cyan-l:    #e0f2fe;
-  --amber:     #d97706;
-  --amber-l:   #fef3c7;
-  --green:     #059669;
-  --green-l:   #d1fae5;
-  --red:       #dc2626;
-  --red-l:     #fee2e2;
-  --blue:      #1d4ed8;
-  --blue-l:    #dbeafe;
-  --orange:    #ea580c;
-  --orange-l:  #ffedd5;
-  --bg:        #f8fafc;
+  --indigo:    #2e4681;
+  --indigo-d:  #1b294b;
+  --indigo-m:  #3861ca;
+  --indigo-l:  #87a5f2;
+  --indigo-p:  #f0f4fd;
+  --cyan:      #127467;
+  --cyan-l:    #e2e9fc;
+  --amber:     #ce7011;
+  --amber-l:   #fdeec8;
+  --green:     #158677;
+  --green-l:   #d3f8ef;
+  --red:       #b6341d;
+  --red-l:     #fbe8e5;
+  --blue:      #1d52d8;
+  --blue-l:    #dee6fb;
+  --orange:    #e47b12;
+  --orange-l:  #fef2d6;
+  --bg:        #f8f9fc;
   --card:      #ffffff;
-  --border:    #e2e8f0;
-  --text:      #1e293b;
-  --muted:     #64748b;
-  --shadow:    0 4px 24px rgba(49,46,129,.09);
-  --shadow-lg: 0 12px 40px rgba(49,46,129,.16);
+  --border:    #dee6f4;
+  --text:      #162643;
+  --muted:     #4e6da1;
+  --shadow:    0 4px 24px rgba(46,70,129,.09);
+  --shadow-lg: 0 12px 40px rgba(46,70,129,.16);
   --radius:    16px;
   --radius-sm: 10px;
   --radius-xs: 7px;
@@ -55,14 +57,14 @@ window.MathJax = {
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.75;
   overflow-x: hidden;
 }
 h1, h2, h3, h4 {
-  font-family: 'Merriweather', serif;
+  font-family: 'Bricolage Grotesque', serif;
   color: var(--indigo);
   line-height: 1.3;
   margin-top: 0;
@@ -77,8 +79,8 @@ strong { font-weight: 800; }
    HEADER
 ═══════════════════════════════════════════════════ */
 header {
-  background: linear-gradient(135deg, var(--indigo-d) 0%, #3730a3 55%, #6d28d9 100%);
-  color: #fff;
+  background: linear-gradient(var(--indigo-d),var(--indigo-d));
+  color: #ffffff;
   padding: clamp(3rem, 8vw, 5.5rem) 1.5rem clamp(2.5rem, 6vw, 4.5rem);
   text-align: center;
   border-bottom: 5px solid var(--amber);
@@ -95,21 +97,21 @@ header::before {
 .hdr-badge {
   position: relative; z-index: 1;
   display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(8,145,178,.2); border: 1px solid rgba(8,145,178,.4);
-  color: #a5f3fc; padding: 6px 22px; border-radius: 100px;
-  font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+  background: rgba(18,116,103,.2); border: 1px solid rgba(18,116,103,.4);
+  color: #aef3e2; padding: 6px 22px; border-radius: 100px;
+  font-size: 11px; font-weight: 800; letter-spacing:0; text-transform:none;
   margin-bottom: 1.5rem;
 }
 header h1 {
   position: relative; z-index: 1;
   font-size: clamp(1.7rem, 5vw, 3.1rem);
-  color: #fff !important;
-  text-shadow: 0 4px 18px rgba(0,0,0,.35);
+  color: #ffffff !important;
+  text-shadow:none;
   margin-bottom: 1rem;
 }
 header > p {
   position: relative; z-index: 1;
-  color: #c7d2fe; font-size: clamp(.9rem, 2vw, 1.05rem);
+  color: #ccd9f9; font-size: clamp(.9rem, 2vw, 1.05rem);
   max-width: 640px; margin: 0 auto 1.75rem;
 }
 .hdr-tags {
@@ -118,7 +120,7 @@ header > p {
 }
 .hdr-tag {
   background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
-  color: #fff; padding: 4px 14px; border-radius: 100px;
+  color: #ffffff; padding: 4px 14px; border-radius: 100px;
   font-size: 11px; font-weight: 700;
 }
 
@@ -128,7 +130,7 @@ header > p {
 nav {
   position: sticky; top: 0; z-index: 400;
   background: var(--card); border-bottom: 2px solid var(--border);
-  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  box-shadow:none;
 }
 .nav-wrap {
   max-width: 1100px; margin: 0 auto;
@@ -155,7 +157,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 8rem; }
 .card {
   background: var(--card); border-radius: var(--radius);
   padding: clamp(1.5rem, 4vw, 2.75rem); margin-bottom: 3rem;
-  box-shadow: var(--shadow); position: relative; overflow: visible;
+  box-shadow:none; position: relative; overflow: visible;
   opacity: 0; transform: translateY(26px);
   transition: opacity .6s ease, transform .6s ease;
 }
@@ -171,11 +173,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 8rem; }
 .card.c-red::before    { background: var(--red); }
 .card.c-orange::before { background: var(--orange); }
 .card.dark-card {
-  background: #0d1526; color: #e2e8f0;
+  background: #0d1426; color: #dee6f4;
 }
 .card.dark-card h2, .card.dark-card h3,
-.card.dark-card h4 { color: #e2e8f0; }
-.card.dark-card p { color: #cbd5e1; }
+.card.dark-card h4 { color: #dee6f4; }
+.card.dark-card p { color: #c4d1e8; }
 .card.dark-card::before { background: var(--cyan); }
 
 /* Card header */
@@ -184,7 +186,7 @@ main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 8rem; }
   margin-bottom: 1.75rem; border-bottom: 2px solid var(--border);
   padding-bottom: 1rem;
 }
-.card.dark-card .card-hdr { border-bottom-color: #1e3a5f; }
+.card.dark-card .card-hdr { border-bottom-color: #1e305f; }
 .icon-box {
   width: 46px; height: 46px; border-radius: 12px;
   display: flex; align-items: center; justify-content: center;
@@ -196,11 +198,11 @@ main { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.25rem 8rem; }
 .ib-gr { background: var(--green-l);  color: var(--green); }
 .ib-re { background: var(--red-l);    color: var(--red); }
 .ib-or { background: var(--orange-l); color: var(--orange); }
-.ib-wh { background: rgba(255,255,255,.1); color: #38bdf8; }
+.ib-wh { background: rgba(255,255,255,.1); color: #4674ea; }
 .card-sub {
   display: block; font-size: 10.5px; font-weight: 800;
-  text-transform: uppercase; letter-spacing: .08em;
-  color: var(--muted); margin-bottom: 2px; font-family: 'Nunito', sans-serif;
+  text-transform:none; letter-spacing:0;
+  color: var(--muted); margin-bottom: 2px; font-family: 'Be Vietnam Pro', sans-serif;
 }
 .card-ttl { font-size: clamp(1.1rem, 2.8vw, 1.6rem); margin: 0; }
 
@@ -249,7 +251,7 @@ figure.ph figcaption {
   border-radius: var(--radius-sm); padding: 14px; text-align: center;
   transition: box-shadow .2s, transform .2s;
 }
-.svg-box:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.svg-box:hover { box-shadow:none; transform: translateY(-3px); }
 .svg-box svg { max-width: 100%; height: auto; }
 .svg-box p { font-size: .78rem; color: var(--muted); margin-top: 6px; margin-bottom: 0; }
 
@@ -260,13 +262,13 @@ figure.ph figcaption {
   border-radius: var(--radius-sm); padding: 1.1rem 1.4rem; margin: 1rem 0; border: 1.5px solid;
 }
 .box p, .box li { font-size: .9rem; }
-.box-in  { background: var(--indigo-p); border-color: #c7d2fe; }
-.box-gr  { background: var(--green-l);  border-color: #6ee7b7; }
-.box-am  { background: var(--amber-l);  border-color: #fcd34d; }
-.box-bl  { background: var(--blue-l);   border-color: #93c5fd; }
-.box-re  { background: var(--red-l);    border-color: #fca5a5; }
-.box-or  { background: var(--orange-l); border-color: #fdba74; }
-.box-dk  { background: rgba(255,255,255,.06); border-color: rgba(56,189,248,.35); }
+.box-in  { background: var(--indigo-p); border-color: #ccd9f9; }
+.box-gr  { background: var(--green-l);  border-color: #71e4c7; }
+.box-am  { background: var(--amber-l);  border-color: #f9c950; }
+.box-bl  { background: var(--blue-l);   border-color: #9cb5f4; }
+.box-re  { background: var(--red-l);    border-color: #f4b8ad; }
+.box-or  { background: var(--orange-l); border-color: #fad577; }
+.box-dk  { background: rgba(255,255,255,.06); border-color: rgba(70,116,234,.35); }
 .box-ttl {
   font-weight: 800; font-size: .87rem;
   display: flex; align-items: center; gap: 7px; margin-bottom: .6rem;
@@ -277,13 +279,13 @@ figure.ph figcaption {
 .box-bl .box-ttl  { color: var(--blue); }
 .box-re .box-ttl  { color: var(--red); }
 .box-or .box-ttl  { color: var(--orange); }
-.box-dk .box-ttl  { color: #38bdf8; }
+.box-dk .box-ttl  { color: #4674ea; }
 
 /* Inline note variants */
-.note { background: var(--green-l); border-left: 4px solid var(--green); padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
-.warn { background: var(--red-l);   border-left: 4px solid var(--red);   padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
-.info { background: var(--blue-l);  border-left: 4px solid var(--blue);  padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
-.tip  { background: var(--amber-l); border-left: 4px solid var(--amber); padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
+.note { background: var(--green-l); border-left:0; padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
+.warn { background: var(--red-l);   border-left:0;   padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
+.info { background: var(--blue-l);  border-left:0;  padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
+.tip  { background: var(--amber-l); border-left:0; padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
 
 /* ═══════════════════════════════════════════════════
    TC PROPERTY CARDS
@@ -295,12 +297,12 @@ figure.ph figcaption {
   border-radius: var(--radius-sm); padding: 1.15rem; margin-bottom: .85rem;
   transition: box-shadow .2s, transform .2s;
 }
-.tc:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.tc:hover { box-shadow:none; transform: translateY(-2px); }
 .tc-num {
   width: 42px; height: 42px; border-radius: 11px;
   display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; font-weight: 900; color: #fff; flex-shrink: 0;
-  font-family: 'Nunito', sans-serif;
+  font-size: 1rem; font-weight: 900; color: #ffffff; flex-shrink: 0;
+  font-family: 'Be Vietnam Pro', sans-serif;
 }
 .tc-body { font-size: .88rem; }
 .tc-title { font-weight: 800; color: var(--indigo); margin-bottom: 5px; font-size: .9rem; }
@@ -310,12 +312,12 @@ figure.ph figcaption {
 ═══════════════════════════════════════════════════ */
 .tbl-wrap { overflow-x: auto; margin: 1rem 0; }
 .tbl { width: 100%; border-collapse: collapse; font-size: .87rem; }
-.tbl th { background: var(--indigo); color: #fff; padding: 9px 14px; text-align: left; font-weight: 700; }
+.tbl th { background: var(--indigo); color: #ffffff; padding: 9px 14px; text-align: left; font-weight: 700; }
 .tbl th:first-child { border-radius: 8px 0 0 0; }
 .tbl th:last-child  { border-radius: 0 8px 0 0; }
 .tbl td { padding: 8px 14px; border-bottom: 1px solid var(--border); }
 .tbl tr:nth-child(even) td { background: var(--indigo-p); }
-.tbl tr:hover td { background: #e0e7ff; }
+.tbl tr:hover td { background: #e3eafc; }
 
 /* ═══════════════════════════════════════════════════
    3D APPLET
@@ -326,8 +328,8 @@ figure.ph figcaption {
 @media(max-width: 680px) { .viewer-layout { grid-template-columns: 1fr; } }
 
 .canvas-shell {
-  position: relative; background: #050d1a;
-  border: 1px solid #1a3050; border-radius: var(--radius-sm);
+  position: relative; background: #050b1a;
+  border: 1px solid #1a2950; border-radius: var(--radius-sm);
   overflow: hidden; cursor: grab; user-select: none;
   aspect-ratio: 4/3;
   min-height: 240px;
@@ -345,50 +347,50 @@ figure.ph figcaption {
 }
 
 .panel3d {
-  background: #141e2e; border: 1px solid #233044;
-  border-radius: var(--radius-sm); padding: 15px; color: #e2e8f0;
+  background: #141b2e; border: 1px solid #1a2d4d;
+  border-radius: var(--radius-sm); padding: 15px; color: #dee6f4;
 }
 .panel3d h4 {
-  font-size: .82rem; color: #38bdf8; margin-bottom: 12px;
-  font-family: 'Nunito',sans-serif; font-weight: 800;
+  font-size: .82rem; color: #4674ea; margin-bottom: 12px;
+  font-family: 'Be Vietnam Pro',sans-serif; font-weight: 800;
   display: flex; align-items: center; gap: 6px;
 }
 .shape-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
 .shape-btn {
-  padding: 8px 11px; border: 1.5px solid #233044;
-  background: transparent; color: #7fa3c4;
+  padding: 8px 11px; border: 1.5px solid #1a2d4d;
+  background: transparent; color: #7f93c4;
   border-radius: var(--radius-xs); cursor: pointer;
-  font-size: 11px; font-weight: 700; font-family: 'Nunito',sans-serif;
+  font-size: 11px; font-weight: 700; font-family: 'Be Vietnam Pro',sans-serif;
   display: flex; align-items: center; gap: 7px; transition: all .18s; text-align: left;
 }
-.shape-btn:hover { border-color: #38bdf8; color: #38bdf8; }
-.shape-btn.active { border-color: #38bdf8; background: rgba(56,189,248,.1); color: #38bdf8; }
+.shape-btn:hover { border-color: #4674ea; color: #4674ea; }
+.shape-btn.active { border-color: #4674ea; background: rgba(70,116,234,.1); color: #4674ea; }
 
-.legend { margin-top: 14px; padding-top: 12px; border-top: 1px solid #233044; }
-.legend-row { display: flex; align-items: center; gap: 9px; font-size: 11px; color: #7fa3c4; margin-bottom: 7px; }
-.l-solid { width: 32px; border-top: 2.5px solid #38bdf8; flex-shrink: 0; }
-.l-dash  { width: 32px; border-top: 2.5px dashed rgba(56,189,248,.45); flex-shrink: 0; }
+.legend { margin-top: 14px; padding-top: 12px; border-top: 1px solid #1a2d4d; }
+.legend-row { display: flex; align-items: center; gap: 9px; font-size: 11px; color: #7f93c4; margin-bottom: 7px; }
+.l-solid { width: 32px; border-top: 2.5px solid #4674ea; flex-shrink: 0; }
+.l-dash  { width: 32px; border-top: 2.5px dashed rgba(70,116,234,.45); flex-shrink: 0; }
 
-.stats3d { margin-top: 13px; border-top: 1px solid #233044; padding-top: 11px; }
+.stats3d { margin-top: 13px; border-top: 1px solid #1a2d4d; padding-top: 11px; }
 .stat-row {
   display: flex; justify-content: space-between;
-  font-size: 10.5px; color: #64748b; margin-bottom: 5px;
+  font-size: 10.5px; color: #4e6da1; margin-bottom: 5px;
 }
-.stat-val { color: #38bdf8; font-weight: 700; }
+.stat-val { color: #4674ea; font-weight: 700; }
 
 .btns3d { display: flex; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
 .btn3d {
   flex: 1; min-width: 48px; padding: 7px 5px;
-  border: 1px solid #233044; background: rgba(255,255,255,.04);
-  color: #7fa3c4; font-size: 10.5px; font-weight: 700; border-radius: var(--radius-xs);
-  cursor: pointer; font-family: 'Nunito',sans-serif; transition: all .18s;
+  border: 1px solid #1a2d4d; background: rgba(255,255,255,.04);
+  color: #7f93c4; font-size: 10.5px; font-weight: 700; border-radius: var(--radius-xs);
+  cursor: pointer; font-family: 'Be Vietnam Pro',sans-serif; transition: all .18s;
 }
-.btn3d:hover { border-color: #38bdf8; color: #38bdf8; }
+.btn3d:hover { border-color: #4674ea; color: #4674ea; }
 .auto-chip {
   display: none; margin-top: 9px; text-align: center;
   font-size: 10px; font-weight: 700;
-  color: #38bdf8; background: rgba(56,189,248,.1);
-  border: 1px solid rgba(56,189,248,.25); border-radius: 100px;
+  color: #4674ea; background: rgba(70,116,234,.1);
+  border: 1px solid rgba(70,116,234,.25); border-radius: 100px;
   padding: 3px 12px;
 }
 
@@ -421,14 +423,14 @@ figure.ph figcaption {
   background: var(--card); border-radius: var(--radius-sm); border: 1px solid var(--border);
 }
 .chip {
-  background: var(--indigo); color: #fff;
+  background: var(--indigo); color: #ffffff;
   padding: 8px 15px; border-radius: 8px;
   cursor: grab; user-select: none; font-size: .82rem; font-weight: 700;
-  box-shadow: 0 2px 8px rgba(49,46,129,.22); transition: all .18s;
+  box-shadow:none; transition: all .18s;
 }
 .chip:hover { background: var(--indigo-m); transform: translateY(-2px); }
 .chip.dragging { opacity: .35; }
-.chip.in-zone { background: transparent; color: var(--indigo); box-shadow: none; font-size: .82rem; }
+.chip.in-zone { background: transparent; color: var(--indigo); box-shadow:none; font-size: .82rem; }
 @media(max-width: 520px) { .drop-z { min-width: 100%; } }
 
 /* ═══════════════════════════════════════════════════
@@ -454,7 +456,7 @@ figure.ph figcaption {
 .step { display: flex; gap: 11px; margin-bottom: .9rem; align-items: flex-start; }
 .sn {
   width: 27px; height: 27px; border-radius: 50%;
-  background: var(--cyan); color: #fff;
+  background: var(--cyan); color: #ffffff;
   font-size: 11px; font-weight: 800; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center; margin-top: 3px;
 }
@@ -470,7 +472,7 @@ figure.ph figcaption {
 .q-num {
   display: inline-flex; align-items: center; justify-content: center;
   width: 26px; height: 26px; border-radius: 50%;
-  background: var(--cyan); color: #fff; font-size: 12px; font-weight: 800;
+  background: var(--cyan); color: #ffffff; font-size: 12px; font-weight: 800;
   flex-shrink: 0; margin-top: 1px;
 }
 .q-txt { display: flex; align-items: flex-start; gap: 9px; font-size: .9rem; font-weight: 700; color: var(--indigo); margin-bottom: 1rem; }
@@ -482,13 +484,13 @@ figure.ph figcaption {
   font-size: .86rem; font-weight: 600;
   display: flex; align-items: center; gap: 8px;
   background: var(--card); transition: all .18s;
-  font-family: 'Nunito',sans-serif; text-align: left;
+  font-family: 'Be Vietnam Pro',sans-serif; text-align: left;
 }
 .q-opt:hover:not(.dis) { border-color: var(--cyan); background: var(--cyan-l); }
 .q-opt.cor { border-color: var(--green) !important; background: var(--green-l) !important; }
-.q-opt.cor .ql { background: var(--green); border-color: var(--green); color: #fff; }
+.q-opt.cor .ql { background: var(--green); border-color: var(--green); color: #ffffff; }
 .q-opt.wrg { border-color: var(--red) !important; background: var(--red-l) !important; }
-.q-opt.wrg .ql { background: var(--red); border-color: var(--red); color: #fff; }
+.q-opt.wrg .ql { background: var(--red); border-color: var(--red); color: #ffffff; }
 .q-opt.dis { cursor: not-allowed; pointer-events: none; opacity: .75; }
 .ql {
   width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--border);
@@ -497,7 +499,7 @@ figure.ph figcaption {
 }
 .q-exp {
   display: none; margin-top: 11px; padding: 11px 15px;
-  background: var(--card); border-left: 4px solid var(--amber);
+  background: var(--card); border-left:0;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: .85rem; line-height: 1.7;
 }
 .q-exp.show { display: block; }
@@ -505,13 +507,13 @@ figure.ph figcaption {
 /* Score bar */
 #scorebar {
   position: fixed; bottom: 18px; right: 18px;
-  background: linear-gradient(135deg, var(--indigo-d), #6d28d9);
-  color: #fff; border-radius: 14px; padding: 12px 19px;
+  background: linear-gradient(var(--indigo-d),var(--indigo-d));
+  color: #ffffff; border-radius: 14px; padding: 12px 19px;
   font-weight: 700; font-size: 13px; z-index: 600; display: none;
-  box-shadow: 0 8px 30px rgba(49,46,129,.45); min-width: 185px; text-align: center;
+  box-shadow:none; min-width: 185px; text-align: center;
 }
 .sbprog { height: 4px; background: rgba(255,255,255,.2); border-radius: 2px; margin-top: 6px; }
-.sbfill { height: 100%; background: #fde68a; border-radius: 2px; transition: width .35s; }
+.sbfill { height: 100%; background: #fbdb8c; border-radius: 2px; transition: width .35s; }
 
 /* ═══════════════════════════════════════════════════
    BUTTONS
@@ -519,12 +521,12 @@ figure.ph figcaption {
 .btn {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 9px 21px; border: none; border-radius: var(--radius-sm);
-  font-family: 'Nunito',sans-serif; font-size: 13px; font-weight: 700;
+  font-family: 'Be Vietnam Pro',sans-serif; font-size: 13px; font-weight: 700;
   cursor: pointer; transition: all .18s;
 }
-.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-.btn.primary { background: var(--cyan); color: #fff; }
-.btn.primary:hover { background: #0e7490; }
+.btn:hover { transform: translateY(-2px); box-shadow:none; }
+.btn.primary { background: var(--cyan); color: #ffffff; }
+.btn.primary:hover { background: #158979; }
 .btn.secondary { background: var(--border); color: var(--muted); }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.25rem; justify-content: center; }
 
@@ -545,59 +547,187 @@ figure.ph figcaption {
   -webkit-backface-visibility: hidden; border-radius: 13px;
   display: flex; flex-direction: column; align-items: center;
   justify-content: center; padding: 1.1rem; text-align: center;
-  box-shadow: 0 4px 16px rgba(49,46,129,.12);
+  box-shadow:none;
 }
-.fc-front { background: linear-gradient(135deg, var(--indigo-d), #3730a3); color: #fff; }
-.fc-back  { background: linear-gradient(135deg, #fefce8, #fef9c3); border: 2px solid #fcd34d; color: var(--indigo); transform: rotateY(180deg); }
-.fc-lbl { font-size: 10px; font-weight: 900; letter-spacing: .1em; opacity: .6; text-transform: uppercase; margin-bottom: 6px; font-family: 'Nunito',sans-serif; }
-.fc-q { font-weight: 800; font-size: .88rem; line-height: 1.4; font-family: 'Nunito',sans-serif; }
-.fc-hint { font-size: .68rem; opacity: .45; margin-top: 9px; font-family: 'Nunito',sans-serif; }
+.fc-front { background: linear-gradient(var(--indigo-d),var(--indigo-d)); color: #ffffff; }
+.fc-back  { background: linear-gradient(#fef8e8,#fef8e8); border: 2px solid #f9c950; color: var(--indigo); transform: rotateY(180deg); }
+.fc-lbl { font-size: 10px; font-weight: 900; letter-spacing:0; opacity: .6; text-transform:none; margin-bottom: 6px; font-family: 'Be Vietnam Pro',sans-serif; }
+.fc-q { font-weight: 800; font-size: .88rem; line-height: 1.4; font-family: 'Be Vietnam Pro',sans-serif; }
+.fc-hint { font-size: .68rem; opacity: .45; margin-top: 9px; font-family: 'Be Vietnam Pro',sans-serif; }
 .fc-ans { font-weight: 700; font-size: .86rem; line-height: 1.5; }
 .fc-sub { font-size: .73rem; color: var(--muted); margin-top: 7px; font-style: italic; }
 
 /* ═══════════════════════════════════════════════════
    FOOTER
 ═══════════════════════════════════════════════════ */
-footer { background: var(--indigo-d); color: #c7d2fe; text-align: center; padding: 3rem 1.5rem; margin-top: 4rem; }
-footer h3 { color: #fff; margin-bottom: .5rem; }
+footer { background: var(--indigo-d); color: #ccd9f9; text-align: center; padding: 3rem 1.5rem; margin-top: 4rem; }
+footer h3 { color: #ffffff; margin-bottom: .5rem; }
 footer p { font-size: .85rem; opacity: .65; }
 </style>
+<style>
+/* ===== Giao diện chung của gochoctap: vở ô li ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+body.bg.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff;--cv:#bccff7}
+body.bg.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb;--cv:#cfc0ec}
+body.bg.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2;--cv:#a9d5cd}
+body.bg.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec;--cv:#f0c0b4}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;overflow-x:hidden;overflow-x:clip}
+.bg h1,.bg h2,.bg h3,.bg h4,.bg h5{font-family:var(--fd);letter-spacing:-.01em;line-height:1.25;color:var(--muc);text-align:inherit}
+.bg a:focus-visible,.bg button:focus-visible,.bg [tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.hinh{display:block;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hinh .m{opacity:.42}.hinh .v{stroke:var(--vang)}.hinh .d,.hinh .to{fill:var(--vang);stroke:none}
+
+/* Thanh trên cùng */
+.gd-thanh{position:sticky;top:0;z-index:200;background:var(--cd);color:#fff}
+.gd-thanh>div{max-width:1200px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd);margin-right:auto}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}
+.gd-thanh button{display:none;border:0;background:none;color:#fff;font:600 16px/1 var(--fb);min-height:44px;padding:0;cursor:pointer}
+.gd-thanh button::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gd-thanh i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--vang);transform:scaleX(0);transform-origin:0 0}
+
+/* Bìa bài */
+.bg .gd-bia{position:relative;overflow:hidden;padding:0;border:0;text-align:left;color:#fff;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:32px 32px}
+.bg .gd-bia::before,.bg .gd-bia::after{content:none}
+.gd-bia>div{max-width:1200px;margin:0 auto;padding:44px 20px;min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-gap:40px;align-items:center}
+.bg .gd-bia h1{color:#fff;font-weight:800;font-size:44px;font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;text-shadow:none;text-align:left;text-wrap:balance}
+.bg .gd-bia p{color:#fff;opacity:.9;font-size:18px;line-height:1.55;max-width:34em;margin:0;text-align:left}
+.bg .gd-bia p+p{margin-top:18px;font-weight:600;font-size:16px;opacity:1}
+.gd-bia .hinh{width:100%;height:auto}
+
+/* Bố cục: mục lục bên trái, vở bên phải */
+.gd-than{max-width:1200px;margin:0 auto;padding:36px 20px 56px;display:grid;grid-template-columns:216px minmax(0,1fr);grid-gap:36px;align-items:start}
+.bg .gd-muc{background:none;box-shadow:none;border:0;padding:0;margin:0;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+.gd-muc a{display:block;padding:9px 0 9px 14px;border-left:3px solid var(--vien);color:var(--phu);text-decoration:none;font-size:15px;line-height:1.4}
+.gd-muc a:hover{color:var(--c)}.gd-muc a.dang{border-color:var(--c);color:var(--c);font-weight:600}
+.bg .gd-than>.container,.bg .gd-than>main,.bg .gd-than>.lesson-body{max-width:none;width:auto;margin:0;padding:0}
+
+/* Trang vở */
+.bg .section-card,.bg .card{position:relative;background:#fff;border:1px solid var(--vien);border-radius:6px;box-shadow:none;padding:38px 44px 42px 76px;margin:0 0 28px;overflow:visible;opacity:1;transform:none}
+.bg .section-card::before,.bg .card::before{content:"";position:absolute;top:0;bottom:0;left:48px;width:1px;height:auto;background:rgba(226,83,66,.55);border-radius:0}
+.bg .section-title,.bg .card-ttl,.bg .sec-title{display:block;font:800 29px/1.2 var(--fd);letter-spacing:-.015em;color:var(--c);border:0;padding:0;margin:0 0 20px}
+.bg .section-title>i,.bg .sec-icon,.bg .icon-box,.bg .card-sub,.bg .sec-title small,.bg .card-head .icon,.bg .sect-label{display:none}
+.bg .sec-header,.bg .card-hdr,.bg .card-head{display:block;border:0;padding:0;margin:0 0 20px;background:none}
+.bg .card-hdr .card-ttl,.bg .sec-header .sec-title{margin:0}
+.bg .card-head{font:800 29px/1.2 var(--fd);letter-spacing:-.015em;color:var(--c)}.bg .card-body{padding:0}
+.bg .section-card h3,.bg .card h3{font-size:21px;font-weight:800}
+.bg .section-card h4,.bg .card h4{font-size:18px;font-weight:800}
+.bg p{line-height:1.7}
+.gd-bt{color:var(--c);font-size:.86em}
+
+/* Riêng cho vài bài có khung khác */
+.bg .section-card,.bg .card{border-color:var(--vien)!important}.bg .card::before{background:rgba(226,83,66,.55)!important}
+.bg section.card[style]{width:auto!important;padding:38px 44px 42px 76px!important}
+.bg section.card .card-ttl{color:var(--c)!important;font-size:29px!important}
+.bg .dark-card{background:#fff}.bg .dark-card>p{color:var(--muc)!important}
+.bg #main{max-width:none;margin:0;padding:0}
+.bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
+.bg .box-in{padding:16px 20px;border-radius:6px}
+.bg .sign-tbl th.col-root{color:var(--cd)}
+.bg .chip{cursor:pointer}
+
+/* Hộp, công thức, bảng */
+.bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
+.bg .info-box,.bg .note-box{background:var(--ct)}.bg .warning-box,.bg .warn-box{background:#fff6dc}.bg .danger-box{background:#fdf0ec}
+.bg .math-display{background:var(--ct);border:0;border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bg mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+.bg table{border-radius:0;box-shadow:none}
+.bg th{font-weight:600}
+.bg .accordion{border:0;border-bottom:1px solid var(--vien);border-radius:0;margin:0;box-shadow:none;background:none}
+.bg .accordion-header{background:none;padding:15px 0;font-size:17px;color:var(--muc);min-height:52px}
+.bg .accordion-header:hover{background:none;color:var(--c)}
+.bg .accordion-content{padding-left:0;padding-right:0;background:none}
+.bg .accordion-content.active{max-height:none;padding:4px 0 20px;border-top:0}
+
+/* Nút bấm */
+.bg .btn{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 16px/1.3 var(--fb);padding:13px 22px;min-height:46px;box-shadow:none;transition:background .15s;transform:none;text-align:center;justify-content:center}
+.bg .btn:hover{background:var(--cd);transform:none}
+.bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
+.bg input[type=range]{accent-color:var(--c);min-height:32px}
+
+/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
+.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
+.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
+.bg .drag-pool:empty{min-height:56px}
+.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
+.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
+.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
+.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
+.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
+.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+
+/* Trắc nghiệm */
+.bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
+.bg .concept-header,.bg .concept-header *{font-weight:800}
+.bg .quiz-question-text{color:var(--muc);font-size:17px;font-weight:600;line-height:1.6;margin-bottom:16px}
+.bg .quiz-options{grid-gap:10px}
+.bg .quiz-option{border:1.5px solid var(--vien);border-radius:6px;padding:10px 14px;min-height:52px;background:#fff;box-shadow:none;transform:none;transition:border-color .12s}
+.bg .quiz-option:hover{border-color:var(--c);background:var(--ct);transform:none}
+.bg .quiz-option .opt-label{flex:none;background:none;border:1.5px solid var(--c);color:var(--c);font-weight:700;font-size:15px;width:30px;height:30px;margin-right:12px}
+.bg .quiz-option.correct{border-color:#0f7350;background:#e2f5ec}.bg .quiz-option.correct .opt-label{background:#0f7350;border-color:#0f7350;color:#fff}
+.bg .quiz-option.wrong{border-color:#bd3220;background:#fff1ee}.bg .quiz-option.wrong .opt-label{background:#bd3220;border-color:#bd3220;color:#fff}
+.bg .quiz-explanation{border:0;border-radius:6px;background:var(--ct);padding:14px 18px;margin-top:14px;animation:none}
+
+/* Ảnh minh họa không tải được thì thay bằng một ô vẽ */
+.gd-mat{display:flex;align-items:center;justify-content:center;min-height:150px;width:100%;padding:16px;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px}
+.gd-mat .hinh{width:130px;height:auto;flex:none}
+.bg canvas{max-width:100%}
+
+/* Chân trang */
+.bg .gd-chan{background:var(--cd);color:#fff;padding:0;margin:0;border:0;text-align:left}
+.gd-chan>div{max-width:1200px;margin:0 auto;padding:30px 20px 34px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.gd-chan p{margin:6px 0;font-size:15px;opacity:.9}
+.gd-chan a{display:block;color:#fff;font:800 22px/1.3 var(--fd);text-underline-offset:5px;text-decoration-thickness:2px;padding:6px 0}
+
+@media(max-width:980px){
+ .gd-than{display:block;padding-top:24px}
+ .gd-thanh button{display:block}
+ .bg .gd-muc{display:none;position:fixed;top:56px;left:0;right:0;z-index:199;max-height:calc(100vh - 56px);background:#fff;padding:8px 20px 20px;border-bottom:1px solid var(--vien)}
+ .bg .gd-muc.mo{display:block}.gd-muc a{font-size:17px;padding:12px 0 12px 14px}
+ .gd-bia>div{grid-template-columns:minmax(0,1fr) 250px;min-height:0;padding:34px 20px}
+}
+@media(max-width:640px){
+ .gd-bia>div{display:block;padding:26px 20px 28px}.gd-bia .hinh{width:200px;margin:20px 0 0 -8px}
+ .gd-than{padding:14px 0 36px}
+ .bg .section-card,.bg .card{padding:26px 16px 28px 30px;margin-bottom:14px;border-left:0;border-right:0;border-radius:0}
+ .bg section.card[style]{padding:26px 16px 28px 30px!important}
+ .bg section.card .card-ttl{font-size:25px!important}
+ .bg .section-card::before,.bg .card::before{left:15px}
+ .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
+ .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
+ .bg .btn{width:100%;margin:12px 0 0}
+ .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
+ .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
+ .bg .pascal-container .in-zone{padding:0}
+ .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .bg th,.bg td{padding:9px 8px;font-size:15px}
+ .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
+ .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
+ .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
+ .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
+ .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
+}
+@media(prefers-reduced-motion:reduce){.bg *,.bg *::before,.bg *::after{animation:none!important;transition:none!important}}
+@media print{.gd-thanh,.gd-muc{display:none}.gd-than{display:block}}
+
+body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
+</style>
 </head>
-<body>
+<body class="bg hh">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><button type="button" aria-expanded="false">Mục lục</button></div><i></i></div>
 
 <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
      HEADER
 ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
-<header>
-  <div class="hdr-badge"><i class="fas fa-cube"></i> Toán 11 · Chân trời sáng tạo · Chương III – Bài 1</div>
-  <h1>Điểm, đường thẳng và mặt phẳng<br>trong không gian</h1>
-  <p>Cánh cửa đầu tiên bước vào <em>Hình học Không gian</em> — nơi chiều sâu, chiều rộng và chiều cao cùng tồn tại!</p>
-  <div class="hdr-tags">
-    <span class="hdr-tag"><i class="fas fa-square-full"></i> Mặt phẳng</span>
-    <span class="hdr-tag"><i class="fas fa-minus"></i> Giao tuyến</span>
-    <span class="hdr-tag"><i class="fas fa-mountain"></i> Hình chóp</span>
-    <span class="hdr-tag"><i class="fas fa-star-of-david"></i> Tứ diện</span>
-    <span class="hdr-tag"><i class="fas fa-vr-cardboard"></i> 3D Viewer</span>
-  </div>
-</header>
+<header class="gd-bia"><div><div><h1>Điểm, đường thẳng và mặt phẳng trong không gian</h1><p>Bài mở đầu của hình học không gian, có mô hình xoay được.</p><p>Toán 11, Hình học</p></div><svg class="hinh" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 58L36 32H112L84 58Z"/><path d="M62 45V6"/><path d="M62 58V76"/><path d="M62 45V58" class="m"/><circle class="d" cx="62" cy="45" r="3.2"/><path d="M34 50L86 38" class="v"/></svg></div></header>
 
 <!-- NAV -->
-<nav aria-label="Điều hướng bài học">
-  <div class="nav-wrap">
-    <a href="#p1"  class="nav-a"><i class="fas fa-rocket"></i> Khởi động</a>
-    <a href="#p2"  class="nav-a"><i class="fas fa-square-full"></i> Mặt phẳng</a>
-    <a href="#p3"  class="nav-a"><i class="fas fa-pen-ruler"></i> Biểu diễn</a>
-    <a href="#p4"  class="nav-a"><i class="fas fa-list-ol"></i> 6 Tính chất</a>
-    <a href="#p5"  class="nav-a"><i class="fas fa-circle-dot"></i> Xác định mp</a>
-    <a href="#p6"  class="nav-a"><i class="fas fa-mountain"></i> Hình chóp</a>
-    <a href="#p7"  class="nav-a"><i class="fas fa-vr-cardboard"></i> 3D Viewer</a>
-    <a href="#p8"  class="nav-a"><i class="fas fa-diagram-project"></i> Sơ đồ</a>
-    <a href="#p9"  class="nav-a"><i class="fas fa-puzzle-piece"></i> Luyện tập</a>
-    <a href="#p10" class="nav-a"><i class="fas fa-chalkboard-user"></i> Ví dụ</a>
-    <a href="#p11" class="nav-a"><i class="fas fa-pen-to-square"></i> Trắc nghiệm</a>
-  </div>
-</nav>
 
+<div class="gd-than"><nav class="gd-muc" aria-label="Mục lục bài học"></nav>
 <main>
 
 <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -635,65 +765,65 @@ footer p { font-size: .85rem; opacity: .65; }
   <div class="svg-w">
     <svg viewBox="0 0 740 220" xmlns="http://www.w3.org/2000/svg" style="max-width:780px">
       <!-- Left panel: 2D -->
-      <rect x="4" y="4" width="350" height="212" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-      <text x="179" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1d4ed8" font-family="Nunito,sans-serif">HÌNH HỌC PHẲNG (2D)</text>
+      <rect x="4" y="4" width="350" height="212" rx="12" fill="#f1f4fd" stroke="#9cb5f4" stroke-width="1.5"/>
+      <text x="179" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#1d52d8" font-family="Be Vietnam Pro,sans-serif">HÌNH HỌC PHẲNG (2D)</text>
       <!-- Triangle -->
-      <polygon points="48,178 90,90 132,178" fill="rgba(37,99,235,.12)" stroke="#2563eb" stroke-width="2"/>
-      <text x="90" y="198" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Tam giác</text>
+      <polygon points="48,178 90,90 132,178" fill="rgba(41,95,231,.12)" stroke="#295fe7" stroke-width="2"/>
+      <text x="90" y="198" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Tam giác</text>
       <!-- Circle -->
-      <circle cx="207" cy="135" r="40" fill="rgba(37,99,235,.08)" stroke="#2563eb" stroke-width="2"/>
-      <text x="207" y="198" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Hình tròn</text>
+      <circle cx="207" cy="135" r="40" fill="rgba(41,95,231,.08)" stroke="#295fe7" stroke-width="2"/>
+      <text x="207" y="198" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Hình tròn</text>
       <!-- Rectangle -->
-      <rect x="262" y="100" width="72" height="50" fill="rgba(37,99,235,.08)" stroke="#2563eb" stroke-width="2"/>
-      <text x="298" y="198" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Hình chữ nhật</text>
+      <rect x="262" y="100" width="72" height="50" fill="rgba(41,95,231,.08)" stroke="#295fe7" stroke-width="2"/>
+      <text x="298" y="198" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Hình chữ nhật</text>
       <!-- Subtitle -->
-      <text x="179" y="45" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Nunito,sans-serif">Tất cả nằm trên 1 tờ giấy</text>
+      <text x="179" y="45" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Be Vietnam Pro,sans-serif">Tất cả nằm trên 1 tờ giấy</text>
 
       <!-- Right panel: 3D -->
-      <rect x="386" y="4" width="350" height="212" rx="12" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
-      <text x="561" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#7c3aed" font-family="Nunito,sans-serif">HÌNH HỌC KHÔNG GIAN (3D)</text>
-      <text x="561" y="45" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Nunito,sans-serif">Có chiều sâu — không gian 3 chiều</text>
+      <rect x="386" y="4" width="350" height="212" rx="12" fill="#f8f5fd" stroke="#d2c2f0" stroke-width="1.5"/>
+      <text x="561" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">HÌNH HỌC KHÔNG GIAN (3D)</text>
+      <text x="561" y="45" text-anchor="middle" font-size="11" fill="#6b7280" font-family="Be Vietnam Pro,sans-serif">Có chiều sâu — không gian 3 chiều</text>
 
       <!-- Pyramid -->
       <g transform="translate(393,65)">
         <!-- Mặt đáy và các mặt bên (đổ bóng mờ) -->
-        <polygon points="51,13 13,82 76,82" fill="rgba(109,40,217,.1)" />
-        <polygon points="51,13 76,82 94,58" fill="rgba(109,40,217,.15)" />
-        <polygon points="13,82 76,82 94,58 31,58" fill="rgba(109,40,217,.05)" />
+        <polygon points="51,13 13,82 76,82" fill="rgba(109,63,194,.1)" />
+        <polygon points="51,13 76,82 94,58" fill="rgba(109,63,194,.15)" />
+        <polygon points="13,82 76,82 94,58 31,58" fill="rgba(109,63,194,.05)" />
 
         <!-- Các cạnh khuất (Nét đứt) -->
-        <line x1="51" y1="13" x2="31" y2="58" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3,2" /> <!-- Cạnh SD -->
-        <line x1="13" y1="82" x2="31" y2="58" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3,2" /> <!-- Cạnh AD -->
-        <line x1="94" y1="58" x2="31" y2="58" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3,2" /> <!-- Cạnh CD -->
+        <line x1="51" y1="13" x2="31" y2="58" stroke="#835ccb" stroke-width="1.5" stroke-dasharray="3,2" /> <!-- Cạnh SD -->
+        <line x1="13" y1="82" x2="31" y2="58" stroke="#835ccb" stroke-width="1.5" stroke-dasharray="3,2" /> <!-- Cạnh AD -->
+        <line x1="94" y1="58" x2="31" y2="58" stroke="#835ccb" stroke-width="1.5" stroke-dasharray="3,2" /> <!-- Cạnh CD -->
 
         <!-- Các cạnh thấy (Nét liền) -->
         <!-- Các cạnh bên -->
-        <line x1="51" y1="13" x2="13" y2="82" stroke="#7c3aed" stroke-width="1.5" /> <!-- Cạnh SA -->
-        <line x1="51" y1="13" x2="76" y2="82" stroke="#7c3aed" stroke-width="1.5" /> <!-- Cạnh SB -->
-        <line x1="51" y1="13" x2="94" y2="58" stroke="#7c3aed" stroke-width="1.5" /> <!-- Cạnh SC -->
+        <line x1="51" y1="13" x2="13" y2="82" stroke="#835ccb" stroke-width="1.5" /> <!-- Cạnh SA -->
+        <line x1="51" y1="13" x2="76" y2="82" stroke="#835ccb" stroke-width="1.5" /> <!-- Cạnh SB -->
+        <line x1="51" y1="13" x2="94" y2="58" stroke="#835ccb" stroke-width="1.5" /> <!-- Cạnh SC -->
         <!-- Các cạnh đáy -->
-        <line x1="13" y1="82" x2="76" y2="82" stroke="#7c3aed" stroke-width="1.5" /> <!-- Cạnh AB -->
-        <line x1="76" y1="82" x2="94" y2="58" stroke="#7c3aed" stroke-width="1.5" /> <!-- Cạnh BC -->
+        <line x1="13" y1="82" x2="76" y2="82" stroke="#835ccb" stroke-width="1.5" /> <!-- Cạnh AB -->
+        <line x1="76" y1="82" x2="94" y2="58" stroke="#835ccb" stroke-width="1.5" /> <!-- Cạnh BC -->
 
         <!-- Tiêu đề hình -->
-        <text x="53" y="120" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Hình chóp tứ giác</text>
+        <text x="53" y="120" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Hình chóp tứ giác</text>
       </g>
 
       <!-- Cube -->
       <g transform="translate(522,65)">
-        <rect x="0" y="22" width="60" height="60" fill="rgba(109,40,217,.09)" stroke="#7c3aed" stroke-width="1.6"/>
-        <polygon points="0,22 18,5 78,5 60,22" fill="rgba(109,40,217,.06)" stroke="#7c3aed" stroke-width="1.6"/>
-        <line x1="60" y1="22" x2="78" y2="5"  stroke="#7c3aed" stroke-width="1.6"/>
-        <line x1="60" y1="82" x2="78" y2="65" stroke="#7c3aed" stroke-width="1.6"/>
-        <line x1="78" y1="5"  x2="78" y2="65" stroke="#7c3aed" stroke-width="1.6"/>
-        <text x="39" y="120" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Hình hộp</text>
+        <rect x="0" y="22" width="60" height="60" fill="rgba(109,63,194,.09)" stroke="#835ccb" stroke-width="1.6"/>
+        <polygon points="0,22 18,5 78,5 60,22" fill="rgba(109,63,194,.06)" stroke="#835ccb" stroke-width="1.6"/>
+        <line x1="60" y1="22" x2="78" y2="5"  stroke="#835ccb" stroke-width="1.6"/>
+        <line x1="60" y1="82" x2="78" y2="65" stroke="#835ccb" stroke-width="1.6"/>
+        <line x1="78" y1="5"  x2="78" y2="65" stroke="#835ccb" stroke-width="1.6"/>
+        <text x="39" y="120" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Hình hộp</text>
       </g>
 
       <!-- Sphere -->
       <g transform="translate(636,65)">
-        <circle cx="42" cy="45" r="42" fill="rgba(109,40,217,.07)" stroke="#7c3aed" stroke-width="1.6"/>
-        <ellipse cx="42" cy="45" rx="42" ry="13" fill="none" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4,3" opacity=".7"/>
-        <text x="42" y="120" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Hình cầu</text>
+        <circle cx="42" cy="45" r="42" fill="rgba(109,63,194,.07)" stroke="#835ccb" stroke-width="1.6"/>
+        <ellipse cx="42" cy="45" rx="42" ry="13" fill="none" stroke="#835ccb" stroke-width="1.2" stroke-dasharray="4,3" opacity=".7"/>
+        <text x="42" y="120" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Hình cầu</text>
       </g>
     </svg>
     <p class="svg-cap">Hình 1 – Phân loại hình học: 2D (phẳng) và 3D (không gian)</p>
@@ -755,17 +885,17 @@ footer p { font-size: .85rem; opacity: .65; }
       <div class="svg-w" style="margin:0">
 			<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg">
 			<!-- Parallelogram P -->
-			<polygon points="12,158 72,48 165,48 105,158" fill="rgba(8,145,178,.09)" stroke="#0891b2" stroke-width="2"/>
-			<text x="32" y="140" font-size="16" font-style="italic" font-family="serif" fill="#0891b2" font-weight="700">(P)</text>
-			<text x="88" y="188" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Hình bình hành</text>
+			<polygon points="12,158 72,48 165,48 105,158" fill="rgba(18,116,103,.09)" stroke="#127467" stroke-width="2"/>
+			<text x="32" y="140" font-size="16" font-style="italic" font-family="serif" fill="#127467" font-weight="700">(P)</text>
+			<text x="88" y="188" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Hình bình hành</text>
 			
 			<!-- Angle region α -->
 			<!-- Đổ màu nền mờ cho miền góc (không có viền chặn) -->
-			<polygon points="210,55 185,150 305,135" fill="rgba(124,58,237,.08)"/>
+			<polygon points="210,55 185,150 305,135" fill="rgba(131,92,203,.08)"/>
 			<!-- Chỉ vẽ 2 nét tạo thành miền góc bằng polyline -->
-			<polyline points="210,55 185,150 305,135" fill="none" stroke="#7c3aed" stroke-width="2"/>
-			<text x="215" y="130" font-size="16" font-style="italic" font-family="serif" fill="#7c3aed" font-weight="700">(α)</text>
-			<text x="248" y="188" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Miền góc</text>
+			<polyline points="210,55 185,150 305,135" fill="none" stroke="#835ccb" stroke-width="2"/>
+			<text x="215" y="130" font-size="16" font-style="italic" font-family="serif" fill="#835ccb" font-weight="700">(α)</text>
+			<text x="248" y="188" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Miền góc</text>
 		  </svg>
 		  <p class="svg-cap">Hình 2 – Hai cách vẽ biểu diễn mặt phẳng</p>
 		</div>
@@ -789,26 +919,26 @@ footer p { font-size: .85rem; opacity: .65; }
     <div class="svg-w" style="margin:0">
       <svg viewBox="0 0 300 145" xmlns="http://www.w3.org/2000/svg">
         <!-- Plane (P) -->
-        <polygon points="18,140 82,62 284,62 220,140" fill="rgba(8,145,178,.07)" stroke="#0891b2" stroke-width="2"/>
-        <text x="32" y="132" font-size="12" font-style="italic" font-family="serif" fill="#0891b2" font-weight="700">(P)</text>
+        <polygon points="18,140 82,62 284,62 220,140" fill="rgba(18,116,103,.07)" stroke="#127467" stroke-width="2"/>
+        <text x="32" y="132" font-size="12" font-style="italic" font-family="serif" fill="#127467" font-weight="700">(P)</text>
         
         <!-- Point A inside -->
-        <circle cx="154" cy="98" r="3" fill="#059669"/>
-        <text x="160" y="92" font-size="12" font-style="italic" font-family="serif" fill="#059669" font-weight="700">A</text>
-        <text x="172" y="91" font-size="10" fill="#059669" font-family="Nunito,sans-serif">∈ (P) ✓</text>
+        <circle cx="154" cy="98" r="3" fill="#158677"/>
+        <text x="160" y="92" font-size="12" font-style="italic" font-family="serif" fill="#158677" font-weight="700">A</text>
+        <text x="172" y="91" font-size="10" fill="#158677" font-family="Be Vietnam Pro,sans-serif">∈ (P) ✓</text>
         
         <!-- Point B outside (upper) -->
-        <circle cx="255" cy="22" r="3" fill="#dc2626"/>
-        <text x="264" y="18" font-size="12" font-style="italic" font-family="serif" fill="#dc2626" font-weight="700">B</text>
-        <text x="275" y="17" font-size="10" fill="#dc2626" font-family="Nunito,sans-serif">∉ (P)</text>
-        <line x1="252" y1="28" x2="234" y2="68" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3" opacity=".6"/>
+        <circle cx="255" cy="22" r="3" fill="#b6341d"/>
+        <text x="264" y="18" font-size="12" font-style="italic" font-family="serif" fill="#b6341d" font-weight="700">B</text>
+        <text x="275" y="17" font-size="10" fill="#b6341d" font-family="Be Vietnam Pro,sans-serif">∉ (P)</text>
+        <line x1="252" y1="28" x2="234" y2="68" stroke="#b6341d" stroke-width="1.2" stroke-dasharray="4,3" opacity=".6"/>
         
         <!-- Line d inside -->
-        <line x1="58" y1="100" x2="198" y2="128" stroke="#d97706" stroke-width="2.5"/>
-        <text x="202" y="126" font-size="12" font-style="italic" font-family="serif" fill="#b45309" font-weight="700">d</text>
-        <circle cx="88" cy="106" r="3" fill="#b45309"/>
-        <circle cx="168" cy="122" r="3" fill="#b45309"/>
-        <text x="69" y="95" font-size="10" fill="#b45309" font-family="Nunito,sans-serif">d ⊂ (P)</text>
+        <line x1="58" y1="100" x2="198" y2="128" stroke="#ce7011" stroke-width="2.5"/>
+        <text x="202" y="126" font-size="12" font-style="italic" font-family="serif" fill="#af5e0e" font-weight="700">d</text>
+        <circle cx="88" cy="106" r="3" fill="#af5e0e"/>
+        <circle cx="168" cy="122" r="3" fill="#af5e0e"/>
+        <text x="69" y="95" font-size="10" fill="#af5e0e" font-family="Be Vietnam Pro,sans-serif">d ⊂ (P)</text>
       </svg>
       <p class="svg-cap">Hình 3 – A∈(P), B∉(P), đường d⊂(P)</p>
 </div>
@@ -857,13 +987,13 @@ footer p { font-size: .85rem; opacity: .65; }
     <div class="svg-w" style="margin:0">
       <svg viewBox="-30 -20 250 220" xmlns="http://www.w3.org/2000/svg">
         <!-- Hidden edges -->
-        <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4" fill="none">
+        <g stroke="#849dc8" stroke-width="1.5" stroke-dasharray="6,4" fill="none">
           <line x1="18" y1="152" x2="48" y2="112"/> <!-- AA' -->
           <line x1="48" y1="112" x2="158" y2="112"/> <!-- A'D' -->
           <line x1="48" y1="112" x2="48" y2="20"/>  <!-- A'B' -->
         </g>
         <!-- Visible edges -->
-        <g stroke="#312e81" stroke-width="2.2" fill="none">
+        <g stroke="#2e4681" stroke-width="2.2" fill="none">
           <rect x="18" y="62" width="110" height="90"/>
           <line x1="18" y1="62" x2="48" y2="20"/>
           <line x1="128" y1="62" x2="158" y2="20"/>
@@ -872,17 +1002,17 @@ footer p { font-size: .85rem; opacity: .65; }
           <line x1="158" y1="20" x2="158" y2="112"/>
         </g>
         <!-- Vertex labels -->
-        <g font-size="12" font-style="italic" font-family="serif" fill="#1e293b">
+        <g font-size="12" font-style="italic" font-family="serif" fill="#162643">
           <text x="3"   y="158">A</text><text x="135" y="158">B</text>
           <text x="160" y="118">C</text><text x="3"   y="60">D</text>
           <text x="34"  y="16">D'</text><text x="135" y="60">B'</text>
           <text x="160" y="16">C'</text><text x="33"  y="110">A'</text>
         </g>
         <!-- Legend -->
-        <line x1="18" y1="176" x2="58" y2="176" stroke="#312e81" stroke-width="2.2"/>
-        <text x="63" y="180" font-size="10" fill="#334155" font-family="Nunito,sans-serif">Nét liền (nhìn thấy)</text>
-        <line x1="18" y1="192" x2="58" y2="192" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
-        <text x="63" y="196" font-size="10" fill="#94a3b8" font-family="Nunito,sans-serif">Nét đứt (bị khuất)</text>
+        <line x1="18" y1="176" x2="58" y2="176" stroke="#2e4681" stroke-width="2.2"/>
+        <text x="63" y="180" font-size="10" fill="#273c61" font-family="Be Vietnam Pro,sans-serif">Nét liền (nhìn thấy)</text>
+        <line x1="18" y1="192" x2="58" y2="192" stroke="#849dc8" stroke-width="1.5" stroke-dasharray="6,4"/>
+        <text x="63" y="196" font-size="10" fill="#849dc8" font-family="Be Vietnam Pro,sans-serif">Nét đứt (bị khuất)</text>
       </svg>
       <p class="svg-cap">Hình 4 – Hình hộp ABCD.A'B'C'D': A'A, A'D', A'B' bị khuất → nét đứt</p>
     </div>
@@ -895,18 +1025,18 @@ footer p { font-size: .85rem; opacity: .65; }
     <div class="svg-box">
       <svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">
         <!-- Đổ màu các mặt thấy -->
-        <polygon points="100,20 30,160 130,160" fill="rgba(49,46,129,.06)"/>
-        <polygon points="100,20 130,160 180,110" fill="rgba(49,46,129,.04)"/>
+        <polygon points="100,20 30,160 130,160" fill="rgba(46,70,129,.06)"/>
+        <polygon points="100,20 130,160 180,110" fill="rgba(46,70,129,.04)"/>
         
         <!-- Các cạnh khuất (Nét đứt) -->
-        <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" fill="none">
+        <g stroke="#849dc8" stroke-width="1.5" stroke-dasharray="5,4" fill="none">
           <line x1="100" y1="20" x2="80" y2="110"/> <!-- Cạnh SD -->
           <line x1="30"  y1="160" x2="80" y2="110"/> <!-- Cạnh AD -->
           <line x1="80"  y1="110" x2="180" y2="110"/> <!-- Cạnh DC -->
         </g>
         
         <!-- Các cạnh thấy (Nét liền) -->
-        <g stroke="#312e81" stroke-width="2.2" fill="none">
+        <g stroke="#2e4681" stroke-width="2.2" fill="none">
           <line x1="100" y1="20" x2="30"  y2="160"/> <!-- Cạnh SA -->
           <line x1="100" y1="20" x2="130" y2="160"/> <!-- Cạnh SB -->
           <line x1="100" y1="20" x2="180" y2="110"/> <!-- Cạnh SC -->
@@ -915,7 +1045,7 @@ footer p { font-size: .85rem; opacity: .65; }
         </g>
         
         <!-- Nhãn dán -->
-        <g font-size="13" font-style="italic" font-family="serif" fill="#312e81">
+        <g font-size="13" font-style="italic" font-family="serif" fill="#2e4681">
           <text x="100" y="14" text-anchor="middle">S</text>
           <text x="18"  y="165" text-anchor="middle">A</text>
           <text x="140" y="165" text-anchor="middle">B</text>
@@ -930,14 +1060,14 @@ footer p { font-size: .85rem; opacity: .65; }
     <div class="svg-box">
       <svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">
         <!-- Đổ màu các mặt thấy -->
-        <polygon points="90,20 30,150 100,170" fill="rgba(5,150,105,.07)"/>
-        <polygon points="90,20 100,170 170,120" fill="rgba(5,150,105,.05)"/>
+        <polygon points="90,20 30,150 100,170" fill="rgba(21,134,119,.07)"/>
+        <polygon points="90,20 100,170 170,120" fill="rgba(21,134,119,.05)"/>
         
         <!-- Các cạnh khuất (Nét đứt) -->
-        <line x1="30" y1="150" x2="170" y2="120" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/> <!-- Cạnh BD -->
+        <line x1="30" y1="150" x2="170" y2="120" stroke="#849dc8" stroke-width="1.5" stroke-dasharray="5,4"/> <!-- Cạnh BD -->
         
         <!-- Các cạnh thấy (Nét liền) -->
-        <g stroke="#059669" stroke-width="2.2" fill="none">
+        <g stroke="#158677" stroke-width="2.2" fill="none">
           <line x1="90" y1="20" x2="30"  y2="150"/> <!-- Cạnh AB -->
           <line x1="90" y1="20" x2="100" y2="170"/> <!-- Cạnh AC -->
           <line x1="90" y1="20" x2="170" y2="120"/> <!-- Cạnh AD -->
@@ -946,7 +1076,7 @@ footer p { font-size: .85rem; opacity: .65; }
         </g>
         
         <!-- Nhãn dán -->
-        <g font-size="13" font-style="italic" font-family="serif" fill="#064e3b">
+        <g font-size="13" font-style="italic" font-family="serif" fill="#0b4941">
           <text x="90"  y="12" text-anchor="middle">A</text>
           <text x="20"  y="155" text-anchor="middle">B</text>
           <text x="100" y="185" text-anchor="middle">C</text>
@@ -960,18 +1090,18 @@ footer p { font-size: .85rem; opacity: .65; }
     <div class="svg-box">
       <svg viewBox="0 0 200 190" xmlns="http://www.w3.org/2000/svg">
         <!-- Đổ màu các mặt thấy -->
-        <polygon points="90,40 40,80 150,80" fill="rgba(8,145,178,.15)"/> <!-- Mặt đáy trên -->
-        <polygon points="40,170 150,170 150,80 40,80" fill="rgba(8,145,178,.05)"/> <!-- Mặt bên trước -->
+        <polygon points="90,40 40,80 150,80" fill="rgba(18,116,103,.15)"/> <!-- Mặt đáy trên -->
+        <polygon points="40,170 150,170 150,80 40,80" fill="rgba(18,116,103,.05)"/> <!-- Mặt bên trước -->
         
         <!-- Các cạnh khuất (Nét đứt) -->
-        <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" fill="none">
+        <g stroke="#849dc8" stroke-width="1.5" stroke-dasharray="5,4" fill="none">
           <line x1="90" y1="40" x2="90" y2="130"/> <!-- Cạnh AA' -->
           <line x1="90" y1="130" x2="40" y2="170"/> <!-- Cạnh AB -->
           <line x1="90" y1="130" x2="150" y2="170"/> <!-- Cạnh AC -->
         </g>
         
         <!-- Các cạnh thấy (Nét liền) -->
-        <g stroke="#0891b2" stroke-width="2.2" fill="none">
+        <g stroke="#127467" stroke-width="2.2" fill="none">
           <!-- Đáy trên A'B'C' -->
           <polygon points="90,40 40,80 150,80"/>
           <!-- Cạnh đáy dưới BC -->
@@ -982,7 +1112,7 @@ footer p { font-size: .85rem; opacity: .65; }
         </g>
         
         <!-- Nhãn dán -->
-        <g font-size="13" font-style="italic" font-family="serif" fill="#0e7490">
+        <g font-size="13" font-style="italic" font-family="serif" fill="#158979">
           <text x="90"  y="32" text-anchor="middle">A'</text>
           <text x="28"  y="78" text-anchor="middle">B'</text>
           <text x="162" y="78" text-anchor="middle">C'</text>
@@ -1017,13 +1147,13 @@ footer p { font-size: .85rem; opacity: .65; }
       <div class="tc-body">
         <p>Có một và chỉ một đường thẳng đi qua hai điểm phân biệt cho trước.</p>
         <svg viewBox="0 0 300 70" xmlns="http://www.w3.org/2000/svg" style="max-width:320px;display:block;margin:.6rem auto">
-          <line x1="15" y1="35" x2="285" y2="35" stroke="#0891b2" stroke-width="2"/>
-          <circle cx="90" cy="35" r="6" fill="#dc2626"/>
-          <circle cx="210" cy="35" r="6" fill="#dc2626"/>
-          <text x="86" y="22" font-size="14" font-style="italic" font-family="serif" fill="#dc2626" font-weight="700">A</text>
-          <text x="206" y="22" font-size="14" font-style="italic" font-family="serif" fill="#dc2626" font-weight="700">B</text>
-          <text x="278" y="30" font-size="13" font-style="italic" font-family="serif" fill="#0891b2" font-weight="700">d</text>
-          <text x="150" y="58" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">Đường thẳng d qua A và B là duy nhất</text>
+          <line x1="15" y1="35" x2="285" y2="35" stroke="#127467" stroke-width="2"/>
+          <circle cx="90" cy="35" r="6" fill="#b6341d"/>
+          <circle cx="210" cy="35" r="6" fill="#b6341d"/>
+          <text x="86" y="22" font-size="14" font-style="italic" font-family="serif" fill="#b6341d" font-weight="700">A</text>
+          <text x="206" y="22" font-size="14" font-style="italic" font-family="serif" fill="#b6341d" font-weight="700">B</text>
+          <text x="278" y="30" font-size="13" font-style="italic" font-family="serif" fill="#127467" font-weight="700">d</text>
+          <text x="150" y="58" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">Đường thẳng d qua A và B là duy nhất</text>
         </svg>
         <div class="tip" style="margin-top:8px"><i class="fas fa-star"></i> <strong>Mẹo nhớ:</strong> TC1 giống hệt trong hình học phẳng THCS — vẫn áp dụng trong không gian 3D!</div>
       </div>
@@ -1040,15 +1170,15 @@ footer p { font-size: .85rem; opacity: .65; }
         <div class="g2" style="gap:12px;margin-top:.6rem auto">
           <div class="svg-w" style="margin:0">
             <svg viewBox="0 0 260 133" xmlns="http://www.w3.org/2000/svg">
-              <polygon points="5,115 42,22 238,22 201,115" fill="rgba(5,150,105,.08)" stroke="#059669" stroke-width="1.2"/>
-              <text x="7" y="129" font-size="12" font-style="italic" font-family="serif" fill="#059669" font-weight="700">(ABC)</text>
-              <circle cx="82" cy="80" r="2" fill="#1d4ed8"/>
-              <circle cx="148" cy="56" r="2" fill="#1d4ed8"/>
-              <circle cx="198" cy="82" r="2" fill="#1d4ed8"/>
-              <polygon points="82,80 148,56 198,82" fill="rgba(29,78,216,.14)" stroke="#1d4ed8" stroke-width="1.2"/>
-              <text x="66" y="78" font-size="10" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">A</text>
-              <text x="152" y="54" font-size="10" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">B</text>
-              <text x="203" y="80" font-size="10" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">C</text>
+              <polygon points="5,115 42,22 238,22 201,115" fill="rgba(21,134,119,.08)" stroke="#158677" stroke-width="1.2"/>
+              <text x="7" y="129" font-size="12" font-style="italic" font-family="serif" fill="#158677" font-weight="700">(ABC)</text>
+              <circle cx="82" cy="80" r="2" fill="#1d52d8"/>
+              <circle cx="148" cy="56" r="2" fill="#1d52d8"/>
+              <circle cx="198" cy="82" r="2" fill="#1d52d8"/>
+              <polygon points="82,80 148,56 198,82" fill="rgba(29,82,216,.14)" stroke="#1d52d8" stroke-width="1.2"/>
+              <text x="66" y="78" font-size="10" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">A</text>
+              <text x="152" y="54" font-size="10" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">B</text>
+              <text x="203" y="80" font-size="10" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">C</text>
             </svg>
             <p class="svg-cap">A, B, C không TH → 1 mp duy nhất</p>
           </div>
@@ -1072,13 +1202,13 @@ footer p { font-size: .85rem; opacity: .65; }
       <div class="tc-body">
         <p>Nếu đường thẳng có <strong>hai điểm phân biệt</strong> thuộc một mặt phẳng thì mọi điểm của đường thẳng đều thuộc mặt phẳng đó. Kí hiệu: $d \subset (P)$.</p>
         <svg viewBox="0 0 320 115" xmlns="http://www.w3.org/2000/svg" style="max-width:340px;display:block;margin:.6rem auto">
-          <polygon points="15,110 70,18 320,18 265,110" fill="rgba(8,145,178,.07)" stroke="#0891b2" stroke-width="1.8"/>
-          <text x="24" y="104" font-size="13" font-style="italic" font-family="serif" fill="#0891b2" font-weight="700">(P)</text>
-          <line x1="48" y1="66" x2="248" y2="66" stroke="#d97706" stroke-width="2.5"/>
-          <text x="252" y="64" font-size="13" font-style="italic" font-family="serif" fill="#b45309" font-weight="700">d</text>
-          <circle cx="100" cy="66" r="5" fill="#dc2626"/><text x="95" y="54" font-size="13" font-style="italic" font-family="serif" fill="#dc2626" font-weight="700">A</text>
-          <circle cx="192" cy="66" r="5" fill="#dc2626"/><text x="187" y="54" font-size="13" font-style="italic" font-family="serif" fill="#dc2626" font-weight="700">B</text>
-          <text x="160" y="88" text-anchor="middle" font-size="11" fill="#b45309" font-family="Nunito,sans-serif">A∈(P), B∈(P) → d⊂(P)</text>
+          <polygon points="15,110 70,18 320,18 265,110" fill="rgba(18,116,103,.07)" stroke="#127467" stroke-width="1.8"/>
+          <text x="24" y="104" font-size="13" font-style="italic" font-family="serif" fill="#127467" font-weight="700">(P)</text>
+          <line x1="48" y1="66" x2="248" y2="66" stroke="#ce7011" stroke-width="2.5"/>
+          <text x="252" y="64" font-size="13" font-style="italic" font-family="serif" fill="#af5e0e" font-weight="700">d</text>
+          <circle cx="100" cy="66" r="5" fill="#b6341d"/><text x="95" y="54" font-size="13" font-style="italic" font-family="serif" fill="#b6341d" font-weight="700">A</text>
+          <circle cx="192" cy="66" r="5" fill="#b6341d"/><text x="187" y="54" font-size="13" font-style="italic" font-family="serif" fill="#b6341d" font-weight="700">B</text>
+          <text x="160" y="88" text-anchor="middle" font-size="11" fill="#af5e0e" font-family="Be Vietnam Pro,sans-serif">A∈(P), B∈(P) → d⊂(P)</text>
         </svg>
         <div class="warn">
           <i class="fas fa-exclamation-circle"></i> <strong>Cạm bẫy:</strong> Chỉ 1 điểm chung chưa đủ! Đường thẳng có thể cắt mp (giao điểm duy nhất) chứ không nằm trong mp.
@@ -1095,17 +1225,17 @@ footer p { font-size: .85rem; opacity: .65; }
       <div class="tc-body">
         <p>Tồn tại bốn điểm không cùng thuộc một mặt phẳng (gọi là <em>không đồng phẳng</em>).</p>
         <svg viewBox="0 0 300 130" xmlns="http://www.w3.org/2000/svg" style="max-width:320px;display:block;margin:.6rem auto">
-          <polygon points="15,115 85,48 238,48 224,115" fill="rgba(220,38,38,.06)" stroke="#dc2626" stroke-width="1.5"/>
-          <circle cx="80" cy="88" r="3" fill="#1d4ed8"/><text x="65" y="86" font-size="13" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">A</text>
-          <circle cx="148" cy="78" r="3" fill="#1d4ed8"/><text x="152" y="76" font-size="13" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">B</text>
-          <circle cx="205" cy="90" r="3" fill="#1d4ed8"/><text x="209" y="88" font-size="13" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">C</text>
+          <polygon points="15,115 85,48 238,48 224,115" fill="rgba(182,52,29,.06)" stroke="#b6341d" stroke-width="1.5"/>
+          <circle cx="80" cy="88" r="3" fill="#1d52d8"/><text x="65" y="86" font-size="13" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">A</text>
+          <circle cx="148" cy="78" r="3" fill="#1d52d8"/><text x="152" y="76" font-size="13" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">B</text>
+          <circle cx="205" cy="90" r="3" fill="#1d52d8"/><text x="209" y="88" font-size="13" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">C</text>
           <!-- D above plane -->
-          <circle cx="148" cy="22" r="3" fill="#d97706"/>
-          <text x="155" y="15" font-size="13" font-style="italic" font-family="serif" fill="#b45309" font-weight="700">D</text>
-          <line x1="148" y1="24" x2="80"  y2="83" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3" opacity=".6"/>
-          <line x1="148" y1="24" x2="148" y2="73" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3" opacity=".6"/>
-          <line x1="148" y1="24" x2="205" y2="85" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4,3" opacity=".6"/>
-          <text x="150" y="126" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">D không đồng phẳng với A, B, C</text>
+          <circle cx="148" cy="22" r="3" fill="#ce7011"/>
+          <text x="155" y="15" font-size="13" font-style="italic" font-family="serif" fill="#af5e0e" font-weight="700">D</text>
+          <line x1="148" y1="24" x2="80"  y2="83" stroke="#af5e0e" stroke-width="1.2" stroke-dasharray="4,3" opacity=".6"/>
+          <line x1="148" y1="24" x2="148" y2="73" stroke="#af5e0e" stroke-width="1.2" stroke-dasharray="4,3" opacity=".6"/>
+          <line x1="148" y1="24" x2="205" y2="85" stroke="#af5e0e" stroke-width="1.2" stroke-dasharray="4,3" opacity=".6"/>
+          <text x="150" y="126" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">D không đồng phẳng với A, B, C</text>
         </svg>
         <div class="note"><i class="fas fa-lightbulb"></i> TC4 đảm bảo <strong>tứ diện ABCD luôn tồn tại</strong> trong không gian — đây là hình khối đơn giản nhất!</div>
       </div>
@@ -1122,23 +1252,23 @@ footer p { font-size: .85rem; opacity: .65; }
         <div class="g2" style="gap:12px;margin-top:.8rem">
 			  <svg viewBox="0 0 280 155" xmlns="http://www.w3.org/2000/svg" style="max-width:300px">
 				<!-- Mặt phẳng (Q) (Dốc hơn, đâm xuyên qua P) -->
-				<polygon points="80,15 240,15 200,135 40,135" fill="rgba(124,58,237,.1)" stroke="#7c3aed" stroke-width="1.8"/>
-				<text x="205" y="130" font-size="14" font-style="italic" font-family="serif" fill="#7c3aed" font-weight="700">(Q)</text>
+				<polygon points="80,15 240,15 200,135 40,135" fill="rgba(131,92,203,.1)" stroke="#835ccb" stroke-width="1.8"/>
+				<text x="205" y="130" font-size="14" font-style="italic" font-family="serif" fill="#835ccb" font-weight="700">(Q)</text>
 				
 				<!-- Mặt phẳng (P) (Nằm ngang) -->
-				<polygon points="30,110 90,40 250,40 190,110" fill="rgba(8,145,178,.1)" stroke="#0891b2" stroke-width="1.8"/>
-				<text x="35" y="105" font-size="14" font-style="italic" font-family="serif" fill="#0891b2" font-weight="700">(P)</text>
+				<polygon points="30,110 90,40 250,40 190,110" fill="rgba(18,116,103,.1)" stroke="#127467" stroke-width="1.8"/>
+				<text x="35" y="105" font-size="14" font-style="italic" font-family="serif" fill="#127467" font-weight="700">(P)</text>
 				
 				<!-- Giao tuyến d đi qua đúng điểm giao của các cạnh bên -->
-				<line x1="15" y1="75" x2="265" y2="75" stroke="#dc2626" stroke-width="2.5"/>
-				<text x="255" y="68" font-size="14" font-style="italic" font-family="serif" fill="#dc2626" font-weight="700">d</text>
+				<line x1="15" y1="75" x2="265" y2="75" stroke="#b6341d" stroke-width="2.5"/>
+				<text x="255" y="68" font-size="14" font-style="italic" font-family="serif" fill="#b6341d" font-weight="700">d</text>
 				
 				<!-- Điểm M, N nằm chuẩn xác trên d -->
-				<circle cx="100" cy="75" r="4" fill="#dc2626"/>
-				<text x="100" y="65" font-size="14" font-style="italic" font-family="serif" fill="#c00" font-weight="700" text-anchor="middle">M</text>
+				<circle cx="100" cy="75" r="4" fill="#b6341d"/>
+				<text x="100" y="65" font-size="14" font-style="italic" font-family="serif" fill="#b43018" font-weight="700" text-anchor="middle">M</text>
 				
-				<circle cx="180" cy="75" r="4" fill="#dc2626"/>
-				<text x="180" y="65" font-size="14" font-style="italic" font-family="serif" fill="#c00" font-weight="700" text-anchor="middle">N</text>
+				<circle cx="180" cy="75" r="4" fill="#b6341d"/>
+				<text x="180" y="65" font-size="14" font-style="italic" font-family="serif" fill="#b43018" font-weight="700" text-anchor="middle">N</text>
 			  </svg>
 			  <div>
 				<div class="info">
@@ -1198,57 +1328,57 @@ footer p { font-size: .85rem; opacity: .65; }
 
   <div class="g3" style="margin:1.25rem 0">
     <!-- Cách 1 -->
-    <div class="svg-box" style="border-color:#c4b5fd;background:var(--indigo-p)">
+    <div class="svg-box" style="border-color:#d2c2f0;background:var(--indigo-p)">
       <svg viewBox="0 0 190 165" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="10,148 50,38 180,38 140,148" fill="rgba(109,40,217,.07)" stroke="#7c3aed" stroke-width="1.6"/>
-        <circle cx="42" cy="110" r="3" fill="#7c3aed"/>
-        <circle cx="98" cy="84" r="3" fill="#7c3aed"/>
-        <circle cx="132" cy="112" r="3" fill="#7c3aed"/>
-        <polygon points="42,110 98,84 132,112" fill="rgba(109,40,217,.16)" stroke="#7c3aed" stroke-width="1.8"/>
-        <text x="37" y="104" font-size="12" font-style="italic" font-family="serif" fill="#4c1d95" font-weight="700">A</text>
-        <text x="102" y="80" font-size="12" font-style="italic" font-family="serif" fill="#4c1d95" font-weight="700">B</text>
-        <text x="136" y="109" font-size="12" font-style="italic" font-family="serif" fill="#4c1d95" font-weight="700">C</text>
-        <text x="95" y="160" text-anchor="middle" font-size="10" fill="#64748b" font-family="Nunito,sans-serif">mp(ABC)</text>
+        <polygon points="10,148 50,38 180,38 140,148" fill="rgba(109,63,194,.07)" stroke="#835ccb" stroke-width="1.6"/>
+        <circle cx="42" cy="110" r="3" fill="#835ccb"/>
+        <circle cx="98" cy="84" r="3" fill="#835ccb"/>
+        <circle cx="132" cy="112" r="3" fill="#835ccb"/>
+        <polygon points="42,110 98,84 132,112" fill="rgba(109,63,194,.16)" stroke="#835ccb" stroke-width="1.8"/>
+        <text x="37" y="104" font-size="12" font-style="italic" font-family="serif" fill="#4b2b87" font-weight="700">A</text>
+        <text x="102" y="80" font-size="12" font-style="italic" font-family="serif" fill="#4b2b87" font-weight="700">B</text>
+        <text x="136" y="109" font-size="12" font-style="italic" font-family="serif" fill="#4b2b87" font-weight="700">C</text>
+        <text x="95" y="160" text-anchor="middle" font-size="10" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">mp(ABC)</text>
       </svg>
       <div style="font-weight:800;color:var(--indigo-m);margin:8px 0 4px;font-size:.88rem">Cách 1</div>
       <p><strong>3 điểm không thẳng hàng</strong><br>Kí hiệu: $(ABC)$</p>
     </div>
     <!-- Cách 2 -->
-    <div class="svg-box" style="border-color:#6ee7b7;background:var(--green-l)">
+    <div class="svg-box" style="border-color:#71e4c7;background:var(--green-l)">
       <svg viewBox="0 0 190 165" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="10,148 50,38 180,38 140,148" fill="rgba(5,150,105,.07)" stroke="#059669" stroke-width="1.6"/>
-        <line x1="25" y1="120" x2="160" y2="73" stroke="#059669" stroke-width="2.5"/>
-        <text x="150" y="67" font-size="12" font-style="italic" font-family="serif" fill="#064e3b" font-weight="700">a</text>
-        <circle cx="72" cy="103" r="3" fill="#064e3b"/>
-        <circle cx="128" cy="84" r="3" fill="#064e3b"/>
-        <circle cx="90" cy="136" r="3" fill="#d97706"/>
-        <text x="99" y="134" font-size="12" font-style="italic" font-family="serif" fill="#b45309" font-weight="700">A</text>
-        <line x1="92" y1="130" x2="108" y2="95" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3,3" opacity=".7"/>
-        <text x="95" y="160" text-anchor="middle" font-size="10" fill="#64748b" font-family="Nunito,sans-serif">mp(A, a)</text>
+        <polygon points="10,148 50,38 180,38 140,148" fill="rgba(21,134,119,.07)" stroke="#158677" stroke-width="1.6"/>
+        <line x1="25" y1="120" x2="160" y2="73" stroke="#158677" stroke-width="2.5"/>
+        <text x="150" y="67" font-size="12" font-style="italic" font-family="serif" fill="#0b4941" font-weight="700">a</text>
+        <circle cx="72" cy="103" r="3" fill="#0b4941"/>
+        <circle cx="128" cy="84" r="3" fill="#0b4941"/>
+        <circle cx="90" cy="136" r="3" fill="#ce7011"/>
+        <text x="99" y="134" font-size="12" font-style="italic" font-family="serif" fill="#af5e0e" font-weight="700">A</text>
+        <line x1="92" y1="130" x2="108" y2="95" stroke="#af5e0e" stroke-width="1.2" stroke-dasharray="3,3" opacity=".7"/>
+        <text x="95" y="160" text-anchor="middle" font-size="10" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">mp(A, a)</text>
       </svg>
       <div style="font-weight:800;color:var(--green);margin:8px 0 4px;font-size:.88rem">Cách 2</div>
       <p><strong>1 đường thẳng + 1 điểm</strong> ngoài đt<br>Kí hiệu: $(A,\;a)$</p>
     </div>
     <!-- Cách 3 -->
-    <div class="svg-box" style="border-color:#fcd34d;background:var(--amber-l)">
+    <div class="svg-box" style="border-color:#f9c950;background:var(--amber-l)">
       <svg viewBox="0 0 190 165" xmlns="http://www.w3.org/2000/svg">
         <!-- Mặt phẳng -->
-        <polygon points="10,148 50,38 180,38 140,148" fill="rgba(217,119,6,.07)" stroke="#d97706" stroke-width="1.6"/>
+        <polygon points="10,148 50,38 180,38 140,148" fill="rgba(206,112,17,.07)" stroke="#ce7011" stroke-width="1.6"/>
         
         <!-- Đường thẳng a -->
-        <line x1="35" y1="115" x2="155" y2="65" stroke="#b45309" stroke-width="2.5"/>
-        <text x="148" y="60" font-size="12" font-style="italic" font-family="serif" fill="#b45309" font-weight="700">a</text>
+        <line x1="35" y1="115" x2="155" y2="65" stroke="#af5e0e" stroke-width="2.5"/>
+        <text x="148" y="60" font-size="12" font-style="italic" font-family="serif" fill="#af5e0e" font-weight="700">a</text>
         
         <!-- Đường thẳng b -->
-        <line x1="50" y1="63" x2="140" y2="117" stroke="#0891b2" stroke-width="2.5"/>
-        <text x="136" y="130" font-size="12" font-style="italic" font-family="serif" fill="#0891b2" font-weight="700">b</text>
+        <line x1="50" y1="63" x2="140" y2="117" stroke="#127467" stroke-width="2.5"/>
+        <text x="136" y="130" font-size="12" font-style="italic" font-family="serif" fill="#127467" font-weight="700">b</text>
         
         <!-- Giao điểm O nằm chính xác tại (95, 90) -->
-        <circle cx="95" cy="90" r="3" fill="#dc2626"/>
-        <text x="95" y="80" text-anchor="middle" font-size="14" font-style="italic" font-family="serif" fill="#c00" font-weight="700">O</text>
+        <circle cx="95" cy="90" r="3" fill="#b6341d"/>
+        <text x="95" y="80" text-anchor="middle" font-size="14" font-style="italic" font-family="serif" fill="#b43018" font-weight="700">O</text>
         
         <!-- Tiêu đề dưới hình -->
-        <text x="95" y="160" text-anchor="middle" font-size="10" fill="#64748b" font-family="Nunito,sans-serif">mp(a, b), a∩b=O</text>
+        <text x="95" y="160" text-anchor="middle" font-size="10" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">mp(a, b), a∩b=O</text>
       </svg>
       <div style="font-weight:800;color:var(--amber);margin:8px 0 4px;font-size:.88rem">Cách 3</div>
       <p><strong>2 đường thẳng cắt nhau</strong><br>Kí hiệu: $(a,\;b)$</p>
@@ -1296,18 +1426,18 @@ footer p { font-size: .85rem; opacity: .65; }
     <div class="svg-w" style="margin:0">
       <svg viewBox="0 0 280 245" xmlns="http://www.w3.org/2000/svg" style="max-width:380px">
         <!-- Shaded faces -->
-        <polygon points="130,45 50,165 160,165" fill="rgba(234,88,12,.1)"/>
-        <polygon points="130,45 160,165 225,120" fill="rgba(234,88,12,.07)"/>
+        <polygon points="130,45 50,165 160,165" fill="rgba(228,123,18,.1)"/>
+        <polygon points="130,45 160,165 225,120" fill="rgba(228,123,18,.07)"/>
 
         <!-- Hidden edges -->
-        <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,4" fill="none">
+        <g stroke="#849dc8" stroke-width="1" stroke-dasharray="6,4" fill="none">
           <line x1="130" y1="45" x2="115" y2="120"/> <!-- SD -->
           <line x1="50"  y1="165" x2="115" y2="120"/> <!-- AD -->
           <line x1="115" y1="120" x2="225" y2="120"/> <!-- DC -->
         </g>
 
         <!-- Visible edges -->
-        <g stroke="#ea580c" stroke-width="1.6" fill="none">
+        <g stroke="#e47b12" stroke-width="1.6" fill="none">
           <line x1="130" y1="45" x2="50"  y2="165"/> <!-- SA -->
           <line x1="130" y1="45" x2="160" y2="165"/> <!-- SB -->
           <line x1="130" y1="45" x2="225" y2="120"/> <!-- SC -->
@@ -1316,23 +1446,23 @@ footer p { font-size: .85rem; opacity: .65; }
         </g>
 
         <!-- Vertices -->
-        <circle cx="130" cy="45"  r="3" fill="#ea580c"/> <!-- S -->
-        <circle cx="50"  cy="165" r="3" fill="#1d4ed8"/> <!-- A -->
-        <circle cx="160" cy="165" r="3" fill="#1d4ed8"/> <!-- B -->
-        <circle cx="225" cy="120" r="3" fill="#1d4ed8"/> <!-- C -->
-        <circle cx="115" cy="120" r="3" fill="#1d4ed8"/> <!-- D -->
+        <circle cx="130" cy="45"  r="3" fill="#e47b12"/> <!-- S -->
+        <circle cx="50"  cy="165" r="3" fill="#1d52d8"/> <!-- A -->
+        <circle cx="160" cy="165" r="3" fill="#1d52d8"/> <!-- B -->
+        <circle cx="225" cy="120" r="3" fill="#1d52d8"/> <!-- C -->
+        <circle cx="115" cy="120" r="3" fill="#1d52d8"/> <!-- D -->
 
         <!-- Labels -->
-        <text x="125" y="35" font-size="17" font-style="italic" font-family="serif" fill="#ea580c" font-weight="800">S</text>
-        <text x="32"  y="172" font-size="15" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">A</text>
-        <text x="165" y="180" font-size="15" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">B</text>
-        <text x="230" y="123" font-size="15" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">C</text>
-        <text x="97"  y="115" font-size="15" font-style="italic" font-family="serif" fill="#1d4ed8" font-weight="700">D</text>
+        <text x="125" y="35" font-size="17" font-style="italic" font-family="serif" fill="#e47b12" font-weight="800">S</text>
+        <text x="32"  y="172" font-size="15" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">A</text>
+        <text x="165" y="180" font-size="15" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">B</text>
+        <text x="230" y="123" font-size="15" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">C</text>
+        <text x="97"  y="115" font-size="15" font-style="italic" font-family="serif" fill="#1d52d8" font-weight="700">D</text>
 
         <!-- Annotation -->
-        <text x="140" y="200" text-anchor="middle" font-size="13" fill="#ea580c" font-weight="800" font-family="Nunito,sans-serif">Hình chóp tứ giác S.ABCD</text>
-        <text x="140" y="218" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">5 mặt · 8 cạnh · 5 đỉnh</text>
-        <text x="140" y="233" text-anchor="middle" font-size="10" fill="#94a3b8" font-family="Nunito,sans-serif">SD, AD, DC bị khuất → nét đứt</text>
+        <text x="140" y="200" text-anchor="middle" font-size="13" fill="#e47b12" font-weight="800" font-family="Be Vietnam Pro,sans-serif">Hình chóp tứ giác S.ABCD</text>
+        <text x="140" y="218" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">5 mặt · 8 cạnh · 5 đỉnh</text>
+        <text x="140" y="233" text-anchor="middle" font-size="10" fill="#849dc8" font-family="Be Vietnam Pro,sans-serif">SD, AD, DC bị khuất → nét đứt</text>
       </svg>
       <p class="svg-cap">Hình 5 – Hình chóp tứ giác S.ABCD</p>
     </div>
@@ -1363,15 +1493,15 @@ footer p { font-size: .85rem; opacity: .65; }
     <div class="svg-w" style="margin:0">
       <svg viewBox="0 0 280 268" xmlns="http://www.w3.org/2000/svg" style="max-width:340px">
         <!-- Shaded faces -->
-        <polygon points="135,25 35,145 120,195" fill="rgba(5,150,105,.1)"/>
-        <polygon points="135,25 120,195 245,135" fill="rgba(5,150,105,.07)"/>
-        <polygon points="135,25 35,145 245,135" fill="rgba(5,150,105,.04)"/>
+        <polygon points="135,25 35,145 120,195" fill="rgba(21,134,119,.1)"/>
+        <polygon points="135,25 120,195 245,135" fill="rgba(21,134,119,.07)"/>
+        <polygon points="135,25 35,145 245,135" fill="rgba(21,134,119,.04)"/>
 
         <!-- Hidden edge BD -->
-        <line x1="35" y1="145" x2="245" y2="135" stroke="#94a3b8" stroke-width="1" stroke-dasharray="6,4"/>
+        <line x1="35" y1="145" x2="245" y2="135" stroke="#849dc8" stroke-width="1" stroke-dasharray="6,4"/>
 
         <!-- Visible edges -->
-        <g stroke="#059669" stroke-width="1.6" fill="none">
+        <g stroke="#158677" stroke-width="1.6" fill="none">
           <line x1="135" y1="25" x2="35"  y2="145"/> <!-- AB -->
           <line x1="135" y1="25" x2="120" y2="195"/> <!-- AC -->
           <line x1="135" y1="25" x2="245" y2="135"/> <!-- AD -->
@@ -1380,21 +1510,21 @@ footer p { font-size: .85rem; opacity: .65; }
         </g>
 
         <!-- Vertices -->
-        <circle cx="135" cy="25"  r="3" fill="#059669"/>
-        <circle cx="35"  cy="145" r="3" fill="#059669"/>
-        <circle cx="120" cy="195" r="3" fill="#059669"/>
-        <circle cx="245" cy="135" r="3" fill="#059669"/>
+        <circle cx="135" cy="25"  r="3" fill="#158677"/>
+        <circle cx="35"  cy="145" r="3" fill="#158677"/>
+        <circle cx="120" cy="195" r="3" fill="#158677"/>
+        <circle cx="245" cy="135" r="3" fill="#158677"/>
 
         <!-- Labels -->
-        <text x="135" y="15" text-anchor="middle" font-size="17" font-style="italic" font-family="serif" fill="#064e3b" font-weight="800">A</text>
-        <text x="20"  y="152" font-size="15" font-style="italic" font-family="serif" fill="#064e3b" font-weight="700">B</text>
-        <text x="125" y="215" font-size="15" font-style="italic" font-family="serif" fill="#064e3b" font-weight="700">C</text>
-        <text x="252" y="142" font-size="15" font-style="italic" font-family="serif" fill="#064e3b" font-weight="700">D</text>
+        <text x="135" y="15" text-anchor="middle" font-size="17" font-style="italic" font-family="serif" fill="#0b4941" font-weight="800">A</text>
+        <text x="20"  y="152" font-size="15" font-style="italic" font-family="serif" fill="#0b4941" font-weight="700">B</text>
+        <text x="125" y="215" font-size="15" font-style="italic" font-family="serif" fill="#0b4941" font-weight="700">C</text>
+        <text x="252" y="142" font-size="15" font-style="italic" font-family="serif" fill="#0b4941" font-weight="700">D</text>
 
         <!-- Annotations -->
-        <text x="140" y="234" text-anchor="middle" font-size="13" fill="#064e3b" font-weight="800" font-family="Nunito,sans-serif">Tứ diện ABCD</text>
-        <text x="140" y="250" text-anchor="middle" font-size="11" fill="#64748b" font-family="Nunito,sans-serif">4 mặt · 6 cạnh · 4 đỉnh</text>
-        <text x="140" y="262" text-anchor="middle" font-size="10" fill="#94a3b8" font-family="Nunito,sans-serif">= Hình chóp tam giác A.BCD</text>
+        <text x="140" y="234" text-anchor="middle" font-size="13" fill="#0b4941" font-weight="800" font-family="Be Vietnam Pro,sans-serif">Tứ diện ABCD</text>
+        <text x="140" y="250" text-anchor="middle" font-size="11" fill="#4e6da1" font-family="Be Vietnam Pro,sans-serif">4 mặt · 6 cạnh · 4 đỉnh</text>
+        <text x="140" y="262" text-anchor="middle" font-size="10" fill="#849dc8" font-family="Be Vietnam Pro,sans-serif">= Hình chóp tam giác A.BCD</text>
       </svg>
       <p class="svg-cap">Hình 6 – Tứ diện ABCD: BD khuất → nét đứt</p>
     </div>
@@ -1452,7 +1582,7 @@ footer p { font-size: .85rem; opacity: .65; }
       border-radius: 8px;
       overflow: hidden;
       background: #0f172a;
-      border: 1px solid #1e3a5f;
+      border: 1px solid #1e305f;
     }
     #glCanvas {
       width: 100% !important;
@@ -1468,7 +1598,7 @@ footer p { font-size: .85rem; opacity: .65; }
       background: rgba(0,0,0,0.6);
       padding: 4px 12px;
       border-radius: 20px;
-      color: #cbd5e1;
+      color: #c4d1e8;
       font-size: 0.75rem;
       pointer-events: none;
       white-space: nowrap;
@@ -1482,59 +1612,59 @@ footer p { font-size: .85rem; opacity: .65; }
       flex-direction: column;
       gap: 8px; /* Ép chặt các khối trong panel lại */
     }
-    .panel3d h4 { margin: 0 0 2px 0; font-size: 0.9rem; color: #f8fafc; }
+    .panel3d h4 { margin: 0 0 2px 0; font-size: 0.9rem; color: #f8f9fc; }
     
     .shape-list { display: flex; flex-direction: column; gap: 4px; }
     .shape-btn {
       padding: 5px 8px;
       font-size: 0.8rem;
       background: transparent;
-      border: 1px solid #334155;
-      color: #94a3b8;
+      border: 1px solid #273c61;
+      color: #849dc8;
       border-radius: 6px;
       cursor: pointer;
       text-align: left;
       transition: all 0.2s;
     }
-    .shape-btn.active { background: #0ea5e9; color: #fff; border-color: #0284c7; }
+    .shape-btn.active { background: #1951de; color: #ffffff; border-color: #1442b5; }
     
-    .legend { background: rgba(30,41,59,0.5); padding: 6px 8px; border-radius: 6px; }
-    .legend-row { font-size: 0.75rem; color: #94a3b8; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .legend { background: rgba(22,38,67,0.5); padding: 6px 8px; border-radius: 6px; }
+    .legend-row { font-size: 0.75rem; color: #849dc8; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
     .legend-row:last-child { margin-bottom: 0; }
-    .l-solid { width: 20px; height: 2px; background: #38bdf8; flex-shrink: 0; }
-    .l-dash { width: 20px; height: 2px; border-top: 2px dashed #64748b; flex-shrink: 0; }
+    .l-solid { width: 20px; height: 2px; background: #4674ea; flex-shrink: 0; }
+    .l-dash { width: 20px; height: 2px; border-top: 2px dashed #4e6da1; flex-shrink: 0; }
     
-    .stats3d { background: rgba(30,41,59,0.5); padding: 6px 8px; border-radius: 6px; font-size: 0.75rem; color: #cbd5e1; }
+    .stats3d { background: rgba(22,38,67,0.5); padding: 6px 8px; border-radius: 6px; font-size: 0.75rem; color: #c4d1e8; }
     .stat-row { display: flex; justify-content: space-between; margin-bottom: 2px; }
     .stat-row:last-child { margin-bottom: 0; }
-    .stat-val { color: #38bdf8; font-weight: bold; }
+    .stat-val { color: #4674ea; font-weight: bold; }
     
     .btns3d { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
     .btn3d {
       padding: 5px;
       font-size: 0.7rem;
-      background: #334155;
+      background: #273c61;
       border: none;
-      color: #f8fafc;
+      color: #f8f9fc;
       border-radius: 4px;
       cursor: pointer;
     }
-    .auto-chip { font-size: 0.7rem; color: #10b981; text-align: center; margin-top:-2px;}
+    .auto-chip { font-size: 0.7rem; color: #137d6f; text-align: center; margin-top:-2px;}
   </style>
 
   <!-- Đã thu hẹp margin của thẻ Header và thẻ P -->
-  <div class="card-hdr" style="border-bottom-color:#1e3a5f; margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
+  <div class="card-hdr" style="border-bottom-color:#1e305f; margin-bottom: 0.75rem; padding-bottom: 0.5rem;">
     <div class="icon-box ib-wh"><i class="fas fa-vr-cardboard"></i></div>
     <div>
-      <span class="card-sub" style="color:#4b5563; font-size: 0.8rem;">Phần 7 – Thí nghiệm ảo</span>
+      <span class="card-sub" style="color:#3b5073; font-size: 0.8rem;">Phần 7 – Thí nghiệm ảo</span>
       <h2 class="card-ttl" style="margin: 0; font-size: 1.25rem;">3D Geometry Viewer</h2>
     </div>
   </div>
 
-  <p style="color:#94a3b8; margin-bottom: 0.75rem; font-size: 0.85rem;">
-    <i class="fas fa-hand-pointer" style="color:#38bdf8"></i>
-    Dùng <strong style="color:#38bdf8">chuột kéo</strong> để xoay hình.
-    Cạnh <strong style="color:#38bdf8">nhìn thấy → nét liền</strong>, <strong style="color:#64748b">bị khuất → nét đứt</strong>.
+  <p style="color:#849dc8; margin-bottom: 0.75rem; font-size: 0.85rem;">
+    <i class="fas fa-hand-pointer" style="color:#4674ea"></i>
+    Dùng <strong style="color:#4674ea">chuột kéo</strong> để xoay hình.
+    Cạnh <strong style="color:#4674ea">nhìn thấy → nét liền</strong>, <strong style="color:#4e6da1">bị khuất → nét đứt</strong>.
   </p>
 
   <div class="viewer-layout">
@@ -1598,68 +1728,68 @@ footer p { font-size: .85rem; opacity: .65; }
   <!-- Mind map SVG -->
   <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--green)"><i class="fas fa-brain"></i> Sơ đồ tư duy toàn bài</h3>
   <div class="svg-w">
-    <svg viewBox="0 0 780 460" xmlns="http://www.w3.org/2000/svg" style="max-width:820px;background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0">
+    <svg viewBox="0 0 780 460" xmlns="http://www.w3.org/2000/svg" style="max-width:820px;background:#f0fdfa;border-radius:12px;border:1px solid #bdf5e7">
       <!-- Center -->
-      <ellipse cx="390" cy="230" rx="92" ry="44" fill="#059669" opacity=".9"/>
-      <text x="390" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">Điểm, Đường thẳng</text>
-      <text x="390" y="242" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Nunito,sans-serif">&amp; Mặt phẳng</text>
+      <ellipse cx="390" cy="230" rx="92" ry="44" fill="#158677" opacity=".9"/>
+      <text x="390" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif">Điểm, Đường thẳng</text>
+      <text x="390" y="242" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif">&amp; Mặt phẳng</text>
 
       <!-- Branch: Mặt phẳng -->
-      <line x1="318" y1="200" x2="190" y2="95" stroke="#0891b2" stroke-width="2.5"/>
-      <rect x="96" y="60" width="188" height="66" rx="10" fill="#e0f2fe" stroke="#0891b2" stroke-width="1.5"/>
-      <text x="190" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#0e7490" font-family="Nunito,sans-serif">MẶT PHẲNG</text>
-      <text x="190" y="101" text-anchor="middle" font-size="11" fill="#0891b2" font-family="Nunito,sans-serif">Không bề dày, vô hạn</text>
-      <text x="190" y="118" text-anchor="middle" font-size="11" fill="#0891b2" font-family="Nunito,sans-serif">KH: (P),(Q),(α),(β)</text>
+      <line x1="318" y1="200" x2="190" y2="95" stroke="#127467" stroke-width="2.5"/>
+      <rect x="96" y="60" width="188" height="66" rx="10" fill="#e2e9fc" stroke="#127467" stroke-width="1.5"/>
+      <text x="190" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#158979" font-family="Be Vietnam Pro,sans-serif">MẶT PHẲNG</text>
+      <text x="190" y="101" text-anchor="middle" font-size="11" fill="#127467" font-family="Be Vietnam Pro,sans-serif">Không bề dày, vô hạn</text>
+      <text x="190" y="118" text-anchor="middle" font-size="11" fill="#127467" font-family="Be Vietnam Pro,sans-serif">KH: (P),(Q),(α),(β)</text>
 
       <!-- Branch: 6 TC -->
-      <line x1="390" y1="186" x2="390" y2="108" stroke="#7c3aed" stroke-width="2.5"/>
-      <rect x="300" y="42" width="180" height="64" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
-      <text x="390" y="65" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6" font-family="Nunito,sans-serif">6 TÍNH CHẤT</text>
-      <text x="390" y="83" text-anchor="middle" font-size="11" fill="#7c3aed" font-family="Nunito,sans-serif">THỪA NHẬN</text>
-      <text x="390" y="100" text-anchor="middle" font-size="10" fill="#7c3aed" font-family="Nunito,sans-serif">Nền tảng HH không gian</text>
+      <line x1="390" y1="186" x2="390" y2="108" stroke="#835ccb" stroke-width="2.5"/>
+      <rect x="300" y="42" width="180" height="64" rx="10" fill="#f1edfa" stroke="#835ccb" stroke-width="1.5"/>
+      <text x="390" y="65" text-anchor="middle" font-size="12" font-weight="800" fill="#5b34a3" font-family="Be Vietnam Pro,sans-serif">6 TÍNH CHẤT</text>
+      <text x="390" y="83" text-anchor="middle" font-size="11" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">THỪA NHẬN</text>
+      <text x="390" y="100" text-anchor="middle" font-size="10" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">Nền tảng HH không gian</text>
 
       <!-- Branch: Biểu diễn -->
-      <line x1="462" y1="200" x2="574" y2="95" stroke="#059669" stroke-width="2.5"/>
-      <rect x="490" y="58" width="178" height="66" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
-      <text x="579" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" font-family="Nunito,sans-serif">BIỂU DIỄN HÌNH</text>
-      <text x="579" y="99" text-anchor="middle" font-size="11" fill="#059669" font-family="Nunito,sans-serif">Nét liền: nhìn thấy</text>
-      <text x="579" y="116" text-anchor="middle" font-size="11" fill="#059669" font-family="Nunito,sans-serif">Nét đứt: bị khuất</text>
+      <line x1="462" y1="200" x2="574" y2="95" stroke="#158677" stroke-width="2.5"/>
+      <rect x="490" y="58" width="178" height="66" rx="10" fill="#d3f8ef" stroke="#158677" stroke-width="1.5"/>
+      <text x="579" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#0e574e" font-family="Be Vietnam Pro,sans-serif">BIỂU DIỄN HÌNH</text>
+      <text x="579" y="99" text-anchor="middle" font-size="11" fill="#158677" font-family="Be Vietnam Pro,sans-serif">Nét liền: nhìn thấy</text>
+      <text x="579" y="116" text-anchor="middle" font-size="11" fill="#158677" font-family="Be Vietnam Pro,sans-serif">Nét đứt: bị khuất</text>
 
       <!-- Branch: Xác định mp -->
-      <line x1="298" y1="230" x2="178" y2="230" stroke="#d97706" stroke-width="2.5"/>
-      <rect x="24" y="200" width="152" height="60" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-      <text x="100" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#b45309" font-family="Nunito,sans-serif">XÁC ĐỊNH MP</text>
-      <text x="100" y="241" text-anchor="middle" font-size="10" fill="#92400e" font-family="Nunito,sans-serif">3 cách xác định</text>
-      <text x="100" y="256" text-anchor="middle" font-size="10" fill="#92400e" font-family="Nunito,sans-serif">duy nhất 1 mp</text>
+      <line x1="298" y1="230" x2="178" y2="230" stroke="#ce7011" stroke-width="2.5"/>
+      <rect x="24" y="200" width="152" height="60" rx="10" fill="#fdeec8" stroke="#ce7011" stroke-width="1.5"/>
+      <text x="100" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#af5e0e" font-family="Be Vietnam Pro,sans-serif">XÁC ĐỊNH MP</text>
+      <text x="100" y="241" text-anchor="middle" font-size="10" fill="#94500c" font-family="Be Vietnam Pro,sans-serif">3 cách xác định</text>
+      <text x="100" y="256" text-anchor="middle" font-size="10" fill="#94500c" font-family="Be Vietnam Pro,sans-serif">duy nhất 1 mp</text>
 
       <!-- Branch: Hình chóp -->
-      <line x1="482" y1="230" x2="602" y2="230" stroke="#dc2626" stroke-width="2.5"/>
-      <rect x="604" y="198" width="162" height="62" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-      <text x="685" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c" font-family="Nunito,sans-serif">HÌNH CHÓP</text>
-      <text x="685" y="239" text-anchor="middle" font-size="11" fill="#dc2626" font-family="Nunito,sans-serif">S.A₁…Aₙ</text>
-      <text x="685" y="254" text-anchor="middle" font-size="10" fill="#dc2626" font-family="Nunito,sans-serif">n+1 mặt · 2n cạnh</text>
+      <line x1="482" y1="230" x2="602" y2="230" stroke="#b6341d" stroke-width="2.5"/>
+      <rect x="604" y="198" width="162" height="62" rx="10" fill="#fbe8e5" stroke="#b6341d" stroke-width="1.5"/>
+      <text x="685" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#b9341c" font-family="Be Vietnam Pro,sans-serif">HÌNH CHÓP</text>
+      <text x="685" y="239" text-anchor="middle" font-size="11" fill="#b6341d" font-family="Be Vietnam Pro,sans-serif">S.A₁…Aₙ</text>
+      <text x="685" y="254" text-anchor="middle" font-size="10" fill="#b6341d" font-family="Be Vietnam Pro,sans-serif">n+1 mặt · 2n cạnh</text>
 
       <!-- Branch: Tứ diện -->
-      <line x1="334" y1="265" x2="225" y2="358" stroke="#1d4ed8" stroke-width="2.5"/>
-      <rect x="96" y="346" width="172" height="66" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-      <text x="182" y="370" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a" font-family="Nunito,sans-serif">TỨ DIỆN ABCD</text>
-      <text x="182" y="387" text-anchor="middle" font-size="11" fill="#1d4ed8" font-family="Nunito,sans-serif">4 đỉnh không đồng phẳng</text>
-      <text x="182" y="404" text-anchor="middle" font-size="10" fill="#1d4ed8" font-family="Nunito,sans-serif">4 mặt · 6 cạnh</text>
+      <line x1="334" y1="265" x2="225" y2="358" stroke="#1d52d8" stroke-width="2.5"/>
+      <rect x="96" y="346" width="172" height="66" rx="10" fill="#dee6fb" stroke="#1d52d8" stroke-width="1.5"/>
+      <text x="182" y="370" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3d8a" font-family="Be Vietnam Pro,sans-serif">TỨ DIỆN ABCD</text>
+      <text x="182" y="387" text-anchor="middle" font-size="11" fill="#1d52d8" font-family="Be Vietnam Pro,sans-serif">4 đỉnh không đồng phẳng</text>
+      <text x="182" y="404" text-anchor="middle" font-size="10" fill="#1d52d8" font-family="Be Vietnam Pro,sans-serif">4 mặt · 6 cạnh</text>
 
       <!-- Branch: Dạng bài tập -->
-      <line x1="390" y1="274" x2="390" y2="355" stroke="#7c3aed" stroke-width="2.5"/>
-      <rect x="286" y="352" width="208" height="76" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
-      <text x="390" y="375" text-anchor="middle" font-size="12" font-weight="800" fill="#5b21b6" font-family="Nunito,sans-serif">3 DẠNG BÀI TẬP</text>
-      <text x="390" y="392" text-anchor="middle" font-size="10" fill="#7c3aed" font-family="Nunito,sans-serif">① Tìm giao tuyến 2 mp</text>
-      <text x="390" y="408" text-anchor="middle" font-size="10" fill="#7c3aed" font-family="Nunito,sans-serif">② 3 điểm thẳng hàng</text>
-      <text x="390" y="424" text-anchor="middle" font-size="10" fill="#7c3aed" font-family="Nunito,sans-serif">③ Chứng minh điểm ∈ mp</text>
+      <line x1="390" y1="274" x2="390" y2="355" stroke="#835ccb" stroke-width="2.5"/>
+      <rect x="286" y="352" width="208" height="76" rx="10" fill="#f1edfa" stroke="#835ccb" stroke-width="1.5"/>
+      <text x="390" y="375" text-anchor="middle" font-size="12" font-weight="800" fill="#5b34a3" font-family="Be Vietnam Pro,sans-serif">3 DẠNG BÀI TẬP</text>
+      <text x="390" y="392" text-anchor="middle" font-size="10" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">① Tìm giao tuyến 2 mp</text>
+      <text x="390" y="408" text-anchor="middle" font-size="10" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">② 3 điểm thẳng hàng</text>
+      <text x="390" y="424" text-anchor="middle" font-size="10" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">③ Chứng minh điểm ∈ mp</text>
 
       <!-- Branch: Giao tuyến -->
-      <line x1="446" y1="265" x2="548" y2="358" stroke="#059669" stroke-width="2.5"/>
-      <rect x="502" y="344" width="178" height="68" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
-      <text x="591" y="366" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46" font-family="Nunito,sans-serif">GIAO TUYẾN</text>
-      <text x="591" y="383" text-anchor="middle" font-size="11" fill="#059669" font-family="Nunito,sans-serif">d = (P) ∩ (Q)</text>
-      <text x="591" y="400" text-anchor="middle" font-size="10" fill="#059669" font-family="Nunito,sans-serif">Tìm qua 2 điểm chung</text>
+      <line x1="446" y1="265" x2="548" y2="358" stroke="#158677" stroke-width="2.5"/>
+      <rect x="502" y="344" width="178" height="68" rx="10" fill="#d3f8ef" stroke="#158677" stroke-width="1.5"/>
+      <text x="591" y="366" text-anchor="middle" font-size="12" font-weight="800" fill="#0e574e" font-family="Be Vietnam Pro,sans-serif">GIAO TUYẾN</text>
+      <text x="591" y="383" text-anchor="middle" font-size="11" fill="#158677" font-family="Be Vietnam Pro,sans-serif">d = (P) ∩ (Q)</text>
+      <text x="591" y="400" text-anchor="middle" font-size="10" fill="#158677" font-family="Be Vietnam Pro,sans-serif">Tìm qua 2 điểm chung</text>
     </svg>
     <p class="svg-cap">Sơ đồ tư duy tổng quan bài "Điểm, đường thẳng và mặt phẳng trong không gian"</p>
   </div>
@@ -1840,31 +1970,31 @@ footer p { font-size: .85rem; opacity: .65; }
     <defs>
       <!-- Định nghĩa mũi tên cho chú thích -->
       <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-        <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#b6341d"/>
       </marker>
     </defs>
 
     <!-- Planes (Shaded inside the pyramid) -->
     <!-- Mặt (SAC) - Xanh dương -->
-    <polygon points="170,30 40,220 300,150" fill="rgba(8,145,178,.1)"/>
+    <polygon points="170,30 40,220 300,150" fill="rgba(18,116,103,.1)"/>
     <!-- Mặt (SBD) - Tím -->
-    <polygon points="170,30 220,220 120,150" fill="rgba(124,58,237,.1)"/>
+    <polygon points="170,30 220,220 120,150" fill="rgba(131,92,203,.1)"/>
 
     <!-- Hidden edges (Nét đứt) -->
-    <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4" fill="none">
+    <g stroke="#849dc8" stroke-width="1.5" stroke-dasharray="5,4" fill="none">
       <line x1="170" y1="30" x2="120" y2="150"/> <!-- Cạnh SD -->
       <line x1="40"  y1="220" x2="120" y2="150"/> <!-- Cạnh AD -->
       <line x1="120" y1="150" x2="300" y2="150"/> <!-- Cạnh CD -->
     </g>
 
     <!-- Base Diagonals (Hai đường chéo đáy) -->
-    <g stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3" fill="none">
+    <g stroke="#849dc8" stroke-width="1.5" stroke-dasharray="4,3" fill="none">
       <line x1="40"  y1="220" x2="300" y2="150"/> <!-- Đường chéo AC -->
       <line x1="220" y1="220" x2="120" y2="150"/> <!-- Đường chéo BD -->
     </g>
 
     <!-- Visible edges (Nét liền) -->
-    <g stroke="#334155" stroke-width="2.2" fill="none">
+    <g stroke="#273c61" stroke-width="2.2" fill="none">
       <line x1="170" y1="30" x2="40"  y2="220"/> <!-- Cạnh SA -->
       <line x1="170" y1="30" x2="220" y2="220"/> <!-- Cạnh SB -->
       <line x1="170" y1="30" x2="300" y2="150"/> <!-- Cạnh SC -->
@@ -1873,23 +2003,23 @@ footer p { font-size: .85rem; opacity: .65; }
     </g>
 
     <!-- Giao tuyến SO (Nằm bên trong -> Nét đứt, in đậm màu đỏ) -->
-    <line x1="170" y1="30" x2="170" y2="185" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+    <line x1="170" y1="30" x2="170" y2="185" stroke="#b6341d" stroke-width="2.5" stroke-dasharray="6,4"/>
 
     <!-- Vertices/Points -->
-    <circle cx="170" cy="185" r="3.5" fill="#dc2626"/> <!-- Điểm O -->
-    <circle cx="170" cy="30"  r="3.5" fill="#ea580c"/> <!-- Điểm S -->
+    <circle cx="170" cy="185" r="3.5" fill="#b6341d"/> <!-- Điểm O -->
+    <circle cx="170" cy="30"  r="3.5" fill="#e47b12"/> <!-- Điểm S -->
 
     <!-- Labels -->
-    <text x="170" y="18" text-anchor="middle" font-size="16" font-style="italic" font-family="serif" fill="#ea580c" font-weight="800">S</text>
-    <text x="25"  y="225" font-size="15" font-style="italic" font-family="serif" fill="#1e293b" font-weight="700">A</text>
-    <text x="230" y="225" font-size="15" font-style="italic" font-family="serif" fill="#1e293b" font-weight="700">B</text>
-    <text x="308" y="153" font-size="15" font-style="italic" font-family="serif" fill="#1e293b" font-weight="700">C</text>
-    <text x="102" y="145" font-size="15" font-style="italic" font-family="serif" fill="#1e293b" font-weight="700">D</text>
-    <text x="170" y="208" text-anchor="middle" font-size="15" font-style="italic" font-family="serif" fill="#dc2626" font-weight="800">O</text>
+    <text x="170" y="18" text-anchor="middle" font-size="16" font-style="italic" font-family="serif" fill="#e47b12" font-weight="800">S</text>
+    <text x="25"  y="225" font-size="15" font-style="italic" font-family="serif" fill="#162643" font-weight="700">A</text>
+    <text x="230" y="225" font-size="15" font-style="italic" font-family="serif" fill="#162643" font-weight="700">B</text>
+    <text x="308" y="153" font-size="15" font-style="italic" font-family="serif" fill="#162643" font-weight="700">C</text>
+    <text x="102" y="145" font-size="15" font-style="italic" font-family="serif" fill="#162643" font-weight="700">D</text>
+    <text x="170" y="208" text-anchor="middle" font-size="15" font-style="italic" font-family="serif" fill="#b6341d" font-weight="800">O</text>
 
     <!-- Label: giao tuyến -->
-    <text x="225" y="105" font-size="12" fill="#dc2626" font-weight="700" font-family="Nunito,sans-serif">Giao tuyến SO</text>
-    <line x1="220" y1="110" x2="175" y2="135" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="225" y="105" font-size="12" fill="#b6341d" font-weight="700" font-family="Be Vietnam Pro,sans-serif">Giao tuyến SO</text>
+    <line x1="220" y1="110" x2="175" y2="135" stroke="#b6341d" stroke-width="1.5" marker-end="url(#arr)"/>
   </svg>
   <p class="svg-cap">Hình 8 – Giao tuyến của mp(SAC) và mp(SBD) là đường thẳng SO</p>
 </div>
@@ -1924,51 +2054,51 @@ footer p { font-size: .85rem; opacity: .65; }
   -->
 
   <!-- mp(BCD) tô nhạt -->
-  <polygon points="50,272 258,265 320,175" fill="rgba(8,145,178,0.12)" stroke="none"/>
+  <polygon points="50,272 258,265 320,175" fill="rgba(18,116,103,0.12)" stroke="none"/>
 
   <!-- Cạnh BD — nét đứt (cạnh ẩn) -->
-  <line x1="50" y1="272" x2="320" y2="175" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <line x1="50" y1="272" x2="320" y2="175" stroke="#849dc8" stroke-width="1.4" stroke-dasharray="5,4"/>
 
   <!-- Cạnh BC — đoạn thực nét liền -->
-  <line x1="50" y1="272" x2="258" y2="265" stroke="#0891b2" stroke-width="2"/>
+  <line x1="50" y1="272" x2="258" y2="265" stroke="#127467" stroke-width="2"/>
   <!-- Kéo dài BC qua C đến I — nét đứt -->
-  <line x1="258" y1="265" x2="345" y2="263" stroke="#0891b2" stroke-width="2"/>
+  <line x1="258" y1="265" x2="345" y2="263" stroke="#127467" stroke-width="2"/>
 
   <!-- Cạnh CD -->
-  <line x1="258" y1="265" x2="320" y2="175" stroke="#334155" stroke-width="1.8"/>
+  <line x1="258" y1="265" x2="320" y2="175" stroke="#273c61" stroke-width="1.8"/>
 
   <!-- Cạnh AB -->
-  <line x1="180" y1="22" x2="50"  y2="272" stroke="#334155" stroke-width="1.8"/>
+  <line x1="180" y1="22" x2="50"  y2="272" stroke="#273c61" stroke-width="1.8"/>
   <!-- Cạnh AC -->
-  <line x1="180" y1="22" x2="258" y2="265" stroke="#334155" stroke-width="1.8"/>
+  <line x1="180" y1="22" x2="258" y2="265" stroke="#273c61" stroke-width="1.8"/>
   <!-- Cạnh AD -->
-  <line x1="180" y1="22" x2="320" y2="175" stroke="#334155" stroke-width="1.8"/>
+  <line x1="180" y1="22" x2="320" y2="175" stroke="#273c61" stroke-width="1.8"/>
 
   <!-- Đường thẳng MN kéo dài (vẽ trước các điểm để không bị che) -->
-  <line x1="78" y1="89" x2="346" y2="265" stroke="#d97706" stroke-width="2"/>
+  <line x1="78" y1="89" x2="346" y2="265" stroke="#ce7011" stroke-width="2"/>
 
   <!-- M trên AB (t=0.4) -->
-  <circle cx="128" cy="122" r="3.5" fill="#d97706"/>
+  <circle cx="128" cy="122" r="3.5" fill="#ce7011"/>
   <!-- N trên AC (t=0.7): N=(180+0.7*(258-180), 22+0.7*(265-22))=(234.6,192.1)→(235,192) -->
-  <circle cx="235" cy="192" r="3.5" fill="#d97706"/>
+  <circle cx="235" cy="192" r="3.5" fill="#ce7011"/>
   <!-- I = giao đường thẳng MN với đường thẳng BC (ngoài C) -->
-  <circle cx="344" cy="263" r="3.5" fill="#dc2626"/>
+  <circle cx="344" cy="263" r="3.5" fill="#b6341d"/>
 
   <!-- Nhãn đỉnh -->
-  <text x="180" y="14"  font-size="14" font-style="italic" font-family="serif" text-anchor="middle" fill="#1e293b">A</text>
-  <text x="34"  y="278" font-size="14" font-style="italic" font-family="serif" text-anchor="middle" fill="#1e293b">B</text>
-  <text x="258" y="283" font-size="14" font-style="italic" font-family="serif" text-anchor="middle" fill="#1e293b">C</text>
-  <text x="325" y="172" font-size="14" font-style="italic" font-family="serif" text-anchor="middle" fill="#1e293b">D</text>
+  <text x="180" y="14"  font-size="14" font-style="italic" font-family="serif" text-anchor="middle" fill="#162643">A</text>
+  <text x="34"  y="278" font-size="14" font-style="italic" font-family="serif" text-anchor="middle" fill="#162643">B</text>
+  <text x="258" y="283" font-size="14" font-style="italic" font-family="serif" text-anchor="middle" fill="#162643">C</text>
+  <text x="325" y="172" font-size="14" font-style="italic" font-family="serif" text-anchor="middle" fill="#162643">D</text>
 
   <!-- Nhãn M, N -->
-  <text x="117" y="111" font-size="13" font-style="italic" font-family="serif" fill="#92400e" font-weight="700">M</text>
-  <text x="240" y="187" font-size="13" font-style="italic" font-family="serif" fill="#92400e" font-weight="700">N</text>
+  <text x="117" y="111" font-size="13" font-style="italic" font-family="serif" fill="#94500c" font-weight="700">M</text>
+  <text x="240" y="187" font-size="13" font-style="italic" font-family="serif" fill="#94500c" font-weight="700">N</text>
 
   <!-- Nhãn I -->
-  <text x="348" y="258" font-size="13" font-style="italic" font-family="serif" fill="#dc2626" font-weight="700">I</text>
+  <text x="348" y="258" font-size="13" font-style="italic" font-family="serif" fill="#b6341d" font-weight="700">I</text>
 
   <!-- Nhãn mp(BCD) -->
-  <text x="180" y="288" font-size="11" text-anchor="middle" fill="#0891b2" font-weight="700" font-family="sans-serif">mp(BCD)</text>
+  <text x="180" y="288" font-size="11" text-anchor="middle" fill="#127467" font-weight="700" font-family="sans-serif">mp(BCD)</text>
 </svg>
           <p class="svg-cap">Hình 9 – Điểm I = MN ∩ mp(BCD) nằm trên cạnh BC</p>
         </div>
@@ -2041,14 +2171,12 @@ footer p { font-size: .85rem; opacity: .65; }
 
 <!-- Score bar -->
 <div id="scorebar">
-  🏆 Kết quả: <span id="sbC">0</span>/<span id="sbT">10</span> câu đúng
+  Kết quả: <span id="sbC">0</span>/<span id="sbT">10</span> câu đúng
   <div class="sbprog"><div class="sbfill" id="sbFill" style="width:0%"></div></div>
 </div>
 
-<footer>
-  <h3>Học liệu Tương tác — Toán 11</h3>
-  <p> Biên soạn bởi: Lê Nguyễn Hồng Linh · Được xây dựng hoàn toàn bởi công cụ GenAI · Học liệu dựa trên chương trình GDPT 2018</p>
-</footer>
+</div>
+<footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo Chương trình Giáo dục phổ thông 2018.</p><p>Bài cùng chủ đề<a href="BaiGiang_2DTSS.html">Hai đường thẳng song song</a></p></div></footer>
 
 <!-- ================================================================
      JAVASCRIPT
@@ -2135,7 +2263,7 @@ const SHAPES = [
       {v:[4,1],f:[3,4]}  // DA
     ],
     labels:['S','A','B','C','D'],
-    lcolors:['#fbbf24','#60a5fa','#60a5fa','#60a5fa','#60a5fa'],
+    lcolors:['#f7bc28','#6b91ef','#6b91ef','#6b91ef','#6b91ef'],
     title:'Hình chóp S.ABCD'
   },
   { // 1: Tetrahedron ABCD
@@ -2155,7 +2283,7 @@ const SHAPES = [
       {v:[2,3],f:[2,3]}  // CD
     ],
     labels:['A','B','C','D'],
-    lcolors:['#fbbf24','#34d399','#34d399','#34d399'],
+    lcolors:['#f7bc28','#38cfbb','#38cfbb','#38cfbb'],
     title:'Tứ diện ABCD'
   },
   { // 2: Triangular prism ABC.A'B'C'
@@ -2180,7 +2308,7 @@ const SHAPES = [
       {v:[0,3],f:[2,4]}, {v:[1,4],f:[2,3]}, {v:[2,5],f:[3,4]}
     ],
     labels:['A','B','C',"A'","B'","C'"],
-    lcolors:['#60a5fa','#60a5fa','#60a5fa','#fbbf24','#fbbf24','#fbbf24'],
+    lcolors:['#6b91ef','#6b91ef','#6b91ef','#f7bc28','#f7bc28','#f7bc28'],
     title:"Lăng trụ ABC.A'B'C'"
   }
 ];
@@ -2251,7 +2379,7 @@ function draw3D() {
     ctx.moveTo(pts[0][0], pts[0][1]);
     for(let k=1;k<pts.length;k++) ctx.lineTo(pts[k][0], pts[k][1]);
     ctx.closePath();
-    ctx.fillStyle = 'rgba(56,189,248,0.04)';
+    ctx.fillStyle = 'rgba(70,116,234,0.04)';
     ctx.fill();
   });
 
@@ -2264,7 +2392,7 @@ function draw3D() {
     ctx.beginPath();
     ctx.moveTo(p1[0],p1[1]); ctx.lineTo(p2[0],p2[1]);
     ctx.lineWidth = visible ? 2.2 : 1.4;
-    ctx.strokeStyle = visible ? '#38bdf8' : 'rgba(56,189,248,0.42)';
+    ctx.strokeStyle = visible ? '#4674ea' : 'rgba(70,116,234,0.42)';
     ctx.setLineDash(visible ? [] : [7,5]);
     ctx.globalAlpha = 1;
     ctx.stroke();
@@ -2292,7 +2420,7 @@ function draw3D() {
     const axLen = Math.min(W,H) * 0.15;
     const origin = [0,0,0];
     const axes = [[1,0,0],[0,1,0],[0,0,1]];
-    const axColors = ['#ef4444','#22c55e','#3b82f6'];
+    const axColors = ['#de3b1e','#1b8b7c','#4775ea'];
     const axLabels = ['X','Y','Z'];
     const tp = p => { const q=ry(rx(p,angX),angY); return [cx+q[0]*axLen, cy-q[1]*axLen]; };
     const o2d = tp(origin);
@@ -2301,13 +2429,13 @@ function draw3D() {
       ctx.beginPath(); ctx.moveTo(o2d[0],o2d[1]); ctx.lineTo(e2d[0],e2d[1]);
       ctx.strokeStyle=axColors[i]; ctx.lineWidth=1.5; ctx.setLineDash([]);
       ctx.stroke();
-      ctx.font='bold 11px Nunito,sans-serif'; ctx.fillStyle=axColors[i];
+      ctx.font='bold 11px Be Vietnam Pro,sans-serif'; ctx.fillStyle=axColors[i];
       ctx.fillText(axLabels[i],e2d[0]+5,e2d[1]-5);
     });
   }
 
   // Shape title
-  ctx.font = `bold ${Math.max(11,W*0.026)}px Nunito,sans-serif`;
+  ctx.font = `bold ${Math.max(11,W*0.026)}px Be Vietnam Pro,sans-serif`;
   ctx.fillStyle = 'rgba(255,255,255,0.2)';
   ctx.textAlign = 'center';
   ctx.fillText(sh.title, W/2, H-12);
@@ -2448,8 +2576,8 @@ function checkDnD() {
   });
   const fb = document.getElementById('dndFb');
   fb.innerHTML = ok===5
-    ? '<span style="color:var(--green)">🎉 Xuất sắc! Đúng cả 5/5 — em nắm vững lý thuyết!</span>'
-    : `<span style="color:var(--red)">⚠ Đúng ${ok}/5 — xem lại ô màu đỏ nhé!</span>`;
+    ? '<span style="color:var(--green)">Xuất sắc! Đúng cả 5/5 — em nắm vững lý thuyết!</span>'
+    : `<span style="color:var(--red)">Đúng ${ok}/5 — xem lại ô màu đỏ nhé!</span>`;
 }
 
 function resetDnD() {
@@ -2487,7 +2615,7 @@ QUIZ.forEach((item, qi) => {
   card.className = 'q-card';
   card.innerHTML = `<div class="q-txt"><span class="q-num">${qi+1}</span><span>${item.q}</span></div>
     <div class="q-opts" id="qo${qi}"></div>
-    <div class="q-exp" id="qe${qi}"><strong style="color:var(--amber)">💡 Giải thích:</strong> ${item.exp}</div>`;
+    <div class="q-exp" id="qe${qi}"><strong style="color:var(--amber)">Giải thích:</strong> ${item.exp}</div>`;
   const opts = card.querySelector(`#qo${qi}`);
   const exp  = card.querySelector(`#qe${qi}`);
   item.opts.forEach((o,oi) => {
@@ -2511,6 +2639,50 @@ QUIZ.forEach((item, qi) => {
   qBox.appendChild(card);
 });
 
+</script>
+<script>
+/* ===== Phần dùng chung: mục lục, chạm để đặt thẻ, ảnh dự phòng ===== */
+(function(){
+  var het=function(s,g){return Array.prototype.slice.call((g||document).querySelectorAll(s))},bd=document.body;
+  /* Mục lục lấy từ tên các phần */
+  var muc=document.querySelector('.gd-muc'),nut=document.querySelector('.gd-thanh button'),ds=[];
+  het('.section-card,section.card').forEach(function(s,i){
+    var t=s.querySelector('.section-title,.card-ttl,.sec-title,.card-head span:nth-child(2)');if(!t)return;
+    if(!s.id)s.id='phan-'+(i+1);
+    var k=t.cloneNode(true);het('small,i',k).forEach(function(x){x.parentNode.removeChild(x)});
+    var a=document.createElement('a');a.href='#'+s.id;a.innerHTML=k.innerHTML;muc.appendChild(a);ds.push([s,a]);
+  });
+  function dong(m){muc.classList.toggle('mo',m);nut.setAttribute('aria-expanded',m)}
+  nut.addEventListener('click',function(){dong(!muc.classList.contains('mo'))});
+  muc.addEventListener('click',function(){dong(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')dong(false)});
+  var thanh=document.querySelector('.gd-thanh i'),cho=false;
+  function cuon(){cho=false;var h=document.documentElement.scrollHeight-innerHeight,d=null;thanh.style.transform='scaleX('+(h>0?Math.min(1,pageYOffset/h):0)+')';
+    ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
+  addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
+
+  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
+  var chon=null;
+  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
+  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
+  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
+  document.addEventListener('click',function(e){
+    if(!e.target.closest)return;
+    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
+    if(chon&&o&&!(the&&the===chon)){dat(o);return}
+    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
+    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
+    bo();
+  });
+  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+
+  /* Mở lời giải bằng bàn phím */
+  het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
+
+  /* Ảnh lấy từ trang khác đôi khi mất, khi đó hiện hình vẽ của bài */
+  function thay(i){if(i.gd)return;i.gd=1;var d=document.createElement('div');d.className='gd-mat';d.setAttribute('role','img');d.setAttribute('aria-label',i.alt||'');d.style.height=Math.max(150,Math.min(260,i.clientHeight||170))+'px';var h=document.querySelector('.gd-bia .hinh');if(h)d.appendChild(h.cloneNode(true));i.parentNode.replaceChild(d,i)}
+  het('.gd-than img').forEach(function(i){if(i.complete&&!i.naturalWidth)thay(i);else i.addEventListener('error',function(){thay(i)})});
+})();
 </script>
 </body>
 </html>

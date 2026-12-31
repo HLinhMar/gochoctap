@@ -1,326 +1,132 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học liệu 10: Mặt Cắt Hình Nón (Conic Sections)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>
-        window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] } };
-    </script>
-
-    <style>
-        body, html { margin: 0; padding: 0; width: 100vw; height: 100vh; background-color: #0f172a; display: flex; justify-content: center; align-items: center; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        
-        .aspect-container {
-            width: 100vw; height: 56.25vw; max-height: 100vh; max-width: 177.78vh;
-            background-color: #ffffff; box-shadow: 0 10px 40px rgba(0,0,0,0.8);
-            display: flex; position: relative; border-radius: 12px; overflow: hidden;
-        }
-
-        #left-panel { width: 35%; background: #f8fafc; border-right: 2px solid #e2e8f0; display: flex; flex-direction: column; padding: 2vw; z-index: 10; }
-        
-        #visual-wrapper { width: 65%; height: 100%; position: relative; background: radial-gradient(circle at center, #1e293b 0%, #020617 100%); overflow: hidden; cursor: grab; }
-        #visual-wrapper:active { cursor: grabbing; }
-        
-        canvas#simCanvas { width: 100%; height: 100%; display: block; }
-        canvas#miniMap { position: absolute; bottom: 20px; right: 20px; width: 25%; height: 25%; background: rgba(15, 23, 42, 0.7); border: 2px solid #334155; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
-
-        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; margin: 15px 0; }
-        input[type=range]:focus { outline: none; }
-        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 6px; cursor: pointer; background: #cbd5e1; border-radius: 4px; }
-        input[type=range]::-webkit-slider-thumb { height: 24px; width: 24px; border-radius: 50%; background: #3b82f6; cursor: pointer; -webkit-appearance: none; margin-top: -9px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: transform 0.1s; }
-        input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.1); }
-
-        .toggle-switch { position: relative; display: inline-block; width: 50px; height: 24px; }
-        .toggle-switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .4s; border-radius: 24px; }
-        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
-        input:checked + .slider { background-color: #10b981; }
-        input:checked + .slider:before { transform: translateX(26px); }
-
-        .math-container { display: none; margin-top: 10px; padding: 15px; background: white; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05); }
-        .math-container.active { display: block; animation: fadeIn 0.3s; }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
-
-        .text-circle { color: #10b981; }   
-        .text-ellipse { color: #eab308; }  
-        .text-parabola { color: #f97316; } 
-        .text-hyperbola { color: #ef4444; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mặt cắt hình nón, Toán 10</title>
+<meta name="description" content="Nghiêng mặt phẳng cắt để được đường tròn, elip, parabol hay hypebol.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e6f63'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ===== Giao diện chung cho mô phỏng, công cụ, trò chơi ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff}.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb}.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2}.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:30px;color:var(--c)}h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.gd-thanh{flex:none;background:var(--cd);color:#fff}
+.gd-thanh>div{padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd)}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}.gd-thanh span{font-size:15px;opacity:.9}
+.khung{flex:none;display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 56px)}
+.ten{padding:26px 28px 0}.ten p{margin-top:8px;color:var(--phu)}
+.bang{grid-column:1;padding:8px 28px 28px;overflow-y:auto}
+.san{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;background-color:var(--cd);background-image:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.san.sang{background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;border-left:1px solid var(--vien)}
+.san canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghi{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font-size:14.5px;line-height:1.45;pointer-events:none}.sang .ghi{color:var(--phu)}
+.toan{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.12em}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-style:normal;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px 1px}.ps>:last-child{padding:1px 4px 0}
+.ct{background:var(--ct);border-radius:6px;padding:14px 16px;font-size:20px;margin:14px 0;overflow-x:auto}
+.nut{display:inline-block;border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:12px 20px;min-height:48px;line-height:1.3;white-space:nowrap}
+.nut:hover{background:var(--cd)}.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.nut.phu:hover{background:var(--ct)}
+.hang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.chon{display:grid;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon.ngang{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon button{border:0;background:none;padding:10px 14px;min-height:46px;text-align:left;border-top:1px solid var(--vien);line-height:1.35}.chon button:first-child{border-top:0}
+.chon.ngang button{text-align:center;border-top:0;border-left:1px solid var(--vien);padding:8px 6px}.chon.ngang button:first-child{border-left:0}
+.chon button:hover{background:var(--ct)}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.keo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:12px;align-items:center;min-height:46px}.keo output,.keo b{font-weight:700;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tich{display:flex;align-items:center;min-height:46px;cursor:pointer}.tich input{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--c)}
+.to{font:800 34px/1.1 var(--fd);color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--vien);padding:8px 6px;text-align:center;font-weight:600}
+.bao{min-height:26px;margin-top:12px;font-weight:600}.bao.d{color:var(--dung)}.bao.s{color:var(--sai)}
+@media(max-width:860px){
+ .khung{display:flex;flex-direction:column;height:auto}
+ .ten{padding:18px 16px 14px}.ten p{font-size:15.5px;margin-top:4px}h1{font-size:26px}
+ .san,.san.sang{position:-webkit-sticky;position:sticky;top:0;z-index:3;height:46vh;min-height:310px;max-height:480px;flex:none;border-left:0}
+ .bang{padding:14px 16px 36px;overflow:visible}.gd-thanh>div{padding:0 16px}
+ .ghi{left:12px;bottom:8px;font-size:13.5px}h2{margin:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#nho{left:auto!important;top:auto!important;right:16px;bottom:16px;width:30%!important;height:32%!important;max-width:230px;max-height:200px;background:#fff;border-radius:6px;pointer-events:none}</style>
 </head>
-<body>
-
-    <div class="aspect-container">
-        <div id="left-panel">
-            <h1 class="text-xl lg:text-2xl font-black text-sky-800 mb-2 border-b-2 border-sky-200 pb-2 uppercase tracking-widest">
-                Đường Conic
-            </h1>
-            <p class="text-slate-500 text-sm mb-6">Xoay camera 3D bằng cách kéo thả chuột trên vùng tối.</p>
-            
-            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6">
-                <div class="flex justify-between items-center mb-2">
-                    <span class="font-bold text-slate-700 text-sm uppercase">Góc mặt phẳng cắt:</span>
-                    <span id="angle-display" class="font-mono font-bold text-lg text-blue-600">0&deg;</span>
-                </div>
-                <input type="range" id="angle-slider" min="0" max="90" step="1" value="0">
-                <div class="flex justify-between text-xs text-slate-400 font-bold mt-1">
-                    <span>Tròn (0&deg;)</span>
-                    <span>Hypebol (90&deg;)</span>
-                </div>
-            </div>
-
-            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 shadow-sm flex-1 flex flex-col">
-                <h3 class="font-bold text-slate-800 mb-4 border-b border-slate-300 pb-2">Phân tích Giao tuyến</h3>
-                
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-slate-700 font-medium">Hiển thị tên đường:</span>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="toggle-name">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-                
-                <div id="name-display" class="text-2xl font-black text-center mb-4 opacity-0 transition-opacity duration-300 tracking-widest uppercase">
-                    Đường Tròn
-                </div>
-
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-slate-700 font-medium">Hiển thị phương trình:</span>
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="toggle-eq">
-                        <span class="slider"></span>
-                    </label>
-                </div>
-
-                <div id="eq-wrapper" class="opacity-0 transition-opacity duration-300">
-                    <div id="eq-circle" class="math-container text-center">$$ x^2 + y^2 = R^2 $$</div>
-                    <div id="eq-ellipse" class="math-container text-center">$$ \frac{x^2}{a^2} + \frac{y^2}{b^2} = 1 \quad (a > b > 0) $$</div>
-                    <div id="eq-parabola" class="math-container text-center">$$ y^2 = 2px \quad (p > 0) $$</div>
-                    <div id="eq-hyperbola" class="math-container text-center">$$ \frac{x^2}{a^2} - \frac{y^2}{b^2} = 1 \quad (a, b > 0) $$</div>
-                </div>
-            </div>
-        </div>
-
-        <div id="visual-wrapper">
-            <canvas id="simCanvas"></canvas>
-            <canvas id="miniMap"></canvas>
-            
-            <div class="absolute top-4 right-4 bg-slate-900/60 px-3 py-1 rounded text-xs text-slate-300 border border-slate-700 pointer-events-none">
-                <span class="text-sky-400">Góc sinh nón: 45&deg;</span>
-            </div>
-            <div class="absolute bottom-[27%] right-[20px] bg-slate-900/80 px-2 py-1 rounded text-[10px] text-slate-400 font-bold tracking-widest pointer-events-none uppercase">
-                Mặt phẳng trải phẳng
-            </div>
-        </div>
-    </div>
-
+<body class="hh">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 10</span></div></div>
+<main class="khung">
+<div class="ten"><h1>Mặt cắt hình nón</h1><p>Nghiêng mặt phẳng cắt để được đường tròn, elip, parabol hay hypebol.</p></div>
+<div class="san" style="cursor:grab"><canvas id="cv"></canvas><canvas id="nho"></canvas><p class="ghi">Kéo để xoay hình nón</p></div>
+<div class="bang">
+  <h2>Góc nghiêng của mặt phẳng</h2>
+  <div class="keo"><span>0°</span><input type="range" id="goc" min="0" max="90" step="1" value="25" aria-label="Góc nghiêng"><output id="so-goc"></output></div>
+  <div class="chon ngang" id="moc" style="margin-top:6px"><button value="0">Tròn</button><button value="25">Elip</button><button value="45">Parabol</button><button value="75">Hypebol</button></div>
+  <h2>Giao tuyến là</h2><p class="to" id="ten"></p>
+  <label class="tich"><input type="checkbox" id="an">Ẩn tên và phương trình để học sinh đoán</label>
+  <div class="ct" id="pt"></div>
+  <p id="giai"></p>
+</div>
+</main>
 <script>
-    // --- GIAO DIỆN & TƯƠNG TÁC ---
-    const slider = document.getElementById('angle-slider');
-    const angleDisp = document.getElementById('angle-display');
-    const toggleName = document.getElementById('toggle-name');
-    const toggleEq = document.getElementById('toggle-eq');
-    const nameDisp = document.getElementById('name-display');
-    const eqWrapper = document.getElementById('eq-wrapper');
-    
-    const eqs = {
-        'circle': document.getElementById('eq-circle'),
-        'ellipse': document.getElementById('eq-ellipse'),
-        'parabola': document.getElementById('eq-parabola'),
-        'hyperbola': document.getElementById('eq-hyperbola')
-    };
+/* Hàm dùng chung: chọn phần tử, viết số kiểu Việt Nam, canvas nét, kéo bằng chuột hoặc ngón tay */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function so(x,n){var t=(+x).toFixed(n===undefined?2:n);if(+t===0)t=t.replace('-','');return t.replace('.',',').replace('-','−')}
+function gon(x,n){var t=so(x,n===undefined?2:n);return t.indexOf(',')<0?t:t.replace(/,?0+$/,'')}
+function net(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,g=cv.getContext('2d');cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);return{g:g,W:r.width,H:r.height}}
+function keo(el,bat,di,tha){
+  function v(e){var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e,r=el.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  var dang=false,luc=0;
+  function b(e){if(e.touches)luc=Date.now();else if(e.button||Date.now()-luc<900)return;if(bat(v(e))===false)return;dang=true;if(e.cancelable)e.preventDefault()}
+  function d(e){if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()}
+  function t(e){if(!dang)return;dang=false;if(tha)tha(v(e))}
+  el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);
+  el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t);
+}
+function nhom(goc,ham){var ds=$$(goc+' button');ds.forEach(function(b){b.addEventListener('click',function(){ds.forEach(function(x){x.setAttribute('aria-pressed',x===b)});ham(b.value)})})}
+function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L=Math.hypot(x2-x1,y2-y1);if(L<2)return;g.strokeStyle=g.fillStyle=mau;g.lineWidth=day;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-q*.7*Math.cos(a),y2-q*.7*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-q*Math.cos(a-.45),y2-q*Math.sin(a-.45));g.lineTo(x2-q*Math.cos(a+.45),y2-q*Math.sin(a+.45));g.fill()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
-    let currentConic = 'circle';
-    let planeAngleDeg = 0;
-
-    function updateUI() {
-        planeAngleDeg = parseFloat(slider.value);
-        angleDisp.innerText = planeAngleDeg + "°";
-
-        let newConic = '';
-        if (planeAngleDeg === 0) newConic = 'circle';
-        else if (planeAngleDeg < 45) newConic = 'ellipse';
-        else if (planeAngleDeg === 45) newConic = 'parabola';
-        else newConic = 'hyperbola';
-
-        if (newConic !== currentConic) {
-            currentConic = newConic;
-            nameDisp.className = `text-2xl font-black text-center mb-4 transition-opacity duration-300 tracking-widest uppercase text-${newConic}`;
-            const names = { 'circle': 'Đường Tròn', 'ellipse': 'Đường Elip', 'parabola': 'Đường Parabol', 'hyperbola': 'Đường Hypebol' };
-            nameDisp.innerText = names[newConic];
-
-            Object.values(eqs).forEach(el => el.classList.remove('active'));
-            eqs[newConic].classList.add('active');
-        }
-    }
-
-    slider.addEventListener('input', () => { updateUI(); draw(); });
-    toggleName.addEventListener('change', (e) => { nameDisp.style.opacity = e.target.checked ? 1 : 0; });
-    toggleEq.addEventListener('change', (e) => { eqWrapper.style.opacity = e.target.checked ? 1 : 0; });
-
-    // --- ENGINE 3D MỚI (Tọa độ cực - Cực mượt) ---
-    const canvas = document.getElementById('simCanvas');
-    const ctx = canvas.getContext('2d');
-    const miniMap = document.getElementById('miniMap');
-    const miniCtx = miniMap.getContext('2d');
-
-    let W, H, mW, mH;
-    let rotX = 0.35; 
-    let rotZ = -0.5; 
-
-    function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        W = rect.width; H = rect.height;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        ctx.scale(dpr, dpr);
-
-        const mRect = miniMap.getBoundingClientRect();
-        mW = mRect.width; mH = mRect.height;
-        miniMap.width = mW * dpr; miniMap.height = mH * dpr;
-        miniCtx.scale(dpr, dpr);
-        draw();
-    }
-    window.addEventListener('resize', resize);
-
-    // Xoay Camera
-    let isDragging = false;
-    let lastMouse = { x: 0, y: 0 };
-    canvas.addEventListener('mousedown', e => { isDragging = true; lastMouse = { x: e.clientX, y: e.clientY }; });
-    window.addEventListener('mouseup', () => { isDragging = false; });
-    window.addEventListener('mousemove', e => {
-        if (!isDragging) return;
-        rotZ += (e.clientX - lastMouse.x) * 0.01;
-        rotX -= (e.clientY - lastMouse.y) * 0.01;
-        if (rotX > 1.5) rotX = 1.5; if (rotX < -1.5) rotX = -1.5;
-        lastMouse = { x: e.clientX, y: e.clientY };
-        draw();
-    });
-
-    const SCALE = 25; 
-    function project3D(x, y, z) {
-        let x1 = x * Math.cos(rotZ) - y * Math.sin(rotZ);
-        let y1 = x * Math.sin(rotZ) + y * Math.cos(rotZ);
-        let y2 = y1 * Math.cos(rotX) - z * Math.sin(rotX);
-        return {
-            x: W / 2 + x1 * SCALE,
-            y: H / 2 + 50 - y2 * SCALE // Offset xuống 50px để hình cân đối
-        };
-    }
-
-    // --- LOGIC VẼ TOÁN HỌC ---
-    const CONE_H = 8; 
-
-    function draw() {
-        ctx.clearRect(0, 0, W, H);
-        miniCtx.clearRect(0, 0, mW, mH);
-
-        // VẼ NÓN (Wireframe)
-        ctx.lineWidth = 1;
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.2)'; 
-        
-        for(let z = -CONE_H; z <= CONE_H; z += 1) {
-            ctx.beginPath();
-            let radius = Math.abs(z);
-            for(let a = 0; a <= Math.PI * 2; a += 0.2) {
-                let p = project3D(radius * Math.cos(a), radius * Math.sin(a), z);
-                if(a === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y);
-            }
-            ctx.closePath(); ctx.stroke();
-        }
-
-        ctx.strokeStyle = 'rgba(56, 189, 248, 0.15)';
-        for(let a = 0; a < Math.PI * 2; a += Math.PI / 6) {
-            ctx.beginPath();
-            let pTop = project3D(CONE_H * Math.cos(a), CONE_H * Math.sin(a), CONE_H);
-            let pBot = project3D(-CONE_H * Math.cos(a), -CONE_H * Math.sin(a), -CONE_H);
-            ctx.moveTo(pTop.x, pTop.y);
-            ctx.lineTo(project3D(0,0,0).x, project3D(0,0,0).y);
-            ctx.lineTo(pBot.x, pBot.y);
-            ctx.stroke();
-        }
-
-        // TÍNH TOÁN GIAO TUYẾN BẰNG TỌA ĐỘ CỰC (Chống gãy khúc)
-        // Điểm tựa mới của mặt phẳng: (0, -2, 2). Chống suy biến hình X.
-        const safeAngle = planeAngleDeg === 90 ? 89.99 : planeAngleDeg;
-        const theta = safeAngle * Math.PI / 180;
-        const tanA = Math.tan(theta);
-        
-        let branch1 = [], branch2 = [];
-        const STEPS = 1000; // 1000 điểm đảm bảo độ cong hoàn hảo
-
-        for(let i=0; i<=STEPS; i++) {
-            let t = (i / STEPS) * Math.PI * 2;
-            let sinT = Math.sin(t);
-            let cosT = Math.cos(t);
-
-            // Nón trên
-            let denom1 = 1 - sinT * tanA;
-            if (Math.abs(denom1) > 0.001) {
-                let r1 = (2 + 2*tanA) / denom1;
-                if (r1 >= 0 && r1 <= CONE_H) branch1.push({x: r1 * cosT, y: r1 * sinT, z: r1});
-                else branch1.push(null);
-            } else branch1.push(null);
-
-            // Nón dưới
-            let denom2 = 1 + sinT * tanA;
-            if (Math.abs(denom2) > 0.001) {
-                let r2 = (-2 - 2*tanA) / denom2;
-                if (r2 >= 0 && r2 <= CONE_H) branch2.push({x: r2 * cosT, y: r2 * sinT, z: -r2});
-                else branch2.push(null);
-            } else branch2.push(null);
-        }
-
-        let color = {'circle': '#10b981', 'ellipse': '#eab308', 'parabola': '#f97316', 'hyperbola': '#ef4444'}[currentConic];
-
-        // Hàm vẽ không nối các điểm đứt gãy
-        const drawGlowingPath = (path, context, is3D = true, scale = SCALE, offsetX = W/2, offsetY = H/2) => {
-            if(path.length === 0) return;
-            context.beginPath();
-            let isFirst = true;
-            for(let i=0; i<path.length; i++) {
-                if (!path[i]) { isFirst = true; continue; }
-                let pt = is3D ? project3D(path[i].x, path[i].y, path[i].z) : { x: offsetX + path[i].x * scale, y: offsetY - path[i].y * scale };
-                if (isFirst) { context.moveTo(pt.x, pt.y); isFirst = false; }
-                else context.lineTo(pt.x, pt.y);
-            }
-            context.shadowBlur = is3D ? 15 : 5; context.shadowColor = color;
-            context.strokeStyle = color; context.lineWidth = is3D ? 3 : 2;
-            context.stroke(); context.shadowBlur = 0;
-        };
-
-        drawGlowingPath(branch1, ctx, true);
-        drawGlowingPath(branch2, ctx, true);
-
-        // VẼ MẶT PHẲNG CẮT
-        ctx.fillStyle = 'rgba(148, 163, 184, 0.15)'; ctx.strokeStyle = 'rgba(148, 163, 184, 0.4)'; ctx.lineWidth = 1;
-        ctx.beginPath();
-        const S = 9; 
-        let p1 = project3D(-S, -S * Math.cos(theta) - 2, -S * Math.sin(theta) + 2);
-        let p2 = project3D(S, -S * Math.cos(theta) - 2, -S * Math.sin(theta) + 2);
-        let p3 = project3D(S, S * Math.cos(theta) - 2, S * Math.sin(theta) + 2);
-        let p4 = project3D(-S, S * Math.cos(theta) - 2, S * Math.sin(theta) + 2);
-        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
-        ctx.closePath(); ctx.fill(); ctx.stroke();
-
-        // MINI-MAP 2D
-        miniCtx.fillStyle = '#0f172a'; miniCtx.fillRect(0, 0, mW, mH);
-        miniCtx.strokeStyle = '#475569'; miniCtx.lineWidth = 1;
-        miniCtx.beginPath(); miniCtx.moveTo(0, mH/2); miniCtx.lineTo(mW, mH/2); miniCtx.stroke(); 
-        miniCtx.beginPath(); miniCtx.moveTo(mW/2, 0); miniCtx.lineTo(mW/2, mH); miniCtx.stroke(); 
-
-        // Phép trải phẳng tọa độ hoàn hảo (Chống vỡ tọa độ khi 90 độ)
-        let flattenPath = (path) => path.map(p => p ? { x: p.x, y: (p.y + 2) * Math.cos(theta) + (p.z - 2) * Math.sin(theta), z: 0 } : null);
-        
-        drawGlowingPath(flattenPath(branch1), miniCtx, false, 15, mW/2, mH/2 + 10);
-        drawGlowingPath(flattenPath(branch2), miniCtx, false, 15, mW/2, mH/2 + 10);
-    }
-
-    setTimeout(() => { updateUI(); resize(); }, 100);
+/* ===== Phần riêng của trang này ===== */
+const P=(t,m)=>'<span class="ps"><span class="toan">'+t+'</span><span class="toan">'+m+'</span></span>';
+const L={tron:['Đường tròn','<span class="toan">x² + y² = R²</span>','Mặt phẳng vuông góc với trục của nón.'],elip:['Đường elip',P('x²','a²')+' + '+P('y²','b²')+' = 1','Góc nghiêng nhỏ hơn 45°, mặt phẳng cắt mọi đường sinh của một nửa nón.'],parabol:['Đường parabol','<span class="toan">y² = 2px</span>','Góc nghiêng bằng 45°, mặt phẳng song song với một đường sinh.'],hypebol:['Đường hypebol',P('x²','a²')+' − '+P('y²','b²')+' = 1','Góc nghiêng lớn hơn 45°, mặt phẳng cắt cả hai nửa nón.']};
+let goc=25,rx=.35,rz=-.5;const cv=$('#cv'),nho=$('#nho'),CAO=8;
+function loai(){return goc===0?'tron':goc<45?'elip':goc===45?'parabol':'hypebol'}
+function chu(){const l=L[loai()],an=$('#an').checked;$('#so-goc').textContent=goc+'°';$('#ten').textContent=an?'?':l[0];$('#pt').innerHTML=an?'?':l[1];$('#giai').textContent=an?'':l[2];
+  $$('#moc button').forEach(b=>b.setAttribute('aria-pressed',({0:'tron',25:'elip',45:'parabol',75:'hypebol'})[b.value]===loai()))}
+function ve(){
+  const {g,W,H}=net(cv),S=Math.min(W/18,H/22);
+  const Q=(x,y,z)=>{const a=x*Math.cos(rz)-y*Math.sin(rz),b=x*Math.sin(rz)+y*Math.cos(rz),c=b*Math.sin(rx)+z*Math.cos(rx);return[W/2+a*S,H/2-c*S]};
+  const net3=(ds,mau,day,dong)=>{g.strokeStyle=mau;g.lineWidth=day;g.lineJoin='round';g.beginPath();let m=false;ds.forEach(p=>{if(!p){m=false;return}const q=Q(p[0],p[1],p[2]);m?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]);m=true});if(dong)g.closePath();g.stroke()};
+  for(let z=-CAO;z<=CAO;z++){if(!z)continue;const v=[];for(let i=0;i<=48;i++){const t=i*Math.PI/24;v.push([Math.abs(z)*Math.cos(t),Math.abs(z)*Math.sin(t),z])}net3(v,Math.abs(z)===CAO?'rgba(255,255,255,.75)':'rgba(255,255,255,.2)',Math.abs(z)===CAO?2:1)}
+  for(let i=0;i<12;i++){const t=i*Math.PI/6;net3([[CAO*Math.cos(t),CAO*Math.sin(t),CAO],[-CAO*Math.cos(t),-CAO*Math.sin(t),-CAO]],'rgba(255,255,255,.24)',1)}
+  const th=(goc===90?89.99:goc)*Math.PI/180,T=Math.tan(th),n1=[],n2=[];
+  for(let i=0;i<=1000;i++){const t=i/500*Math.PI,s=Math.sin(t),c=Math.cos(t),a=1-s*T,b=1+s*T,r1=(2+2*T)/a,r2=(-2-2*T)/b;
+    n1.push(Math.abs(a)>.001&&r1>=0&&r1<=CAO?[r1*c,r1*s,r1]:null);n2.push(Math.abs(b)>.001&&r2>=0&&r2<=CAO?[r2*c,r2*s,-r2]:null)}
+  const K=8.6,goc4=[[-K,-1],[K,-1],[K,1],[-K,1]].map(p=>Q(p[0],p[1]*K*Math.cos(th)-2,p[1]*K*Math.sin(th)+2));
+  g.beginPath();goc4.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle='rgba(255,255,255,.16)';g.fill();g.strokeStyle='rgba(255,255,255,.65)';g.lineWidth=1.5;g.stroke();
+  net3(n1,'#f8bd2f',4);net3(n2,'#f8bd2f',4);
+  // hình trải phẳng của giao tuyến
+  const m=net(nho),h=m.g,u=p=>p?[(p[1]+2)*Math.cos(th)+(p[2]-2)*Math.sin(th),p[0]]:null,U=n1.map(u),V=n2.map(u),tat=U.concat(V).filter(Boolean);
+  if(!tat.length)return;const xs=tat.map(p=>p[0]),ys=tat.map(p=>Math.abs(p[1])),a=Math.max.apply(0,xs),b=Math.min.apply(0,xs),z=Math.min((m.W-24)/(a-b),(m.H-24)/(2*Math.max.apply(0,ys))),cx=(a+b)/2;
+  h.strokeStyle='#c9d8ef';h.lineWidth=1.5;h.beginPath();h.moveTo(0,m.H/2);h.lineTo(m.W,m.H/2);h.moveTo(m.W/2,0);h.lineTo(m.W/2,m.H);h.stroke();
+  h.strokeStyle='#0e6f63';h.lineWidth=3;h.lineJoin='round';[U,V].forEach(d=>{h.beginPath();let k=false;d.forEach(p=>{if(!p){k=false;return}const X=m.W/2+(p[0]-cx)*z,Y=m.H/2-p[1]*z;k?h.lineTo(X,Y):h.moveTo(X,Y);k=true});h.stroke()});
+}
+function dat(v){goc=+v;$('#goc').value=goc;chu();ve()}
+$('#goc').oninput=function(){dat(this.value)};nhom('#moc',dat);$('#an').onchange=chu;
+let q;keo(cv,p=>{q=p},p=>{rz+=(p.x-q.x)*.01;rx=Math.max(-1.4,Math.min(1.4,rx+(p.y-q.y)*.01));q=p;ve()});
+addEventListener('resize',ve);chu();ve();
 </script>
 </body>
 </html>

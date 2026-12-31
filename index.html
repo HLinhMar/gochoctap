@@ -1,131 +1,357 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kho Học Liệu - Linh</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body { background: #f8fafc; font-family: 'Segoe UI', sans-serif; }
-        .card-shadow { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Góc học tập Toán</title>
+<meta name="description" content="Bài giảng tương tác, mô phỏng, trò chơi và trang ôn tập môn Toán lớp 10, 11 của thầy Linh.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23163f9f'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--trang:#fff;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--xanh:#163f9f;--vang:#f8bd2f;
+--ds:#1b4fd0;--lg:#5f3aa6;--hh:#0e6f63;--tk:#c8391f;
+--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:var(--fd);font-weight:800;line-height:1.1;letter-spacing:-.015em}
+a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.khung{max-width:1200px;margin:0 auto;padding:0 20px}
+.hinh{display:block;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hinh .m{opacity:.42}.hinh .v{stroke:var(--vang)}.hinh .d,.hinh .to{fill:var(--vang);stroke:none}
+.ds{background-color:var(--ds)}.lg{background-color:var(--lg)}.hh{background-color:var(--hh)}.tk{background-color:var(--tk)}
+.luoi{background-image:linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:32px 32px}
+
+/* Đầu trang */
+.bia{background-color:var(--xanh);color:#fff;position:relative;overflow:hidden}
+.bia nav{display:flex;align-items:center;height:64px}
+.ten{font:800 19px/1 var(--fd);display:flex;align-items:center;margin-right:auto}
+.ten svg{width:28px;height:28px;margin-right:10px}
+.bia nav ul{display:flex}.bia nav li a{display:block;padding:12px 0;margin-left:28px;font-weight:600;font-size:15px}
+.bia nav li a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.mo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-gap:24px;align-items:stretch}
+.loi{padding:52px 0 60px;align-self:center;position:relative;z-index:1}
+.loi h1{font-size:44px;font-size:clamp(38px,5vw,64px);line-height:1;margin-bottom:20px}
+.loi p{font-size:18px;line-height:1.6;max-width:32em;color:#dbe6ff}
+.tim{position:relative;margin-top:28px;max-width:440px}
+.tim input{width:100%;height:54px;border:0;border-radius:8px;background:#fff;color:var(--muc);padding:0 18px 0 50px;font-size:17px;-webkit-appearance:none;appearance:none}
+.tim input::placeholder{color:#5d7094;opacity:1}
+.tim svg{position:absolute;left:17px;top:17px;width:20px;height:20px;fill:none;stroke:#3b5488;stroke-width:2.4;stroke-linecap:round;pointer-events:none}
+.do{display:flex;flex-direction:column;min-height:470px}
+#ve{flex:1;display:block;width:100%;height:360px;touch-action:pan-y}
+#ve text{font:600 15px var(--fb);fill:#fff;stroke:none}
+.dk{padding:0 0 26px}
+.dk .so{display:flex;align-items:baseline;justify-content:space-between;min-height:44px}
+.dk .so b{font:800 24px/1.2 var(--fd)}
+.dk .so a{font-weight:600;color:var(--vang);padding:9px 0;text-decoration:underline;text-underline-offset:4px}
+.dk input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+.dk input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(255,255,255,.45)}
+.dk input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border-radius:50%;background:var(--vang);border:4px solid var(--xanh);box-shadow:0 0 0 2px var(--vang)}
+.dk input::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.45)}
+.dk input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--vang);border:4px solid var(--xanh);box-shadow:0 0 0 2px var(--vang)}
+.loai{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}
+.loai button{background:none;border:0;border-top:2px solid rgba(255,255,255,.3);padding:9px 0;min-height:44px;color:#dbe6ff;font-weight:600;font-size:15px;text-align:left;white-space:nowrap}
+.loai button[aria-pressed=true]{border-color:var(--vang);color:#fff}
+
+/* Ba cuốn ôn tập */
+section{scroll-margin-top:72px}
+.muc{padding-top:64px}
+.muc>h2{font-size:34px;margin-bottom:22px}
+.tu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:20px}
+.cuon{display:flex;flex-direction:column;position:relative;color:#fff;border-radius:6px 16px 16px 6px;overflow:hidden;padding:24px 22px 22px 38px;min-height:248px}
+.cuon::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;background:rgba(0,0,0,.22)}
+.cuon .hinh{width:132px;height:88px;margin:0 0 auto auto}
+.cuon h3{font-size:28px;margin-top:14px}.cuon p{font-size:15.5px;line-height:1.5;margin-top:6px}
+.cuon:hover h3,.tam:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+
+/* Thanh lọc */
+.loc{position:sticky;top:0;z-index:5;margin-top:56px;background:var(--trang);border-top:1px solid var(--vien);border-bottom:1px solid var(--vien)}
+.loc .khung{display:flex;align-items:center;min-height:60px}
+.loc button{border:0;background:none;padding:0 2px;margin-right:26px;min-height:60px;font-weight:600;border-bottom:4px solid transparent;border-top:4px solid transparent}
+.loc button[aria-pressed=true]{border-bottom-color:var(--ds);color:var(--ds)}
+.loc output{margin-left:auto;font-size:15px;color:var(--phu)}
+
+/* Bài giảng: trang mục lục */
+.vo{background:var(--trang);border:1px solid var(--vien);border-radius:6px;position:relative;padding:12px 32px 28px 72px;columns:2;column-gap:56px}
+.vo::before{content:"";position:absolute;top:0;bottom:0;left:48px;width:1px;background:rgba(226,83,66,.55)}
+.nhom{break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;padding-top:24px}
+.nhom h3{font-size:21px;padding-bottom:10px;border-bottom:3px solid}
+.nhom.c-ds h3{color:var(--ds)}.nhom.c-lg h3{color:var(--lg)}.nhom.c-hh h3{color:var(--hh)}.nhom.c-tk h3{color:var(--tk)}
+.nhom a{display:flex;align-items:center;padding:9px 0;border-bottom:1px solid #e3ebf8;min-height:66px}
+.nhom .o{flex:none;width:72px;height:48px;border-radius:5px;margin-right:16px;overflow:hidden}
+.nhom .o .hinh{width:72px;height:48px;stroke-width:2.8}
+.nhom b{flex:1;font-weight:600;line-height:1.35}.nhom a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.nhom small{flex:none;margin-left:14px;font-size:14.5px;color:var(--phu)}
+
+/* Mô phỏng, trò chơi, trắc nghiệm */
+.tamluoi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:28px 20px}
+.tam .o{display:block;border-radius:6px;overflow:hidden}.tam .hinh{width:100%;height:auto;padding:10px 14%}
+.tam h3{font-size:19px;line-height:1.25;margin-top:12px}.tam p{font-size:15px;color:var(--phu);line-height:1.5;margin-top:3px}.tam span{white-space:nowrap}
+.trong{padding-top:56px;font-size:18px}
+.trong button{border:0;background:none;padding:10px 0;color:var(--ds);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+footer{margin-top:80px;background:var(--xanh);color:#dbe6ff;font-size:15px}
+footer .khung{padding-top:30px;padding-bottom:34px;display:flex;flex-wrap:wrap;justify-content:space-between}
+footer b{color:#fff;font:800 18px/1.4 var(--fd)}footer p{max-width:46em}
+
+@media(max-width:980px){
+ .mo{display:block}.loi{padding:28px 0 8px}.do{min-height:0}#ve{height:300px}
+ .tamluoi{grid-template-columns:repeat(3,minmax(0,1fr))}.vo{columns:1}
+}
+@media(max-width:720px){
+ .bia nav ul{display:none}.loi p{font-size:17px}.tim{max-width:none}#ve{height:250px}
+ .muc{padding-top:48px}.muc>h2{font-size:29px;margin-bottom:16px}
+ .tu{grid-template-columns:minmax(0,1fr);grid-gap:14px}
+ .cuon{display:grid;grid-template-columns:minmax(0,1fr) 96px;min-height:0;padding:20px 16px 20px 32px}
+ .cuon .hinh{grid-column:2;grid-row:1/3;width:96px;height:64px;margin:0;align-self:center}.cuon h3{font-size:23px;margin:0}.cuon p{grid-column:1;font-size:15px}
+ .vo{padding:2px 16px 18px 34px}.vo::before{left:20px}
+ .nhom .o,.nhom .o .hinh{width:60px;height:40px}.nhom .o{margin-right:12px}.nhom small{margin-left:10px}
+ .tamluoi{grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:22px 14px}.tam h3{font-size:17px}.tam p{font-size:14px}
+ .loai button{font-size:14px}.dk .so b{font-size:21px}
+ .loc{margin-top:44px}.loc button{margin-right:20px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-<body class="p-6 md:p-12">
+<body>
 
-    <header class="max-w-6xl mx-auto mb-10 text-center">
-        <h1 class="text-4xl font-black text-slate-800 mb-2">DANH MỤC HỌC LIỆU</h1>
-        <p class="text-slate-500">Hệ thống học liệu tương tác trực quan dành cho học sinh</p>
-    </header>
+<header class="bia luoi">
+  <div class="khung">
+    <nav aria-label="Các phần của trang">
+      <a class="ten" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>gochoctap</a>
+      <ul><li><a href="#on-tap">Ôn tập</a></li><li><a href="#bai-giang">Bài giảng</a></li><li><a href="#mo-phong">Mô phỏng</a></li><li><a href="#tro-choi">Trò chơi</a></li></ul>
+    </nav>
+    <div class="mo">
+      <div class="loi">
+        <h1>Góc học tập Toán</h1>
+        <p>Bài giảng tương tác, mô phỏng, trò chơi và trang ôn tập cho học sinh lớp 10 và lớp 11, do thầy Linh biên soạn.</p>
+        <div class="tim">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6.500"/><path d="M13.500 13.500L18.500 18.500"/></svg>
+          <input id="o-tim" type="search" placeholder="Tìm bài, ví dụ: elip" aria-label="Tìm học liệu" autocomplete="off">
+        </div>
+      </div>
+      <div class="do">
+        <svg id="ve" role="img" aria-label="Đường conic có tiêu điểm F, đổi dạng theo tâm sai e"></svg>
+        <div class="dk">
+          <div class="so"><b id="ten-conic"></b><a id="mo-conic" href="#"></a></div>
+          <input id="e" type="range" min="0" max="1.8" step="0.01" value="0.6" aria-label="Tâm sai e">
+          <div class="loai" id="loai"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
 
-    <main id="main-grid" class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        </main>
+<main>
+  <section class="khung muc" id="on-tap"><h2>Ôn tập kiểm tra</h2><div class="tu"></div></section>
+  <div class="loc"><div class="khung" id="loc">
+    <button data-lop="" aria-pressed="true">Tất cả</button><button data-lop="10" aria-pressed="false">Lớp 10</button><button data-lop="11" aria-pressed="false">Lớp 11</button>
+    <output id="dem" aria-live="polite"></output>
+  </div></div>
+  <section class="khung muc" id="bai-giang"><h2>Bài giảng</h2><div class="vo"></div></section>
+  <section class="khung muc" id="mo-phong"><h2>Mô phỏng và công cụ</h2><div class="tamluoi"></div></section>
+  <section class="khung muc" id="tro-choi"><h2>Trò chơi</h2><div class="tamluoi"></div></section>
+  <section class="khung muc" id="trac-nghiem"><h2>Trắc nghiệm nhanh</h2><div class="tamluoi"></div></section>
+  <div class="khung trong" id="trong" hidden><p>Chưa có học liệu nào khớp với từ khóa này.</p><button type="button">Xem lại toàn bộ</button></div>
+</main>
 
-    <script>
-        /**
-         * ============================================================
-         * KHU VỰC CHỈNH SỬA DÀNH CHO BẠN (DỄ DÀNG THÊM MỚI TẠI ĐÂY)
-         * ============================================================
-         * Cách thêm: Copy 1 dòng, dán xuống dưới và sửa nội dung bên trong dấu ngoặc { }
-         * icon: Lấy tên tại fontawesome.com (ví dụ: fa-cube, fa-gamepad, fa-pen)
-         */
-        const DANH_SACH_HOC_LIEU = [
-            // NHÓM 1: MÔ PHỎNG & TRỰC QUAN
-            { title: "Nghịch lý Asin và Rùa", url: "AsinVaRua.html", category: "Mô phỏng 3D", icon: "fa-person-running" },
-            { title: "Học liệu Conic Section", url: "ConicSection.html", category: "Mô phỏng 3D", icon: "fa-cube" },
-            { title: "Mô phỏng thủy triều", url: "TuongTacMucNuoc.html", category: "Mô phỏng 3D", icon: "fa-water" },
-            { title: "Tìm giao tuyến (Bài 1)", url: "HLTT_BT_GiaoTuyen.html", category: "Mô phỏng 3D", icon: "fa-shapes" },
-            { title: "Tìm giao tuyến (Bài 2)", url: "HLTT_BT2_GiaoTuyen.html", category: "Mô phỏng 3D", icon: "fa-shapes" },
+<footer><div class="khung"><p><b>Góc học tập Toán</b><br>Học liệu của thầy Linh, theo Chương trình Giáo dục phổ thông 2018.</p></div></footer>
 
-            // NHÓM 2: CÔNG CỤ TOÁN HỌC
-            { title: "Xét dấu tam thức bậc hai", url: "HLTT_CCXetDauTTB2.html", category: "Công cụ Toán", icon: "fa-calculator" },
-            { title: "Xét dấu giá trị lượng giác", url: "HLTT_XetDauGTLG.html", category: "Công cụ Toán", icon: "fa-wave-square" },
-            { title: "Hợp - Giao hai tập hợp", url: "HLTT_TapHop.html", category: "Công cụ Toán", icon: "fa-circle-nodes" },
+<script>
+/* ============================================================
+   DANH SÁCH HỌC LIỆU: muốn thêm bài mới, chép một dòng, dán xuống
+   dưới rồi sửa nội dung trong ngoặc { }.
 
-            // NHÓM 3: TRÒ CHƠI
-            { title: "Trò chơi Vectơ", url: "TroChoiVecTo.html", category: "Trò chơi học tập", icon: "fa-arrow-up-right-dots" },
-            { title: "Hiệu hai xúc xắc", url: "Game_ Hiệu Hai Xúc Xắc.html", category: "Trò chơi học tập", icon: "fa-dice" },
-            { title: "Đường đi Euler", url: "HLTT_DDEuler.html", category: "Trò chơi học tập", icon: "fa-route" },
-            { title: "Đường đi Euler (bản mới)", url: "HLTT_DDEuler_v2.html", category: "Trò chơi học tập", icon: "fa-route" },
+   loai : "on-tap" | "bai-giang" | "mo-phong" | "tro-choi" | "trac-nghiem"
+   lop  : 10 hoặc 11
+   mach : "ds" Đại số và giải tích (xanh dương)
+          "lg" Lượng giác (tím)
+          "hh" Hình học (xanh lục)
+          "tk" Thống kê và xác suất (đỏ gạch)
+   hinh : tên hình minh họa, bỏ trống thì trang tự chọn hình theo mạch.
+          Đang có: elip hypebol parabol conic tamthuc bpt ptcan loga
+          daoham taphop zeno hslg ptlg daugt thuytrieu tdvecto vecto
+          ddm songsong giaotuyen ttam ptan qtdem hct newton kgm xs
+          xucxac euler euler2 hinhchop onthi olympic
+   mota : một câu ngắn (không bắt buộc với bài giảng)
+   ============================================================ */
+const DANH_SACH_HOC_LIEU = [
+  // ÔN TẬP
+  { loai: "on-tap", lop: 10, mach: "ds", hinh: "onthi",   title: "Học kì 1, Toán 10", url: "OnTap_HK1_Toan10.html", mota: "Luyện từng dạng, luyện đề, bấm máy tính" },
+  { loai: "on-tap", lop: 11, mach: "lg", hinh: "ptlg",    title: "Học kì 1, Toán 11", url: "OnTap_HK1_Toan11.html", mota: "Luyện từng dạng, luyện đề, công thức" },
+  { loai: "on-tap", lop: 11, mach: "tk", hinh: "olympic", title: "Olympic Toán 11",   url: "Olympic11_MucLuc.html", mota: "Luyện dạng, lời giải, chuyện toán" },
 
-            // NHÓM 4: BÀI TẬP & TRẮC NGHIỆM
-            { title: "Trắc nghiệm Đạo hàm", url: "BT_TrNg_DaoHam.html", category: "Kiểm tra & Đánh giá", icon: "fa-check-double" },
-            { title: "Trắc nghiệm Dấu GTLG", url: "BT_TrNg_DauGTLG.html", category: "Kiểm tra & Đánh giá", icon: "fa-check-double" },
+  // BÀI GIẢNG
+  { loai: "bai-giang", lop: 10, mach: "ds", hinh: "tamthuc", title: "Dấu của tam thức bậc hai", url: "BaiGiangDauTTB2.html" },
+  { loai: "bai-giang", lop: 10, mach: "ds", hinh: "bpt",     title: "Giải bất phương trình bậc hai", url: "BaiGiang_GBPTB2.html" },
+  { loai: "bai-giang", lop: 10, mach: "ds", hinh: "ptcan",   title: "Phương trình quy về phương trình bậc hai", url: "BaiGiang_PTQVPTB2.html" },
+  { loai: "bai-giang", lop: 11, mach: "ds", hinh: "loga",    title: "Phép tính lôgarit", url: "BaiGiang_PhepTinhLogarit.html" },
 
-            // NHÓM 5: BÀI GIẢNG
-            { title: "Bài Giảng Số đặc trưng trung tâm", url: "BaiGiangSoDacTrungTrungTam.html", category: "Bài giảng", icon: "fa-chart-simple" },
-            { title: "Bài Giảng Số đặc trưng phân tán", url: "BaiGiangSoDacTrungPhanTan.html", category: "Bài giảng", icon: "fa-chart-pie" },
-            { title: "Bài Giảng Elip", url: "BaiGiangElip.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Hypebol", url: "BaiGiangHypebol.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Parabol", url: "BaiGiangParabol.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Dấu của tam thức bậc hai", url: "BaiGiangDauTTB2.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Giải bất phương trình bậc hai", url: "BaiGiang_GBPTB2.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Phương trình quy về phương trình bậc hai", url: "BaiGiang_PTQVPTB2.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Quy tắc đếm", url: "BaiGiangQuytacdem.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Hoán vị - Chỉnh hợp - Tổ hợp", url: "BaiGiangHoanChinhTo.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Nhị thức Newton", url: "BaiGiangNhiThucNewton.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Tọa độ của Vectơ", url: "BaiGiangToadovecto.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Không gian mẫu và Biến cố", url: "BaiGiang_KGM_Bienco.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Xác suất của biến cố", url: "BaiGiang_XSBienCo.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Hàm số lượng giác", url: "BaiGiangHSLG.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Phương trình lượng giác", url: "BaiGiangPTLG.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Điểm, Đường thẳng và Mặt phẳng", url: "BaiGiang_DiemDuongMat.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Bài Giảng Hai đường thẳng song song", url: "BaiGiang_2DTSS.html", category: "Bài giảng", icon: "fa-circle-nodes" },
-            { title: "Phép tính lôgarit", url: "BaiGiang_PhepTinhLogarit.html", category: "Bài giảng", icon: "fa-circle-nodes" },
+  { loai: "bai-giang", lop: 11, mach: "lg", hinh: "hslg", title: "Hàm số lượng giác", url: "BaiGiangHSLG.html" },
+  { loai: "bai-giang", lop: 11, mach: "lg", hinh: "ptlg", title: "Phương trình lượng giác cơ bản", url: "BaiGiangPTLG.html" },
 
-            // NHÓM 6: ÔN TẬP KIỂM TRA
-            { title: "Ôn tập HK1 Toán 10 (luyện dạng, luyện đề, bấm máy)", url: "OnTap_HK1_Toan10.html", category: "Ôn tập kiểm tra", icon: "fa-clipboard-check" },
-            { title: "Ôn tập HK1 Toán 11 (luyện dạng, luyện đề, công thức)", url: "OnTap_HK1_Toan11.html", category: "Ôn tập kiểm tra", icon: "fa-clipboard-check" },
-            { title: "Luyện dạng Olympic Toán 11 (luyện dạng, lời giải, chuyện toán)", url: "Olympic11_MucLuc.html", category: "Ôn tập kiểm tra", icon: "fa-trophy" },
-        ];
+  { loai: "bai-giang", lop: 10, mach: "hh", hinh: "tdvecto",  title: "Tọa độ của vectơ", url: "BaiGiangToadovecto.html" },
+  { loai: "bai-giang", lop: 10, mach: "hh", hinh: "elip",     title: "Đường elip", url: "BaiGiangElip.html" },
+  { loai: "bai-giang", lop: 10, mach: "hh", hinh: "hypebol",  title: "Đường hypebol", url: "BaiGiangHypebol.html" },
+  { loai: "bai-giang", lop: 10, mach: "hh", hinh: "parabol",  title: "Đường parabol", url: "BaiGiangParabol.html" },
+  { loai: "bai-giang", lop: 11, mach: "hh", hinh: "ddm",      title: "Điểm, đường thẳng và mặt phẳng", url: "BaiGiang_DiemDuongMat.html" },
+  { loai: "bai-giang", lop: 11, mach: "hh", hinh: "songsong", title: "Hai đường thẳng song song", url: "BaiGiang_2DTSS.html" },
 
-        /**
-         * ============================================================
-         * KHU VỰC XỬ LÝ TỰ ĐỘNG (KHÔNG CẦN CHỈNH SỬA)
-         * ============================================================
-         */
-        const mainGrid = document.getElementById('main-grid');
+  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "ttam",   title: "Số đặc trưng đo xu thế trung tâm", url: "BaiGiangSoDacTrungTrungTam.html" },
+  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "ptan",   title: "Số đặc trưng đo mức độ phân tán", url: "BaiGiangSoDacTrungPhanTan.html" },
+  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "qtdem",  title: "Quy tắc cộng và quy tắc nhân", url: "BaiGiangQuytacdem.html" },
+  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "hct",    title: "Hoán vị, chỉnh hợp, tổ hợp", url: "BaiGiangHoanChinhTo.html" },
+  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "newton", title: "Nhị thức Newton", url: "BaiGiangNhiThucNewton.html" },
+  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "kgm",    title: "Không gian mẫu và biến cố", url: "BaiGiang_KGM_Bienco.html" },
+  { loai: "bai-giang", lop: 10, mach: "tk", hinh: "xs",     title: "Xác suất của biến cố", url: "BaiGiang_XSBienCo.html" },
 
-        // 1. Nhóm các học liệu theo category
-        const groups = DANH_SACH_HOC_LIEU.reduce((acc, item) => {
-            if (!acc[item.category]) acc[item.category] = [];
-            acc[item.category].push(item);
-            return acc;
-        }, {});
+  // MÔ PHỎNG VÀ CÔNG CỤ
+  { loai: "mo-phong", lop: 10, mach: "ds", hinh: "taphop",    title: "Hợp, giao, hiệu hai tập hợp", url: "HLTT_TapHop.html", mota: "Vẽ nháp trên trục số rồi nhập kết quả" },
+  { loai: "mo-phong", lop: 10, mach: "ds", hinh: "tamthuc",   title: "Xét dấu tam thức bậc hai", url: "HLTT_CCXetDauTTB2.html", mota: "Đổi hệ số, xem đồ thị và bảng xét dấu" },
+  { loai: "mo-phong", lop: 10, mach: "hh", hinh: "conic",     title: "Mặt cắt hình nón", url: "ConicSection.html", mota: "Nghiêng mặt phẳng cắt để tạo ba đường conic" },
+  { loai: "mo-phong", lop: 11, mach: "lg", hinh: "daugt",     title: "Dấu của giá trị lượng giác", url: "HLTT_XetDauGTLG.html", mota: "Kéo điểm M trên đường tròn lượng giác" },
+  { loai: "mo-phong", lop: 11, mach: "lg", hinh: "thuytrieu", title: "Thủy triều", url: "TuongTacMucNuoc.html", mota: "Mực nước lên xuống theo hàm số sin" },
+  { loai: "mo-phong", lop: 11, mach: "ds", hinh: "zeno",      title: "Achilles và rùa", url: "AsinVaRua.html", mota: "Nghịch lí Zeno qua cấp số nhân lùi vô hạn" },
+  { loai: "mo-phong", lop: 11, mach: "hh", hinh: "giaotuyen", title: "Tìm giao tuyến, bài 1", url: "HLTT_BT_GiaoTuyen.html", mota: "Xoay hình chóp S.ABC, điểm M và N trên cạnh bên" },
+  { loai: "mo-phong", lop: 11, mach: "hh", hinh: "hinhchop",  title: "Tìm giao tuyến, bài 2", url: "HLTT_BT2_GiaoTuyen.html", mota: "Xoay hình chóp S.ABC, điểm D và E trên cạnh đáy" },
 
-        // 2. Vẽ giao diện
-        Object.keys(groups).forEach(catName => {
-            const groupData = groups[catName];
-            
-            // Tạo thẻ Card cho danh mục
-            const card = document.createElement('div');
-            card.className = "bg-white rounded-2xl p-6 card-shadow border border-slate-100 flex flex-col";
-            
-            // Tiêu đề danh mục
-            card.innerHTML = `
-                <h2 class="text-lg font-bold text-slate-800 mb-4 pb-2 border-b border-slate-50 flex items-center">
-                    <span class="w-2 h-6 bg-sky-500 rounded-full mr-2"></span>
-                    ${catName}
-                </h2>
-                <ul class="space-y-2 flex-1">
-                    ${groupData.map(item => `
-                        <li>
-                            <a href="${item.url}" class="group flex items-center p-2 rounded-lg hover:bg-sky-50 transition-all">
-                                <i class="fa-solid ${item.icon} w-8 text-slate-400 group-hover:text-sky-500 transition-colors"></i>
-                                <span class="text-slate-600 group-hover:text-sky-700 font-medium">${item.title}</span>
-                            </a>
-                        </li>
-                    `).join('')}
-                </ul>
-            `;
-            
-            mainGrid.appendChild(card);
-        });
-    </script>
+  // TRÒ CHƠI
+  { loai: "tro-choi", lop: 10, mach: "hh", hinh: "vecto",  title: "Hải trình an toàn", url: "TroChoiVecTo.html", mota: "Cộng vectơ để lái tàu về bến" },
+  { loai: "tro-choi", lop: 10, mach: "tk", hinh: "xucxac", title: "Hiệu hai xúc xắc", url: "Game_ Hiệu Hai Xúc Xắc.html", mota: "Gieo nhiều lần, so tần suất với xác suất" },
+  { loai: "tro-choi", lop: 11, mach: "lg", hinh: "euler",  title: "Đường đi Euler", url: "HLTT_DDEuler_v2.html", mota: "Năm màn vẽ một nét qua mọi cạnh" },
 
-    <footer class="max-w-6xl mx-auto text-center py-10 text-slate-400 text-sm">
-        <p>© 2026 - Kho học liệu của Linh | Đã tối ưu hóa cho giảng dạy</p>
-    </footer>
+  // TRẮC NGHIỆM
+  { loai: "trac-nghiem", lop: 11, mach: "lg", hinh: "daugt",  title: "Dấu của giá trị lượng giác", url: "BT_TrNg_DauGTLG.html", mota: "Mười câu, có chấm điểm" },
+  { loai: "trac-nghiem", lop: 11, mach: "ds", hinh: "daoham", title: "Đạo hàm", url: "BT_TrNg_DaoHam.html", mota: "Mười câu quy tắc và công thức" },
+];
 
+/* ========== TỪ ĐÂY TRỞ XUỐNG TRANG TỰ XỬ LÍ, KHÔNG CẦN SỬA ========== */
+/* Bộ hình minh họa toán học, khung 120 x 80. Nét trắng là hình chính, class "m" là nét phụ mờ, "v" là phần nhấn vàng, "d" là điểm. */
+var HINH=(function(){
+  function P(f,a,b,n){var s='',i,p;n=n||48;for(i=0;i<=n;i++){p=f(a+(b-a)*i/n);s+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return s}
+  function p(d,c){return '<path d="'+d+'"'+(c?' class="'+c+'"':'')+'/>'}
+  function d(x,y,r){return '<circle class="d" cx="'+x+'" cy="'+y+'" r="'+(r||3.2)+'"/>'}
+  function o(x,y,r,c){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"'+(c?' class="'+c+'"':'')+'/>'}
+  function mt(x1,y1,x2,y2){var a=Math.atan2(y2-y1,x2-x1),q=7;return 'M'+x1+' '+y1+'L'+x2+' '+y2+'M'+(x2-q*Math.cos(a-.45)).toFixed(1)+' '+(y2-q*Math.sin(a-.45)).toFixed(1)+'L'+x2+' '+y2+'L'+(x2-q*Math.cos(a+.45)).toFixed(1)+' '+(y2-q*Math.sin(a+.45)).toFixed(1)}
+  function xx(x,y,n){var k={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]}[n];
+    return '<rect x="'+(x-17)+'" y="'+(y-17)+'" width="34" height="34" rx="6"/>'+k.map(function(t){return d(x+t[0]*8.5,y+t[1]*8.5,2.9)}).join('')}
+  var truc=p('M6 40H114M60 6V74','m'),i,j,s;
+  var H={};
+  H.elip=truc+'<ellipse cx="60" cy="40" rx="42" ry="26"/>'+p('M27 40L78 16.500L93 40','v')+d(27,40)+d(93,40)+d(78,16.5);
+  H.hypebol=p('M12 8L108 72M108 8L12 72','m')+p(P(function(t){return[60+20*Math.cosh(t),40+13.3*Math.sinh(t)]},-1.55,1.55))+p(P(function(t){return[60-20*Math.cosh(t),40+13.3*Math.sinh(t)]},-1.55,1.55))+d(36,40)+d(84,40);
+  H.parabol=p('M10 40H114','m')+p('M29 6V74','v')+p(P(function(t){return[36+t*t/28,40+t]},-34,34))+d(43,40)+p('M29 12H64L43 40','v')+d(64,12);
+  H.conic=p('M60 6L28 68M60 6L92 68')+'<ellipse cx="60" cy="68" rx="32" ry="7"/>'+'<ellipse class="v" cx="61" cy="42" rx="19" ry="6.500" transform="rotate(-20 61 42)"/>'+d(60,6,2.6);
+  H.tamthuc=p('M6 50H114','m')+p(P(function(x){return[x,66-(66-8)*Math.pow((x-60)/44,2)]},16,104))+p(P(function(x){return[x,66-58*Math.pow((x-60)/44,2)]},37,83),'v')+d(37,50)+d(83,50);
+  H.bpt=p(P(function(x){return[x,50-42*Math.pow((x-60)/34,2)+0]},26,94),'m')+p('M6 62H114')+p('M42 62H78','v')+p('M46 55H42V69H46M74 55H78V69H74','v');
+  H.ptcan=p('M8 68H114M18 76V6','m')+p(P(function(x){return[x,68-6.2*Math.sqrt(x-26)]},26,112,80))+p('M22 74L82 6','v')+d(56.5,34.8);
+  H.loga=p('M8 52H114M34 76V6','m')+p('M12 74L80 6','m')+p(P(function(x){return[x,52-19*Math.log((x-34)/20)]},39,112,70))+d(54,52)+d(88.4,33);
+  H.daoham=p('M8 68H114M16 76V6','m')+p(P(function(x){return[x,46+20*Math.sin((x-30)/17)]},18,112,70))+p('M56 74.500L106 24.500','v')+d(74,56.5);
+  H.taphop=o(46,40,27)+o(74,40,27)+'<path class="to" d="M60 17A27 27 0 0 1 60 63A27 27 0 0 1 60 17Z"/>';
+  s='';var x=10,w=50;for(i=0;i<5;i++){s+='<path d="M'+x+' '+(62)+'V'+(62-w)+'H'+(x+w)+'V62"'+(i==0?'':'')+'/>';x+=w;w/=2}
+  H.zeno=p('M6 62H114','m')+s+d(110,62);
+  H.hslg=p('M4 40H116','m')+o(26,40,20)+p('M26 40L40 26','v')+p('M40 26H58','m')+p(P(function(x){return[x,40-20*Math.sin((x-50)/10.500)]},50,116,80),'v')+d(40,26);
+  H.ptlg=p('M4 46H116','m')+p(P(function(x){return[x,46-26*Math.sin((x-8)/10.500)]},4,116,90))+p('M4 30H116','v')+[14.9,33.1+1,80.9,100.1].map(function(q){return d(q,30)}).join('');
+  H.daugt=p('M60 4V76M22 40H98','m')+o(60,40,30)+p('M60 40L83 21','v')+d(83,21)+p('M40 25h10M45 20v10M64 21h10M69 16v10M40 55h10M70 55h10','n');
+  H.thuytrieu=[24,42,60].map(function(y,k){return p(P(function(x){return[x,y-9*Math.sin((x+k*16)/11)]},4,116,90),k==0?'v':k==2?'m':'')}).join('')+d(24.5,15.6);
+  H.tdvecto=p('M18 6V74M6 62H114','m')+p('M38 62V58M58 62V58M78 62V58M98 62V58M18 42H22M18 22H22','m')+p(mt(38,50,98,16))+p('M38 50H98V16','v');
+  H.vecto=p(mt(18,64,78,64))+p(mt(18,64,42,18))+p('M42 18H102L78 64','m')+p(mt(18,64,102,18),'v');
+  H.ddm=p('M8 58L36 32H112L84 58Z')+p('M62 45V6')+p('M62 58V76','')+p('M62 45V58','m')+d(62,45)+p('M34 50L86 38','v');
+  H.songsong=p('M8 70L34 46H112L86 70Z','m')+p('M22 62L100 50','v')+p('M22 30L100 18','v')+p('M22 30V62M100 18V50','m')+d(22,62)+d(100,50)+d(22,30)+d(100,18);
+  H.giaotuyen=p('M10 60L42 38H112L80 60Z')+p('M50 74V24L74 6V56Z')+p('M50 60L74 38','v')+d(50,60)+d(74,38);
+  H.ttam=p('M10 56H110')+[[22,1],[40,2],[58,3],[76,2],[100,1]].map(function(t){var z='';for(var k=0;k<t[1];k++)z+=o(t[0],47-k*13,5);return z}).join('')+'<path class="to" d="M58 58L67 74H49Z"/>';
+  H.ptan=p('M8 68H112','m')+p('M14 38H36M84 38H108M14 30V46M108 30V46')+'<rect x="36" y="22" width="48" height="32"/>'+p('M56 22V54','v');
+  H.qtdem=p('M14 40L52 18M14 40L52 62M52 18L100 8M52 18L100 28M52 62L100 52M52 62L100 72')+p('M14 40L52 62L100 52','v')+[[14,40],[52,18],[52,62],[100,8],[100,28],[100,52],[100,72]].map(function(t){return d(t[0],t[1])}).join('');
+  H.hct=[20,47,74,101].map(function(q){return o(q,50,10)}).join('')+p('M20 35C26 14 41 14 47 35M47 35C56 8 92 8 101 35','v')+p('M74 65C68 78 26 78 20 65','m');
+  s='';for(i=0;i<5;i++)for(j=0;j<=i;j++){s+=(i==4||j==0||j==i)?o(60+(j-i/2)*20,10+i*15,5.500):d(60+(j-i/2)*20,10+i*15,5.500)}
+  H.newton=s;
+  H.kgm=xx(34,40,5)+p(P(function(t){return[86+20*Math.cos(t),40+20*Math.sin(t)]},0,6.3))+o(86,40,14,'m')+p('M86 32v16M80 36l6-4','v');
+  s='';for(i=0;i<6;i++)for(j=0;j<6;j++)s+='<rect x="'+(27+i*11.2).toFixed(1)+'" y="'+(6+j*11.2).toFixed(1)+'" width="9" height="9" rx="1.500"'+(i+j==5?' class="to"':' class="m"')+'/>';
+  H.xs=s;
+  H.xucxac=xx(34,42,6)+xx(86,42,2)+p('M55 42h10','v');
+  H.euler=p('M36 74V34H84V74ZM36 34L60 8L84 34')+p('M36 74L84 34M36 34L84 74','v')+[[36,74],[84,74],[36,34],[84,34],[60,8]].map(function(t){return d(t[0],t[1],4)}).join('');
+  H.hinhchop=p('M60 6L22 52L70 74L100 48L60 6L70 74')+p('M22 52L100 48','m')+p('M46 63L58.500 50.100L60 6','v')+p('M46 63L58.500 50.100L60 6Z','v')+d(46,63)+d(58.5,50.1)+d(60,6);
+  H.euler2=p('M60 6L18 72H102Z')+p('M39 39H81L60 72Z','v')+[[60,6],[18,72],[102,72],[39,39],[81,39],[60,72]].map(function(t){return d(t[0],t[1],4)}).join('');
+  s='';for(i=0;i<4;i++)for(j=0;j<4;j++)s+=(j==[1,3,0,2][i])?d(52+j*13,19+i*14,4.300):o(52+j*13,19+i*14,4.300);
+  H.onthi='<rect x="26" y="4" width="76" height="72" rx="5"/>'+s+[19,33,47,61].map(function(y){return p('M34 '+y+'h8','m')}).join('');
+  function koch(a,b,n){if(!n)return'L'+b[0].toFixed(1)+' '+b[1].toFixed(1);var u=[(b[0]-a[0])/3,(b[1]-a[1])/3],c=[a[0]+u[0],a[1]+u[1]],e=[a[0]+2*u[0],a[1]+2*u[1]],k=Math.sqrt(3)/2,t=[c[0]+u[0]/2+k*u[1],c[1]+u[1]/2-k*u[0]];return koch(a,c,n-1)+koch(c,t,n-1)+koch(t,e,n-1)+koch(e,b,n-1)}
+  var A=[60,3],B=[92,58],C=[28,58];
+  H.olympic=p('M60 3'+koch(A,B,3)+koch(B,C,3)+koch(C,A,3)+'Z')+p('M60 3'+koch(A,B,1)+koch(B,C,1)+koch(C,A,1)+'Z','v');
+  return H;
+})();
+
+(function(){
+  const MACH={ds:'Đại số và giải tích',lg:'Lượng giác',hh:'Hình học',tk:'Thống kê và xác suất'}, MACDINH={ds:'tamthuc',lg:'hslg',hh:'ddm',tk:'kgm'};
+  const $=function(s,g){return (g||document).querySelector(s)}, het=function(s,g){return Array.prototype.slice.call((g||document).querySelectorAll(s))};
+  const hinh=function(x){return '<svg class="hinh" viewBox="0 0 120 80" aria-hidden="true">'+(HINH[x.hinh]||HINH[MACDINH[x.mach]]||'')+'</svg>'};
+  const lam=function(s){return s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/[\u0300-\u036f]/g,'')};
+  const duong=function(x){return encodeURI(x.url)};
+  const chi=function(l){return DANH_SACH_HOC_LIEU.filter(function(x){return x.loai===l})};
+  const nhan=function(x){return ' data-lop="'+x.lop+'" data-tu="'+lam(x.title+' '+(x.mota||'')+' '+MACH[x.mach]+' lop '+x.lop)+'"'};
+
+  $('#on-tap .tu').innerHTML=chi('on-tap').map(function(x){return '<a class="cuon luoi '+x.mach+'" href="'+duong(x)+'"'+nhan(x)+'>'+hinh(x)+'<h3>'+x.title+'</h3><p>'+(x.mota||'')+'</p></a>'}).join('');
+  $('#bai-giang .vo').innerHTML=['ds','hh','lg','tk'].map(function(m){
+    const b=chi('bai-giang').filter(function(x){return x.mach===m}); if(!b.length)return '';
+    return '<div class="nhom c-'+m+'"><h3>'+MACH[m]+'</h3>'+b.map(function(x){return '<a href="'+duong(x)+'"'+nhan(x)+'><span class="o '+m+'">'+hinh(x)+'</span><b>'+x.title+'</b><small>Lớp '+x.lop+'</small></a>'}).join('')+'</div>'}).join('');
+  ['mo-phong','tro-choi','trac-nghiem'].forEach(function(l){
+    $('#'+l+' .tamluoi').innerHTML=chi(l).map(function(x){return '<a class="tam" href="'+duong(x)+'"'+nhan(x)+'><span class="o luoi '+x.mach+'">'+hinh(x)+'</span><h3>'+x.title+'</h3><p>'+(x.mota?x.mota+'. ':'')+'<span>Lớp '+x.lop+'</span></p></a>'}).join('')});
+
+  /* Tìm kiếm và lọc theo lớp */
+  let lop='';
+  function loc(){
+    const q=lam($('#o-tim').value.trim()).split(/\s+/); let n=0;
+    het('[data-tu]').forEach(function(a){const ok=(!lop||a.getAttribute('data-lop')===lop)&&q.every(function(t){return a.getAttribute('data-tu').indexOf(t)>=0});a.hidden=!ok;if(ok)n++});
+    het('.nhom,.muc').forEach(function(g){g.hidden=!$('[data-tu]:not([hidden])',g)});
+    $('#dem').textContent=n+' học liệu'; $('#trong').hidden=n>0;
+  }
+  $('#o-tim').addEventListener('input',loc);
+  $('#o-tim').addEventListener('keydown',function(k){if(k.key==='Enter'){this.blur();const d=$('.muc:not([hidden])');if(d)d.scrollIntoView()}});
+  function chonLop(l){lop=l;het('#loc button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lop')===l)});loc()}
+  het('#loc button').forEach(function(b){b.addEventListener('click',function(){chonLop(b.getAttribute('data-lop'))})});
+  $('#trong button').addEventListener('click',function(){$('#o-tim').value='';chonLop('')});
+  loc();
+
+  /* Hình conic: r = p / (1 - e cos t), tiêu điểm F, đường chuẩn x = -p/e */
+  const LOAI=[['Đường tròn',0,'ConicSection.html','Mở mô phỏng'],['Elip',.6,'BaiGiangElip.html','Mở bài giảng'],['Parabol',1,'BaiGiangParabol.html','Mở bài giảng'],['Hypebol',1.4,'BaiGiangHypebol.html','Mở bài giảng']];
+  const ve=$('#ve'), thanh=$('#e'); let e=.6, chay=0;
+  $('#loai').innerHTML=LOAI.map(function(l){return '<button type="button">'+l[0]+'</button>'}).join('');
+  function so(x){return x.toFixed(2).replace('.',',')}
+  function veLai(){
+    const W=ve.clientWidth||600,H=ve.clientHeight||360,p=Math.min(H*.27,W*.17),fx=W*.36,fy=H*.5;
+    ve.setAttribute('viewBox','0 0 '+W+' '+H);
+    let s='<path d="M0 '+fy+'H'+W+'" stroke="#fff" stroke-opacity=".4" stroke-width="1.500"/>', d='', but=false;
+    const N=720;
+    for(let i=0;i<=N;i++){
+      const t=2*Math.PI*i/N, m=1-e*Math.cos(t);
+      if(Math.abs(m)<.012){but=false;continue}
+      const r=p/m, x=fx+r*Math.cos(t), y=fy-r*Math.sin(t);
+      if(Math.abs(x)>W*6||Math.abs(y)>H*8){but=false;continue}
+      if(but&&i>0&&(but>0)!==(m>0))d+='M'; else d+=but?'L':'M';
+      d+=x.toFixed(1)+' '+y.toFixed(1); but=m>0?1:-1;
+    }
+    const t0=1.92, r0=p/(1-e*Math.cos(t0)), mx=fx+r0*Math.cos(t0), my=fy-r0*Math.sin(t0), dx=e>.02?fx-p/e:-99;
+    s+='<path d="'+d+'" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>';
+    if(dx>14){
+      s+='<path d="M'+dx+' 0V'+H+'" stroke="#f8bd2f" stroke-width="2" stroke-dasharray="7 7"/><path d="M'+dx+' '+my+'H'+mx+'" stroke="#f8bd2f" stroke-width="2.500"/>';
+      s+='<text x="'+(dx-8)+'" y="'+(H-10)+'" text-anchor="end">Δ</text><circle cx="'+dx+'" cy="'+my+'" r="4" fill="#f8bd2f"/><text x="'+(dx-9)+'" y="'+(my+5)+'" text-anchor="end">H</text>';
+    }
+    s+='<path d="M'+fx+' '+fy+'L'+mx+' '+my+'" stroke="#f8bd2f" stroke-width="2.500"/><circle cx="'+fx+'" cy="'+fy+'" r="6" fill="#f8bd2f"/><circle cx="'+mx+'" cy="'+my+'" r="6" fill="#f8bd2f"/>';
+    s+='<text x="'+(fx+10)+'" y="'+(fy+22)+'">F</text><text x="'+mx+'" y="'+(my-13)+'" text-anchor="middle">M</text>';
+    if(dx>14&&W>420)s+='<text x="'+(W-4)+'" y="24" text-anchor="end">MF : MH = e</text>';
+    ve.innerHTML=s;
+    const k=e<.02?0:e<.995?1:e<=1.005?2:3;
+    $('#ten-conic').textContent=LOAI[k][0]+', e = '+(k===0?'0':k===2?'1':so(e));
+    $('#mo-conic').textContent=LOAI[k][3]; $('#mo-conic').href=LOAI[k][2];
+    het('#loai button').forEach(function(b,i){b.setAttribute('aria-pressed',i===k)});
+  }
+  thanh.addEventListener('input',function(){cancelAnimationFrame(chay);e=+thanh.value;if(Math.abs(e-1)<.025)e=1;if(e<.025)e=0;veLai()});
+  het('#loai button').forEach(function(b,i){b.addEventListener('click',function(){
+    cancelAnimationFrame(chay);const a=e,z=LOAI[i][1],t0=Date.now(),tinh=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+    (function buoc(){const k=tinh?1:Math.min(1,(Date.now()-t0)/600);e=k===1?z:a+(z-a)*(1-Math.pow(1-k,3));thanh.value=e;veLai();if(k<1)chay=requestAnimationFrame(buoc)})()})});
+  window.addEventListener('resize',veLai); veLai();
+})();
+</script>
 </body>
 </html>

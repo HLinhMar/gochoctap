@@ -1,373 +1,138 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học liệu 3D: Tìm Giao Tuyến Của Hai Mặt Phẳng</title>
-    <style>
-        body { margin: 0; background-color: #f8fafc; font-family: 'Segoe UI', Arial, sans-serif; overflow: hidden; }
-        
-        /* Bảng điều khiển bên trái */
-        #ui-panel {
-            position: absolute; top: 10px; left: 10px; width: 340px;
-            background: rgba(255, 255, 255, 0.98); padding: 15px;
-            border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-            z-index: 1000; border: 1px solid #e2e8f0;
-            max-height: 95vh; overflow-y: auto;
-        }
-
-        h2 { margin: 0 0 10px 0; font-size: 16px; color: #1e293b; border-bottom: 2px solid #3b82f6; padding-bottom: 5px; }
-        .problem-text { font-size: 13px; color: #334155; line-height: 1.5; background: #f1f5f9; padding: 10px; border-radius: 6px; margin-bottom: 15px; }
-        
-        .control-group { margin-bottom: 15px; }
-        .group-title { font-size: 12px; font-weight: bold; color: #64748b; text-transform: uppercase; margin-bottom: 8px; display: block; }
-        
-        /* Sliders */
-        .slider-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: bold; }
-        input[type="range"] { width: 160px; cursor: pointer; accent-color: #d97706; }
-
-        /* Nút bấm câu hỏi */
-        .btn-list { display: flex; flex-direction: column; gap: 6px; }
-        button {
-            padding: 10px; border: 1px solid #cbd5e1; background: #fff;
-            border-radius: 6px; cursor: pointer; font-weight: bold; color: #475569;
-            text-align: left; transition: 0.2s; font-size: 13px;
-        }
-        button:hover { background: #f8fafc; border-color: #3b82f6; color: #3b82f6; }
-        button.active { background: #3b82f6; color: #fff; border-color: #3b82f6; }
-
-        /* Nhãn đỉnh nổi */
-        .label {
-            position: absolute; pointer-events: none; font-weight: bold;
-            font-size: 16px; color: #000; text-shadow: 0 0 4px white, 0 0 4px white;
-            z-index: 500; transform: translate(-50%, -50%);
-        }
-
-        #loading { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-weight: bold; color: #64748b; font-size: 18px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tìm giao tuyến, bài 2, Toán 11</title>
+<meta name="description" content="Hình chóp S.ABC với hai điểm trên cạnh đáy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e6f63'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ===== Giao diện chung cho mô phỏng, công cụ, trò chơi ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff}.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb}.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2}.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:30px;color:var(--c)}h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.gd-thanh{flex:none;background:var(--cd);color:#fff}
+.gd-thanh>div{padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd)}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}.gd-thanh span{font-size:15px;opacity:.9}
+.khung{flex:none;display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 56px)}
+.ten{padding:26px 28px 0}.ten p{margin-top:8px;color:var(--phu)}
+.bang{grid-column:1;padding:8px 28px 28px;overflow-y:auto}
+.san{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;background-color:var(--cd);background-image:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.san.sang{background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;border-left:1px solid var(--vien)}
+.san canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghi{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font-size:14.5px;line-height:1.45;pointer-events:none}.sang .ghi{color:var(--phu)}
+.toan{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.12em}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-style:normal;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px 1px}.ps>:last-child{padding:1px 4px 0}
+.ct{background:var(--ct);border-radius:6px;padding:14px 16px;font-size:20px;margin:14px 0;overflow-x:auto}
+.nut{display:inline-block;border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:12px 20px;min-height:48px;line-height:1.3;white-space:nowrap}
+.nut:hover{background:var(--cd)}.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.nut.phu:hover{background:var(--ct)}
+.hang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.chon{display:grid;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon.ngang{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon button{border:0;background:none;padding:10px 14px;min-height:46px;text-align:left;border-top:1px solid var(--vien);line-height:1.35}.chon button:first-child{border-top:0}
+.chon.ngang button{text-align:center;border-top:0;border-left:1px solid var(--vien);padding:8px 6px}.chon.ngang button:first-child{border-left:0}
+.chon button:hover{background:var(--ct)}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.keo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:12px;align-items:center;min-height:46px}.keo output,.keo b{font-weight:700;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tich{display:flex;align-items:center;min-height:46px;cursor:pointer}.tich input{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--c)}
+.to{font:800 34px/1.1 var(--fd);color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--vien);padding:8px 6px;text-align:center;font-weight:600}
+.bao{min-height:26px;margin-top:12px;font-weight:600}.bao.d{color:var(--dung)}.bao.s{color:var(--sai)}
+@media(max-width:860px){
+ .khung{display:flex;flex-direction:column;height:auto}
+ .ten{padding:18px 16px 14px}.ten p{font-size:15.5px;margin-top:4px}h1{font-size:26px}
+ .san,.san.sang{position:-webkit-sticky;position:sticky;top:0;z-index:3;height:46vh;min-height:310px;max-height:480px;flex:none;border-left:0}
+ .bang{padding:14px 16px 36px;overflow:visible}.gd-thanh>div{padding:0 16px}
+ .ghi{left:12px;bottom:8px;font-size:13.5px}h2{margin:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
-<body>
+<body class="hh">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 11</span></div></div>
+<main class="khung">
+<div class="ten"><h1>Tìm giao tuyến, bài 2</h1><p>Hình chóp S.ABC với hai điểm trên cạnh đáy.</p></div>
+<div class="san" style="cursor:grab"><canvas id="cv"></canvas><p class="ghi">Kéo để xoay hình. Cạnh bị khuất tự đổi thành nét đứt.</p></div>
+<div class="bang">
+  <p style="margin-top:10px">Cho hình chóp S.ABC. Gọi D, E lần lượt là điểm thuộc cạnh AB, AC sao cho DE không song song với BC.</p>
+  <h2>Tìm giao tuyến</h2><div class="chon" id="cau"><button value="goc" aria-pressed=true>Hình ban đầu</button><button value="a">a) (SBD) và (SCE)</button><button value="b">b) (SDE) và (ABC)</button><button value="c">c) (SBE) và (SCD)</button><button value="d">d) (SDE) và (SBC)</button></div>
+  <div class="ct" id="giai" style="font-size:16px" aria-live="polite"></div>
+  <h2>Vị trí hai điểm</h2><div id="keo"></div>
+  <label class="tich"><input type="checkbox" id="mp" checked>Tô màu hai mặt phẳng</label>
+</div>
+</main>
+<script>
+/* Hàm dùng chung: chọn phần tử, viết số kiểu Việt Nam, canvas nét, kéo bằng chuột hoặc ngón tay */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function so(x,n){var t=(+x).toFixed(n===undefined?2:n);if(+t===0)t=t.replace('-','');return t.replace('.',',').replace('-','−')}
+function gon(x,n){var t=so(x,n===undefined?2:n);return t.indexOf(',')<0?t:t.replace(/,?0+$/,'')}
+function net(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,g=cv.getContext('2d');cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);return{g:g,W:r.width,H:r.height}}
+function keo(el,bat,di,tha){
+  function v(e){var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e,r=el.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  var dang=false,luc=0;
+  function b(e){if(e.touches)luc=Date.now();else if(e.button||Date.now()-luc<900)return;if(bat(v(e))===false)return;dang=true;if(e.cancelable)e.preventDefault()}
+  function d(e){if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()}
+  function t(e){if(!dang)return;dang=false;if(tha)tha(v(e))}
+  el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);
+  el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t);
+}
+function nhom(goc,ham){var ds=$$(goc+' button');ds.forEach(function(b){b.addEventListener('click',function(){ds.forEach(function(x){x.setAttribute('aria-pressed',x===b)});ham(b.value)})})}
+function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L=Math.hypot(x2-x1,y2-y1);if(L<2)return;g.strokeStyle=g.fillStyle=mau;g.lineWidth=day;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-q*.7*Math.cos(a),y2-q*.7*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-q*Math.cos(a-.45),y2-q*Math.sin(a-.45));g.lineTo(x2-q*Math.cos(a+.45),y2-q*Math.sin(a+.45));g.fill()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
-    <div id="loading">Đang tải mô hình 3D...</div>
-
-    <div id="ui-panel">
-        <h2>Xác định giao tuyến hai mặt phẳng</h2>
-        <div class="problem-text">
-            <b>Bài tập:</b> Cho hình chóp S.ABC. Gọi D và E lần lượt thuộc AB và AC sao cho DE không song song với BC. Tìm giao tuyến:
-        </div>
-
-        <div class="control-group">
-            <span class="group-title">Chọn câu hỏi để mô phỏng</span>
-            <div class="btn-list">
-                <button id="btn-default" class="active" onclick="setMode('default')">Hình chóp S.ABC gốc</button>
-                <button id="btn-a" onclick="setMode('a')">Câu a: (SBD) và (SCE)</button>
-                <button id="btn-b" onclick="setMode('b')">Câu b: (SDE) và (ABC)</button>
-                <button id="btn-c" onclick="setMode('c')">Câu c: (SBE) và (SCD)</button>
-                <button id="btn-d" onclick="setMode('d')">Câu d: (SDE) và (SBC)</button>
-            </div>
-        </div>
-
-        <div class="control-group">
-            <span class="group-title">Điều chỉnh vị trí điểm</span>
-            <div class="slider-row">
-                <span style="color: #d97706;">Điểm D (trên AB):</span>
-                <input type="range" id="slideD" min="0.15" max="0.85" step="0.01" value="0.6">
-            </div>
-            <div class="slider-row">
-                <span style="color: #d97706;">Điểm E (trên AC):</span>
-                <input type="range" id="slideE" min="0.15" max="0.85" step="0.01" value="0.3">
-            </div>
-        </div>
-
-        <div class="control-group">
-            <span class="group-title">Tùy chọn hiển thị</span>
-            <label style="font-size: 13px; cursor: pointer; font-weight: bold; color: #334155;">
-                <input type="checkbox" id="showPlanes" checked onchange="updateVisuals()"> Hiển thị mặt phẳng màu
-            </label>
-        </div>
-    </div>
-
-    <div id="lbl-S" class="label">S</div>
-    <div id="lbl-A" class="label">A</div>
-    <div id="lbl-B" class="label">B</div>
-    <div id="lbl-C" class="label">C</div>
-    <div id="lbl-D" class="label" style="color: #d97706;">D</div>
-    <div id="lbl-E" class="label" style="color: #d97706;">E</div>
-    <div id="lbl-I" class="label" style="color: #dc2626; display:none;">I</div>
-    <div id="lbl-K" class="label" style="color: #dc2626; display:none;">K</div>
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-
-    <script>
-        let scene, camera, renderer, controls, grid;
-        let dynamicObjects = [];
-        let mode = 'default';
-
-        // Tọa độ đỉnh cố định của hình chóp
-        // Chọn C nằm phía sau để đường AC trở thành nét đứt tự nhiên
-        const V = {
-            S: new THREE.Vector3(0, 5, 0),
-            A: new THREE.Vector3(-3, 0, 1),
-            B: new THREE.Vector3(3, 0, 2),
-            C: new THREE.Vector3(1, 0, -3)
-        };
-
-        // Các điểm thay đổi
-        let P = {
-            D: new THREE.Vector3(),
-            E: new THREE.Vector3(),
-            I: new THREE.Vector3(), // Giao điểm BE và CD
-            K: new THREE.Vector3()  // Giao điểm DE và BC
-        };
-
-        window.onload = function() {
-            try {
-                init();
-                updateVisuals();
-                document.getElementById('loading').style.display = 'none';
-                animate();
-            } catch (e) {
-                console.error(e);
-                document.getElementById('loading').innerText = "Lỗi khởi tạo: " + e.message;
-            }
-        };
-
-        function init() {
-            scene = new THREE.Scene();
-            scene.background = new THREE.Color(0xf1f5f9); // Nền xám nhạt
-
-            camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
-            camera.position.set(10, 8, 10);
-
-            renderer = new THREE.WebGLRenderer({ antialias: true });
-            renderer.setSize(window.innerWidth, window.innerHeight);
-            document.body.appendChild(renderer.domElement);
-
-            // Ánh sáng
-            scene.add(new THREE.AmbientLight(0xffffff, 0.7));
-            let dLight = new THREE.DirectionalLight(0xffffff, 0.5);
-            dLight.position.set(5, 10, 5);
-            scene.add(dLight);
-
-            // Lưới mặt sàn
-            grid = new THREE.GridHelper(20, 20, 0xcbd5e1, 0xe2e8f0);
-            scene.add(grid);
-
-            controls = new THREE.OrbitControls(camera, renderer.domElement);
-            controls.target.set(0, 1.5, 0);
-
-            // Gắn sự kiện thanh trượt
-            document.getElementById('slideD').oninput = updateVisuals;
-            document.getElementById('slideE').oninput = updateVisuals;
-
-            window.addEventListener('resize', onResize);
-        }
-
-        // Hàm tính giao điểm của 2 đoạn thẳng trên mặt phẳng xz (y=0)
-        function intersect2D(p1, p2, p3, p4) {
-            const x1 = p1.x, y1 = p1.z;
-            const x2 = p2.x, y2 = p2.z;
-            const x3 = p3.x, y3 = p3.z;
-            const x4 = p4.x, y4 = p4.z;
-
-            const denom = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
-            // Nếu mẫu số quá nhỏ -> Song song
-            if (Math.abs(denom) < 0.001) return null;
-
-            const t = ((x1 - x3) * (y3 - y4) - (y1 - y3) * (x3 - x4)) / denom;
-            return new THREE.Vector3(x1 + t * (x2 - x1), 0, y1 + t * (y2 - y1));
-        }
-
-        function updateVisuals() {
-            // Xóa toàn bộ vật thể động cũ
-            dynamicObjects.forEach(obj => scene.remove(obj));
-            dynamicObjects = [];
-            
-            document.getElementById('lbl-I').style.display = 'none';
-            document.getElementById('lbl-K').style.display = 'none';
-
-            // 1. Tính toán vị trí D, E dựa trên Slider
-            const rD = parseFloat(document.getElementById('slideD').value);
-            const rE = parseFloat(document.getElementById('slideE').value);
-
-            P.D.copy(V.A).lerp(V.B, rD);
-            P.E.copy(V.A).lerp(V.C, rE);
-
-            const showPlanes = document.getElementById('showPlanes').checked;
-
-            // 2. Vẽ bộ khung cơ bản của hình chóp
-            edge(V.S, V.A); edge(V.S, V.B); edge(V.S, V.C);
-            edge(V.A, V.B); edge(V.B, V.C); 
-            edge(V.A, V.C, true); // Nét đứt cho AC nằm phía sau
-
-            // 3. Vẽ 2 điểm D, E
-            point(P.D, 0xd97706); // Màu cam
-            point(P.E, 0xd97706);
-
-            // --- XỬ LÝ LOGIC TỪNG CÂU HỎI ---
-            
-            if (mode === 'default') {
-                // Chỉ hiện chóp và D, E
-                edge(P.D, P.E, true);
-            }
-            else if (mode === 'a') {
-                // (SBD) chính là (SAB), (SCE) chính là (SAC)
-                // Giao tuyến là SA
-                if(showPlanes) {
-                    face(V.S, V.A, V.B, 0x3b82f6); // (SAB) xanh lam
-                    face(V.S, V.A, V.C, 0x10b981); // (SAC) xanh lục
-                }
-                tube(V.S, V.A, 0xdc2626); // SA đỏ
-            }
-            else if (mode === 'b') {
-                // (SDE) và (ABC) -> Giao tuyến là DE
-                if(showPlanes) {
-                    face(V.S, P.D, P.E, 0xf59e0b); // (SDE) vàng cam
-                    face(V.A, V.B, V.C, 0x94a3b8); // Mặt đáy
-                }
-                tube(P.D, P.E, 0xdc2626);
-            }
-            else if (mode === 'c') {
-                // (SBE) và (SCD) -> Giao tuyến là SI (với I = BE giao CD)
-                let intersectI = intersect2D(V.B, P.E, V.C, P.D);
-                if(intersectI) {
-                    P.I.copy(intersectI);
-                    document.getElementById('lbl-I').style.display = 'block';
-                    point(P.I, 0xdc2626);
-                    
-                    edge(V.B, P.E, true);
-                    edge(V.C, P.D, true);
-
-                    if(showPlanes) {
-                        face(V.S, V.B, P.E, 0x8b5cf6); // Tím
-                        face(V.S, V.C, P.D, 0x0ea5e9); // Xanh nhạt
-                    }
-                    tube(V.S, P.I, 0xdc2626);
-                }
-            }
-            else if (mode === 'd') {
-                // (SDE) và (SBC) -> Giao tuyến là SK (với K = DE giao BC)
-                let intersectK = intersect2D(P.D, P.E, V.B, V.C);
-                
-                // Nếu K không quá xa (tránh lỗi đồ họa khi gần song song)
-                if(intersectK && intersectK.length() < 30) {
-                    P.K.copy(intersectK);
-                    document.getElementById('lbl-K').style.display = 'block';
-                    point(P.K, 0xdc2626);
-                    
-                    edge(P.E, P.K, true); // Kéo dài DE
-                    edge(V.C, P.K, true); // Kéo dài BC (hoặc ngược lại tùy vị trí)
-                    
-                    if(showPlanes) {
-                        face(V.S, P.D, P.K, 0xf59e0b); // (SDE) mở rộng
-                        face(V.S, V.B, P.K, 0x3b82f6); // (SBC) mở rộng
-                    }
-                    tube(V.S, P.K, 0xdc2626);
-                } else {
-                    // Nếu DE // BC
-                    edge(P.D, P.E, true);
-                    if(showPlanes) {
-                        face(V.S, P.D, P.E, 0xf59e0b);
-                        face(V.S, V.B, V.C, 0x3b82f6);
-                    }
-                }
-            }
-        }
-
-        // --- CÁC HÀM TIỆN ÍCH VẼ 3D ---
-        
-        // Vẽ cạnh (Đoạn thẳng)
-        function edge(p1, p2, dash = false) {
-            const g = new THREE.BufferGeometry().setFromPoints([p1, p2]);
-            const m = dash ? new THREE.LineDashedMaterial({ color: 0x475569, dashSize: 0.3, gapSize: 0.15 })
-                           : new THREE.LineBasicMaterial({ color: 0x475569, linewidth: 2 });
-            const l = new THREE.Line(g, m);
-            if(dash) l.computeLineDistances();
-            scene.add(l);
-            dynamicObjects.push(l);
-        }
-
-        // Vẽ Đỉnh (Hình cầu nhỏ)
-        function point(pos, color) {
-            const m = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), new THREE.MeshBasicMaterial({ color }));
-            m.position.copy(pos);
-            scene.add(m);
-            dynamicObjects.push(m);
-        }
-
-        // Vẽ Mặt phẳng (Tam giác)
-        function face(p1, p2, p3, color) {
-            const g = new THREE.BufferGeometry();
-            g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([
-                p1.x, p1.y, p1.z, 
-                p2.x, p2.y, p2.z, 
-                p3.x, p3.y, p3.z
-            ]), 3));
-            g.computeVertexNormals();
-            const m = new THREE.MeshBasicMaterial({ 
-                color, transparent: true, opacity: 0.35, 
-                side: THREE.DoubleSide, depthWrite: false 
-            });
-            const mesh = new THREE.Mesh(g, m);
-            scene.add(mesh);
-            dynamicObjects.push(mesh);
-        }
-
-        // Vẽ Giao tuyến (Ống trụ tròn)
-        function tube(p1, p2, color) {
-            const path = new THREE.LineCurve3(p1, p2);
-            const tube = new THREE.Mesh(
-                new THREE.TubeGeometry(path, 1, 0.05, 8, false), 
-                new THREE.MeshBasicMaterial({ color })
-            );
-            scene.add(tube);
-            dynamicObjects.push(tube);
-        }
-
-        // --- ĐIỀU KHIỂN & RENDER ---
-        window.setMode = function(m) {
-            mode = m;
-            document.querySelectorAll('button').forEach(b => b.classList.remove('active'));
-            document.getElementById('btn-' + m).classList.add('active');
-            updateVisuals();
-        };
-
-        function animate() {
-            requestAnimationFrame(animate);
-            controls.update();
-            renderLabels();
-            renderer.render(scene, camera);
-        }
-
-        // Gắn nhãn HTML trôi nổi theo tọa độ 3D
-        function renderLabels() {
-            const labels = { S:V.S, A:V.A, B:V.B, C:V.C, D:P.D, E:P.E, I:P.I, K:P.K };
-            for (let id in labels) {
-                const div = document.getElementById('lbl-' + id);
-                if (!div || div.style.display === 'none') continue;
-                
-                // Trích xuất tọa độ 2D từ Camera
-                const pos = labels[id].clone().project(camera);
-                
-                // Ẩn nhãn nếu điểm nằm phía sau camera
-                if(pos.z > 1) {
-                    div.style.display = 'none';
-                    continue;
-                } else if (id !== 'I' && id !== 'K') {
-                    div.style.display = 'block';
-                }
-
-                div.style.left = (pos.x * 0.5 + 0.5) * window.innerWidth + 'px';
-                div.style.top = (pos.y * -0.5 + 0.5) * window.innerHeight + 'px';
-            }
-        }
-
-        function onResize() {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-    </script>
+/* ===== Phần riêng của trang này ===== */
+/* Hình chiếu song song, đúng quy tắc vẽ hình không gian trong SGK */
+const cv=$('#cv'),V={S:[0,4.6,0],A:[-3,0,1],B:[3,0,2],C:[1,0,-3]},DIEM=[{t:'D',a:'A',b:'B',v:.6},{t:'E',a:'A',b:'C',v:.3}];let cau='goc',ya=-.62,pi=.3,tl={};
+const lerp=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),tru=(a,b)=>a.map((x,i)=>x-b[i]),cheo=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],cham=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+/* giao điểm hai đường thẳng đồng phẳng PQ và RS, null nếu gần song song */
+function giao(p,q,r,s){const u=tru(q,p),v=tru(s,r),w=tru(r,p),n=cheo(u,v),m=cham(n,n);if(m<.02*cham(u,u)*cham(v,v)/10)return null;const k=lerp(p,q,cham(cheo(w,v),n)/m);return Math.sqrt(cham(k,k))<15?k:null}
+DIEM.forEach(d=>tl[d.t]=d.v);
+$('#keo').innerHTML=DIEM.map(d=>'<div class="keo"><label for="k'+d.t+'">'+d.t+' trên '+d.a+d.b+'</label><input type="range" id="k'+d.t+'" min="0.15" max="0.85" step="0.01" value="'+d.v+'"><span></span></div>').join('');
+DIEM.forEach(d=>$('#k'+d.t).oninput=function(){tl[d.t]=+this.value;ve()});
+function xet(P){
+  if(cau==='a')return{mat:[['S','A','B'],['S','A','C']],phu:[['S','D',['SAB']],['S','E',['SAC']]],gt:['S','A'],loi:'D ∈ AB nên (SBD) chính là (SAB).<br>E ∈ AC nên (SCE) chính là (SAC).<br>S và A là hai điểm chung.<br><b>Vậy (SBD) ∩ (SCE) = SA.</b>'};
+  if(cau==='b')return{mat:[['S','D','E'],['A','B','C']],phu:[['S','D',['SAB']],['S','E',['SAC']]],gt:['D','E'],loi:'D ∈ AB nên D ∈ (ABC). E ∈ AC nên E ∈ (ABC).<br>D và E cũng thuộc (SDE).<br><b>Vậy (SDE) ∩ (ABC) = DE.</b>'};
+  if(cau==='c'){P.I=giao(P.B,P.E,P.C,P.D);return{mat:[['S','B','E'],['S','C','D']],phu:[['B','E',['ABC']],['C','D',['ABC']],['S','E',['SAC']],['S','D',['SAB']]],gt:['S','I'],loi:'S là điểm chung thứ nhất.<br>Trong (ABC), gọi I = BE ∩ CD.<br>I ∈ BE nên I ∈ (SBE). I ∈ CD nên I ∈ (SCD).<br><b>Vậy (SBE) ∩ (SCD) = SI.</b>'}}
+  if(cau==='d'){const K=giao(P.D,P.E,P.B,P.C);if(!K)return{phu:[['D','E',['ABC']],['S','D',['SAB']],['S','E',['SAC']]],loi:'DE đang song song hoặc gần song song với BC. Hãy đổi vị trí của D hoặc E.'};P.K=K;
+    const kc=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]),e=kc(K,P.E)<kc(K,P.D),c=kc(K,P.C)<kc(K,P.B);
+    return{mat:[['S',e?'D':'E','K'],['S',c?'B':'C','K']],phu:[['D','E',['ABC']],[e?'E':'D','K'],[c?'C':'B','K'],['S','D',['SAB']],['S','E',['SAC']]],gt:['S','K'],loi:'S là điểm chung thứ nhất.<br>Trong (ABC), gọi K = DE ∩ BC.<br>K ∈ DE nên K ∈ (SDE). K ∈ BC nên K ∈ (SBC).<br><b>Vậy (SDE) ∩ (SBC) = SK.</b>'}}
+  return{phu:[['D','E',['ABC']]],loi:'Chọn một câu để xem hai mặt phẳng và giao tuyến.'}}
+function ve(){
+  const {g,W,H}=net(cv),P=Object.assign({},V);DIEM.forEach(d=>P[d.t]=lerp(V[d.a],V[d.b],tl[d.t]));
+  const kq=xet(P),cy=Math.cos(ya),sy=Math.sin(ya),cp=Math.cos(pi),sp=Math.sin(pi);
+  const q=p=>{const x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy;return[x,p[1]*cp-z*sp,p[1]*sp+z*cp]};
+  const D={};Object.keys(P).forEach(k=>{if(P[k])D[k]=q(P[k])});
+  const xs=Object.keys(D).map(k=>D[k][0]),ys=Object.keys(D).map(k=>D[k][1]),a=Math.min.apply(0,xs),b=Math.max.apply(0,xs),c=Math.min.apply(0,ys),d=Math.max.apply(0,ys),S=Math.min((W-90)/(b-a),(H-110)/(d-c),W/7,H/6.2),ox=W/2-(a+b)/2*S,oy=H/2+(c+d)/2*S-6,X=k=>[ox+D[k][0]*S,oy-D[k][1]*S];
+  // mặt nào của hình chóp đang quay về phía người xem
+  const G=['S','A','B','C'].map(k=>D[k]),tam=[0,1,2].map(i=>(G[0][i]+G[1][i]+G[2][i]+G[3][i])/4),thay={};
+  ['SAB','SBC','SAC','ABC'].forEach(f=>{const u=f.split('').map(k=>D[k]);let n=cheo(tru(u[1],u[0]),tru(u[2],u[0]));if(cham(n,tru(u[0],tam))<0)n=n.map(x=>-x);thay[f]=n[2]>0});
+  const net1=(k,mau,day,mat)=>{const kh=mat&&!mat.some(f=>thay[f]),p=X(k[0]),r=X(k[1]);g.strokeStyle=mau;g.lineWidth=day;g.lineCap='round';g.setLineDash(kh?[8,8]:[]);g.globalAlpha=kh?.75:1;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(r[0],r[1]);g.stroke();g.setLineDash([]);g.globalAlpha=1};
+  if($('#mp').checked)(kq.mat||[]).forEach((m,i)=>{g.fillStyle=i?'rgba(130,190,255,.36)':'rgba(248,189,47,.34)';g.beginPath();m.forEach((k,j)=>{const p=X(k);j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])});g.fill()});
+  [['S','A',['SAB','SAC']],['S','B',['SAB','SBC']],['S','C',['SBC','SAC']],['A','B',['SAB','ABC']],['B','C',['SBC','ABC']],['A','C',['SAC','ABC']]].forEach(e=>net1(e,'#fff',2.6,e[2]));
+  (kq.phu||[]).forEach(e=>net1(e,'#cfe9e3',1.8,e[2]));
+  if(kq.gt){const e=kq.gt;g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=6;net1([e[0],e[1]],'#ff8a6b',6,null);g.shadowBlur=0}
+  const cx=(X('S')[0]+X('A')[0]+X('B')[0]+X('C')[0])/4,cyy=(X('S')[1]+X('A')[1]+X('B')[1]+X('C')[1])/4;g.textAlign='center';
+  Object.keys(D).forEach(k=>{const p=X(k),m=V[k]?'#fff':DIEM.some(t=>t.t===k)?'#f8bd2f':'#ff8a6b';g.fillStyle=m;g.beginPath();g.arc(p[0],p[1],V[k]?4:6.5,0,7);g.fill();let u=p[0]-cx,v=p[1]-cyy,l=Math.hypot(u,v)||1;g.font='italic 700 23px "Times New Roman",serif';g.lineWidth=5;g.strokeStyle='#0a5249';g.strokeText(k,p[0]+u/l*22,p[1]+v/l*22+7);g.fillText(k,p[0]+u/l*22,p[1]+v/l*22+7)});
+  $('#giai').innerHTML=kq.loi;
+}
+nhom('#cau',v=>{cau=v;ve()});$('#mp').onchange=ve;let q0;keo(cv,p=>{q0=p},p=>{ya-=(p.x-q0.x)*.009;pi=Math.max(-.25,Math.min(1.35,pi+(p.y-q0.y)*.007));q0=p;ve()});
+addEventListener('resize',ve);ve();
+</script>
 </body>
 </html>

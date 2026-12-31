@@ -3,9 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phép tính Lôgarit | Toán 11 · Chân trời sáng tạo</title>
+<title>Phép tính lôgarit, Toán 11</title>
+<meta name="description" content="Từ thang đo động đất Richter đến các quy tắc tính lôgarit.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b4fd0'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>
 window.MathJax = {
@@ -20,34 +22,34 @@ window.MathJax = {
    DESIGN SYSTEM – đồng bộ BaiGiang_DiemDuongMat
 ═══════════════════════════════════════════════════ */
 :root {
-  --indigo:    #312e81;
-  --indigo-d:  #1e1b4b;
-  --indigo-m:  #4338ca;
-  --indigo-l:  #818cf8;
-  --indigo-p:  #eef2ff;
-  --cyan:      #0891b2;
-  --cyan-l:    #e0f2fe;
-  --amber:     #d97706;
-  --amber-l:   #fef3c7;
-  --green:     #059669;
-  --green-l:   #d1fae5;
-  --red:       #dc2626;
-  --red-l:     #fee2e2;
-  --blue:      #1d4ed8;
-  --blue-l:    #dbeafe;
-  --orange:    #ea580c;
-  --orange-l:  #ffedd5;
-  --rose:      #e11d48;
-  --rose-l:    #ffe4e6;
-  --emerald:   #059669;
-  --emerald-l: #d1fae5;
-  --bg:        #f8fafc;
+  --indigo:    #2e4681;
+  --indigo-d:  #1b294b;
+  --indigo-m:  #3861ca;
+  --indigo-l:  #87a5f2;
+  --indigo-p:  #f0f4fd;
+  --cyan:      #127467;
+  --cyan-l:    #e2e9fc;
+  --amber:     #ce7011;
+  --amber-l:   #fdeec8;
+  --green:     #158677;
+  --green-l:   #d3f8ef;
+  --red:       #b6341d;
+  --red-l:     #fbe8e5;
+  --blue:      #1d52d8;
+  --blue-l:    #dee6fb;
+  --orange:    #e47b12;
+  --orange-l:  #fef2d6;
+  --rose:      #e03b1e;
+  --rose-l:    #fceae7;
+  --emerald:   #158677;
+  --emerald-l: #d3f8ef;
+  --bg:        #f8f9fc;
   --card:      #ffffff;
-  --border:    #e2e8f0;
-  --text:      #1e293b;
-  --muted:     #64748b;
-  --shadow:    0 4px 24px rgba(49,46,129,.09);
-  --shadow-lg: 0 12px 40px rgba(49,46,129,.16);
+  --border:    #dee6f4;
+  --text:      #162643;
+  --muted:     #4e6da1;
+  --shadow:    0 4px 24px rgba(46,70,129,.09);
+  --shadow-lg: 0 12px 40px rgba(46,70,129,.16);
   --radius:    16px;
   --radius-sm: 10px;
   --radius-xs: 7px;
@@ -59,7 +61,7 @@ window.MathJax = {
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; font-size: 16px; }
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.75;
@@ -67,7 +69,7 @@ body {
   padding: 0 0 80px;
 }
 h1, h2, h3, h4 {
-  font-family: 'Merriweather', serif;
+  font-family: 'Bricolage Grotesque', serif;
   color: var(--indigo);
   line-height: 1.3;
   margin-top: 0;
@@ -82,8 +84,8 @@ strong { font-weight: 800; }
    HEADER  (.page-header)
 ═══════════════════════════════════════════════════ */
 .page-header {
-  background: linear-gradient(135deg, var(--indigo-d) 0%, #3730a3 55%, #6d28d9 100%);
-  color: #fff;
+  background: linear-gradient(var(--indigo-d),var(--indigo-d));
+  color: #ffffff;
   padding: clamp(3rem,8vw,5.5rem) 1.5rem clamp(2.5rem,6vw,4.5rem);
   text-align: center;
   border-bottom: 5px solid var(--amber);
@@ -98,14 +100,14 @@ strong { font-weight: 800; }
 .page-header h1 {
   position: relative; z-index: 1;
   font-size: clamp(1.7rem,5vw,3.1rem);
-  font-family: 'Merriweather', serif;
-  color: #fff !important;
-  text-shadow: 0 4px 18px rgba(0,0,0,.35);
+  font-family: 'Bricolage Grotesque', serif;
+  color: #ffffff !important;
+  text-shadow:none;
   margin-bottom: 1rem;
 }
 .page-header > p {
   position: relative; z-index: 1;
-  color: #c7d2fe; font-size: clamp(.9rem,2vw,1.05rem);
+  color: #ccd9f9; font-size: clamp(.9rem,2vw,1.05rem);
   max-width: 640px; margin: 0 auto 1.5rem;
 }
 .badge-row {
@@ -114,7 +116,7 @@ strong { font-weight: 800; }
 }
 .badge {
   background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
-  color: #fff; padding: 4px 14px; border-radius: 100px;
+  color: #ffffff; padding: 4px 14px; border-radius: 100px;
   font-size: 11px; font-weight: 700;
 }
 
@@ -124,7 +126,7 @@ strong { font-weight: 800; }
 nav {
   position: sticky; top: 0; z-index: 400;
   background: var(--card); border-bottom: 2px solid var(--border);
-  box-shadow: 0 2px 12px rgba(0,0,0,.07);
+  box-shadow:none;
 }
 .nav-wrap {
   max-width: 1100px; margin: 0 auto;
@@ -154,7 +156,7 @@ nav {
 ═══════════════════════════════════════════════════ */
 .card {
   background: var(--card); border-radius: var(--radius);
-  margin-bottom: 3rem; box-shadow: var(--shadow);
+  margin-bottom: 3rem; box-shadow:none;
   position: relative; overflow: hidden;
   opacity: 0; transform: translateY(26px);
   transition: opacity .6s ease, transform .6s ease;
@@ -175,37 +177,37 @@ nav {
   display: flex; align-items: center; gap: 14px;
   padding: 1.1rem 1.6rem;
   font-weight: 700; font-size: 1.05rem;
-  font-family: 'Merriweather', serif;
+  font-family: 'Bricolage Grotesque', serif;
   border-bottom: 2px solid var(--border);
 }
-.c-amber .card-head  { background: #fffbeb; border-bottom-color: #fde68a; color: #92400e; }
-.c-indigo .card-head { background: var(--indigo-p); border-bottom-color: #c7d2fe; color: var(--indigo); }
-.c-emerald .card-head{ background: #ecfdf5; border-bottom-color: #a7f3d0; color: #065f46; }
-.c-rose .card-head   { background: #fff1f2; border-bottom-color: #fecdd3; color: #9f1239; }
+.c-amber .card-head  { background: #fef9ec; border-bottom-color: #fbdb8c; color: #94500c; }
+.c-indigo .card-head { background: var(--indigo-p); border-bottom-color: #ccd9f9; color: var(--indigo); }
+.c-emerald .card-head{ background: #edfcf8; border-bottom-color: #a9f1df; color: #0e574e; }
+.c-rose .card-head   { background: #fdf4f3; border-bottom-color: #f9d8d2; color: #9c2915; }
 
 .card-head .icon {
   width: 40px; height: 40px; border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   font-size: 1.15rem; flex-shrink: 0;
 }
-.c-amber  .card-head .icon  { background: #fef3c7; }
-.c-indigo .card-head .icon  { background: #e0e7ff; }
-.c-emerald .card-head .icon { background: #d1fae5; }
-.c-rose   .card-head .icon  { background: #fce7f3; }
+.c-amber  .card-head .icon  { background: #fdeec8; }
+.c-indigo .card-head .icon  { background: #e3eafc; }
+.c-emerald .card-head .icon { background: #d3f8ef; }
+.c-rose   .card-head .icon  { background: #fceae7; }
 
 .sect-label {
   margin-left: auto;
   border-radius: 100px; padding: 2px 12px;
-  font-size: .75rem; font-family: 'Nunito', sans-serif; font-weight: 800;
+  font-size: .75rem; font-family: 'Be Vietnam Pro', sans-serif; font-weight: 800;
 }
-.c-amber  .sect-label { background: #fde68a; color: #92400e; }
-.c-indigo .sect-label { background: #c7d2fe; color: var(--indigo); }
-.c-emerald .sect-label{ background: #a7f3d0; color: #065f46; }
-.c-rose   .sect-label { background: #fecdd3; color: #9f1239; }
+.c-amber  .sect-label { background: #fbdb8c; color: #94500c; }
+.c-indigo .sect-label { background: #ccd9f9; color: var(--indigo); }
+.c-emerald .sect-label{ background: #a9f1df; color: #0e574e; }
+.c-rose   .sect-label { background: #f9d8d2; color: #9c2915; }
 .c-cyan::before   { background: var(--cyan) !important; }
-.c-cyan .card-head{ background: #ecfeff; border-bottom-color: #a5f3fc; color: #155e75; }
-.c-cyan .card-head .icon { background: #cffafe; }
-.c-cyan .sect-label { background: #a5f3fc; color: #155e75; }
+.c-cyan .card-head{ background: #effcf9; border-bottom-color: #aef3e2; color: #177366; }
+.c-cyan .card-head .icon { background: #d5f8ef; }
+.c-cyan .sect-label { background: #aef3e2; color: #177366; }
 
 .card-body { padding: clamp(1.4rem,4vw,2.25rem); }
 
@@ -232,19 +234,19 @@ nav {
 ═══════════════════════════════════════════════════ */
 .box { border-radius: var(--radius-sm); padding: 1.1rem 1.4rem; margin: 1rem 0; border: 1.5px solid; }
 .box p, .box li { font-size: .9rem; }
-.box-in  { background: var(--indigo-p); border-color: #c7d2fe;
-           border-left: 4px solid var(--indigo-l);
+.box-in  { background: var(--indigo-p); border-color: #ccd9f9;
+           border-left:0;
            border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
-.box-gr  { background: var(--green-l);  border-color: #6ee7b7; }
-.box-am  { background: var(--amber-l);  border-color: #fcd34d; }
-.box-bl  { background: var(--blue-l);   border-color: #93c5fd; }
-.box-re  { background: var(--red-l);    border-color: #fca5a5; }
+.box-gr  { background: var(--green-l);  border-color: #71e4c7; }
+.box-am  { background: var(--amber-l);  border-color: #f9c950; }
+.box-bl  { background: var(--blue-l);   border-color: #9cb5f4; }
+.box-re  { background: var(--red-l);    border-color: #f4b8ad; }
 .box-in strong { color: var(--indigo-m); }
 
 /* Question amber box (with emoji anchor) */
 .box-am {
   background: var(--amber-l);
-  border: 1.5px solid #fcd34d;
+  border: 1.5px solid #f9c950;
   border-radius: var(--radius-sm);
   padding: 1.2rem 1.5rem 1.2rem 3rem;
   margin-top: 1.25rem; position: relative;
@@ -253,11 +255,11 @@ nav {
   content: '❓'; position: absolute; top: 50%; left: 14px;
   transform: translateY(-50%); font-size: 1.1rem;
 }
-.box-am p { color: #92400e; font-weight: 600; font-size: .95rem; line-height: 1.7; }
+.box-am p { color: #94500c; font-weight: 600; font-size: .95rem; line-height: 1.7; }
 
-.note { background: var(--green-l); border-left: 4px solid var(--green); padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
-.warn { background: var(--red-l);   border-left: 4px solid var(--red);   padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
-.tip  { background: var(--amber-l); border-left: 4px solid var(--amber); padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
+.note { background: var(--green-l); border-left:0; padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
+.warn { background: var(--red-l);   border-left:0;   padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
+.tip  { background: var(--amber-l); border-left:0; padding: 1rem 1.25rem; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin: 1rem 0; font-size: .88rem; }
 
 /* ═══════════════════════════════════════════════════
    STORY IMAGE BLOCK
@@ -287,12 +289,12 @@ nav {
   border: 1.5px solid var(--border); border-radius: var(--radius-sm);
   overflow: hidden; transition: box-shadow .2s, transform .2s;
 }
-.tc-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.tc-card:hover { box-shadow:none; transform: translateY(-3px); }
 .tc-head {
-  background: var(--indigo); color: #fff;
+  background: var(--indigo); color: #ffffff;
   padding: 10px 15px; font-weight: 800; font-size: .88rem;
   display: flex; align-items: center; gap: 10px;
-  font-family: 'Nunito', sans-serif; letter-spacing: .02em;
+  font-family: 'Be Vietnam Pro', sans-serif; letter-spacing:0;
 }
 .tc-head .num {
   width: 24px; height: 24px; background: rgba(255,255,255,.25);
@@ -323,13 +325,13 @@ nav {
 ═══════════════════════════════════════════════════ */
 .richter-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .87rem; }
 .richter-table th {
-  background: var(--amber); color: #fff; padding: 9px 14px; text-align: left; font-weight: 700;
+  background: var(--amber); color: #ffffff; padding: 9px 14px; text-align: left; font-weight: 700;
 }
 .richter-table th:first-child { border-radius: 8px 0 0 0; }
 .richter-table th:last-child  { border-radius: 0 8px 0 0; }
 .richter-table td { padding: 8px 14px; border-bottom: 1px solid var(--border); }
 .richter-table tr:nth-child(even) td { background: var(--amber-l); }
-.richter-table tr:hover td { background: #fde68a; }
+.richter-table tr:hover td { background: #fbdb8c; }
 .richter-table .hl { font-weight: 800; color: var(--amber); }
 
 /* ═══════════════════════════════════════════════════
@@ -346,14 +348,14 @@ nav {
   display: flex; align-items: center; gap: 12px;
   text-align: left; font-size: .9rem; font-weight: 700;
   color: var(--indigo); transition: background .2s;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Be Vietnam Pro', sans-serif;
 }
 .acc-trigger:hover { background: var(--indigo-p); }
 .acc-icon {
   width: 32px; height: 32px; border-radius: 8px; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center; font-size: .9rem;
 }
-.acc-icon.chem { background: #dcfce7; color: #16a34a; }
+.acc-icon.chem { background: #defaf3; color: #127366; }
 .acc-icon.math { background: var(--indigo-p); color: var(--indigo-m); }
 .chev {
   margin-left: auto; width: 20px; height: 20px; border-radius: 50%;
@@ -377,22 +379,22 @@ nav {
 .step { display: flex; gap: 12px; margin-bottom: 1rem; }
 .step-num {
   flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
-  background: var(--cyan); color: #fff;
+  background: var(--cyan); color: #ffffff;
   display: flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: .8rem; margin-top: 2px;
 }
 .step-content p { color: var(--text); font-size: .9rem; margin-bottom: 4px; }
 .sc {
-  display: inline-block; background: var(--green-l); color: #065f46;
-  border-left: 3px solid var(--green); padding: 5px 12px;
-  border-radius: 0 6px 6px 0; font-size: .84rem; margin-top: 6px;
+  display: inline-block; background: var(--green-l); color: #0e574e;
+  border-left:0; padding: 5px 12px;
+  border-radius:6px; font-size: .84rem; margin-top: 6px;
 }
 .result-box {
-  background: linear-gradient(90deg, var(--indigo-p), #e0e7ff);
-  border: 1.5px solid #c7d2fe; border-radius: var(--radius-sm);
+  background: linear-gradient(var(--indigo-p),var(--indigo-p));
+  border: 1.5px solid #ccd9f9; border-radius: var(--radius-sm);
   padding: 12px 18px; margin-top: 14px; text-align: center;
   font-weight: 800; color: var(--indigo); font-size: 1rem;
-  font-family: 'Merriweather', serif;
+  font-family: 'Bricolage Grotesque', serif;
 }
 
 /* ═══════════════════════════════════════════════════
@@ -403,8 +405,8 @@ nav {
 }
 @media(max-width:600px){ .dnd-area { grid-template-columns: 1fr; } }
 .dnd-col-label {
-  font-size: .78rem; font-weight: 800; text-transform: uppercase;
-  letter-spacing: .06em; color: var(--muted); margin-bottom: 10px;
+  font-size: .78rem; font-weight: 800; text-transform:none;
+  letter-spacing:0; color: var(--muted); margin-bottom: 10px;
 }
 .dnd-sources { display: flex; flex-direction: column; gap: 10px; }
 .source-row {
@@ -427,18 +429,18 @@ nav {
 .drop-z .drop-hint { font-style: italic; font-size: .82rem; }
 .drop-z .drop-label {
   position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
-  font-size: .72rem; font-weight: 800; letter-spacing: .04em;
+  font-size: .72rem; font-weight: 800; letter-spacing:0;
 }
 .drop-z.correct .drop-label { color: var(--green); }
 .drop-z.wrong   .drop-label { color: var(--red); }
 .chips-pool { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .chip {
   display: inline-flex; align-items: center; justify-content: center;
-  background: var(--indigo); color: #fff;
+  background: var(--indigo); color: #ffffff;
   border-radius: 100px; padding: 7px 18px; min-height: 44px;
   font-size: .86rem; font-weight: 700;
   cursor: grab; user-select: none;
-  box-shadow: 0 2px 8px rgba(49,46,129,.22);
+  box-shadow:none;
   transition: transform .15s, box-shadow .15s, opacity .2s;
   touch-action: none;
 }
@@ -455,16 +457,16 @@ nav {
 .btn {
   padding: 9px 22px; border-radius: var(--radius-sm);
   font-weight: 700; font-size: .88rem;
-  border: none; cursor: pointer; font-family: 'Nunito', sans-serif;
+  border: none; cursor: pointer; font-family: 'Be Vietnam Pro', sans-serif;
   display: inline-flex; align-items: center; gap: 7px;
   transition: background .2s, transform .1s;
 }
 .btn:active { transform: scale(.97); }
-.btn:hover  { transform: translateY(-2px); box-shadow: var(--shadow); }
-.btn-primary { background: var(--cyan); color: #fff; }
-.btn-primary:hover { background: #0e7490; }
+.btn:hover  { transform: translateY(-2px); box-shadow:none; }
+.btn-primary { background: var(--cyan); color: #ffffff; }
+.btn-primary:hover { background: #158979; }
 .btn-ghost   { background: var(--border); color: var(--muted); }
-.btn-ghost:hover { background: #cbd5e1; }
+.btn-ghost:hover { background: #c4d1e8; }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.25rem; justify-content: center; }
 
 /* ── QUIZ ── */
@@ -474,11 +476,11 @@ nav {
   border-radius: var(--radius-sm); padding: 1.1rem 1.25rem;
   transition: border-color .25s, box-shadow .25s;
 }
-.quiz-item.done { box-shadow: var(--shadow); }
+.quiz-item.done { box-shadow:none; }
 .quiz-q { font-weight: 700; color: var(--text); margin-bottom: .85rem; line-height: 1.55; }
 .quiz-q .qnum {
   display: inline-flex; align-items: center; justify-content: center;
-  background: var(--cyan); color: #fff; font-weight: 800; font-size: .82rem;
+  background: var(--cyan); color: #ffffff; font-weight: 800; font-size: .82rem;
   width: 28px; height: 28px; border-radius: 50%; margin-right: .55rem;
   flex-shrink: 0;
 }
@@ -486,26 +488,26 @@ nav {
 @media (max-width: 600px) { .quiz-choices { grid-template-columns: 1fr; } }
 .quiz-choice {
   display: flex; align-items: center; gap: .55rem;
-  background: #fff; border: 1.5px solid var(--border);
+  background: #ffffff; border: 1.5px solid var(--border);
   border-radius: var(--radius-xs); padding: .65rem .85rem;
   cursor: pointer; font-size: .92rem; line-height: 1.45;
   transition: border-color .2s, background .2s, transform .15s;
 }
-.quiz-choice:hover:not(.locked) { border-color: var(--cyan); background: #ecfeff; transform: translateY(-1px); }
+.quiz-choice:hover:not(.locked) { border-color: var(--cyan); background: #effcf9; transform: translateY(-1px); }
 .quiz-choice .ch-key {
   display: inline-flex; align-items: center; justify-content: center;
   font-weight: 800; font-size: .82rem; color: var(--muted);
   width: 26px; height: 26px; border: 1.5px solid var(--border); border-radius: 50%;
-  flex-shrink: 0; background: #fff;
+  flex-shrink: 0; background: #ffffff;
 }
 .quiz-choice.correct { background: var(--green-l); border-color: var(--green); }
-.quiz-choice.correct .ch-key { background: var(--green); color: #fff; border-color: var(--green); }
+.quiz-choice.correct .ch-key { background: var(--green); color: #ffffff; border-color: var(--green); }
 .quiz-choice.wrong   { background: var(--red-l);   border-color: var(--red); }
-.quiz-choice.wrong   .ch-key { background: var(--red); color: #fff; border-color: var(--red); }
+.quiz-choice.wrong   .ch-key { background: var(--red); color: #ffffff; border-color: var(--red); }
 .quiz-choice.locked  { cursor: default; }
 .quiz-explain {
   margin-top: .85rem; padding: .85rem 1rem;
-  background: var(--indigo-p); border-left: 4px solid var(--indigo-m);
+  background: var(--indigo-p); border-left:0;
   border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
   font-size: .9rem; line-height: 1.6; color: var(--text);
   display: none;
@@ -516,8 +518,8 @@ nav {
 /* Score bar floating bottom */
 .score-bar {
   position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-  background: #fff; border: 1.5px solid var(--border); border-radius: 100px;
-  padding: .55rem 1.25rem; box-shadow: 0 8px 30px rgba(49,46,129,.18);
+  background: #ffffff; border: 1.5px solid var(--border); border-radius: 100px;
+  padding: .55rem 1.25rem; box-shadow:none;
   display: flex; align-items: center; gap: .75rem; z-index: 100;
   font-size: .88rem; font-weight: 700; color: var(--text);
   opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s;
@@ -527,7 +529,7 @@ nav {
   width: 140px; height: 8px; background: var(--border); border-radius: 100px; overflow: hidden;
 }
 .score-fill {
-  height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green));
+  height: 100%; background: linear-gradient(var(--cyan),var(--cyan));
   width: 0%; transition: width .5s ease;
 }
 .score-num { color: var(--cyan); font-weight: 800; }
@@ -558,12 +560,12 @@ nav {
   display: flex; flex-direction: column;
   align-items: center; justify-content: center;
   padding: 1.2rem; text-align: center;
-  box-shadow: 0 4px 16px rgba(49,46,129,.12);
+  box-shadow:none;
 }
-.fc-front { background: linear-gradient(135deg, var(--indigo-d), #3730a3); color: #fff; }
+.fc-front { background: linear-gradient(var(--indigo-d),var(--indigo-d)); color: #ffffff; }
 .fc-back  {
-  background: linear-gradient(135deg, #fefce8, #fef9c3);
-  border: 2px solid #fcd34d; color: var(--indigo);
+  background: linear-gradient(#fef8e8,#fef8e8);
+  border: 2px solid #f9c950; color: var(--indigo);
   transform: rotateY(180deg);
 }
 .fc-q    { font-weight: 800; font-size: 1.05rem; line-height: 1.4; }
@@ -576,10 +578,10 @@ nav {
    FOOTER
 ═══════════════════════════════════════════════════ */
 footer {
-  background: var(--indigo-d); color: #c7d2fe;
+  background: var(--indigo-d); color: #ccd9f9;
   text-align: center; padding: 3rem 1.5rem; margin-top: 4rem;
 }
-footer h3 { color: #fff; margin-bottom: .5rem; font-family: 'Merriweather', serif; }
+footer h3 { color: #ffffff; margin-bottom: .5rem; font-family: 'Bricolage Grotesque', serif; }
 footer p  { font-size: .85rem; opacity: .65; }
 
 /* ═══════════════════════════════════════════════════
@@ -588,22 +590,167 @@ footer p  { font-size: .85rem; opacity: .65; }
 .section-intro { color: var(--muted); font-size: .93rem; margin-bottom: 1rem; line-height: 1.7; }
 .divider { height: 1px; background: var(--border); margin: 1.25rem 0; }
 </style>
+<style>
+/* ===== Giao diện chung của gochoctap: vở ô li ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+body.bg.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff;--cv:#bccff7}
+body.bg.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb;--cv:#cfc0ec}
+body.bg.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2;--cv:#a9d5cd}
+body.bg.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec;--cv:#f0c0b4}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;overflow-x:hidden;overflow-x:clip}
+.bg h1,.bg h2,.bg h3,.bg h4,.bg h5{font-family:var(--fd);letter-spacing:-.01em;line-height:1.25;color:var(--muc);text-align:inherit}
+.bg a:focus-visible,.bg button:focus-visible,.bg [tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.hinh{display:block;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hinh .m{opacity:.42}.hinh .v{stroke:var(--vang)}.hinh .d,.hinh .to{fill:var(--vang);stroke:none}
+
+/* Thanh trên cùng */
+.gd-thanh{position:sticky;top:0;z-index:200;background:var(--cd);color:#fff}
+.gd-thanh>div{max-width:1200px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd);margin-right:auto}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}
+.gd-thanh button{display:none;border:0;background:none;color:#fff;font:600 16px/1 var(--fb);min-height:44px;padding:0;cursor:pointer}
+.gd-thanh button::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gd-thanh i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--vang);transform:scaleX(0);transform-origin:0 0}
+
+/* Bìa bài */
+.bg .gd-bia{position:relative;overflow:hidden;padding:0;border:0;text-align:left;color:#fff;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:32px 32px}
+.bg .gd-bia::before,.bg .gd-bia::after{content:none}
+.gd-bia>div{max-width:1200px;margin:0 auto;padding:44px 20px;min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-gap:40px;align-items:center}
+.bg .gd-bia h1{color:#fff;font-weight:800;font-size:44px;font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;text-shadow:none;text-align:left;text-wrap:balance}
+.bg .gd-bia p{color:#fff;opacity:.9;font-size:18px;line-height:1.55;max-width:34em;margin:0;text-align:left}
+.bg .gd-bia p+p{margin-top:18px;font-weight:600;font-size:16px;opacity:1}
+.gd-bia .hinh{width:100%;height:auto}
+
+/* Bố cục: mục lục bên trái, vở bên phải */
+.gd-than{max-width:1200px;margin:0 auto;padding:36px 20px 56px;display:grid;grid-template-columns:216px minmax(0,1fr);grid-gap:36px;align-items:start}
+.bg .gd-muc{background:none;box-shadow:none;border:0;padding:0;margin:0;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+.gd-muc a{display:block;padding:9px 0 9px 14px;border-left:3px solid var(--vien);color:var(--phu);text-decoration:none;font-size:15px;line-height:1.4}
+.gd-muc a:hover{color:var(--c)}.gd-muc a.dang{border-color:var(--c);color:var(--c);font-weight:600}
+.bg .gd-than>.container,.bg .gd-than>main,.bg .gd-than>.lesson-body{max-width:none;width:auto;margin:0;padding:0}
+
+/* Trang vở */
+.bg .section-card,.bg .card{position:relative;background:#fff;border:1px solid var(--vien);border-radius:6px;box-shadow:none;padding:38px 44px 42px 76px;margin:0 0 28px;overflow:visible;opacity:1;transform:none}
+.bg .section-card::before,.bg .card::before{content:"";position:absolute;top:0;bottom:0;left:48px;width:1px;height:auto;background:rgba(226,83,66,.55);border-radius:0}
+.bg .section-title,.bg .card-ttl,.bg .sec-title{display:block;font:800 29px/1.2 var(--fd);letter-spacing:-.015em;color:var(--c);border:0;padding:0;margin:0 0 20px}
+.bg .section-title>i,.bg .sec-icon,.bg .icon-box,.bg .card-sub,.bg .sec-title small,.bg .card-head .icon,.bg .sect-label{display:none}
+.bg .sec-header,.bg .card-hdr,.bg .card-head{display:block;border:0;padding:0;margin:0 0 20px;background:none}
+.bg .card-hdr .card-ttl,.bg .sec-header .sec-title{margin:0}
+.bg .card-head{font:800 29px/1.2 var(--fd);letter-spacing:-.015em;color:var(--c)}.bg .card-body{padding:0}
+.bg .section-card h3,.bg .card h3{font-size:21px;font-weight:800}
+.bg .section-card h4,.bg .card h4{font-size:18px;font-weight:800}
+.bg p{line-height:1.7}
+.gd-bt{color:var(--c);font-size:.86em}
+
+/* Riêng cho vài bài có khung khác */
+.bg .section-card,.bg .card{border-color:var(--vien)!important}.bg .card::before{background:rgba(226,83,66,.55)!important}
+.bg section.card[style]{width:auto!important;padding:38px 44px 42px 76px!important}
+.bg section.card .card-ttl{color:var(--c)!important;font-size:29px!important}
+.bg .dark-card{background:#fff}.bg .dark-card>p{color:var(--muc)!important}
+.bg #main{max-width:none;margin:0;padding:0}
+.bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
+.bg .box-in{padding:16px 20px;border-radius:6px}
+.bg .sign-tbl th.col-root{color:var(--cd)}
+.bg .chip{cursor:pointer}
+
+/* Hộp, công thức, bảng */
+.bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
+.bg .info-box,.bg .note-box{background:var(--ct)}.bg .warning-box,.bg .warn-box{background:#fff6dc}.bg .danger-box{background:#fdf0ec}
+.bg .math-display{background:var(--ct);border:0;border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bg mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+.bg table{border-radius:0;box-shadow:none}
+.bg th{font-weight:600}
+.bg .accordion{border:0;border-bottom:1px solid var(--vien);border-radius:0;margin:0;box-shadow:none;background:none}
+.bg .accordion-header{background:none;padding:15px 0;font-size:17px;color:var(--muc);min-height:52px}
+.bg .accordion-header:hover{background:none;color:var(--c)}
+.bg .accordion-content{padding-left:0;padding-right:0;background:none}
+.bg .accordion-content.active{max-height:none;padding:4px 0 20px;border-top:0}
+
+/* Nút bấm */
+.bg .btn{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 16px/1.3 var(--fb);padding:13px 22px;min-height:46px;box-shadow:none;transition:background .15s;transform:none;text-align:center;justify-content:center}
+.bg .btn:hover{background:var(--cd);transform:none}
+.bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
+.bg input[type=range]{accent-color:var(--c);min-height:32px}
+
+/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
+.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
+.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
+.bg .drag-pool:empty{min-height:56px}
+.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
+.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
+.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
+.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
+.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
+.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+
+/* Trắc nghiệm */
+.bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
+.bg .concept-header,.bg .concept-header *{font-weight:800}
+.bg .quiz-question-text{color:var(--muc);font-size:17px;font-weight:600;line-height:1.6;margin-bottom:16px}
+.bg .quiz-options{grid-gap:10px}
+.bg .quiz-option{border:1.5px solid var(--vien);border-radius:6px;padding:10px 14px;min-height:52px;background:#fff;box-shadow:none;transform:none;transition:border-color .12s}
+.bg .quiz-option:hover{border-color:var(--c);background:var(--ct);transform:none}
+.bg .quiz-option .opt-label{flex:none;background:none;border:1.5px solid var(--c);color:var(--c);font-weight:700;font-size:15px;width:30px;height:30px;margin-right:12px}
+.bg .quiz-option.correct{border-color:#0f7350;background:#e2f5ec}.bg .quiz-option.correct .opt-label{background:#0f7350;border-color:#0f7350;color:#fff}
+.bg .quiz-option.wrong{border-color:#bd3220;background:#fff1ee}.bg .quiz-option.wrong .opt-label{background:#bd3220;border-color:#bd3220;color:#fff}
+.bg .quiz-explanation{border:0;border-radius:6px;background:var(--ct);padding:14px 18px;margin-top:14px;animation:none}
+
+/* Ảnh minh họa không tải được thì thay bằng một ô vẽ */
+.gd-mat{display:flex;align-items:center;justify-content:center;min-height:150px;width:100%;padding:16px;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px}
+.gd-mat .hinh{width:130px;height:auto;flex:none}
+.bg canvas{max-width:100%}
+
+/* Chân trang */
+.bg .gd-chan{background:var(--cd);color:#fff;padding:0;margin:0;border:0;text-align:left}
+.gd-chan>div{max-width:1200px;margin:0 auto;padding:30px 20px 34px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.gd-chan p{margin:6px 0;font-size:15px;opacity:.9}
+.gd-chan a{display:block;color:#fff;font:800 22px/1.3 var(--fd);text-underline-offset:5px;text-decoration-thickness:2px;padding:6px 0}
+
+@media(max-width:980px){
+ .gd-than{display:block;padding-top:24px}
+ .gd-thanh button{display:block}
+ .bg .gd-muc{display:none;position:fixed;top:56px;left:0;right:0;z-index:199;max-height:calc(100vh - 56px);background:#fff;padding:8px 20px 20px;border-bottom:1px solid var(--vien)}
+ .bg .gd-muc.mo{display:block}.gd-muc a{font-size:17px;padding:12px 0 12px 14px}
+ .gd-bia>div{grid-template-columns:minmax(0,1fr) 250px;min-height:0;padding:34px 20px}
+}
+@media(max-width:640px){
+ .gd-bia>div{display:block;padding:26px 20px 28px}.gd-bia .hinh{width:200px;margin:20px 0 0 -8px}
+ .gd-than{padding:14px 0 36px}
+ .bg .section-card,.bg .card{padding:26px 16px 28px 30px;margin-bottom:14px;border-left:0;border-right:0;border-radius:0}
+ .bg section.card[style]{padding:26px 16px 28px 30px!important}
+ .bg section.card .card-ttl{font-size:25px!important}
+ .bg .section-card::before,.bg .card::before{left:15px}
+ .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
+ .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
+ .bg .btn{width:100%;margin:12px 0 0}
+ .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
+ .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
+ .bg .pascal-container .in-zone{padding:0}
+ .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .bg th,.bg td{padding:9px 8px;font-size:15px}
+ .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
+ .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
+ .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
+ .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
+ .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
+}
+@media(prefers-reduced-motion:reduce){.bg *,.bg *::before,.bg *::after{animation:none!important;transition:none!important}}
+@media print{.gd-thanh,.gd-muc{display:none}.gd-than{display:block}}
+
+body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
+@media(min-width:900px){.bg .fc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
 </head>
-<body>
+<body class="bg ds">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><button type="button" aria-expanded="false">Mục lục</button></div><i></i></div>
 
 <!-- ══════════════════ PAGE HEADER ══════════════════ -->
-<header class="page-header">
-  <h1>📐 Phép tính Lôgarit</h1>
-  <p>Toán học lớp 11 · Chủ đề: Hàm số mũ và Lôgarit</p>
-  <div class="badge-row">
-    <span class="badge">🎯 Khởi động</span>
-    <span class="badge">📘 Lý thuyết</span>
-    <span class="badge">🔬 Ví dụ</span>
-    <span class="badge">🎮 Tương tác</span>
-    <span class="badge">🃏 Flashcards</span>
-  </div>
-</header>
+<header class="gd-bia"><div><div><h1>Phép tính lôgarit</h1><p>Từ thang đo động đất Richter đến các quy tắc tính lôgarit.</p><p>Toán 11, Đại số và giải tích</p></div><svg class="hinh" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 52H114M34 76V6" class="m"/><path d="M12 74L80 6" class="m"/><path d="M39.0 78.3L40.0 74.7L41.1 71.7L42.1 69.1L43.2 66.8L44.2 64.8L45.3 62.9L46.3 61.2L47.3 59.7L48.4 58.3L49.4 56.9L50.5 55.7L51.5 54.5L52.6 53.4L53.6 52.4L54.6 51.4L55.7 50.5L56.7 49.6L57.8 48.7L58.8 47.9L59.9 47.1L60.9 46.4L61.9 45.6L63.0 44.9L64.0 44.3L65.1 43.6L66.1 43.0L67.2 42.4L68.2 41.8L69.2 41.2L70.3 40.7L71.3 40.1L72.4 39.6L73.4 39.1L74.5 38.6L75.5 38.1L76.5 37.7L77.6 37.2L78.6 36.7L79.7 36.3L80.7 35.9L81.8 35.5L82.8 35.1L83.8 34.7L84.9 34.3L85.9 33.9L87.0 33.5L88.0 33.1L89.1 32.8L90.1 32.4L91.1 32.1L92.2 31.7L93.2 31.4L94.3 31.0L95.3 30.7L96.4 30.4L97.4 30.1L98.4 29.8L99.5 29.5L100.5 29.2L101.6 28.9L102.6 28.6L103.7 28.3L104.7 28.0L105.7 27.7L106.8 27.5L107.8 27.2L108.9 26.9L109.9 26.7L111.0 26.4L112.0 26.1"/><circle class="d" cx="54" cy="52" r="3.2"/><circle class="d" cx="88.4" cy="33" r="3.2"/></svg></div></header>
 
+<div class="gd-than"><nav class="gd-muc" aria-label="Mục lục bài học"></nav>
 <div class="lesson-body">
 
 <!-- ══════════════════════════════════════════
@@ -611,7 +758,7 @@ footer p  { font-size: .85rem; opacity: .65; }
 ══════════════════════════════════════════ -->
 <section class="card c-amber">
   <div class="card-head">
-    <span class="icon">🌍</span>
+    <span class="icon"><i class="fa-solid fa-earth-asia gd-bt"></i></span>
     <span>Khởi động: Câu chuyện về Thang Richter</span>
     <span class="sect-label">Mục 1</span>
   </div>
@@ -619,29 +766,29 @@ footer p  { font-size: .85rem; opacity: .65; }
     <div class="story-img-wrap">
       <!-- SVG seismograph illustration -->
       <figure>
-        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" style="background:#1e293b;border-radius:10px;">
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" style="background:#162643;border-radius:10px;">
           <!-- Screen -->
-          <rect x="10" y="10" width="180" height="90" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+          <rect x="10" y="10" width="180" height="90" rx="6" fill="#0f172a" stroke="#273c61" stroke-width="1.5"/>
           <!-- Grid lines -->
-          <line x1="10" y1="55" x2="190" y2="55" stroke="#1e3a5f" stroke-width=".8"/>
-          <line x1="10" y1="35" x2="190" y2="35" stroke="#1e3a5f" stroke-width=".5"/>
-          <line x1="10" y1="75" x2="190" y2="75" stroke="#1e3a5f" stroke-width=".5"/>
+          <line x1="10" y1="55" x2="190" y2="55" stroke="#1e305f" stroke-width=".8"/>
+          <line x1="10" y1="35" x2="190" y2="35" stroke="#1e305f" stroke-width=".5"/>
+          <line x1="10" y1="75" x2="190" y2="75" stroke="#1e305f" stroke-width=".5"/>
           <!-- Seismic wave path -->
           <polyline
             points="10,55 30,55 38,55 42,38 46,72 50,30 54,80 58,38 62,68 66,48 70,62 74,52 78,58 90,55 120,55 130,55 140,52 145,58 150,55 190,55"
-            fill="none" stroke="#22c55e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            fill="none" stroke="#1b8b7c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
           <!-- Needle cursor -->
-          <line x1="100" y1="10" x2="100" y2="100" stroke="#facc15" stroke-width="1" stroke-dasharray="3 2"/>
+          <line x1="100" y1="10" x2="100" y2="100" stroke="#f7b818" stroke-width="1" stroke-dasharray="3 2"/>
           <!-- Device body -->
-          <rect x="70" y="105" width="60" height="25" rx="5" fill="#334155"/>
-          <rect x="80" y="108" width="40" height="8" rx="3" fill="#475569"/>
-          <circle cx="93" cy="120" r="4" fill="#22c55e"/>
-          <circle cx="107" cy="120" r="4" fill="#f59e0b"/>
+          <rect x="70" y="105" width="60" height="25" rx="5" fill="#273c61"/>
+          <rect x="80" y="108" width="40" height="8" rx="3" fill="#374f79"/>
+          <circle cx="93" cy="120" r="4" fill="#1b8b7c"/>
+          <circle cx="107" cy="120" r="4" fill="#f6b30a"/>
           <!-- Stand -->
-          <line x1="100" y1="130" x2="85" y2="140" stroke="#64748b" stroke-width="2"/>
-          <line x1="100" y1="130" x2="115" y2="140" stroke="#64748b" stroke-width="2"/>
+          <line x1="100" y1="130" x2="85" y2="140" stroke="#4e6da1" stroke-width="2"/>
+          <line x1="100" y1="130" x2="115" y2="140" stroke="#4e6da1" stroke-width="2"/>
           <!-- Label -->
-          <text x="100" y="9" text-anchor="middle" fill="#94a3b8" font-size="5" font-family="monospace">SEISMOGRAPH</text>
+          <text x="100" y="9" text-anchor="middle" fill="#849dc8" font-size="5" font-family="monospace">SEISMOGRAPH</text>
         </svg>
         <figcaption>Máy đo địa chấn (Seismograph)</figcaption>
       </figure>
@@ -686,7 +833,7 @@ footer p  { font-size: .85rem; opacity: .65; }
         <em>Ta thấy ngay: 10<sup>4</sup> = 10 000 &lt; 64 000 &lt; 100 000 = 10<sup>5</sup>,</em><br>
         nên M nằm giữa 4 và 5 — nhưng <strong>chính xác là bao nhiêu?</strong>
       </p>
-      <p style="margin-top:.6rem;font-size:.9rem;color:#92400e">
+      <p style="margin-top:.6rem;font-size:.9rem;color:#94500c">
         Câu hỏi này <strong>không thể trả lời</strong> bằng lũy thừa hay phép tính thông thường. Chúng ta cần một <em>phép toán hoàn toàn mới</em> — đó chính là <strong>Lôgarit</strong>!
       </p>
     </div>
@@ -699,7 +846,7 @@ footer p  { font-size: .85rem; opacity: .65; }
 ══════════════════════════════════════════ -->
 <section class="card c-indigo">
   <div class="card-head">
-    <span class="icon">📘</span>
+    <span class="icon"><i class="fa-solid fa-book gd-bt"></i></span>
     <span>Lý thuyết trọng tâm</span>
     <span class="sect-label">Mục 2</span>
   </div>
@@ -711,34 +858,34 @@ footer p  { font-size: .85rem; opacity: .65; }
       <svg viewBox="0 0 480 160" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L8,3 z" fill="#6366f1"/>
+            <path d="M0,0 L0,6 L8,3 z" fill="#668dee"/>
           </marker>
           <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-            <path d="M0,0 L0,6 L8,3 z" fill="#f59e0b"/>
+            <path d="M0,0 L0,6 L8,3 z" fill="#f6b30a"/>
           </marker>
         </defs>
         <!-- Left box: a^α = b -->
-        <rect x="20" y="40" width="160" height="80" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="2"/>
-        <text x="100" y="74" text-anchor="middle" font-family="serif" font-size="18" fill="#4338ca" font-weight="bold">aᵅ = b</text>
-        <text x="100" y="96" text-anchor="middle" font-size="11" fill="#6366f1">Phép lũy thừa</text>
-        <text x="100" y="112" text-anchor="middle" font-size="10" fill="#818cf8">(a &gt; 0, a ≠ 1, b &gt; 0)</text>
+        <rect x="20" y="40" width="160" height="80" rx="12" fill="#f0f4fd" stroke="#668dee" stroke-width="2"/>
+        <text x="100" y="74" text-anchor="middle" font-family="serif" font-size="18" fill="#3861ca" font-weight="bold">aᵅ = b</text>
+        <text x="100" y="96" text-anchor="middle" font-size="11" fill="#668dee">Phép lũy thừa</text>
+        <text x="100" y="112" text-anchor="middle" font-size="10" fill="#87a5f2">(a &gt; 0, a ≠ 1, b &gt; 0)</text>
 
         <!-- Right box: log_a b = α -->
-        <rect x="300" y="40" width="160" height="80" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-        <text x="380" y="74" text-anchor="middle" font-family="serif" font-size="18" fill="#92400e" font-weight="bold">logₐ b = α</text>
-        <text x="380" y="96" text-anchor="middle" font-size="11" fill="#d97706">Phép lôgarit</text>
-        <text x="380" y="112" text-anchor="middle" font-size="10" fill="#f59e0b">Nghịch đảo của lũy thừa</text>
+        <rect x="300" y="40" width="160" height="80" rx="12" fill="#fdeec8" stroke="#f6b30a" stroke-width="2"/>
+        <text x="380" y="74" text-anchor="middle" font-family="serif" font-size="18" fill="#94500c" font-weight="bold">logₐ b = α</text>
+        <text x="380" y="96" text-anchor="middle" font-size="11" fill="#ce7011">Phép lôgarit</text>
+        <text x="380" y="112" text-anchor="middle" font-size="10" fill="#f6b30a">Nghịch đảo của lũy thừa</text>
 
         <!-- Arrow top: left → right -->
-        <path d="M185,65 Q240,28 295,65" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#arr)"/>
-        <text x="240" y="30" text-anchor="middle" font-size="11" fill="#4f46e5" font-weight="600">lấy lôgarit cơ số a</text>
+        <path d="M185,65 Q240,28 295,65" fill="none" stroke="#668dee" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="240" y="30" text-anchor="middle" font-size="11" fill="#4673e5" font-weight="600">lấy lôgarit cơ số a</text>
 
         <!-- Arrow bottom: right → left -->
-        <path d="M295,95 Q240,132 185,95" fill="none" stroke="#f59e0b" stroke-width="2" marker-end="url(#arr2)"/>
-        <text x="240" y="148" text-anchor="middle" font-size="11" fill="#b45309" font-weight="600">lũy thừa hóa</text>
+        <path d="M295,95 Q240,132 185,95" fill="none" stroke="#f6b30a" stroke-width="2" marker-end="url(#arr2)"/>
+        <text x="240" y="148" text-anchor="middle" font-size="11" fill="#af5e0e" font-weight="600">lũy thừa hóa</text>
 
         <!-- Center symbol -->
-        <text x="240" y="85" text-anchor="middle" font-size="22" fill="#94a3b8">⟺</text>
+        <text x="240" y="85" text-anchor="middle" font-size="22" fill="#849dc8">⟺</text>
       </svg>
     </div>
 
@@ -846,7 +993,7 @@ footer p  { font-size: .85rem; opacity: .65; }
     </div><!-- /.tc -->
 
     <div class="box-in" style="margin-top:20px">
-      <strong>💡 Ghi nhớ nhanh:</strong> Lôgarit biến <em>nhân thành cộng</em>, <em>chia thành trừ</em>, <em>lũy thừa thành tích</em>.
+      <strong>Ghi nhớ nhanh:</strong> Lôgarit biến <em>nhân thành cộng</em>, <em>chia thành trừ</em>, <em>lũy thừa thành tích</em>.
     </div>
   </div>
 </section>
@@ -857,7 +1004,7 @@ footer p  { font-size: .85rem; opacity: .65; }
 ══════════════════════════════════════════ -->
 <section class="card c-amber" id="p-richter">
   <div class="card-head">
-    <span class="icon">🌍</span>
+    <span class="icon"><i class="fa-solid fa-earth-asia gd-bt"></i></span>
     <span>Ứng dụng: Giải quyết bài toán Thang Richter</span>
     <span class="sect-label">Ứng dụng</span>
   </div>
@@ -885,7 +1032,7 @@ footer p  { font-size: .85rem; opacity: .65; }
       <!-- Bài 1: Giải câu hỏi đầu bài A = 64 000 -->
       <div class="acc-item" id="acc-r1">
         <button class="acc-trigger" onclick="toggleAcc('acc-r1')">
-          <span class="acc-icon math">📐</span>
+          <span class="acc-icon math"><i class="fa-solid fa-ruler-combined gd-bt"></i></span>
           <span>
             <strong>Giải câu hỏi đầu bài:</strong>
             Tính \(M\) khi \(A = 64\,000\;\mu\text{m}\)
@@ -918,7 +1065,7 @@ footer p  { font-size: .85rem; opacity: .65; }
       <!-- Bài 2: Trận động đất Tōhoku 2011 -->
       <div class="acc-item" id="acc-r2">
         <button class="acc-trigger" onclick="toggleAcc('acc-r2')">
-          <span class="acc-icon chem">🌏</span>
+          <span class="acc-icon chem"><i class="fa-solid fa-earth-asia gd-bt"></i></span>
           <span>
             <strong>Ví dụ 2:</strong>
             Trận động đất Tōhoku (Nhật Bản, 2011) đo được biên độ
@@ -952,7 +1099,7 @@ footer p  { font-size: .85rem; opacity: .65; }
       <!-- Bài 3: So sánh hai trận động đất -->
       <div class="acc-item" id="acc-r3">
         <button class="acc-trigger" onclick="toggleAcc('acc-r3')">
-          <span class="acc-icon math">🔢</span>
+          <span class="acc-icon math"><i class="fa-solid fa-arrow-down-1-9 gd-bt"></i></span>
           <span>
             <strong>Ví dụ 3:</strong>
             Trận A có \(M_1 = 5\), trận B có \(M_2 = 7\).
@@ -991,7 +1138,7 @@ footer p  { font-size: .85rem; opacity: .65; }
       <!-- Accordion 4: So sánh 2 trận động đất thật -->
       <div class="acc-item" id="acc-r4">
         <button class="acc-trigger" onclick="toggleAcc('acc-r4')">
-          <span class="acc-icon" style="background:var(--red-l);font-size:1.25rem">🌏</span>
+          <span class="acc-icon" style="background:var(--red-l);font-size:1.25rem"><i class="fa-solid fa-earth-asia gd-bt"></i></span>
           <span>
             <strong>Ví dụ 4 (So sánh thực tế):</strong>
             Động đất Sumatra 2004 (M = 9,1) và Thổ Nhĩ Kỳ–Syria 2023 (M = 7,8).
@@ -1003,15 +1150,15 @@ footer p  { font-size: .85rem; opacity: .65; }
 
           <!-- Bối cảnh 2 trận -->
           <div class="g2" style="gap:1rem;margin-bottom:1.25rem">
-            <div class="box-gr" style="border-left:4px solid var(--indigo-m)">
-              <p><strong>🌊 Động đất Sumatra – Ấn Độ Dương (26/12/2004)</strong></p>
+            <div class="box-gr" style="border-left:0">
+              <p><strong>Động đất Sumatra – Ấn Độ Dương (26/12/2004)</strong></p>
               <p>Độ lớn <strong>M = 9,1</strong> trên thang Richter — một trong những trận động đất mạnh nhất
               từng được ghi nhận. Trận động đất xảy ra ngoài khơi bờ biển Sumatra (Indonesia) và kích
               hoạt loạt sóng thần khổng lồ tràn vào 14 quốc gia, cướp đi hơn <strong>230 000</strong> sinh
               mạng.</p>
             </div>
-            <div class="box-gr" style="border-left:4px solid var(--amber)">
-              <p><strong>🏚️ Động đất Thổ Nhĩ Kỳ – Syria (6/2/2023)</strong></p>
+            <div class="box-gr" style="border-left:0">
+              <p><strong>Động đất Thổ Nhĩ Kỳ – Syria (6/2/2023)</strong></p>
               <p>Độ lớn <strong>M = 7,8</strong> trên thang Richter, tâm chấn tại tỉnh Kahramanmaraş
               (Thổ Nhĩ Kỳ). Trận động đất phá hủy hàng chục nghìn tòa nhà ở cả Thổ Nhĩ Kỳ và miền bắc
               Syria, khiến hơn <strong>50 000</strong> người thiệt mạng.</p>
@@ -1075,7 +1222,7 @@ footer p  { font-size: .85rem; opacity: .65; }
 ══════════════════════════════════════════ -->
 <section class="card c-emerald">
   <div class="card-head">
-    <span class="icon">🔬</span>
+    <span class="icon"><i class="fa-solid fa-microscope gd-bt"></i></span>
     <span>Ví dụ phân tích có lời giải</span>
     <span class="sect-label">Mục 3</span>
   </div>
@@ -1087,7 +1234,7 @@ footer p  { font-size: .85rem; opacity: .65; }
       <!-- Accordion 1: Hóa học – pH -->
       <div class="acc-item" id="acc-1">
         <button class="acc-trigger" onclick="toggleAcc('acc-1')">
-          <span class="acc-icon chem">🧪</span>
+          <span class="acc-icon chem"><i class="fa-solid fa-flask gd-bt"></i></span>
           <span><strong>Ví dụ 1 (Hóa học – pH)</strong></span>
           <span class="chev">▼</span>
         </button>
@@ -1140,7 +1287,7 @@ footer p  { font-size: .85rem; opacity: .65; }
       <!-- Accordion 2: Đổi cơ số -->
       <div class="acc-item" id="acc-2">
         <button class="acc-trigger" onclick="toggleAcc('acc-2')">
-          <span class="acc-icon math">📐</span>
+          <span class="acc-icon math"><i class="fa-solid fa-ruler-combined gd-bt"></i></span>
           <span>
             <strong>Ví dụ 2 (Đổi cơ số):</strong> Cho \(\log_2 3 = a,\;\log_2 5 = b\).
             Biểu diễn \(\log_9 10\) theo \(a, b\).
@@ -1188,7 +1335,7 @@ footer p  { font-size: .85rem; opacity: .65; }
           </div>
 
           <div class="result-box">
-            ✅ Kết quả: \(\displaystyle\log_9 10 = \frac{1+b}{2a}\)
+            Kết quả: \(\displaystyle\log_9 10 = \frac{1+b}{2a}\)
           </div>
         </div>
       </div>
@@ -1196,7 +1343,7 @@ footer p  { font-size: .85rem; opacity: .65; }
       <!-- Accordion 3: Cường độ âm – Decibel -->
       <div class="acc-item" id="acc-3">
         <button class="acc-trigger" onclick="toggleAcc('acc-3')">
-          <span class="acc-icon" style="background:#e0f2fe;font-size:1.2rem">🔊</span>
+          <span class="acc-icon" style="background:#e2e9fc;font-size:1.2rem"><i class="fa-solid fa-volume-high gd-bt"></i></span>
           <span><strong>Ví dụ 3 (Vật lí – Cường độ âm và Mức cường độ âm)</strong></span>
           <span class="chev">▼</span>
         </button>
@@ -1254,7 +1401,7 @@ footer p  { font-size: .85rem; opacity: .65; }
 ══════════════════════════════════════════ -->
 <section class="card c-rose">
   <div class="card-head">
-    <span class="icon">🎮</span>
+    <span class="icon"><i class="fa-solid fa-gamepad gd-bt"></i></span>
     <span>Bài tập: Ghép nối công thức</span>
     <span class="sect-label">Mục 4</span>
   </div>
@@ -1264,7 +1411,7 @@ footer p  { font-size: .85rem; opacity: .65; }
     <div class="dnd-area" id="dnd-area">
       <!-- Left: source formulas -->
       <div>
-        <p class="dnd-col-label">📌 Biểu thức</p>
+        <p class="dnd-col-label">Biểu thức</p>
         <div class="dnd-sources" id="dnd-sources">
           <div class="source-row" data-id="s1">
             <span class="formula-label">\(\log_a(M \cdot N)\)</span>
@@ -1283,7 +1430,7 @@ footer p  { font-size: .85rem; opacity: .65; }
 
       <!-- Right: drop zones -->
       <div>
-        <p class="dnd-col-label">🎯 Kết quả tương ứng</p>
+        <p class="dnd-col-label">Kết quả tương ứng</p>
         <div class="drop-grid">
           <div class="drop-z" id="drop-s1" data-accept="chip-s1">
             <span class="drop-hint">Thả kết quả cho \(\log_a(M \cdot N)\) vào đây…</span>
@@ -1302,7 +1449,7 @@ footer p  { font-size: .85rem; opacity: .65; }
     </div>
 
     <!-- Chips pool -->
-    <p class="dnd-col-label" style="margin-top:20px">🃏 Chips — kéo từ đây:</p>
+    <p class="dnd-col-label" style="margin-top:20px">Chips — kéo từ đây:</p>
     <div class="chips-pool" id="chips-pool">
       <div class="chip" id="chip-s3" draggable="true" data-target="drop-s3">\(\alpha \log_a M\)</div>
       <div class="chip" id="chip-s1" draggable="true" data-target="drop-s1">\(\log_a M + \log_a N\)</div>
@@ -1311,8 +1458,8 @@ footer p  { font-size: .85rem; opacity: .65; }
     </div>
 
     <div class="dnd-controls">
-      <button class="btn btn-primary" onclick="checkDnd()">✅ Kiểm tra</button>
-      <button class="btn btn-ghost" onclick="resetDnd()">🔄 Làm lại</button>
+      <button class="btn btn-primary" onclick="checkDnd()">Kiểm tra</button>
+      <button class="btn btn-ghost" onclick="resetDnd()">Làm lại</button>
       <span class="dnd-score" id="dnd-score"></span>
     </div>
   </div>
@@ -1324,7 +1471,7 @@ footer p  { font-size: .85rem; opacity: .65; }
 ══════════════════════════════════════════ -->
 <section class="card c-indigo">
   <div class="card-head">
-    <span class="icon">🃏</span>
+    <span class="icon"><i class="fa-solid fa-clone gd-bt"></i></span>
     <span>Thẻ ghi nhớ nhanh — Flashcards</span>
     <span class="sect-label">Mục 5</span>
   </div>
@@ -1332,7 +1479,7 @@ footer p  { font-size: .85rem; opacity: .65; }
     <p class="section-intro">Nhấn vào mỗi thẻ để lật và xem kết quả. Ôn lại cho đến khi thuộc lòng!</p>
 
     <!-- ── Nhóm 1: Tính chất cơ bản ── -->
-    <p style="font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:.25rem 0 .75rem">
+    <p style="font-size:.75rem;font-weight:800;text-transform:none;letter-spacing:0;color:var(--muted);margin:.25rem 0 .75rem">
       Nhóm 1 · Tính chất cơ bản
     </p>
     <div class="fc-grid" style="margin-bottom:1.5rem">
@@ -1396,7 +1543,7 @@ footer p  { font-size: .85rem; opacity: .65; }
     </div><!-- /.fc-grid nhóm 1 -->
 
     <!-- ── Nhóm 2: Tích · Thương · Lũy thừa ── -->
-    <p style="font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:.25rem 0 .75rem">
+    <p style="font-size:.75rem;font-weight:800;text-transform:none;letter-spacing:0;color:var(--muted);margin:.25rem 0 .75rem">
       Nhóm 2 · Lôgarit Tích · Thương · Lũy thừa
     </p>
     <div class="fc-grid" style="margin-bottom:1.5rem">
@@ -1460,7 +1607,7 @@ footer p  { font-size: .85rem; opacity: .65; }
     </div><!-- /.fc-grid nhóm 2 -->
 
     <!-- ── Nhóm 3: Đổi cơ số ── -->
-    <p style="font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:.25rem 0 .75rem">
+    <p style="font-size:.75rem;font-weight:800;text-transform:none;letter-spacing:0;color:var(--muted);margin:.25rem 0 .75rem">
       Nhóm 3 · Công thức đổi cơ số
     </p>
     <div class="fc-grid" style="margin-bottom:.5rem">
@@ -1537,7 +1684,7 @@ footer p  { font-size: .85rem; opacity: .65; }
 ══════════════════════════════════════════ -->
 <section class="card c-cyan" id="quiz">
   <div class="card-head">
-    <span class="icon">📝</span>
+    <span class="icon"><i class="fa-solid fa-pen gd-bt"></i></span>
     <span>Trắc nghiệm rèn luyện</span>
     <span class="sect-label">Mục 6</span>
   </div>
@@ -1561,7 +1708,8 @@ footer p  { font-size: .85rem; opacity: .65; }
   <div class="score-track"><div class="score-fill" id="score-fill"></div></div>
 </div>
 
-</div><!-- /.lesson-body -->
+</div><!-- /.lesson-body --></div>
+<footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo Chương trình Giáo dục phổ thông 2018.</p><p>Bài cùng chủ đề<a href="BaiGiangDauTTB2.html">Dấu của tam thức bậc hai</a></p></div></footer>
 
 
 <!-- ================================================================
@@ -1745,8 +1893,8 @@ function checkDnd() {
   const scoreEl = document.getElementById('dnd-score');
   if (!scoreEl) return;
   scoreEl.textContent = total === 0
-    ? '⚠ Chưa thả chip nào!'
-    : `${correct}/${total} đúng ${correct === total ? '🎉 Xuất sắc!' : '— Thử lại nhé!'}`;
+    ? 'Chưa thả chip nào!'
+    : `${correct}/${total} đúng ${correct === total ? 'Xuất sắc!' : '— Thử lại nhé!'}`;
 }
 
 function resetDnd() {
@@ -1999,6 +2147,50 @@ window.addEventListener('load', () => {
 });
 </script>
 
+<script>
+/* ===== Phần dùng chung: mục lục, chạm để đặt thẻ, ảnh dự phòng ===== */
+(function(){
+  var het=function(s,g){return Array.prototype.slice.call((g||document).querySelectorAll(s))},bd=document.body;
+  /* Mục lục lấy từ tên các phần */
+  var muc=document.querySelector('.gd-muc'),nut=document.querySelector('.gd-thanh button'),ds=[];
+  het('.section-card,section.card').forEach(function(s,i){
+    var t=s.querySelector('.section-title,.card-ttl,.sec-title,.card-head span:nth-child(2)');if(!t)return;
+    if(!s.id)s.id='phan-'+(i+1);
+    var k=t.cloneNode(true);het('small,i',k).forEach(function(x){x.parentNode.removeChild(x)});
+    var a=document.createElement('a');a.href='#'+s.id;a.innerHTML=k.innerHTML;muc.appendChild(a);ds.push([s,a]);
+  });
+  function dong(m){muc.classList.toggle('mo',m);nut.setAttribute('aria-expanded',m)}
+  nut.addEventListener('click',function(){dong(!muc.classList.contains('mo'))});
+  muc.addEventListener('click',function(){dong(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')dong(false)});
+  var thanh=document.querySelector('.gd-thanh i'),cho=false;
+  function cuon(){cho=false;var h=document.documentElement.scrollHeight-innerHeight,d=null;thanh.style.transform='scaleX('+(h>0?Math.min(1,pageYOffset/h):0)+')';
+    ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
+  addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
+
+  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
+  var chon=null;
+  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
+  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
+  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
+  document.addEventListener('click',function(e){
+    if(!e.target.closest)return;
+    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
+    if(chon&&o&&!(the&&the===chon)){dat(o);return}
+    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
+    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
+    bo();
+  });
+  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+
+  /* Mở lời giải bằng bàn phím */
+  het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
+
+  /* Ảnh lấy từ trang khác đôi khi mất, khi đó hiện hình vẽ của bài */
+  function thay(i){if(i.gd)return;i.gd=1;var d=document.createElement('div');d.className='gd-mat';d.setAttribute('role','img');d.setAttribute('aria-label',i.alt||'');d.style.height=Math.max(150,Math.min(260,i.clientHeight||170))+'px';var h=document.querySelector('.gd-bia .hinh');if(h)d.appendChild(h.cloneNode(true));i.parentNode.replaceChild(d,i)}
+  het('.gd-than img').forEach(function(i){if(i.complete&&!i.naturalWidth)thay(i);else i.addEventListener('error',function(){thay(i)})});
+})();
+</script>
 </body>
 </html>
 </html>

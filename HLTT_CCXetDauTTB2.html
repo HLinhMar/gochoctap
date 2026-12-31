@@ -1,382 +1,132 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học Liệu: Xét Dấu Tam Thức Bậc 2</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        
-        /* Math Font Simulation for HTML */
-        .math-font { font-family: "Times New Roman", Times, serif; font-style: italic; }
-        .math-normal { font-family: "Times New Roman", Times, serif; font-style: normal; }
-        
-        /* Compact Sign Table */
-        .sign-table { width: 100%; border-collapse: collapse; text-align: center; background: white; font-size: 0.95rem; }
-        .sign-table th, .sign-table td { border: 1px solid #cbd5e1; padding: 6px; }
-        .sign-table th { background-color: #f8fafc; font-weight: bold; width: 60px; }
-        .root-val { color: #dc2626; font-weight: bold; }
-        .sign-plus { color: #059669; font-weight: bold; font-size: 1.2em; }
-        .sign-minus { color: #e11d48; font-weight: bold; font-size: 1.2em; }
-        
-        /* Sliders Customization */
-        .slider-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-        .slider-row label { width: 25px; font-weight: bold; font-size: 1rem; color: #4f46e5; }
-        input[type=range] { flex-grow: 1; accent-color: #4f46e5; height: 5px; }
-        input[type=number] { width: 60px; padding: 3px; border: 1px solid #cbd5e1; border-radius: 4px; text-align: center; font-weight: bold; font-size: 0.9rem; }
-        
-        /* Hide scrollbar for exact fit */
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xét dấu tam thức bậc hai, Toán 10</title>
+<meta name="description" content="Đổi ba hệ số, xem parabol và bảng xét dấu thay đổi theo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b4fd0'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ===== Giao diện chung cho mô phỏng, công cụ, trò chơi ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff}.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb}.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2}.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:30px;color:var(--c)}h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.gd-thanh{flex:none;background:var(--cd);color:#fff}
+.gd-thanh>div{padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd)}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}.gd-thanh span{font-size:15px;opacity:.9}
+.khung{flex:none;display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 56px)}
+.ten{padding:26px 28px 0}.ten p{margin-top:8px;color:var(--phu)}
+.bang{grid-column:1;padding:8px 28px 28px;overflow-y:auto}
+.san{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;background-color:var(--cd);background-image:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.san.sang{background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;border-left:1px solid var(--vien)}
+.san canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghi{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font-size:14.5px;line-height:1.45;pointer-events:none}.sang .ghi{color:var(--phu)}
+.toan{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.12em}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-style:normal;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px 1px}.ps>:last-child{padding:1px 4px 0}
+.ct{background:var(--ct);border-radius:6px;padding:14px 16px;font-size:20px;margin:14px 0;overflow-x:auto}
+.nut{display:inline-block;border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:12px 20px;min-height:48px;line-height:1.3;white-space:nowrap}
+.nut:hover{background:var(--cd)}.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.nut.phu:hover{background:var(--ct)}
+.hang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.chon{display:grid;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon.ngang{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon button{border:0;background:none;padding:10px 14px;min-height:46px;text-align:left;border-top:1px solid var(--vien);line-height:1.35}.chon button:first-child{border-top:0}
+.chon.ngang button{text-align:center;border-top:0;border-left:1px solid var(--vien);padding:8px 6px}.chon.ngang button:first-child{border-left:0}
+.chon button:hover{background:var(--ct)}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.keo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:12px;align-items:center;min-height:46px}.keo output,.keo b{font-weight:700;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tich{display:flex;align-items:center;min-height:46px;cursor:pointer}.tich input{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--c)}
+.to{font:800 34px/1.1 var(--fd);color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--vien);padding:8px 6px;text-align:center;font-weight:600}
+.bao{min-height:26px;margin-top:12px;font-weight:600}.bao.d{color:var(--dung)}.bao.s{color:var(--sai)}
+@media(max-width:860px){
+ .khung{display:flex;flex-direction:column;height:auto}
+ .ten{padding:18px 16px 14px}.ten p{font-size:15.5px;margin-top:4px}h1{font-size:26px}
+ .san,.san.sang{position:-webkit-sticky;position:sticky;top:0;z-index:3;height:46vh;min-height:310px;max-height:480px;flex:none;border-left:0}
+ .bang{padding:14px 16px 36px;overflow:visible}.gd-thanh>div{padding:0 16px}
+ .ghi{left:12px;bottom:8px;font-size:13.5px}h2{margin:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.zoom{position:absolute;right:14px;top:14px;display:grid;grid-gap:8px}.zoom button{width:44px;height:44px;border:1.5px solid var(--vien);border-radius:6px;background:#fff;font-size:20px;font-weight:700}
+#hs input[type=number]{width:74px;height:44px;border:1.5px solid var(--vien);border-radius:6px;text-align:center;font-weight:700}
+#bang table{font-size:17px}#bang th{color:var(--c)}.dg{color:var(--dung);font-size:1.25em;font-weight:700}.am{color:var(--sai);font-size:1.25em;font-weight:700}</style>
 </head>
-<body class="bg-slate-200 h-screen w-screen overflow-hidden flex flex-col p-2 md:p-4">
-
-<div class="flex-1 flex flex-col md:flex-row bg-white rounded-xl shadow-xl overflow-hidden border border-slate-300">
-    
-    <div class="w-full md:w-5/12 lg:w-4/12 flex flex-col p-4 border-r border-slate-200 overflow-y-auto bg-slate-50">
-        
-        <h1 class="text-xl font-bold text-indigo-700 mb-3 uppercase tracking-wide border-b-2 border-indigo-200 pb-2">
-            Xét Dấu Tam Thức Bậc 2
-        </h1>
-        
-        <div class="bg-white p-3 rounded-lg border border-slate-200 mb-4 shadow-sm">
-            <div class="text-xs font-bold text-slate-400 mb-2 tracking-wider">
-                <span class="uppercase">Hệ số</span> 
-                <span class="math-font text-[14px] text-slate-500 normal-case ml-1">y = ax</span><sup class="math-normal text-[10px] text-slate-500">2</sup><span class="math-font text-[14px] text-slate-500 normal-case"> + bx + c</span>
-            </div>
-            
-            <div class="slider-row">
-                <label class="math-font">a =</label>
-                <input type="range" id="valA" min="-5" max="5" step="0.1" value="1" oninput="updateAll()">
-                <input type="number" id="numA" value="1" step="0.1" onchange="syncSlider('valA', 'numA')">
-            </div>
-            <div class="slider-row">
-                <label class="math-font">b =</label>
-                <input type="range" id="valB" min="-10" max="10" step="0.1" value="-3" oninput="updateAll()">
-                <input type="number" id="numB" value="-3" step="0.1" onchange="syncSlider('valB', 'numB')">
-            </div>
-            <div class="slider-row">
-                <label class="math-font">c =</label>
-                <input type="range" id="valC" min="-10" max="10" step="0.1" value="2" oninput="updateAll()">
-                <input type="number" id="numC" value="2" step="0.1" onchange="syncSlider('valC', 'numC')">
-            </div>
-        </div>
-
-        <div class="text-center mb-4">
-            <div id="equation-display" class="text-xl font-bold text-indigo-900 bg-indigo-100/50 py-2 rounded border border-indigo-200 math-font">
-                </div>
-        </div>
-
-        <div id="roots-info" class="text-slate-700 text-sm mb-4 bg-white p-3 rounded-lg border border-slate-200 shadow-sm leading-relaxed min-h-[70px]">
-            </div>
-
-        <div class="mb-2 text-sm font-bold text-slate-600 uppercase tracking-wider">Bảng xét dấu:</div>
-        <div id="sign-table-container" class="overflow-x-auto bg-white rounded-lg shadow-sm border border-slate-200">
-            </div>
-        
-    </div>
-
-    <div class="w-full md:w-7/12 lg:w-8/12 relative bg-slate-900 flex flex-col">
-        <div class="absolute top-4 right-4 z-10 flex flex-col gap-2">
-            <button onclick="zoomIn()" class="w-8 h-8 bg-white/90 rounded shadow hover:bg-indigo-50 text-slate-800 font-bold flex items-center justify-center text-lg" title="Phóng to">+</button>
-            <button onclick="zoomOut()" class="w-8 h-8 bg-white/90 rounded shadow hover:bg-indigo-50 text-slate-800 font-bold flex items-center justify-center text-lg" title="Thu nhỏ">-</button>
-            <button onclick="centerView()" class="w-8 h-8 bg-white/90 rounded shadow hover:bg-indigo-50 text-slate-800 font-bold flex items-center justify-center text-sm" title="Về trung tâm">⌂</button>
-        </div>
-        
-        <div class="absolute top-4 left-4 z-10 bg-slate-800/80 text-white text-xs px-3 py-2 rounded shadow-lg backdrop-blur pointer-events-none border border-slate-600">
-            <div class="flex items-center gap-2 mb-1"><div class="w-3 h-3 bg-emerald-500 rounded-sm"></div> <span>Phần mang dấu (+)</span></div>
-            <div class="flex items-center gap-2"><div class="w-3 h-3 bg-rose-500 rounded-sm"></div> <span>Phần mang dấu (-)</span></div>
-            <div class="mt-2 text-slate-400 italic text-[10px]">* Cuộn để zoom, Kéo để di chuyển</div>
-        </div>
-
-        <div class="flex-1 w-full relative overflow-hidden" id="canvasWrapper">
-            <canvas id="graphCanvas" class="absolute inset-0 cursor-move"></canvas>
-        </div>
-    </div>
-
+<body class="ds">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 10</span></div></div>
+<main class="khung">
+<div class="ten"><h1>Xét dấu tam thức bậc hai</h1><p>Đổi ba hệ số, xem parabol và bảng xét dấu thay đổi theo.</p></div>
+<div class="san sang"><canvas id="cv" style="cursor:grab"></canvas><div class="zoom"><button type="button" aria-label="Phóng to">+</button><button type="button" aria-label="Thu nhỏ">−</button><button type="button" aria-label="Về giữa">⌂</button></div><p class="ghi"><b style="color:#0f7350">Xanh</b>: <i>f</i>(<i>x</i>) &gt; 0, <b style="color:#bd3220">đỏ</b>: <i>f</i>(<i>x</i>) &lt; 0</p></div>
+<div class="bang">
+  <div class="ct"><span class="toan">f(x)</span> = <span id="bt"></span></div>
+  <div id="hs"></div>
+  <h2>Nghiệm</h2><p id="ng"></p>
+  <h2>Bảng xét dấu</h2><div id="bang"></div>
 </div>
-
+</main>
 <script>
-    const canvas = document.getElementById('graphCanvas');
-    const ctx = canvas.getContext('2d');
-    const wrapper = document.getElementById('canvasWrapper');
+/* Hàm dùng chung: chọn phần tử, viết số kiểu Việt Nam, canvas nét, kéo bằng chuột hoặc ngón tay */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function so(x,n){var t=(+x).toFixed(n===undefined?2:n);if(+t===0)t=t.replace('-','');return t.replace('.',',').replace('-','−')}
+function gon(x,n){var t=so(x,n===undefined?2:n);return t.indexOf(',')<0?t:t.replace(/,?0+$/,'')}
+function net(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,g=cv.getContext('2d');cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);return{g:g,W:r.width,H:r.height}}
+function keo(el,bat,di,tha){
+  function v(e){var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e,r=el.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  var dang=false,luc=0;
+  function b(e){if(e.touches)luc=Date.now();else if(e.button||Date.now()-luc<900)return;if(bat(v(e))===false)return;dang=true;if(e.cancelable)e.preventDefault()}
+  function d(e){if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()}
+  function t(e){if(!dang)return;dang=false;if(tha)tha(v(e))}
+  el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);
+  el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t);
+}
+function nhom(goc,ham){var ds=$$(goc+' button');ds.forEach(function(b){b.addEventListener('click',function(){ds.forEach(function(x){x.setAttribute('aria-pressed',x===b)});ham(b.value)})})}
+function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L=Math.hypot(x2-x1,y2-y1);if(L<2)return;g.strokeStyle=g.fillStyle=mau;g.lineWidth=day;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-q*.7*Math.cos(a),y2-q*.7*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-q*Math.cos(a-.45),y2-q*Math.sin(a-.45));g.lineTo(x2-q*Math.cos(a+.45),y2-q*Math.sin(a+.45));g.fill()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
-    // Camera settings (1:1 Aspect ratio maintained)
-    let cam = { x: 0, y: 0, scale: 50 }; // scale: pixels per 1 unit
-    let isDragging = false;
-    let lastMouse = { x: 0, y: 0 };
-    
-    // Core parameters
-    let A = 1, B = -3, C = 2;
-
-    function syncSlider(sliderId, numId) {
-        document.getElementById(sliderId).value = document.getElementById(numId).value;
-        updateAll();
-    }
-
-    function formatCoef(val, isFirst) {
-        if (val === 0) return "";
-        let num = Math.abs(val);
-        let sign = val > 0 ? (isFirst ? "" : "+ ") : "- ";
-        if (num === 1) num = ""; 
-        return sign + num;
-    }
-    
-    function updateAll() {
-        A = parseFloat(document.getElementById('valA').value);
-        B = parseFloat(document.getElementById('valB').value);
-        C = parseFloat(document.getElementById('valC').value);
-
-        document.getElementById('numA').value = A;
-        document.getElementById('numB').value = B;
-        document.getElementById('numC').value = C;
-
-        let eqStr = "";
-        if (A === 0 && B === 0 && C === 0) eqStr = "0";
-        else {
-            if (A !== 0) eqStr += `${formatCoef(A, true)}<span class="math-font">x</span><sup class="math-normal text-sm">2</sup> `;
-            if (B !== 0) eqStr += `${A === 0 ? formatCoef(B, true) : formatCoef(B, false)}<span class="math-font">x</span> `;
-            if (C !== 0 || (A === 0 && B === 0)) eqStr += (C > 0 && (A!==0 || B!==0) ? "+ " : (C < 0 ? "- " : "")) + Math.abs(C);
-        }
-        document.getElementById('equation-display').innerHTML = `<span class="math-font">f(x)</span> = ${eqStr}`;
-
-        const rootsInfo = document.getElementById('roots-info');
-        const tableCont = document.getElementById('sign-table-container');
-
-        if (A === 0) {
-            rootsInfo.innerHTML = `<span class="text-rose-600 font-bold">a = 0</span>: Phương trình không còn là tam thức bậc 2.`;
-            tableCont.innerHTML = `<div class="p-3 text-center text-slate-500 italic">Không áp dụng quy tắc xét dấu tam thức bậc 2.</div>`;
-        } else {
-            let delta = B*B - 4*A*C;
-            let deltaHtml = `<span class="math-normal">Δ</span> = ${B*B} - 4(${A})(${C}) = <b>${delta.toFixed(2)}</b>`;
-            
-            if (delta < 0) {
-                rootsInfo.innerHTML = `${deltaHtml} < 0.<br>Tam thức <b>vô nghiệm</b>. Hàm số cùng dấu với hệ số a = ${A} trên toàn $\\mathbb{R}$.`;
-                tableCont.innerHTML = buildTableNone(A);
-            } else if (delta === 0) {
-                let x0 = -B / (2*A);
-                rootsInfo.innerHTML = `${deltaHtml} = 0.<br>Tam thức có <b>nghiệm kép</b> <span class="math-font">x₀</span> = ${x0.toFixed(2)}.<br>Hàm số cùng dấu với a = ${A} tại mọi điểm khác nghiệm kép.`;
-                tableCont.innerHTML = buildTableSingle(x0, A);
-            } else {
-                let x1 = (-B - Math.sqrt(delta)) / (2*A);
-                let x2 = (-B + Math.sqrt(delta)) / (2*A);
-                if (x1 > x2) [x1, x2] = [x2, x1];
-                rootsInfo.innerHTML = `${deltaHtml} > 0.<br>Có <b>2 nghiệm phân biệt</b>: <span class="math-font">x₁</span> = ${x1.toFixed(2)}, <span class="math-font">x₂</span> = ${x2.toFixed(2)}.<br>Dấu áp dụng quy tắc: <i>"Trong trái, ngoài cùng"</i>.`;
-                tableCont.innerHTML = buildTableDouble(x1, x2, A);
-            }
-        }
-        
-        requestAnimationFrame(drawGraph);
-    }
-
-    function getSignHtml(val) { return val > 0 ? `<span class="sign-plus">+</span>` : `<span class="sign-minus">-</span>`; }
-    function thX() { return `<span class="math-font font-normal">x</span>`; }
-    function thFx() { return `<span class="math-font font-normal">f(x)</span>`; }
-    const infM = `<span class="math-normal">-∞</span>`;
-    const infP = `<span class="math-normal">+∞</span>`;
-
-    function buildTableNone(a) {
-        let sign = getSignHtml(a);
-        return `<table class="sign-table"><tr><th>${thX()}</th><td>${infM}</td><td>${infP}</td></tr><tr><th>${thFx()}</th><td colspan="2">${sign}</td></tr></table>`;
-    }
-    function buildTableSingle(x0, a) {
-        let sign = getSignHtml(a);
-        return `<table class="sign-table"><tr><th>${thX()}</th><td>${infM}</td><td class="root-val">${x0.toFixed(2)}</td><td>${infP}</td></tr><tr><th>${thFx()}</th><td>${sign}</td><td class="root-val">0</td><td>${sign}</td></tr></table>`;
-    }
-    function buildTableDouble(x1, x2, a) {
-        let sOut = getSignHtml(a), sIn = getSignHtml(-a);
-        return `<table class="sign-table"><tr><th>${thX()}</th><td>${infM}</td><td class="root-val">${x1.toFixed(2)}</td><td></td><td class="root-val">${x2.toFixed(2)}</td><td>${infP}</td></tr><tr><th>${thFx()}</th><td>${sOut}</td><td class="root-val">0</td><td>${sIn}</td><td class="root-val">0</td><td>${sOut}</td></tr></table>`;
-    }
-
-    function toPx(mathX) { return canvas.width/(2*window.devicePixelRatio) + (mathX - cam.x) * cam.scale; }
-    function toPy(mathY) { return canvas.height/(2*window.devicePixelRatio) - (mathY - cam.y) * cam.scale; }
-
-    function drawGraph() {
-        const dpr = window.devicePixelRatio || 1;
-        const rect = wrapper.getBoundingClientRect();
-        
-        // Fix mờ (Blur fix): Khóa cứng CSS kích thước thực tế
-        canvas.style.width = `${rect.width}px`;
-        canvas.style.height = `${rect.height}px`;
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        
-        ctx.scale(dpr, dpr);
-        
-        const w = rect.width;
-        const h = rect.height;
-
-        ctx.clearRect(0, 0, w, h);
-
-        let step = 1;
-        if (cam.scale < 10) step = 10;
-        else if (cam.scale < 25) step = 5;
-        else if (cam.scale > 150) step = 0.5;
-
-        let startMathX = Math.floor((cam.x - w/2/cam.scale) / step) * step;
-        let endMathX = Math.ceil((cam.x + w/2/cam.scale) / step) * step;
-        let startMathY = Math.floor((cam.y - h/2/cam.scale) / step) * step;
-        let endMathY = Math.ceil((cam.y + h/2/cam.scale) / step) * step;
-
-        ctx.font = '12px "Times New Roman", serif';
-
-        // Lưới (Grid)
-        ctx.strokeStyle = '#334155'; ctx.lineWidth = 0.5;
-        ctx.beginPath();
-        for (let x = startMathX; x <= endMathX; x += step) { let px = toPx(x); ctx.moveTo(px, 0); ctx.lineTo(px, h); }
-        for (let y = startMathY; y <= endMathY; y += step) { let py = toPy(y); ctx.moveTo(0, py); ctx.lineTo(w, py); }
-        ctx.stroke();
-
-        // Trục Ox, Oy
-        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.5; // Giảm độ dày của trục
-        let ox = toPy(0), oy = toPx(0);
-        ctx.beginPath();
-        if (ox >= 0 && ox <= h) { ctx.moveTo(0, ox); ctx.lineTo(w, ox); }
-        if (oy >= 0 && oy <= w) { ctx.moveTo(oy, 0); ctx.lineTo(oy, h); }
-        ctx.stroke();
-
-        // Toạ độ
-        ctx.fillStyle = '#cbd5e1'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-        for (let x = startMathX; x <= endMathX; x += step) {
-            if(Math.abs(x) < 0.001) continue;
-            let px = toPx(x);
-            ctx.beginPath(); ctx.moveTo(px, ox - 4); ctx.lineTo(px, ox + 4); ctx.stroke();
-            ctx.fillText(Number(x.toFixed(2)), px, ox + 8);
-        }
-        ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-        for (let y = startMathY; y <= endMathY; y += step) {
-            if(Math.abs(y) < 0.001) continue;
-            let py = toPy(y);
-            ctx.beginPath(); ctx.moveTo(oy - 4, py); ctx.lineTo(oy + 4, py); ctx.stroke();
-            ctx.fillText(Number(y.toFixed(2)), oy - 8, py);
-        }
-        ctx.fillText('O', oy - 8, ox + 12);
-
-        if (A === 0 && B === 0 && C === 0) return;
-
-        let pts = [];
-        for (let px = 0; px <= w; px++) {
-            let mathX = cam.x + (px - w/2) / cam.scale;
-            let mathY = A*mathX*mathX + B*mathX + C;
-            pts.push({ px, mathX, mathY, py: toPy(mathY) });
-        }
-
-        ctx.lineWidth = 2; // Giảm độ dày của Parabol từ 3 xuống 2
-        
-        function drawSegment(p1, p2) {
-            ctx.beginPath(); ctx.moveTo(p1.px, p1.py); ctx.lineTo(p2.px, p2.py);
-            
-            let isPositive = ((p1.mathY + p2.mathY) / 2) >= 0;
-            ctx.strokeStyle = isPositive ? '#10b981' : '#f43f5e';
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(p1.px, p1.py); ctx.lineTo(p2.px, p2.py);
-            ctx.lineTo(p2.px, ox); ctx.lineTo(p1.px, ox); ctx.closePath();
-            ctx.fillStyle = isPositive ? 'rgba(16, 185, 129, 0.2)' : 'rgba(244, 63, 94, 0.2)';
-            ctx.fill();
-        }
-
-        for (let i = 0; i < pts.length - 1; i++) {
-            let p1 = pts[i], p2 = pts[i+1];
-            if (p1.mathY * p2.mathY < 0 && A !== 0) {
-                let crossX = p1.mathX - p1.mathY * (p2.mathX - p1.mathX) / (p2.mathY - p1.mathY);
-                let crossPc = { px: toPx(crossX), mathX: crossX, mathY: 0, py: ox };
-                drawSegment(p1, crossPc);
-                drawSegment(crossPc, p2);
-            } else {
-                drawSegment(p1, p2);
-            }
-        }
-
-        ctx.font = 'italic 16px "Times New Roman", serif';
-        let delta = B*B - 4*A*C;
-        if (A !== 0) {
-            let xv = -B / (2*A), yv = -delta / (4*A);
-            drawPoint(xv, yv, '#eab308');
-
-            if (delta > 0) {
-                let x1 = (-B - Math.sqrt(delta)) / (2*A);
-                let x2 = (-B + Math.sqrt(delta)) / (2*A);
-                drawPoint(x1, 0, '#ffffff'); drawLabel('x₁', x1, 0);
-                drawPoint(x2, 0, '#ffffff'); drawLabel('x₂', x2, 0);
-            } else if (delta === 0) {
-                drawPoint(xv, 0, '#ffffff'); drawLabel('x₀', xv, 0);
-            }
-        } else if (B !== 0) {
-            let rx = -C/B;
-            drawPoint(rx, 0, '#ffffff'); drawLabel('x₀', rx, 0);
-        }
-    }
-
-    function drawPoint(mathX, mathY, color) {
-        ctx.beginPath();
-        ctx.arc(toPx(mathX), toPy(mathY), 4, 0, 2*Math.PI);
-        ctx.fillStyle = color; ctx.fill();
-        ctx.lineWidth = 1; ctx.strokeStyle = '#0f172a'; ctx.stroke();
-    }
-
-    function drawLabel(text, mathX, mathY) {
-        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-        ctx.fillText(text, toPx(mathX) + 8, toPy(mathY) - 20);
-    }
-
-    wrapper.addEventListener('mousedown', e => {
-        isDragging = true;
-        lastMouse = { x: e.clientX, y: e.clientY };
-        canvas.style.cursor = 'grabbing';
-    });
-    window.addEventListener('mouseup', () => {
-        isDragging = false;
-        canvas.style.cursor = 'move';
-    });
-    window.addEventListener('mousemove', e => {
-        if (!isDragging) return;
-        let dx = e.clientX - lastMouse.x;
-        let dy = e.clientY - lastMouse.y;
-        cam.x -= dx / cam.scale;
-        cam.y += dy / cam.scale;
-        lastMouse = { x: e.clientX, y: e.clientY };
-        requestAnimationFrame(drawGraph);
-    });
-
-    wrapper.addEventListener('wheel', e => {
-        e.preventDefault();
-        let zoomFactor = e.deltaY > 0 ? 0.9 : 1.1;
-        let rect = wrapper.getBoundingClientRect();
-        let mousePx = e.clientX - rect.left;
-        let mousePy = e.clientY - rect.top;
-
-        let mathX = cam.x + (mousePx - rect.width/2) / cam.scale;
-        let mathY = cam.y - (mousePy - rect.height/2) / cam.scale;
-
-        cam.scale *= zoomFactor;
-        cam.scale = Math.max(5, Math.min(cam.scale, 300));
-
-        cam.x = mathX - (mousePx - rect.width/2) / cam.scale;
-        cam.y = mathY + (mousePy - rect.height/2) / cam.scale;
-
-        requestAnimationFrame(drawGraph);
-    }, { passive: false });
-
-    function zoomIn() { cam.scale *= 1.2; requestAnimationFrame(drawGraph); }
-    function zoomOut() { cam.scale *= 0.8; requestAnimationFrame(drawGraph); }
-    function centerView() {
-        if (A !== 0) {
-            cam.x = -B / (2*A);
-            cam.y = 0; 
-        } else { cam.x = 0; cam.y = 0; }
-        cam.scale = 50;
-        requestAnimationFrame(drawGraph);
-    }
-
-    window.addEventListener('resize', drawGraph);
-    updateAll();
-    centerView();
-
+/* ===== Phần riêng của trang này ===== */
+let a=1,b=-3,c=2,cam={x:1,y:1,s:0};const cv=$('#cv');
+$('#hs').innerHTML=[['a',-5,5],['b',-10,10],['c',-10,10]].map(k=>'<div class="keo"><label for="r'+k[0]+'" class="toan">'+k[0]+'</label><input type="range" id="r'+k[0]+'" min="'+k[1]+'" max="'+k[2]+'" step="0.1"><input type="number" id="n'+k[0]+'" step="0.1" aria-label="Hệ số '+k[0]+'"></div>').join('');
+const tron=x=>Math.round(x*1e4)/1e4,X2='<span class="toan">x</span>²',X1='<span class="toan">x</span>',am=x=>x<0?'('+gon(x)+')':gon(x);
+function hang(h,x,dau){if(!h)return'';const v=Math.abs(h);return(dau?(h<0?'−':''):(h<0?' − ':' + '))+(v===1&&x?'':gon(v))+x}
+function cap(){
+  ['a','b','c'].forEach((k,i)=>{const v=[a,b,c][i];$('#r'+k).value=v;if(document.activeElement!==$('#n'+k))$('#n'+k).value=v});
+  let s=hang(a,X2,true);s+=hang(b,X1,!s);s+=hang(c,'',!s);$('#bt').innerHTML=s||'0';
+  const D=tron(b*b-4*a*c),dd='Δ = '+am(b)+'² − 4 · '+am(a)+' · '+am(c)+' = '+gon(D),t=v=>'<span class="'+(v>0?'dg">+':'am">−')+'</span>',o=v=>'<td>'+v+'</td>',tb=(x,y)=>'<table><tr><th class="toan">x</th>'+x.map(o).join('')+'</tr><tr><th class="toan">f(x)</th>'+y+'</tr></table>';
+  if(!a){$('#ng').innerHTML='<b>a = 0</b> nên <span class="toan">f(x)</span> không phải tam thức bậc hai.';$('#bang').innerHTML='<p>Không áp dụng định lí về dấu của tam thức bậc hai.</p>'}
+  else if(D<0){$('#ng').innerHTML=dd+' &lt; 0.<br>Tam thức <b>vô nghiệm</b>, cùng dấu với <span class="toan">a</span> với mọi <span class="toan">x</span> ∈ ℝ.';$('#bang').innerHTML=tb(['−∞','+∞'],'<td colspan="2">'+t(a)+'</td>')}
+  else if(D===0){const x=-b/2/a;$('#ng').innerHTML=dd+'.<br>Tam thức có <b>nghiệm kép</b> <span class="toan">x₀</span> = '+gon(x)+', cùng dấu với <span class="toan">a</span> với mọi <span class="toan">x</span> ≠ '+gon(x)+'.';$('#bang').innerHTML=tb(['−∞','',gon(x),'','+∞'],'<td colspan="2">'+t(a)+'</td><td>0</td><td colspan="2">'+t(a)+'</td>')}
+  else{const q=Math.sqrt(D),u=[(-b-q)/2/a,(-b+q)/2/a].sort((m,n)=>m-n),e=Math.abs(tron(u[0]*100)%1)<1e-3&&Math.abs(tron(u[1]*100)%1)<1e-3?' = ':' ≈ ';$('#ng').innerHTML=dd+' &gt; 0.<br><b>Hai nghiệm phân biệt</b> <span class="toan">x₁</span>'+e+gon(u[0])+', <span class="toan">x₂</span>'+e+gon(u[1])+'.<br>Trong trái dấu, ngoài cùng dấu với <span class="toan">a</span>.';$('#bang').innerHTML=tb(['−∞','',gon(u[0]),'',gon(u[1]),'','+∞'],'<td colspan="2">'+t(a)+'</td><td>0</td><td>'+t(-a)+'</td><td>0</td><td colspan="2">'+t(a)+'</td>')}
+  ve()}
+function ve(){const {g,W,H}=net(cv);if(!cam.s)cam.s=Math.min(W,H)/9;const s=cam.s,X=x=>W/2+(x-cam.x)*s,Y=y=>H/2-(y-cam.y)*s,f=x=>a*x*x+b*x+c,b0=s<9?10:s<22?5:s<44?2:1;
+  g.strokeStyle='#c9d8ef';g.lineWidth=1;g.beginPath();const x0=cam.x-W/2/s,x1=cam.x+W/2/s,y0=cam.y-H/2/s,y1=cam.y+H/2/s;for(let v=Math.ceil(x0/b0)*b0;v<=x1;v+=b0){g.moveTo(X(v),0);g.lineTo(X(v),H)}for(let v=Math.ceil(y0/b0)*b0;v<=y1;v+=b0){g.moveTo(0,Y(v));g.lineTo(W,Y(v))}g.stroke();
+  // phần dương, phần âm
+  const doan=[];let d=null;for(let p=0;p<=W;p+=1.5){const x=x0+p/s,k=f(x)>0?1:-1;if(!d||d.k!==k){if(d)d.p.push([p,Y(f(x))]);d={k,p:[]};doan.push(d)}d.p.push([p,Math.max(-2e4,Math.min(2e4,Y(f(x))))])}
+  const o=Math.max(-5,Math.min(H+5,Y(0)));doan.forEach(q=>{g.beginPath();g.moveTo(q.p[0][0],o);q.p.forEach(t=>g.lineTo(t[0],t[1]));g.lineTo(q.p[q.p.length-1][0],o);g.fillStyle=q.k>0?'rgba(15,115,80,.13)':'rgba(200,57,31,.16)';g.fill()});
+  muiTen(g,0,Y(0),W-4,Y(0),'#10254a',2);muiTen(g,X(0),H,X(0),4,'#10254a',2);
+  g.fillStyle='#4c6083';g.font='600 13px "Be Vietnam Pro",sans-serif';g.textAlign='center';for(let v=Math.ceil(x0/b0)*b0;v<=x1;v+=b0)if(v)g.fillText(String(v).replace('-','−'),X(v),Math.min(H-8,Math.max(16,Y(0)+18)));g.textAlign='right';for(let v=Math.ceil(y0/b0)*b0;v<=y1;v+=b0)if(v)g.fillText(String(v).replace('-','−'),Math.min(W-8,Math.max(26,X(0)-8)),Y(v)+4);g.fillText('O',X(0)-8,Y(0)+17);
+  g.font='italic 19px "Times New Roman",serif';g.fillStyle='#10254a';g.fillText('x',W-8,Y(0)-10);g.fillText('y',X(0)-10,18);
+  g.lineWidth=4;g.lineJoin='round';doan.forEach(q=>{g.strokeStyle=q.k>0?'#0f7350':'#c8391f';g.beginPath();q.p.forEach((t,i)=>i?g.lineTo(t[0],t[1]):g.moveTo(t[0],t[1]));g.stroke()});
+  const D=tron(b*b-4*a*c);if(a&&D>=0)[-1,1].forEach(k=>{const x=(-b+k*Math.sqrt(D))/2/a;g.fillStyle='#f8bd2f';g.strokeStyle='#10254a';g.lineWidth=2;g.beginPath();g.arc(X(x),Y(0),6.5,0,7);g.fill();g.stroke()})}
+['a','b','c'].forEach(k=>{const n=v=>{v=parseFloat(v);if(isNaN(v))return;if(k==='a')a=v;else if(k==='b')b=v;else c=v;cap()};$('#r'+k).oninput=function(){n(this.value)};$('#n'+k).oninput=function(){n(this.value)}});
+function phong(k){cam.s=Math.max(4,Math.min(260,cam.s*k));ve()}
+const z=$$('.zoom button');z[0].onclick=()=>phong(1.3);z[1].onclick=()=>phong(1/1.3);z[2].onclick=()=>{cam={x:a?-b/2/a:0,y:1,s:0};ve()};
+cv.addEventListener('wheel',e=>{e.preventDefault();phong(e.deltaY<0?1.12:1/1.12)},{passive:false});
+let q;keo(cv,p=>{q=p},p=>{cam.x-=(p.x-q.x)/cam.s;cam.y+=(p.y-q.y)/cam.s;q=p;ve()});
+addEventListener('resize',ve);cap();
 </script>
-
 </body>
 </html>

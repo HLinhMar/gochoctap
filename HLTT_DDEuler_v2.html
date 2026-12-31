@@ -1,459 +1,125 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Khám phá Đường đi Euler</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --bg-main: #0f172a;
-            --bg-panel: #1e293b;
-            --primary: #10b981;
-            --primary-glow: rgba(16, 185, 129, 0.4);
-            --accent: #6366f1;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --node-unvisited: #475569;
-            --node-visited: #6366f1;
-            --node-active: #f43f5e;
-            --edge-unvisited: #334155;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-main);
-            color: var(--text-main);
-            overscroll-behavior: none; /* Chống cuộn lố trên iOS */
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-        }
-
-        .glass-panel {
-            background: rgba(30, 41, 59, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 24px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-        }
-
-        #canvas-container {
-            width: 100%;
-            max-width: 500px;
-            aspect-ratio: 1 / 1;
-            position: relative;
-            margin: 0 auto;
-            border-radius: 20px;
-            background: #0b1120;
-            box-shadow: inset 0 0 40px rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.05);
-            touch-action: none; /* Vô hiệu hóa hành vi touch mặc định (cuộn/zoom) trên canvas */
-        }
-
-        canvas {
-            width: 100%;
-            height: 100%;
-            border-radius: 20px;
-            display: block;
-        }
-
-        .shake {
-            animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
-        }
-
-        @keyframes shake {
-            10%, 90% { transform: translate3d(-1px, 0, 0); }
-            20%, 80% { transform: translate3d(2px, 0, 0); }
-            30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-            40%, 60% { transform: translate3d(4px, 0, 0); }
-        }
-
-        .btn {
-            transition: all 0.2s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .btn:active {
-            transform: scale(0.96);
-        }
-
-        /* Toast thông báo tinh tế */
-        #notification {
-            position: absolute;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-20px);
-            background: var(--bg-panel);
-            color: var(--text-main);
-            padding: 10px 24px;
-            border-radius: 99px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            pointer-events: none;
-            opacity: 0;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            border: 1px solid rgba(255,255,255,0.1);
-            z-index: 50;
-        }
-
-        #notification.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-        
-        /* Modal hoàn thành */
-        #overlay {
-            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(8px); display: none; place-items: center; z-index: 100;
-            opacity: 0; transition: opacity 0.4s ease;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đường đi Euler, Toán 11</title>
+<meta name="description" content="Vẽ một nét liền qua tất cả các cạnh, mỗi cạnh đúng một lần.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235f3aa6'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ===== Giao diện chung cho mô phỏng, công cụ, trò chơi ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff}.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb}.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2}.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:30px;color:var(--c)}h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.gd-thanh{flex:none;background:var(--cd);color:#fff}
+.gd-thanh>div{padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd)}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}.gd-thanh span{font-size:15px;opacity:.9}
+.khung{flex:none;display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 56px)}
+.ten{padding:26px 28px 0}.ten p{margin-top:8px;color:var(--phu)}
+.bang{grid-column:1;padding:8px 28px 28px;overflow-y:auto}
+.san{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;background-color:var(--cd);background-image:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.san.sang{background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;border-left:1px solid var(--vien)}
+.san canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghi{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font-size:14.5px;line-height:1.45;pointer-events:none}.sang .ghi{color:var(--phu)}
+.toan{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.12em}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-style:normal;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px 1px}.ps>:last-child{padding:1px 4px 0}
+.ct{background:var(--ct);border-radius:6px;padding:14px 16px;font-size:20px;margin:14px 0;overflow-x:auto}
+.nut{display:inline-block;border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:12px 20px;min-height:48px;line-height:1.3;white-space:nowrap}
+.nut:hover{background:var(--cd)}.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.nut.phu:hover{background:var(--ct)}
+.hang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.chon{display:grid;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon.ngang{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon button{border:0;background:none;padding:10px 14px;min-height:46px;text-align:left;border-top:1px solid var(--vien);line-height:1.35}.chon button:first-child{border-top:0}
+.chon.ngang button{text-align:center;border-top:0;border-left:1px solid var(--vien);padding:8px 6px}.chon.ngang button:first-child{border-left:0}
+.chon button:hover{background:var(--ct)}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.keo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:12px;align-items:center;min-height:46px}.keo output,.keo b{font-weight:700;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tich{display:flex;align-items:center;min-height:46px;cursor:pointer}.tich input{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--c)}
+.to{font:800 34px/1.1 var(--fd);color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--vien);padding:8px 6px;text-align:center;font-weight:600}
+.bao{min-height:26px;margin-top:12px;font-weight:600}.bao.d{color:var(--dung)}.bao.s{color:var(--sai)}
+@media(max-width:860px){
+ .khung{display:flex;flex-direction:column;height:auto}
+ .ten{padding:18px 16px 14px}.ten p{font-size:15.5px;margin-top:4px}h1{font-size:26px}
+ .san,.san.sang{position:-webkit-sticky;position:sticky;top:0;z-index:3;height:46vh;min-height:310px;max-height:480px;flex:none;border-left:0}
+ .bang{padding:14px 16px 36px;overflow:visible}.gd-thanh>div{padding:0 16px}
+ .ghi{left:12px;bottom:8px;font-size:13.5px}h2{margin:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
-<body class="p-4 md:p-8">
-
-    <div class="glass-panel w-full max-w-5xl flex flex-col lg:flex-row gap-8 p-6 md:p-10">
-        
-        <div class="w-full lg:w-5/12 flex flex-col justify-center">
-            <div class="mb-2 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 w-fit">
-                <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-                <span class="text-xs font-semibold text-indigo-300 uppercase tracking-wider" id="level-badge">Cấp độ 1/5</span>
-            </div>
-            
-            <h1 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400 mb-6">
-                Đường Đi Euler
-            </h1>
-            
-            <div class="space-y-4 text-slate-300 text-sm md:text-base leading-relaxed mb-8">
-                <p>Mô hình hóa bài toán đồ thị bằng cách vẽ lại các hình khối phức tạp.</p>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <span class="text-emerald-400 mt-0.5">●</span>
-                        <span>Vuốt hoặc kéo thả để nối các điểm.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <span class="text-rose-400 mt-0.5">●</span>
-                        <span>Quy tắc cốt lõi: <strong>Không nhấc bút</strong> và đi qua mỗi đoạn thẳng <strong>duy nhất 1 lần</strong>.</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="flex flex-col gap-3 mt-auto">
-                <button id="next-btn" class="btn hidden w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white py-4 rounded-xl font-bold text-lg shadow-[0_0_20px_rgba(16,185,129,0.3)]">
-                    Thử thách tiếp theo ➔
-                </button>
-                
-                <div class="flex gap-3">
-                    <button onclick="resetCurrentLevel()" class="btn flex-1 bg-slate-800 hover:bg-slate-700 py-3 rounded-xl font-semibold text-sm border border-slate-700 flex items-center justify-center gap-2">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                        Làm lại
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="w-full lg:w-7/12 flex items-center justify-center">
-            <div id="canvas-container">
-                <canvas id="gameCanvas"></canvas>
-                <div id="notification"></div>
-            </div>
-        </div>
-
-    </div>
-
-    <div id="overlay">
-        <div class="glass-panel p-10 text-center max-w-sm w-full mx-4 transform scale-95 transition-transform duration-400" id="modal-content">
-            <div class="text-6xl mb-6">🎓</div>
-            <h2 class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-amber-500 mb-4">Xuất sắc!</h2>
-            <p class="text-slate-300 mb-8 leading-relaxed">Bạn đã hoàn thành xuất sắc toàn bộ 5 mô hình đồ thị Euler.</p>
-            <button onclick="restartGame()" class="btn w-full bg-white text-slate-900 hover:bg-slate-200 py-3 rounded-xl font-bold text-base">
-                Trải nghiệm lại từ đầu
-            </button>
-        </div>
-    </div>
-
+<body class="lg">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 11</span></div></div>
+<main class="khung">
+<div class="ten"><h1>Đường đi Euler</h1><p>Vẽ một nét liền qua tất cả các cạnh, mỗi cạnh đúng một lần.</p></div>
+<div class="san"><canvas id="cv" style="touch-action:none;cursor:pointer"></canvas><p class="ghi" id="dem"></p></div>
+<div class="bang">
+  <h2>Chọn màn</h2><div class="chon ngang" id="man"></div>
+  <h2>Luật chơi</h2><p>Đặt tay vào một đỉnh rồi kéo dọc theo các cạnh. Không nhấc tay giữa chừng, không đi lại cạnh đã qua.</p>
+  <p class="bao" id="bao" aria-live="polite"></p>
+  <button class="nut" id="tiep" hidden>Màn tiếp theo</button>
+  <label class="tich"><input type="checkbox" id="bac">Hiện bậc của từng đỉnh</label>
+  <p id="goi" hidden style="color:var(--phu)">Bậc của đỉnh là số cạnh xuất phát từ đỉnh đó. Hãy thử đoán: nên bắt đầu từ đỉnh bậc chẵn hay bậc lẻ?</p>
+</div>
+</main>
 <script>
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-    const container = document.getElementById('canvas-container');
-    const notification = document.getElementById('notification');
-    const nextBtn = document.getElementById('next-btn');
-    const levelBadge = document.getElementById('level-badge');
-    const overlay = document.getElementById('overlay');
-    const modalContent = document.getElementById('modal-content');
+/* Hàm dùng chung: chọn phần tử, viết số kiểu Việt Nam, canvas nét, kéo bằng chuột hoặc ngón tay */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function so(x,n){var t=(+x).toFixed(n===undefined?2:n);if(+t===0)t=t.replace('-','');return t.replace('.',',').replace('-','−')}
+function gon(x,n){var t=so(x,n===undefined?2:n);return t.indexOf(',')<0?t:t.replace(/,?0+$/,'')}
+function net(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,g=cv.getContext('2d');cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);return{g:g,W:r.width,H:r.height}}
+function keo(el,bat,di,tha){
+  function v(e){var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e,r=el.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  var dang=false,luc=0;
+  function b(e){if(e.touches)luc=Date.now();else if(e.button||Date.now()-luc<900)return;if(bat(v(e))===false)return;dang=true;if(e.cancelable)e.preventDefault()}
+  function d(e){if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()}
+  function t(e){if(!dang)return;dang=false;if(tha)tha(v(e))}
+  el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);
+  el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t);
+}
+function nhom(goc,ham){var ds=$$(goc+' button');ds.forEach(function(b){b.addEventListener('click',function(){ds.forEach(function(x){x.setAttribute('aria-pressed',x===b)});ham(b.value)})})}
+function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L=Math.hypot(x2-x1,y2-y1);if(L<2)return;g.strokeStyle=g.fillStyle=mau;g.lineWidth=day;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-q*.7*Math.cos(a),y2-q*.7*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-q*Math.cos(a-.45),y2-q*Math.sin(a-.45));g.lineTo(x2-q*Math.cos(a+.45),y2-q*Math.sin(a+.45));g.fill()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
-    // Mạng lưới tọa độ tương đối (0.0 -> 1.0)
-    const levels = [
-        { nodes: [{x:0.2,y:0.8}, {x:0.8,y:0.8}, {x:0.8,y:0.4}, {x:0.2,y:0.4}, {x:0.5,y:0.1}], edges: [[0,1], [1,2], [2,3], [3,0], [2,4], [3,4]] },
-        { nodes: [{x:0.2,y:0.2}, {x:0.2,y:0.8}, {x:0.5,y:0.5}, {x:0.8,y:0.2}, {x:0.8,y:0.8}], edges: [[0,1], [1,2], [2,0], [2,3], [3,4], [4,2]] },
-        { nodes: [{x:0.2,y:0.8}, {x:0.8,y:0.8}, {x:0.8,y:0.4}, {x:0.2,y:0.4}, {x:0.5,y:0.1}], edges: [[0,1], [1,2], [2,3], [3,0], [0,2], [1,3], [2,4], [3,4]] },
-        { nodes: [{x:0.2,y:0.5}, {x:0.35,y:0.2}, {x:0.35,y:0.8}, {x:0.5,y:0.5}, {x:0.65,y:0.2}, {x:0.65,y:0.8}, {x:0.8,y:0.5}], edges: [[0,1], [1,3], [3,2], [2,0], [3,4], [4,6], [6,5], [5,3]] },
-        { nodes: [{x:0.5,y:0.1}, {x:0.88,y:0.38}, {x:0.73,y:0.82}, {x:0.27,y:0.82}, {x:0.12,y:0.38}], edges: [[0,1], [1,2], [2,3], [3,4], [4,0], [0,2], [2,4], [4,1], [1,3], [3,0]] }
-    ];
-
-    let currentLevel = 0;
-    let actualNodes = [];
-    let edgesState = [];
-    let path = [];
-    let isDrawing = false;
-    let currentPointerPos = null;
-    let isLevelComplete = false;
-    let canvasSize = 0;
-
-    // Thiết lập kích thước Canvas động để chuẩn Retina/HD
-    function resizeCanvas() {
-        const rect = container.getBoundingClientRect();
-        canvasSize = rect.width;
-        // Đảm bảo độ sắc nét trên màn hình phân giải cao (Retina)
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = canvasSize * dpr;
-        canvas.height = canvasSize * dpr;
-        ctx.scale(dpr, dpr);
-        
-        mapNodes();
-        drawScene();
-    }
-
-    function mapNodes() {
-        const lvl = levels[currentLevel];
-        actualNodes = lvl.nodes.map(n => ({ x: n.x * canvasSize, y: n.y * canvasSize }));
-        if(edgesState.length === 0) {
-            edgesState = lvl.edges.map(e => ({ u: e[0], v: e[1], visited: false }));
-        }
-    }
-
-    function initLevel(index) {
-        currentLevel = index;
-        levelBadge.innerText = `Cấp độ ${index + 1}/${levels.length}`;
-        nextBtn.classList.add('hidden');
-        isLevelComplete = false;
-        edgesState = [];
-        resizeCanvas();
-        resetCurrentLevel();
-    }
-
-    function resetCurrentLevel() {
-        path = [];
-        isDrawing = false;
-        currentPointerPos = null;
-        edgesState.forEach(e => e.visited = false);
-        container.classList.remove('shake');
-        drawScene();
-    }
-
-    function showNotify(msg, isError = false) {
-        notification.innerText = msg;
-        notification.style.color = isError ? '#f43f5e' : '#10b981';
-        notification.style.borderColor = isError ? 'rgba(244, 63, 94, 0.3)' : 'rgba(16, 185, 129, 0.3)';
-        notification.classList.add('show');
-        
-        if (isError) {
-            container.classList.remove('shake');
-            void container.offsetWidth; // Trigger reflow
-            container.classList.add('shake');
-        }
-
-        setTimeout(() => notification.classList.remove('show'), 2000);
-    }
-
-    // --- HỆ THỐNG RENDER ĐỒ HỌA CHẤT LƯỢNG CAO ---
-    function drawScene() {
-        ctx.clearRect(0, 0, canvasSize, canvasSize);
-
-        // 1. Vẽ các cạnh nền (chưa đi qua)
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.lineWidth = canvasSize * 0.015; // Độ dày tự thích ứng
-        edgesState.forEach(e => {
-            if (!e.visited) {
-                ctx.strokeStyle = '#334155';
-                ctx.beginPath();
-                ctx.moveTo(actualNodes[e.u].x, actualNodes[e.u].y);
-                ctx.lineTo(actualNodes[e.v].x, actualNodes[e.v].y);
-                ctx.stroke();
-            }
-        });
-
-        // 2. Vẽ cạnh tương tác (đang kéo)
-        if (isDrawing && currentPointerPos && !isLevelComplete && path.length > 0) {
-            const lastNode = actualNodes[path[path.length - 1]];
-            ctx.lineWidth = canvasSize * 0.018;
-            ctx.strokeStyle = 'rgba(99, 102, 241, 0.5)';
-            ctx.beginPath();
-            ctx.moveTo(lastNode.x, lastNode.y);
-            ctx.lineTo(currentPointerPos.x, currentPointerPos.y);
-            ctx.stroke();
-        }
-
-        // 3. Vẽ đường đã đi qua thành công
-        if (path.length > 1) {
-            ctx.lineWidth = canvasSize * 0.02;
-            ctx.strokeStyle = '#6366f1';
-            ctx.shadowColor = '#6366f1';
-            ctx.shadowBlur = 15;
-            ctx.beginPath();
-            ctx.moveTo(actualNodes[path[0]].x, actualNodes[path[0]].y);
-            for (let i = 1; i < path.length; i++) {
-                ctx.lineTo(actualNodes[path[i]].x, actualNodes[path[i]].y);
-            }
-            ctx.stroke();
-            ctx.shadowBlur = 0; // Reset shadow
-        }
-
-        // 4. Vẽ các đỉnh
-        const nodeRadius = canvasSize * 0.035;
-        actualNodes.forEach((node, i) => {
-            const isCurrent = path.length > 0 && path[path.length - 1] === i;
-            const isStart = path.length > 0 && path[0] === i;
-            const isVisited = path.includes(i);
-
-            ctx.beginPath();
-            ctx.arc(node.x, node.y, nodeRadius, 0, Math.PI * 2);
-
-            if (isCurrent) {
-                ctx.fillStyle = '#f43f5e';
-                ctx.shadowColor = '#f43f5e'; ctx.shadowBlur = 20;
-            } else if (isStart) {
-                ctx.fillStyle = '#10b981';
-                ctx.shadowColor = '#10b981'; ctx.shadowBlur = 15;
-            } else if (isVisited) {
-                ctx.fillStyle = '#818cf8';
-                ctx.shadowBlur = 0;
-            } else {
-                ctx.fillStyle = '#475569';
-                ctx.shadowBlur = 0;
-            }
-            
-            ctx.fill();
-            ctx.shadowBlur = 0;
-            
-            // Viền trắng nhẹ cho node
-            ctx.lineWidth = 2;
-            ctx.strokeStyle = 'rgba(255,255,255,0.2)';
-            ctx.stroke();
-        });
-    }
-
-    // --- HỆ THỐNG XỬ LÝ TƯƠNG TÁC (POINTER EVENTS) ---
-    function getPointerCoord(e) {
-        const rect = canvas.getBoundingClientRect();
-        return {
-            x: e.clientX - rect.left,
-            y: e.clientY - rect.top
-        };
-    }
-
-    function findHitNode(x, y) {
-        const hitRadius = canvasSize * 0.08; // Vùng bắt điểm linh hoạt theo màn hình
-        for (let i = 0; i < actualNodes.length; i++) {
-            const dx = actualNodes[i].x - x;
-            const dy = actualNodes[i].y - y;
-            if (Math.sqrt(dx*dx + dy*dy) < hitRadius) return i;
-        }
-        return -1;
-    }
-
-    function getEdgeRecord(u, v) {
-        return edgesState.find(e => (e.u === u && e.v === v) || (e.u === v && e.v === u));
-    }
-
-    function handlePointerDown(e) {
-        if (isLevelComplete) return;
-        canvas.setPointerCapture(e.pointerId);
-        
-        const pos = getPointerCoord(e);
-        const hit = findHitNode(pos.x, pos.y);
-
-        if (hit !== -1) {
-            isDrawing = true;
-            path = [hit];
-            currentPointerPos = pos;
-            drawScene();
-        }
-    }
-
-    function handlePointerMove(e) {
-        if (!isDrawing || isLevelComplete) return;
-        currentPointerPos = getPointerCoord(e);
-
-        const hit = findHitNode(currentPointerPos.x, currentPointerPos.y);
-        const currentNode = path[path.length - 1];
-
-        // Nếu vuốt trúng một đỉnh mới
-        if (hit !== -1 && hit !== currentNode) {
-            const edge = getEdgeRecord(currentNode, hit);
-            // Kiểm tra xem đoạn nối này có tồn tại và chưa đi qua không
-            if (edge && !edge.visited) {
-                edge.visited = true;
-                path.push(hit);
-                
-                // Kiểm tra win condition
-                if (edgesState.every(e => e.visited)) {
-                    isLevelComplete = true;
-                    isDrawing = false;
-                    drawScene();
-                    
-                    if (currentLevel < levels.length - 1) {
-                        showNotify("Hoàn hảo! Đường đi đã được nối kín.");
-                        nextBtn.classList.remove('hidden');
-                    } else {
-                        setTimeout(() => {
-                            overlay.style.display = 'grid';
-                            // Trigger animation
-                            setTimeout(() => {
-                                overlay.style.opacity = '1';
-                                modalContent.classList.remove('scale-95');
-                            }, 50);
-                        }, 500);
-                    }
-                }
-            }
-        }
-        if (!isLevelComplete) drawScene();
-    }
-
-    function handlePointerUp(e) {
-        canvas.releasePointerCapture(e.pointerId);
-        if (!isDrawing || isLevelComplete) return;
-        isDrawing = false;
-        
-        // Nếu nhấc bút mà chưa hoàn thành => Sai luật, reset
-        if (!edgesState.every(e => e.visited)) {
-            showNotify("Luật: Không được nhấc bút giữa chừng!", true);
-            setTimeout(resetCurrentLevel, 600);
-        }
-    }
-
-    // Đăng ký Pointer Events (thay thế hoàn toàn cho Mouse/Touch events)
-    canvas.addEventListener('pointerdown', handlePointerDown);
-    canvas.addEventListener('pointermove', handlePointerMove);
-    canvas.addEventListener('pointerup', handlePointerUp);
-    canvas.addEventListener('pointercancel', handlePointerUp);
-
-    // Xử lý nút điều hướng
-    nextBtn.addEventListener('click', () => {
-        if (currentLevel < levels.length - 1) initLevel(currentLevel + 1);
-    });
-
-    window.addEventListener('resize', resizeCanvas);
-
-    function restartGame() {
-        overlay.style.opacity = '0';
-        modalContent.classList.add('scale-95');
-        setTimeout(() => {
-            overlay.style.display = 'none';
-            initLevel(0);
-        }, 400);
-    }
-
-    // Khởi tạo
-    initLevel(0);
-
+/* ===== Phần riêng của trang này ===== */
+const M=[
+ {n:[[.2,.85],[.8,.85],[.8,.42],[.2,.42],[.5,.1]],e:[[0,1],[1,2],[2,3],[3,0],[2,4],[3,4]]},
+ {n:[[.15,.2],[.15,.8],[.5,.5],[.85,.2],[.85,.8]],e:[[0,1],[1,2],[2,0],[2,3],[3,4],[4,2]]},
+ {n:[[.2,.85],[.8,.85],[.8,.42],[.2,.42],[.5,.1]],e:[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3],[2,4],[3,4]]},
+ {n:[[.08,.5],[.29,.2],[.29,.8],[.5,.5],[.71,.2],[.71,.8],[.92,.5]],e:[[0,1],[1,3],[3,2],[2,0],[3,4],[4,6],[6,5],[5,3]]},
+ {n:[[.5,.08],[.9,.37],[.75,.84],[.25,.84],[.1,.37]],e:[[0,1],[1,2],[2,3],[3,4],[4,0],[0,2],[2,4],[4,1],[1,3],[3,0]]}];
+const cv=$('#cv');let m=0,di=[],qua=[],tay=null,xong=[],thang=false;
+$('#man').innerHTML=M.map((x,i)=>'<button value="'+i+'"'+(i?'':' aria-pressed="true"')+'>'+(i+1)+'</button>').join('');
+nhom('#man',v=>mo(+v));
+function mo(i){m=i;$$('#man button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));xoa();$('#bao').textContent='';$('#tiep').hidden=true}
+function xoa(){di=[];qua=M[m].e.map(()=>false);tay=null;thang=false;ve()}
+function khu(){const r=cv.getBoundingClientRect(),S=Math.min(r.width-40,r.height-70,640);return{S,x:(r.width-S)/2,y:(r.height-S)/2-8}}
+function diem(i,k){return[k.x+M[m].n[i][0]*k.S,k.y+M[m].n[i][1]*k.S]}
+function ve(){const {g}=net(cv),k=khu(),r=Math.max(13,k.S*.034),v=(a,b,c,d)=>{g.strokeStyle=c;g.lineWidth=d;g.lineCap='round';g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke()};
+  M[m].e.forEach((e,i)=>v(diem(e[0],k),diem(e[1],k),qua[i]?'#f8bd2f':'rgba(255,255,255,.6)',qua[i]?9:5));
+  if(tay&&di.length)v(diem(di[di.length-1],k),[tay.x,tay.y],'rgba(248,189,47,.6)',7);
+  M[m].n.forEach((n,i)=>{const p=diem(i,k),c=di.length&&di[di.length-1]===i;g.fillStyle=c?'#f8bd2f':'#fff';g.strokeStyle='#472a80';g.lineWidth=4;g.beginPath();g.arc(p[0],p[1],c?r*1.2:r,0,7);g.fill();g.stroke();if($('#bac').checked){g.fillStyle='#472a80';g.font='800 '+r*1.25+'px "Bricolage Grotesque",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(M[m].e.filter(e=>e.indexOf(i)>=0).length,p[0],p[1]+1)}});
+  $('#dem').textContent='Đã qua '+qua.filter(Boolean).length+'/'+qua.length+' cạnh'}
+function cham(p){const k=khu(),R=Math.max(26,k.S*.07);return M[m].n.findIndex((n,i)=>{const d=diem(i,k);return Math.hypot(d[0]-p.x,d[1]-p.y)<R})}
+keo(cv,p=>{if(thang)xoa();const i=cham(p);if(i<0)return false;di=[i];qua=qua.map(()=>false);tay=p;$('#bao').textContent='';ve()},p=>{if(thang)return;tay=p;const i=cham(p),c=di[di.length-1];if(i>=0&&i!==c){const e=M[m].e.findIndex((e,j)=>!qua[j]&&(e[0]===c&&e[1]===i||e[1]===c&&e[0]===i));if(e>=0){qua[e]=true;di.push(i);if(qua.every(Boolean)){thang=true;tay=null;xong[m]=1;$('#bao').className='bao d';const c=M.every((x,j)=>xong[j]);$('#bao').textContent=c?'Bạn đã vẽ xong cả năm màn.':di[0]===i?'Hoàn thành, và bạn về đúng đỉnh xuất phát: đây là một chu trình Euler.':'Hoàn thành một đường đi Euler.';$('#tiep').hidden=m===M.length-1}}}ve()},
+ ()=>{tay=null;if(thang)return;if(di.length>1){$('#bao').className='bao s';$('#bao').textContent='Bạn nhấc tay khi còn '+qua.filter(x=>!x).length+' cạnh. Hãy vẽ lại từ đầu.'}setTimeout(()=>{if(!thang&&!tay)xoa()},700);ve()});
+$('#tiep').onclick=()=>mo(m+1);$('#bac').onchange=function(){$('#goi').hidden=!this.checked;ve()};addEventListener('resize',ve);mo(0);
 </script>
 </body>
 </html>

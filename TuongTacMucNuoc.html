@@ -1,443 +1,137 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học liệu 11: Mô phỏng Thủy Triều (Bờ Cát Vàng)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Khóa cứng 16:9, không cuộn */
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #020617; 
-            color: #f8fafc; 
-            margin: 0; padding: 0;
-            height: 100vh; width: 100vw;
-            overflow: hidden;
-            display: flex; align-items: center; justify-content: center;
-        }
-        
-        #app-container {
-            width: 100vw; height: 56.25vw; max-height: 100vh; max-width: 177.78vh;
-            background-color: #ffffff; box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
-            border: 1px solid #1e293b; display: flex; flex-direction: row;
-            border-radius: 12px; overflow: hidden;
-        }
-
-        /* Toán học Font */
-        .math-font { font-family: "Times New Roman", Times, serif; font-style: italic; }
-        .math-normal { font-family: "Times New Roman", Times, serif; font-style: normal; }
-        .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
-        .frac span:first-child { border-bottom: 1px solid currentColor; padding: 0 2px; }
-        .frac span:last-child { padding: 0 2px; }
-
-        /* Bảng điều khiển */
-        #left-panel {
-            width: 35%; height: 100%; display: flex; flex-direction: column; 
-            padding: 24px; background: #f8fafc; border-r: 2px solid #e2e8f0; color: #334155;
-        }
-        
-        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; margin: 10px 0; }
-        input[type=range]:focus { outline: none; }
-        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 8px; cursor: pointer; background: #cbd5e1; border-radius: 4px; }
-        input[type=range]::-webkit-slider-thumb {
-            height: 24px; width: 24px; border-radius: 50%; background: #0284c7;
-            cursor: pointer; -webkit-appearance: none; margin-top: -8px; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-        }
-
-        /* Khu vực hiển thị Simulation */
-        #visual-wrapper {
-            position: relative; height: 100%; width: 65%;
-            border-left: 2px solid #38bdf8; overflow: hidden;
-        }
-
-        canvas#simCanvas { width: 100%; height: 100%; display: block; z-index: 1; }
-
-        /* Đồ thị Toán học đặt ở góc phải */
-        #graph-container {
-            position: absolute; bottom: 15px; right: 15px;
-            width: 32%; height: 32%; background: rgba(255, 255, 255, 0.95);
-            border-radius: 12px; border: 2px solid #cbd5e1; box-shadow: 0 5px 25px rgba(0,0,0,0.3);
-            overflow: hidden; z-index: 10; pointer-events: none; backdrop-filter: blur(4px);
-        }
-        canvas#graphCanvas { width: 100%; height: 100%; display: block; }
-        
-        .status-badge {
-            display: inline-block; padding: 6px 14px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;
-            transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 1px;
-        }
-        .status-wait { background: #e2e8f0; color: #64748b; border: 1px solid #cbd5e1; }
-        .status-success { background: rgba(16, 185, 129, 0.2); color: #10b981; border: 1px solid #10b981; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thủy triều, Toán 11</title>
+<meta name="description" content="Mực nước biển lên xuống trong một ngày theo một hàm số sin.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235f3aa6'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ===== Giao diện chung cho mô phỏng, công cụ, trò chơi ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff}.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb}.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2}.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:30px;color:var(--c)}h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.gd-thanh{flex:none;background:var(--cd);color:#fff}
+.gd-thanh>div{padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd)}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}.gd-thanh span{font-size:15px;opacity:.9}
+.khung{flex:none;display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 56px)}
+.ten{padding:26px 28px 0}.ten p{margin-top:8px;color:var(--phu)}
+.bang{grid-column:1;padding:8px 28px 28px;overflow-y:auto}
+.san{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;background-color:var(--cd);background-image:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.san.sang{background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;border-left:1px solid var(--vien)}
+.san canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghi{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font-size:14.5px;line-height:1.45;pointer-events:none}.sang .ghi{color:var(--phu)}
+.toan{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.12em}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-style:normal;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px 1px}.ps>:last-child{padding:1px 4px 0}
+.ct{background:var(--ct);border-radius:6px;padding:14px 16px;font-size:20px;margin:14px 0;overflow-x:auto}
+.nut{display:inline-block;border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:12px 20px;min-height:48px;line-height:1.3;white-space:nowrap}
+.nut:hover{background:var(--cd)}.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.nut.phu:hover{background:var(--ct)}
+.hang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.chon{display:grid;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon.ngang{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon button{border:0;background:none;padding:10px 14px;min-height:46px;text-align:left;border-top:1px solid var(--vien);line-height:1.35}.chon button:first-child{border-top:0}
+.chon.ngang button{text-align:center;border-top:0;border-left:1px solid var(--vien);padding:8px 6px}.chon.ngang button:first-child{border-left:0}
+.chon button:hover{background:var(--ct)}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.keo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:12px;align-items:center;min-height:46px}.keo output,.keo b{font-weight:700;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tich{display:flex;align-items:center;min-height:46px;cursor:pointer}.tich input{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--c)}
+.to{font:800 34px/1.1 var(--fd);color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--vien);padding:8px 6px;text-align:center;font-weight:600}
+.bao{min-height:26px;margin-top:12px;font-weight:600}.bao.d{color:var(--dung)}.bao.s{color:var(--sai)}
+@media(max-width:860px){
+ .khung{display:flex;flex-direction:column;height:auto}
+ .ten{padding:18px 16px 14px}.ten p{font-size:15.5px;margin-top:4px}h1{font-size:26px}
+ .san,.san.sang{position:-webkit-sticky;position:sticky;top:0;z-index:3;height:46vh;min-height:310px;max-height:480px;flex:none;border-left:0}
+ .bang{padding:14px 16px 36px;overflow:visible}.gd-thanh>div{padding:0 16px}
+ .ghi{left:12px;bottom:8px;font-size:13.5px}h2{margin:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#dt{left:auto!important;top:14px!important;right:14px;width:42%!important;height:34%!important;max-width:330px;max-height:210px;background:#fff;border-radius:6px}</style>
 </head>
-<body>
-
-    <div id="app-container">
-        
-        <div id="left-panel">
-            <h1 class="text-xl md:text-2xl font-black text-sky-600 uppercase tracking-widest mb-3 flex-shrink-0 border-b-2 border-sky-200 pb-2">
-                Hải Văn & Lượng Giác
-            </h1>
-            
-            <div class="text-[0.85rem] md:text-sm text-slate-700 mb-3 leading-relaxed bg-white p-4 md:p-5 rounded-xl border border-slate-200 flex-1 shadow-sm flex flex-col justify-center">
-                <p class="mb-2 text-justify"><strong>Đề bài:</strong> Độ cao <span class="math-font">h(m)</span> của mực nước biển theo thời gian <span class="math-font">t</span> (giờ) trong một ngày của một thành phố được xác định bởi công thức:</p>
-                
-                <div class="text-center text-lg md:text-xl my-3 font-bold text-sky-800 flex justify-center items-center">
-                    <span class="math-font">h(t)</span> = -<span class="math-normal">sin</span>
-                    <span class="text-3xl font-light align-middle mx-1">(</span>
-                    <span class="frac"><span class="math-normal">π</span><span>7</span></span> + <span class="frac"><span class="math-normal">π</span><span>12</span></span><span class="math-font">t</span>
-                    <span class="text-3xl font-light align-middle mx-1">)</span> 
-                    - <span class="frac"><span>3</span><span>4</span></span>
-                </div>
-                
-                <p class="mb-3 text-justify">với <span class="math-font">0 ≤ t ≤ 24</span>. Số âm biểu thị cho độ cao dưới mực nước biển.</p>
-                <p class="text-rose-600 font-semibold bg-rose-50 p-3 rounded-lg border border-rose-200">
-                    Mực nước đạt <span class="font-bold">0,25 m dưới mực nước biển</span> lần đầu tiên trong ngày tại thời điểm nào?
-                </p>
-            </div>
-
-            <div class="mt-auto bg-slate-100 p-3 md:p-4 rounded-xl border border-slate-300 shadow-inner flex-shrink-0">
-                <div class="flex justify-between items-center mb-1">
-                    <span class="font-bold text-slate-500 uppercase text-xs tracking-widest">Thời gian (t)</span>
-                    <span id="time-display" class="font-mono text-xl md:text-2xl font-bold text-sky-600">00:00</span>
-                </div>
-                
-                <input type="range" id="time-slider" min="0" max="24" step="0.01" value="0">
-                
-                <div class="flex flex-col xl:flex-row justify-between items-center mt-2 gap-3">
-                    <div class="text-slate-600 font-bold">
-                        Độ cao h(t): <span id="height-display" class="text-lg text-emerald-600 font-bold">-1.18 m</span>
-                    </div>
-                    
-                    <div class="flex gap-2 w-full xl:w-auto">
-                        <button id="btn-play" class="flex-1 xl:flex-none bg-sky-500 hover:bg-sky-400 text-white px-4 py-2 rounded-lg shadow font-bold transition-colors">
-                            ▶ Chạy
-                        </button>
-                        <button id="btn-reset" class="bg-slate-300 hover:bg-slate-400 text-slate-700 px-3 py-2 rounded-lg shadow font-bold transition-colors">
-                            ↺
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-3 text-center">
-                <div id="match-status" class="status-badge status-wait text-xs">Đang quan sát mực nước...</div>
-            </div>
-        </div>
-
-        <div id="visual-wrapper">
-            
-            <canvas id="simCanvas"></canvas>
-            
-            <div class="absolute bottom-4 left-4 bg-slate-900/80 px-4 py-2 rounded-lg border border-sky-500 shadow-lg pointer-events-none z-20">
-                <span class="text-slate-400 text-xs uppercase font-bold">Thời gian:</span>
-                <span id="sim-time" class="ml-2 font-mono text-xl font-bold text-sky-300">00:00</span>
-            </div>
-
-            <div id="graph-container">
-                <canvas id="graphCanvas"></canvas>
-                <div class="absolute top-1 left-2 bg-white/80 px-1.5 py-0.5 rounded text-[10px] font-bold text-slate-600 border border-slate-200 pointer-events-none">
-                    <div class="flex items-center gap-1 mb-0.5"><div class="w-3 h-1 bg-sky-500"></div> h(t)</div>
-                    <div class="flex items-center gap-1"><div class="w-3 h-1 border-t-2 border-dashed border-rose-500"></div> -0.25m</div>
-                </div>
-            </div>
-
-        </div>
-
-    </div>
-
+<body class="lg">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 11</span></div></div>
+<main class="khung">
+<div class="ten"><h1>Thủy triều</h1><p>Mực nước biển lên xuống trong một ngày theo một hàm số sin.</p></div>
+<div class="san"><canvas id="cv"></canvas><canvas id="dt"></canvas></div>
+<div class="bang">
+  <p>Độ cao <span class="toan">h</span> (mét) của mực nước biển lúc <span class="toan">t</span> giờ (0 ≤ <span class="toan">t</span> ≤ 24) là</p>
+  <div class="ct"><span class="toan">h(t)</span> = −sin<span style="font-size:1.5em;vertical-align:middle">(</span><span class="ps"><span>π</span><span>7</span></span>+<span class="ps"><span>π</span><span>12</span></span><span class="toan">t</span><span style="font-size:1.5em;vertical-align:middle">)</span> − <span class="ps"><span>3</span><span>4</span></span></div>
+  <p>Số âm chỉ độ cao dưới mực nước biển. <b>Lần đầu tiên trong ngày mực nước ở 0,25 m dưới mực nước biển là lúc mấy giờ?</b></p>
+  <div class="keo" style="margin-top:14px"><label for="t">Giờ</label><input type="range" id="t" min="0" max="24" step="0.01" value="8"><output id="gio" style="min-width:56px"></output></div>
+  <p style="margin-top:4px">Mực nước lúc này: <b id="cao"></b></p>
+  <div class="hang"><button class="nut" id="chay">Chạy</button><button class="nut phu" id="lai">Về 0 giờ</button></div>
+  <p class="bao" id="bao" aria-live="polite"></p>
+</div>
+</main>
 <script>
-    const timeSlider = document.getElementById('time-slider');
-    const timeDisp = document.getElementById('time-display');
-    const heightDisp = document.getElementById('height-display');
-    const btnPlay = document.getElementById('btn-play');
-    const btnReset = document.getElementById('btn-reset');
-    const statusEl = document.getElementById('match-status');
-    const simTimeDisp = document.getElementById('sim-time');
+/* Hàm dùng chung: chọn phần tử, viết số kiểu Việt Nam, canvas nét, kéo bằng chuột hoặc ngón tay */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function so(x,n){var t=(+x).toFixed(n===undefined?2:n);if(+t===0)t=t.replace('-','');return t.replace('.',',').replace('-','−')}
+function gon(x,n){var t=so(x,n===undefined?2:n);return t.indexOf(',')<0?t:t.replace(/,?0+$/,'')}
+function net(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,g=cv.getContext('2d');cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);return{g:g,W:r.width,H:r.height}}
+function keo(el,bat,di,tha){
+  function v(e){var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e,r=el.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  var dang=false,luc=0;
+  function b(e){if(e.touches)luc=Date.now();else if(e.button||Date.now()-luc<900)return;if(bat(v(e))===false)return;dang=true;if(e.cancelable)e.preventDefault()}
+  function d(e){if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()}
+  function t(e){if(!dang)return;dang=false;if(tha)tha(v(e))}
+  el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);
+  el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t);
+}
+function nhom(goc,ham){var ds=$$(goc+' button');ds.forEach(function(b){b.addEventListener('click',function(){ds.forEach(function(x){x.setAttribute('aria-pressed',x===b)});ham(b.value)})})}
+function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L=Math.hypot(x2-x1,y2-y1);if(L<2)return;g.strokeStyle=g.fillStyle=mau;g.lineWidth=day;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-q*.7*Math.cos(a),y2-q*.7*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-q*Math.cos(a-.45),y2-q*Math.sin(a-.45));g.lineTo(x2-q*Math.cos(a+.45),y2-q*Math.sin(a+.45));g.fill()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
-    const graphCanvas = document.getElementById('graphCanvas');
-    const graphCtx = graphCanvas.getContext('2d');
-    const simCanvas = document.getElementById('simCanvas');
-    const simCtx = simCanvas.getContext('2d');
-
-    let t = 0; 
-    let isPlaying = false;
-    let animationId;
-    
-    const TARGET_H = -0.25;
-    const t0_first = 86 / 7; 
-    const epsilon = 0.05; 
-
-    function calcHeight(time) {
-        return -1 * Math.sin(Math.PI / 7 + (Math.PI / 12) * time) - 0.75;
-    }
-
-    function formatTime(decimalTime) {
-        let hrs = Math.floor(decimalTime);
-        let mins = Math.round((decimalTime - hrs) * 60);
-        if (mins === 60) { hrs++; mins = 0; }
-        return `${hrs.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}`;
-    }
-
-    function updateState(newTime) {
-        t = parseFloat(newTime);
-        if (t > 24) t = 24;
-        timeSlider.value = t;
-        
-        let h = calcHeight(t);
-        let fTime = formatTime(t);
-        timeDisp.innerText = fTime;
-        simTimeDisp.innerText = fTime;
-        heightDisp.innerText = h.toFixed(2) + " m";
-
-        let isFirstMatch = Math.abs(t - t0_first) < epsilon;
-        if (isFirstMatch) {
-            statusEl.className = "status-badge status-success text-xs";
-            statusEl.innerText = `✓ Đã đạt mốc t₀ = ${t0_first.toFixed(2)}h (${fTime})`;
-        } else {
-            statusEl.className = "status-badge status-wait text-xs";
-            statusEl.innerText = "Đang quan sát mực nước...";
-        }
-
-        drawSim();
-        drawGraph();
-    }
-
-    timeSlider.addEventListener('input', (e) => {
-        if (isPlaying) togglePlay(); 
-        updateState(e.target.value);
-    });
-
-    btnReset.addEventListener('click', () => {
-        if (isPlaying) togglePlay();
-        updateState(0);
-    });
-
-    function togglePlay() {
-        isPlaying = !isPlaying;
-        btnPlay.innerText = isPlaying ? "⏸ Tạm dừng" : "▶ Chạy";
-        if (isPlaying) animate();
-        else cancelAnimationFrame(animationId);
-    }
-    btnPlay.addEventListener('click', togglePlay);
-
-    function animate() {
-        if (t >= 24) { togglePlay(); return; }
-        updateState(t + 0.03); 
-        animationId = requestAnimationFrame(animate);
-    }
-
-    // --- MÔ PHỎNG VẬT LÝ ---
-    function drawSim() {
-        const rect = simCanvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        simCanvas.width = rect.width * dpr;
-        simCanvas.height = rect.height * dpr;
-        simCtx.scale(dpr, dpr);
-        
-        const W = rect.width;
-        const H = rect.height;
-
-        simCtx.clearRect(0, 0, W, H);
-
-        let daylight = 0;
-        if (t > 4 && t < 7) daylight = (t - 4) / 3; 
-        else if (t >= 7 && t <= 16) daylight = 1; 
-        else if (t > 16 && t < 19) daylight = 1 - (t - 16) / 3; 
-
-        let redness = 0; 
-        if (t > 4 && t < 8) redness = 1 - Math.abs(t - 6) / 2;
-        else if (t > 16 && t < 20) redness = 1 - Math.abs(t - 18) / 2;
-
-        simCtx.fillStyle = '#0f172a'; 
-        simCtx.fillRect(0, 0, W, H);
-        
-        if (redness > 0) {
-            simCtx.fillStyle = `rgba(244, 63, 94, ${redness * 0.8})`; 
-            simCtx.fillRect(0, 0, W, H);
-        }
-        if (daylight > 0) {
-            simCtx.fillStyle = `rgba(135, 206, 235, ${daylight})`; 
-            simCtx.fillRect(0, 0, W, H);
-        }
-
-        if (t > 4 && t < 20) { 
-            let sunAng = (t - 6) / 12 * Math.PI; 
-            let sunX = W * 0.5 - (W * 0.4) * Math.cos(sunAng);
-            let sunY = H * 0.7 - (H * 0.6) * Math.sin(sunAng);
-            
-            simCtx.beginPath(); simCtx.arc(sunX, sunY, 35, 0, Math.PI*2);
-            simCtx.fillStyle = '#fde047'; simCtx.fill();
-            simCtx.shadowBlur = 40; simCtx.shadowColor = '#fde047'; simCtx.fill();
-            simCtx.shadowBlur = 0;
-        }
-        
-        if (t < 8 || t > 16) { 
-            let mTime = t < 12 ? (t + 24) : t;
-            let moonAng = (mTime - 18) / 12 * Math.PI;
-            let moonX = W * 0.5 - (W * 0.4) * Math.cos(moonAng);
-            let moonY = H * 0.7 - (H * 0.6) * Math.sin(moonAng);
-            
-            simCtx.beginPath(); simCtx.arc(moonX, moonY, 25, 0, Math.PI*2);
-            simCtx.fillStyle = '#f1f5f9'; simCtx.fill();
-            simCtx.shadowBlur = 30; simCtx.shadowColor = '#e2e8f0'; simCtx.fill();
-            simCtx.shadowBlur = 0;
-        }
-
-        const simMinH = -2.5; const simMaxH = 1.0; 
-        function getSimY(h) { return H * 0.2 + ((simMaxH - h) / (simMaxH - simMinH)) * (H * 0.8); }
-
-        // ĐỊA HÌNH THOẢI DẦN
-        simCtx.fillStyle = '#eab308'; 
-        simCtx.beginPath();
-        simCtx.moveTo(0, getSimY(0.5)); 
-        simCtx.lineTo(W * 0.35, getSimY(0.3)); 
-        simCtx.lineTo(W * 0.75, getSimY(-0.5)); 
-        simCtx.lineTo(W, getSimY(-1.2)); 
-        simCtx.lineTo(W, H);
-        simCtx.lineTo(0, H);
-        simCtx.closePath();
-        simCtx.fill();
-
-        // TÒA NHÀ CAO CHÂN THỰC 
-        const base = getSimY(0.3); // Sửa lỗi khai báo biến base ở ngoài vòng lặp
-        const bldgs = [
-            { x: W*0.02, w: W*0.06, h: H*0.6 }, 
-            { x: W*0.09, w: W*0.07, h: H*0.8 },
-            { x: W*0.18, w: W*0.06, h: H*0.5 },
-            { x: W*0.26, w: W*0.05, h: H*0.35 }
-        ];
-        
-        bldgs.forEach(b => {
-            let top = base - b.h; 
-            simCtx.fillStyle = '#334155';
-            simCtx.fillRect(b.x, top, b.w, b.h + 20); 
-            
-            simCtx.fillStyle = `rgba(253, 224, 71, ${1 - daylight})`; 
-            for(let wx = b.x + 8; wx < b.x + b.w - 8; wx += 16) {
-                for(let wy = top + 15; wy < base - 10; wy += 22) {
-                    if (Math.random() > 0.4) simCtx.fillRect(wx, wy, 8, 12);
-                }
-            }
-        });
-
-        // Đổ bóng tối chung
-        simCtx.fillStyle = `rgba(15, 23, 42, ${0.6 * (1 - daylight)})`;
-        simCtx.beginPath();
-        simCtx.moveTo(0, getSimY(0.5)); simCtx.lineTo(W * 0.35, getSimY(0.3)); 
-        simCtx.lineTo(W * 0.75, getSimY(-0.5)); simCtx.lineTo(W, getSimY(-1.2)); 
-        simCtx.lineTo(W, H); simCtx.lineTo(0, H);
-        simCtx.fill();
-        bldgs.forEach(b => { simCtx.fillRect(b.x, base - b.h, b.w, b.h + 20); });
-
-        // VẼ NƯỚC BIỂN
-        let currH = calcHeight(t);
-        let waterY = getSimY(currH);
-        
-        simCtx.fillStyle = 'rgba(14, 165, 233, 0.55)';
-        simCtx.beginPath();
-        simCtx.moveTo(0, waterY);
-        for(let px = 0; px <= W; px += 20) {
-            simCtx.lineTo(px, waterY + Math.sin(px/15 + t*4) * 1.5); 
-        }
-        simCtx.lineTo(W, H);
-        simCtx.lineTo(0, H);
-        simCtx.fill();
-
-        // Mốc 0m
-        let y0 = getSimY(0);
-        simCtx.strokeStyle = 'rgba(2, 132, 199, 0.7)'; simCtx.lineWidth = 2; simCtx.setLineDash([8, 6]);
-        simCtx.beginPath(); simCtx.moveTo(W * 0.35, y0); simCtx.lineTo(W, y0); simCtx.stroke();
-        simCtx.setLineDash([]);
-        simCtx.fillStyle = '#0284c7'; simCtx.font = 'bold 14px Arial'; simCtx.textAlign = 'right';
-        simCtx.fillText("Mốc chuẩn (0m)", W - 20, y0 - 8);
-
-        // Mục tiêu -0.25m
-        let targetY = getSimY(TARGET_H);
-        simCtx.strokeStyle = '#ef4444'; simCtx.lineWidth = 2; simCtx.setLineDash([6, 6]);
-        simCtx.beginPath(); simCtx.moveTo(W * 0.45, targetY); simCtx.lineTo(W, targetY); simCtx.stroke();
-        simCtx.setLineDash([]);
-        simCtx.fillStyle = '#ef4444'; simCtx.fillText("Mục tiêu (-0.25m)", W - 20, targetY - 8);
-
-        // Thước đo
-        simCtx.fillStyle = (daylight < 0.5) ? 'rgba(30, 41, 59, 0.8)' : 'rgba(255, 255, 255, 0.8)';
-        simCtx.fillRect(0, 0, 40, H);
-        simCtx.textAlign = 'center'; simCtx.textBaseline = 'middle'; simCtx.font = 'bold 11px Arial';
-        
-        for(let i = 1; i >= -2; i--) {
-            let py = getSimY(i);
-            simCtx.fillStyle = (daylight < 0.5) ? '#cbd5e1' : '#334155';
-            simCtx.fillText(i + 'm', 20, py);
-            simCtx.strokeStyle = (i === 0) ? '#0284c7' : '#94a3b8';
-            simCtx.lineWidth = (i === 0) ? 2 : 1;
-            simCtx.beginPath(); simCtx.moveTo(35, py); simCtx.lineTo(40, py); simCtx.stroke();
-        }
-
-        // Mực nước Text
-        simCtx.fillStyle = '#ffffff'; simCtx.font = 'bold 16px Arial'; simCtx.textAlign = 'right';
-        simCtx.fillText(`Mực nước: ${currH.toFixed(2)}m`, W - 20, waterY - 12);
-    }
-
-    // --- ĐỒ THỊ GÓC ---
-    function drawGraph() {
-        const rect = graphCanvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        graphCanvas.width = rect.width * dpr;
-        graphCanvas.height = rect.height * dpr;
-        graphCtx.scale(dpr, dpr);
-        
-        const W = rect.width;
-        const H = rect.height;
-        const padX = 25; const padY = 20;
-        const plotW = W - 2*padX;
-        const plotH = H - 2*padY;
-
-        graphCtx.clearRect(0, 0, W, H);
-
-        const minY = -2; const maxY = 1; 
-
-        function getX(time) { return padX + (time / 24) * plotW; }
-        function getY(height) { return H - padY - ((height - minY) / (maxY - minY)) * plotH; }
-
-        graphCtx.strokeStyle = 'rgba(0,0,0,0.06)'; graphCtx.lineWidth = 1;
-        for (let i = -2; i <= 1; i+=1) {
-            let py = getY(i); graphCtx.beginPath(); graphCtx.moveTo(padX, py); graphCtx.lineTo(W - padX, py); graphCtx.stroke();
-        }
-        for (let i = 0; i <= 24; i += 6) {
-            let px = getX(i); graphCtx.beginPath(); graphCtx.moveTo(px, padY); graphCtx.lineTo(px, H - padY); graphCtx.stroke();
-        }
-
-        graphCtx.strokeStyle = 'rgba(2, 132, 199, 0.3)'; graphCtx.lineWidth = 1.5;
-        graphCtx.beginPath(); graphCtx.moveTo(padX, getY(0)); graphCtx.lineTo(W - padX, getY(0)); graphCtx.stroke();
-
-        let targetY = getY(TARGET_H);
-        graphCtx.strokeStyle = '#ef4444'; graphCtx.lineWidth = 1.5; graphCtx.setLineDash([4, 4]);
-        graphCtx.beginPath(); graphCtx.moveTo(padX, targetY); graphCtx.lineTo(W - padX, targetY); graphCtx.stroke();
-        graphCtx.setLineDash([]);
-
-        graphCtx.strokeStyle = '#94a3b8'; graphCtx.lineWidth = 2;
-        graphCtx.beginPath(); graphCtx.moveTo(padX, H - padY); graphCtx.lineTo(W - padX + 5, H - padY); graphCtx.stroke();
-        graphCtx.beginPath(); graphCtx.moveTo(getX(0), H - padY); graphCtx.lineTo(getX(0), padY - 5); graphCtx.stroke();
-
-        graphCtx.strokeStyle = '#0ea5e9'; graphCtx.lineWidth = 2.5;
-        graphCtx.beginPath();
-        for (let time = 0; time <= 24; time += 0.2) {
-            let py = getY(calcHeight(time));
-            if (time === 0) graphCtx.moveTo(getX(time), py);
-            else graphCtx.lineTo(getX(time), py);
-        }
-        graphCtx.stroke();
-
-        let currH = calcHeight(t);
-        graphCtx.beginPath(); graphCtx.arc(getX(t), getY(currH), 5, 0, Math.PI*2);
-        graphCtx.fillStyle = '#ef4444'; graphCtx.fill();
-        graphCtx.strokeStyle = '#fff'; graphCtx.lineWidth = 1.5; graphCtx.stroke();
-    }
-
-    window.addEventListener('resize', () => { drawSim(); drawGraph(); });
-    updateState(0);
-
+/* ===== Phần riêng của trang này ===== */
+let t=8,dang=false;const cv=$('#cv'),dt=$('#dt'),MOC=-.25,T0=86/7,h=x=>-Math.sin(Math.PI/7+Math.PI/12*x)-.75;
+const den=[];for(let i=0;i<400;i++)den.push(Math.random()>.45);
+function gio(x){let a=Math.floor(x),b=Math.round((x-a)*60);if(b===60){a++;b=0}return(a<10?'0':'')+a+':'+(b<10?'0':'')+b}
+function pha(a,b,k){const u=[1,3,5].map(i=>parseInt(a.substr(i,2),16)),v=[1,3,5].map(i=>parseInt(b.substr(i,2),16));return'rgb('+u.map((c,i)=>Math.round(c+(v[i]-c)*k)).join(',')+')'}
+function ve(){
+  const {g,W,H}=net(cv),ngay=t<=4||t>=20?0:t<7?(t-4)/3:t<=16?1:Math.max(0,1-(t-16)/3),hong=t>4&&t<8?1-Math.abs(t-6)/2:t>16&&t<20?1-Math.abs(t-18)/2:0;
+  let nen=pha('#2a1b52','#a9cdf7',ngay);const Y=v=>H*.38+(.6-v)/3.1*H*.62;
+  g.fillStyle=nen;g.fillRect(0,0,W,H);if(hong>0){g.fillStyle='rgba(244,140,100,'+hong*.75+')';g.fillRect(0,0,W,H)}
+  const troi=(x,m,r)=>{const a=(x-6)/12*Math.PI;g.fillStyle=m;g.beginPath();g.arc(W*.36-W*.3*Math.cos(a),H*.6-H*.48*Math.sin(a),r,0,7);g.fill()};
+  if(t>4.5&&t<19.5)troi(t,'#f8bd2f',W<500?20:30);if(t<7||t>17)troi((t<12?t+24:t)-12,'#f4f0ff',W<500?15:21);
+  // nhà
+  const nen0=Y(.3);[[.03,.07,.42],[.115,.06,.56],[.19,.065,.34]].forEach((b,k)=>{const x=W*b[0],w=W*b[1],c=H*b[2]*.7,tr=nen0-c;g.fillStyle=pha('#3b2a69','#5f7fb8',ngay);g.fillRect(x,tr,w,c+H*.1);const r=Math.max(4,w/6);let i=0;for(let u=x+r;u<x+w-r;u+=r*1.8)for(let v=tr+r*1.4;v<nen0-r;v+=r*2.4){g.fillStyle=den[i++ +k*90]&&ngay<.8?'#f8bd2f':'rgba(255,255,255,.35)';g.fillRect(u,v,r,r*1.4)}});
+  // nước
+  const y=Y(h(t));g.fillStyle='#2f63d6';g.beginPath();g.moveTo(0,y);for(let x=0;x<=W+8;x+=8)g.lineTo(x,y+Math.sin(x/16+t*4)*2);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+  // bờ cát
+  g.fillStyle=pha('#8a6d4a','#f0d49a',ngay);g.beginPath();g.moveTo(0,Y(.42));g.lineTo(W*.3,Y(.32));g.lineTo(W*.52,Y(-.7));g.lineTo(W*.72,Y(-2.6));g.lineTo(W*.72,H);g.lineTo(0,H);g.fill();
+  // mốc
+  g.font='600 '+(W<500?13:15)+'px "Be Vietnam Pro",sans-serif';const vach=(v,m,chu)=>{const Yv=Y(v);g.setLineDash([8,6]);g.strokeStyle=m;g.lineWidth=2;g.beginPath();g.moveTo(W*.4,Yv);g.lineTo(W,Yv);g.stroke();g.setLineDash([]);g.fillStyle=m;g.textAlign='right';g.fillText(chu,W-12,Yv-7)};
+  const s=ngay>.6?'#10254a':'#fff';vach(0,s,'0 m');vach(MOC,ngay>.6?'#98290f':'#ffd9a0','−0,25 m');
+  g.fillStyle='#fff';g.textAlign='right';if(y<H-14)g.fillText('Mực nước '+so(h(t))+' m',W-12,Math.min(H-10,Math.max(y+20,Y(MOC)+20)));
+  // đồ thị
+  const m=net(dt),k=m.g,w=m.W,c=m.H,L=34,D=22,X=v=>L+v/24*(w-L-12),Z=v=>10+(.5-v)/2.5*(c-D-14);
+  k.font='600 12px "Be Vietnam Pro",sans-serif';k.fillStyle='#4c6083';k.strokeStyle='#d9e5f8';k.lineWidth=1;k.textAlign='right';[0,-1].concat(c>110?[-2]:[]).forEach(v=>{k.beginPath();k.moveTo(L,Z(v));k.lineTo(w-10,Z(v));k.stroke();k.fillText(so(v,0),L-6,Z(v)+4)});
+  k.textAlign='center';[0,6,12,18,24].forEach(v=>{k.beginPath();k.moveTo(X(v),8);k.lineTo(X(v),c-D);k.stroke();k.fillText(v,X(v),c-6)});
+  k.setLineDash([5,4]);k.strokeStyle='#c8391f';k.lineWidth=1.8;k.beginPath();k.moveTo(L,Z(MOC));k.lineTo(w-10,Z(MOC));k.stroke();k.setLineDash([]);
+  k.strokeStyle='#5f3aa6';k.lineWidth=2.6;k.beginPath();for(let v=0;v<=24;v+=.2)v?k.lineTo(X(v),Z(h(v))):k.moveTo(X(0),Z(h(0)));k.stroke();
+  k.fillStyle='#f8bd2f';k.strokeStyle='#10254a';k.lineWidth=2;k.beginPath();k.arc(X(t),Z(h(t)),5.5,0,7);k.fill();k.stroke();
+}
+function dat(v){t=Math.min(24,+v);$('#t').value=t;$('#gio').textContent=gio(t);$('#cao').textContent=so(h(t))+' m';const d=Math.abs(t-T0)<.06;$('#bao').className='bao'+(d?' d':'');$('#bao').innerHTML=d?'Đúng mốc cần tìm: <span class="toan">t</span> = 86/7 ≈ 12,29 giờ.':'';ve()}
+function dung(b){dang=b;$('#chay').textContent=b?'Tạm dừng':'Chạy';if(b)buoc()}
+function buoc(){if(!dang)return;if(t>=24){dung(false);return}dat(t+.03);requestAnimationFrame(buoc)}
+$('#t').oninput=function(){dung(false);dat(this.value)};$('#chay').onclick=()=>{if(!dang&&t>=24)dat(0);dung(!dang)};$('#lai').onclick=()=>{dung(false);dat(0)};
+addEventListener('resize',ve);dat(8);
 </script>
-
 </body>
 </html>

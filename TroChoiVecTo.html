@@ -1,468 +1,140 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học liệu: Hải trình an toàn (Vectơ)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        /* Khóa cứng toàn bộ trang web, xóa cuộn (scroll) */
-        body { 
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-            background-color: #020617; /* Đen biển sâu */
-            color: #f8fafc; 
-            margin: 0; padding: 0;
-            height: 100vh; width: 100vw;
-            overflow: hidden;
-            display: flex; align-items: center; justify-content: center;
-        }
-        
-        /* Container ép tỉ lệ chuẩn 16:9, luôn nằm trọn trong màn hình */
-        #app-container {
-            width: 100vw;
-            height: 56.25vw; /* 100 * 9/16 */
-            max-height: 100vh;
-            max-width: 177.78vh; /* 100 * 16/9 */
-            background-color: #0f172a;
-            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
-            border: 1px solid #1e293b;
-            display: flex; flex-direction: row;
-        }
-        
-        /* Box chứa Canvas tự động cân bằng 1:1 */
-        #canvas-wrapper {
-            position: relative; height: 100%; aspect-ratio: 1 / 1;
-            margin: 0 auto; touch-action: none; border-radius: 12px; overflow: hidden;
-            box-shadow: 0 0 40px rgba(2, 132, 199, 0.3); border: 2px solid #38bdf8;
-            background: linear-gradient(to bottom, #0284c7, #0369a1);
-        }
-        
-        canvas { width: 100%; height: 100%; display: block; }
-        
-        /* Scrollbar mini cho vùng text (nếu màn hình quá nhỏ) */
-        .custom-scroll::-webkit-scrollbar { width: 4px; }
-        .custom-scroll::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
-
-        /* Toasts & Modals */
-        .toast {
-            position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
-            background: rgba(15, 23, 42, 0.95); padding: 8px 16px; border-radius: 20px;
-            font-size: 0.85rem; font-weight: bold; text-align: center; border: 1px solid;
-            pointer-events: none; opacity: 0; transition: all 0.3s ease; z-index: 10; white-space: nowrap;
-        }
-        .toast-error { border-color: #ef4444; color: #ef4444; box-shadow: 0 0 10px rgba(239, 68, 68, 0.4); }
-        .toast-success { border-color: #10b981; color: #10b981; box-shadow: 0 0 10px rgba(16, 185, 129, 0.4); }
-        .toast-info { border-color: #f59e0b; color: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
-
-        #modal-overlay {
-            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(4px);
-            display: none; align-items: center; justify-content: center; z-index: 100;
-        }
-        .modal-box {
-            background: linear-gradient(145deg, #1e293b, #0f172a); border: 2px solid;
-            border-radius: 16px; padding: 25px; text-align: center; width: 320px;
-            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .modal-victory { border-color: #34d399; box-shadow: 0 0 30px rgba(52, 211, 153, 0.3); }
-        .modal-defeat { border-color: #ef4444; box-shadow: 0 0 30px rgba(239, 68, 68, 0.3); }
-        @keyframes popIn { 0% { opacity: 0; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1); } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hải trình an toàn, Toán 10</title>
+<meta name="description" content="Chọn vectơ động cơ sao cho cộng với vectơ dòng chảy, tàu về đúng bến.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e6f63'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ===== Giao diện chung cho mô phỏng, công cụ, trò chơi ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff}.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb}.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2}.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:30px;color:var(--c)}h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.gd-thanh{flex:none;background:var(--cd);color:#fff}
+.gd-thanh>div{padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd)}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}.gd-thanh span{font-size:15px;opacity:.9}
+.khung{flex:none;display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 56px)}
+.ten{padding:26px 28px 0}.ten p{margin-top:8px;color:var(--phu)}
+.bang{grid-column:1;padding:8px 28px 28px;overflow-y:auto}
+.san{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;background-color:var(--cd);background-image:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.san.sang{background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;border-left:1px solid var(--vien)}
+.san canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghi{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font-size:14.5px;line-height:1.45;pointer-events:none}.sang .ghi{color:var(--phu)}
+.toan{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.12em}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-style:normal;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px 1px}.ps>:last-child{padding:1px 4px 0}
+.ct{background:var(--ct);border-radius:6px;padding:14px 16px;font-size:20px;margin:14px 0;overflow-x:auto}
+.nut{display:inline-block;border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:12px 20px;min-height:48px;line-height:1.3;white-space:nowrap}
+.nut:hover{background:var(--cd)}.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.nut.phu:hover{background:var(--ct)}
+.hang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.chon{display:grid;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon.ngang{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon button{border:0;background:none;padding:10px 14px;min-height:46px;text-align:left;border-top:1px solid var(--vien);line-height:1.35}.chon button:first-child{border-top:0}
+.chon.ngang button{text-align:center;border-top:0;border-left:1px solid var(--vien);padding:8px 6px}.chon.ngang button:first-child{border-left:0}
+.chon button:hover{background:var(--ct)}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.keo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:12px;align-items:center;min-height:46px}.keo output,.keo b{font-weight:700;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tich{display:flex;align-items:center;min-height:46px;cursor:pointer}.tich input{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--c)}
+.to{font:800 34px/1.1 var(--fd);color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--vien);padding:8px 6px;text-align:center;font-weight:600}
+.bao{min-height:26px;margin-top:12px;font-weight:600}.bao.d{color:var(--dung)}.bao.s{color:var(--sai)}
+@media(max-width:860px){
+ .khung{display:flex;flex-direction:column;height:auto}
+ .ten{padding:18px 16px 14px}.ten p{font-size:15.5px;margin-top:4px}h1{font-size:26px}
+ .san,.san.sang{position:-webkit-sticky;position:sticky;top:0;z-index:3;height:46vh;min-height:310px;max-height:480px;flex:none;border-left:0}
+ .bang{padding:14px 16px 36px;overflow:visible}.gd-thanh>div{padding:0 16px}
+ .ghi{left:12px;bottom:8px;font-size:13.5px}h2{margin:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.vt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:10px;margin-top:10px}.vt div{background:var(--ct);border-radius:6px;padding:10px 12px;font-size:14.5px;font-weight:600}.vt b{display:block;font-size:19px;white-space:nowrap}
+.bang ul{padding-left:20px}.bang li{margin:5px 0}
+#hop{position:absolute;left:0;top:0;right:0;bottom:0;background:rgba(6,40,36,.72);display:flex;align-items:center;justify-content:center;padding:20px}#hop>div{background:#fff;border-radius:6px;padding:26px 28px;max-width:360px}#hop h2{margin:0 0 6px;font-size:26px;color:var(--c)}#hop .nut{margin-top:18px}</style>
 </head>
-<body>
-
-    <div id="app-container">
-        
-        <div class="w-[35%] h-full flex flex-col p-4 md:p-6 bg-slate-800/80 border-r border-slate-700">
-            <h1 class="text-xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-400 to-emerald-400 uppercase tracking-widest mb-3 text-center md:text-left flex-shrink-0">
-                Hải Trình An Toàn
-            </h1>
-            
-            <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700 mb-4 flex-1 overflow-y-auto custom-scroll">
-                <h2 class="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest border-b border-slate-700 pb-2 mb-3">Nhiệm vụ & Quy tắc</h2>
-                <ul class="text-xs md:text-sm text-slate-300 space-y-2.5 list-disc pl-4 leading-relaxed">
-                    <li>Kéo thả chuột từ ⛵ để tạo <b>Vectơ Động cơ</b> (màu Cam).</li>
-                    <li>Quan sát mũi tên Xanh lam để đoán <b>Vectơ Dòng chảy</b> đang ép vào tàu. Dòng hải lưu sẽ <span class="text-fuchsia-400 font-bold">đổi hướng</span> sau mỗi 2 lượt!</li>
-                    <li><span class="text-amber-400 font-bold">Công suất có hạn:</span> Vectơ Động cơ chỉ được vươn xa tối đa <b>3 ô lưới</b> cho mỗi trục dọc/ngang.</li>
-                    <li>Sử dụng nhẩm <span class="text-emerald-400 font-bold">Quy tắc hình bình hành</span> để điều hướng tàu về cảng 🏰, tránh va vào đá ngầm 🪨.</li>
-                </ul>
-            </div>
-
-            <div class="flex flex-col gap-2 md:gap-3 flex-shrink-0">
-                <button onclick="undoMove()" class="w-full bg-fuchsia-600 hover:bg-fuchsia-500 py-2.5 md:py-3.5 rounded-xl font-bold transition-colors text-xs md:text-sm border border-fuchsia-400 flex items-center justify-center gap-2 shadow-lg">
-                    <span>↩️</span> Thu lại bước đi trước
-                </button>
-                <button onclick="initGame()" class="w-full bg-rose-700 hover:bg-rose-600 py-2.5 md:py-3.5 rounded-xl font-bold transition-colors text-xs md:text-sm border border-rose-500 flex items-center justify-center gap-2 shadow-lg">
-                    <span>🔄</span> Tạo bản đồ hải trình mới
-                </button>
-            </div>
-        </div>
-
-        <div class="w-[65%] h-full flex items-center justify-center p-3 md:p-5 bg-gradient-to-br from-slate-800 to-slate-900 relative">
-            <div id="canvas-wrapper">
-                <canvas id="gameCanvas" width="900" height="900"></canvas>
-                <div id="msg-toast" class="toast"></div>
-            </div>
-        </div>
-
-    </div>
-
-    <div id="modal-overlay">
-        <div id="modal-box" class="modal-box">
-            <div id="modal-icon" class="text-5xl mb-3"></div>
-            <h2 id="modal-title" class="text-xl font-black uppercase tracking-widest mb-2"></h2>
-            <p id="modal-desc" class="text-slate-300 text-sm mb-5 leading-relaxed"></p>
-            <button onclick="initGame()" class="w-full bg-slate-700 hover:bg-slate-600 text-white py-3 rounded-lg font-bold text-sm shadow-lg transition-transform hover:scale-105 border border-slate-500 uppercase tracking-wider">
-                Chơi Ván Mới
-            </button>
-        </div>
-    </div>
-
+<body class="hh">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 10</span></div></div>
+<main class="khung">
+<div class="ten"><h1>Hải trình an toàn</h1><p>Chọn vectơ động cơ sao cho cộng với vectơ dòng chảy, tàu về đúng bến.</p></div>
+<div class="san"><canvas id="cv" style="touch-action:none;cursor:crosshair"></canvas><div id="hop" hidden><div><h2></h2><p></p><button class="nut" type="button"></button></div></div></div>
+<div class="bang">
+  <p class="bao" id="bao" style="margin-top:8px" aria-live="polite"></p>
+  <div class="vt"><div><span style="color:#a86a00">Động cơ</span><b id="va"></b></div><div><span style="color:#1b62c4">Dòng chảy</span><b id="vb"></b></div><div><span style="color:#c8391f">Tổng</span><b id="vc"></b></div></div>
+  <h2>Cách chơi</h2>
+  <ul><li>Kéo từ con tàu để chọn vectơ động cơ (vàng), tối đa 3 ô mỗi chiều. Thả tay là tàu chạy.</li><li>Tàu đi theo vectơ tổng của động cơ và dòng chảy, theo quy tắc hình bình hành.</li><li>Dòng chảy đổi hướng sau mỗi 2 lượt. Tránh đá ngầm và đừng ra khỏi lưới.</li></ul>
+  <div class="hang"><button class="nut phu" id="lui">Lùi một bước</button><button class="nut" id="moi">Bản đồ mới</button></div>
+  <h2>Nhật kí</h2><table id="nk"></table>
+</div>
+</main>
 <script>
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-    const msgToast = document.getElementById('msg-toast');
-    const modalOverlay = document.getElementById('modal-overlay');
-    
-    // Cấu hình Lưới (Bản đồ rộng hơn để vẽ tiểu cảnh)
-    const GRID_SIZE = 12; 
-    const TILE_W = 42; 
-    const TILE_H = 21; 
-    const ORIGIN_X = 450; 
-    const ORIGIN_Y = 130; 
+/* Hàm dùng chung: chọn phần tử, viết số kiểu Việt Nam, canvas nét, kéo bằng chuột hoặc ngón tay */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function so(x,n){var t=(+x).toFixed(n===undefined?2:n);if(+t===0)t=t.replace('-','');return t.replace('.',',').replace('-','−')}
+function gon(x,n){var t=so(x,n===undefined?2:n);return t.indexOf(',')<0?t:t.replace(/,?0+$/,'')}
+function net(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,g=cv.getContext('2d');cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);return{g:g,W:r.width,H:r.height}}
+function keo(el,bat,di,tha){
+  function v(e){var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e,r=el.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  var dang=false,luc=0;
+  function b(e){if(e.touches)luc=Date.now();else if(e.button||Date.now()-luc<900)return;if(bat(v(e))===false)return;dang=true;if(e.cancelable)e.preventDefault()}
+  function d(e){if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()}
+  function t(e){if(!dang)return;dang=false;if(tha)tha(v(e))}
+  el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);
+  el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t);
+}
+function nhom(goc,ham){var ds=$$(goc+' button');ds.forEach(function(b){b.addEventListener('click',function(){ds.forEach(function(x){x.setAttribute('aria-pressed',x===b)});ham(b.value)})})}
+function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L=Math.hypot(x2-x1,y2-y1);if(L<2)return;g.strokeStyle=g.fillStyle=mau;g.lineWidth=day;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-q*.7*Math.cos(a),y2-q*.7*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-q*Math.cos(a-.45),y2-q*Math.sin(a-.45));g.lineTo(x2-q*Math.cos(a+.45),y2-q*Math.sin(a+.45));g.fill()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
-    // Các biến trạng thái
-    let boat = { x: 0, y: 0 };
-    let port = { x: 0, y: 0 };
-    let waterVec = { x: 0, y: 0 };
-    let obstacles = [];
-    let boundaries = [];
-    let history = [];
-    let turnCount = 0;
-    
-    let isDrawing = false;
-    let dragEnd = { x: 0, y: 0 }; 
-    let animState = null;
-
-    // --- HÀM TOÁN HỌC & TỌA ĐỘ ---
-    function toScreen(gx, gy) {
-        return {
-            x: ORIGIN_X + (gx - gy) * TILE_W,
-            y: ORIGIN_Y + (gx + gy) * TILE_H
-        };
-    }
-
-    function toGrid(px, py) {
-        let x = px - ORIGIN_X;
-        let y = py - ORIGIN_Y;
-        let gx = (x / TILE_W + y / TILE_H) / 2;
-        let gy = (y / TILE_H - x / TILE_W) / 2;
-        return { x: Math.round(gx), y: Math.round(gy) };
-    }
-
-    function pointToSegmentDistSq(px, py, ax, ay, bx, by) {
-        let l2 = (bx - ax)*(bx - ax) + (by - ay)*(by - ay);
-        if (l2 === 0) return (px - ax)*(px - ax) + (py - ay)*(py - ay);
-        let t = ((px - ax) * (bx - ax) + (py - ay) * (by - ay)) / l2;
-        t = Math.max(0, Math.min(1, t));
-        let projX = ax + t * (bx - ax);
-        let projY = ay + t * (by - ay);
-        return (px - projX)*(px - projX) + (py - projY)*(py - projY);
-    }
-
-    // --- KHỞI TẠO ---
-    function initGame() {
-        modalOverlay.style.display = 'none';
-        history = [];
-        animState = null;
-        isDrawing = false;
-        turnCount = 0;
-
-        boat = { x: 10, y: 2 }; 
-        port = { x: 2, y: 10 }; 
-
-        randomizeWater();
-        generateDecorations();
-        generateObstacles();
-        draw();
-        showMessage("Hải trình bắt đầu! Hãy vẽ Vectơ Động cơ.", "info");
-    }
-
-    function randomizeWater() {
-        // Hướng tây/tây nam nhẹ nhàng
-        const flows = [ {x: -1, y: 1}, {x: 0, y: 1}, {x: -1, y: 0}, {x: -1, y: 2} ];
-        let oldFlow = waterVec;
-        do {
-            waterVec = flows[Math.floor(Math.random() * flows.length)];
-        } while (waterVec.x === oldFlow.x && waterVec.y === oldFlow.y);
-    }
-
-    function generateDecorations() {
-        boundaries = [];
-        const decos = ['🌴', '🏕️', '⛰️', '🏖️', '🌲'];
-        for(let i = -2; i <= GRID_SIZE + 1; i++) {
-            for(let j = -2; j <= GRID_SIZE + 1; j++) {
-                if(i < 0 || i >= GRID_SIZE || j < 0 || j >= GRID_SIZE) {
-                    boundaries.push({
-                        x: i, y: j,
-                        type: decos[Math.floor(Math.random() * decos.length)]
-                    });
-                }
-            }
-        }
-    }
-
-    function generateObstacles() {
-        let maxTries = 50;
-        while (maxTries > 0) {
-            obstacles = [];
-            for(let i=0; i<14; i++) {
-                let ox = Math.floor(Math.random() * GRID_SIZE);
-                let oy = Math.floor(Math.random() * GRID_SIZE);
-                if ((ox === boat.x && oy === boat.y) || (Math.abs(ox - port.x) <= 1 && Math.abs(oy - port.y) <= 1)) continue;
-                obstacles.push({x: ox, y: oy});
-            }
-            if (obstacles.length > 0) break;
-            maxTries--;
-        }
-    }
-
-    // --- ĐỒ HỌA ---
-    function drawIsoTile(gx, gy, fillColor, strokeColor) {
-        let p1 = toScreen(gx, gy);
-        let p2 = toScreen(gx+1, gy);
-        let p3 = toScreen(gx+1, gy+1);
-        let p4 = toScreen(gx, gy+1);
-        ctx.beginPath();
-        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
-        ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
-        ctx.closePath();
-        if(fillColor) { ctx.fillStyle = fillColor; ctx.fill(); }
-        if(strokeColor) { ctx.strokeStyle = strokeColor; ctx.lineWidth = 1; ctx.stroke(); }
-    }
-
-    function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // 1. Vẽ Vùng Đất Trang Trí
-        ctx.font = '28px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        boundaries.forEach(b => {
-            drawIsoTile(b.x, b.y, '#d97706', '#b45309'); 
-            let p = toScreen(b.x + 0.5, b.y + 0.5);
-            ctx.fillText(b.type, p.x, p.y - 15);
-        });
-
-        // 2. Vẽ Lưới Nước Biển
-        for (let i = 0; i < GRID_SIZE; i++) {
-            for (let j = 0; j < GRID_SIZE; j++) {
-                drawIsoTile(i, j, null, 'rgba(255, 255, 255, 0.15)');
-            }
-        }
-
-        // 3. Vẽ Bến Cảng
-        drawIsoTile(port.x, port.y, '#8b5cf6', '#6d28d9'); 
-        let pPort = toScreen(port.x + 0.5, port.y + 0.5);
-        ctx.font = '40px Arial';
-        ctx.fillText('🏰', pPort.x, pPort.y - 25);
-
-        // 4. Vẽ Đá Ngầm
-        ctx.font = '30px Arial';
-        obstacles.forEach(o => {
-            let p = toScreen(o.x + 0.5, o.y + 0.5);
-            ctx.fillText('🪨', p.x, p.y - 10);
-        });
-
-        // 5. Logic Hiển Thị Vectơ
-        let currentBoat = animState ? {x: animState.startX, y: animState.startY} : boat;
-        let bp = toScreen(currentBoat.x, currentBoat.y);
-
-        if (isDrawing && !animState) {
-            let thrustVec = { x: dragEnd.x - boat.x, y: dragEnd.y - boat.y };
-            let pT = toScreen(boat.x + thrustVec.x, boat.y + thrustVec.y);
-            let pW = toScreen(boat.x + waterVec.x, boat.y + waterVec.y);
-
-            drawArrow(bp, pW, 'rgba(56, 189, 248, 0.8)', 5); // Nước
-            drawArrow(bp, pT, '#f59e0b', 5); // Động cơ
-            
-        } else if (animState) {
-            let pW = toScreen(animState.startX + waterVec.x, animState.startY + waterVec.y);
-            let pT = toScreen(animState.startX + animState.thrustVec.x, animState.startY + animState.thrustVec.y);
-            let pR = toScreen(animState.endX, animState.endY);
-
-            drawArrow(bp, pW, '#38bdf8', 4);
-            drawArrow(bp, pT, '#f59e0b', 4);
-            drawDashedLine(pW, pR, '#f59e0b');
-            drawDashedLine(pT, pR, '#38bdf8');
-            drawArrow(bp, pR, '#ef4444', 6); // Vectơ Tổng
-        } else {
-            let pW = toScreen(boat.x + waterVec.x, boat.y + waterVec.y);
-            drawArrow(bp, pW, 'rgba(56, 189, 248, 0.7)', 5);
-        }
-
-        // 6. Vẽ Thuyền
-        ctx.font = '35px Arial';
-        if (animState) {
-            let cx = animState.startX + (animState.endX - animState.startX) * animState.progress;
-            let cy = animState.startY + (animState.endY - animState.startY) * animState.progress;
-            let cp = toScreen(cx, cy);
-            ctx.fillText('⛵', cp.x, cp.y - 15);
-        } else {
-            ctx.fillText('⛵', bp.x, bp.y - 15);
-        }
-    }
-
-    function drawArrow(p1, p2, color, width) {
-        let dx = p2.x - p1.x; let dy = p2.y - p1.y;
-        let angle = Math.atan2(dy, dx);
-        let len = Math.sqrt(dx*dx + dy*dy);
-        if(len === 0) return;
-
-        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-        
-        ctx.beginPath();
-        ctx.moveTo(p2.x, p2.y);
-        ctx.lineTo(p2.x - 18 * Math.cos(angle - Math.PI/6), p2.y - 18 * Math.sin(angle - Math.PI/6));
-        ctx.lineTo(p2.x - 18 * Math.cos(angle + Math.PI/6), p2.y - 18 * Math.sin(angle + Math.PI/6));
-        ctx.closePath();
-        ctx.fillStyle = color; ctx.fill();
-    }
-
-    function drawDashedLine(p1, p2, color) {
-        ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
-        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
-        ctx.setLineDash([]); 
-    }
-
-    // --- TƯƠNG TÁC ---
-    function getMousePos(e) {
-        const rect = canvas.getBoundingClientRect();
-        let cx = e.clientX, cy = e.clientY;
-        if(e.touches && e.touches.length > 0) { cx = e.touches[0].clientX; cy = e.touches[0].clientY; }
-        return {
-            x: (cx - rect.left) * (canvas.width / rect.width),
-            y: (cy - rect.top) * (canvas.height / rect.height)
-        };
-    }
-
-    canvas.addEventListener('pointerdown', e => {
-        if(animState) return;
-        isDrawing = true;
-        let pos = getMousePos(e);
-        dragEnd = toGrid(pos.x, pos.y);
-        draw();
-    });
-
-    window.addEventListener('pointermove', e => {
-        if (!isDrawing) return;
-        let pos = getMousePos(e);
-        let gridPos = toGrid(pos.x, pos.y);
-        
-        // Quản lý lực đẩy tối đa 3 ô
-        let dx = gridPos.x - boat.x; let dy = gridPos.y - boat.y;
-        if (Math.abs(dx) > 3) dx = 3 * Math.sign(dx);
-        if (Math.abs(dy) > 3) dy = 3 * Math.sign(dy);
-        
-        dragEnd = { x: boat.x + dx, y: boat.y + dy };
-        draw();
-    });
-
-    window.addEventListener('pointerup', () => {
-        if (!isDrawing) return;
-        isDrawing = false;
-
-        let thrustVec = { x: dragEnd.x - boat.x, y: dragEnd.y - boat.y };
-        if (thrustVec.x === 0 && thrustVec.y === 0) { draw(); return; } 
-
-        executeMove(thrustVec);
-    });
-
-    // --- LOGIC DI CHUYỂN ---
-    function executeMove(thrustVec) {
-        history.push({ x: boat.x, y: boat.y, wVec: {x: waterVec.x, y: waterVec.y} }); 
-        turnCount++;
-
-        let resultantVec = { x: thrustVec.x + waterVec.x, y: thrustVec.y + waterVec.y };
-        let targetX = boat.x + resultantVec.x;
-        let targetY = boat.y + resultantVec.y;
-
-        animState = { progress: 0, startX: boat.x, startY: boat.y, endX: targetX, endY: targetY, thrustVec: thrustVec };
-        animateMove();
-    }
-
-    function animateMove() {
-        if (!animState) return;
-        animState.progress += 0.02; 
-        
-        if (animState.progress >= 1) {
-            boat.x = animState.endX;
-            boat.y = animState.endY;
-            
-            if (boat.x < 0 || boat.x >= GRID_SIZE || boat.y < 0 || boat.y >= GRID_SIZE) {
-                showModal("Lạc Trôi!", "Thuyền của bạn đã đi chệch khỏi vùng biển an toàn.", false);
-                return;
-            }
-
-            for (let obs of obstacles) {
-                if (pointToSegmentDistSq(obs.x, obs.y, animState.startX, animState.startY, boat.x, boat.y) < 0.3) {
-                    showModal("Tàu Chìm!", "Bùm! Bạn tính toán sai hướng và tông thẳng vào rạn san hô.", false);
-                    return;
-                }
-            }
-
-            if (boat.x === port.x && boat.y === port.y) {
-                showModal("Tuyệt Vời!", "Cập bến thành công! Khả năng tính toán Vectơ của bạn cực đỉnh.", true);
-                return;
-            }
-
-            if (turnCount % 2 === 0) {
-                randomizeWater();
-                showMessage("🌊 CẢNH BÁO: Dòng hải lưu đã đổi hướng!", "info");
-            }
-
-            animState = null;
-            draw();
-        } else {
-            draw();
-            requestAnimationFrame(animateMove);
-        }
-    }
-
-    function undoMove() {
-        if (animState || history.length === 0) {
-            showMessage("Không có bước đi nào để lùi lại!", "error");
-            return;
-        }
-        let lastState = history.pop();
-        boat.x = lastState.x;
-        boat.y = lastState.y;
-        waterVec.x = lastState.wVec.x;
-        waterVec.y = lastState.wVec.y;
-        turnCount--;
-        
-        draw();
-        showMessage("Đã lùi lại 1 bước.", "info");
-    }
-
-    function showModal(title, desc, isWin) {
-        animState = null; draw(); 
-        document.getElementById('modal-title').innerText = title;
-        document.getElementById('modal-desc').innerText = desc;
-        document.getElementById('modal-icon').innerText = isWin ? '🏆' : '💥';
-        
-        let box = document.getElementById('modal-box');
-        box.className = `modal-box ${isWin ? 'modal-victory' : 'modal-defeat'}`;
-        modalOverlay.style.display = 'flex';
-    }
-
-    function showMessage(msg, type) {
-        msgToast.innerText = msg;
-        msgToast.className = `toast toast-${type}`;
-        msgToast.style.opacity = 1; msgToast.style.top = '15px';
-        setTimeout(() => { msgToast.style.opacity = 0; msgToast.style.top = '10px'; }, 2500);
-    }
-
-    initGame();
+/* ===== Phần riêng của trang này ===== */
+const cv=$('#cv'),N=12,DC=[[-1,1],[0,1],[-1,0],[-1,2]];let tau,ben=[2,10],nuoc=[0,0],da=[],su=[],keoV=null,chay=null;
+const td=v=>'('+so(v[0],0)+'; '+so(v[1],0)+')',cong=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+function doiNuoc(){let m;do m=DC[Math.floor(Math.random()*4)];while(m[0]===nuoc[0]&&m[1]===nuoc[1]);nuoc=m}
+function moi(){tau=[10,2];su=[];chay=keoV=null;doiNuoc();da=[];while(da.length<13){const d=[Math.floor(Math.random()*(N+1)),Math.floor(Math.random()*(N+1))];if(Math.hypot(d[0]-10,d[1]-2)<2||Math.hypot(d[0]-2,d[1]-10)<2||da.some(x=>Math.hypot(x[0]-d[0],x[1]-d[1])<1.5))continue;da.push(d)}$('#hop').hidden=true;bao('Kéo từ con tàu để bắt đầu.');chu();ve()}
+function bao(s,k){$('#bao').textContent=s;$('#bao').className='bao '+(k||'')}
+function chu(a){$('#va').textContent=a?td(a):'?';$('#vb').textContent=td(nuoc);$('#vc').textContent=chay?td(cong(chay.a,nuoc)):'?';
+  $('#nk').innerHTML=su.length?'<tr><th>Lượt</th><th>Động cơ + dòng chảy = tổng</th></tr>'+su.map((s,i)=>'<tr><td>'+(i+1)+'</td><td>'+td(s.a)+' + '+td(s.b)+' = '+td(cong(s.a,s.b))+'</td></tr>').reverse().join(''):'<tr><td>Chưa có lượt nào.</td></tr>'}
+function do1(){const r=cv.getBoundingClientRect(),S=Math.min(r.width,r.height)/(N+1.6);return{S,x:r.width/2-N/2*S,y:r.height/2+N/2*S}}
+function ve(){
+  const {g,W,H}=net(cv),k=do1(),X=v=>k.x+v*k.S,Y=v=>k.y-v*k.S;
+  g.fillStyle='#1b62c4';g.fillRect(X(0)-k.S*.5,Y(N)-k.S*.5,(N+1)*k.S,(N+1)*k.S);g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1;g.beginPath();for(let i=0;i<=N;i++){g.moveTo(X(i),Y(0));g.lineTo(X(i),Y(N));g.moveTo(X(0),Y(i));g.lineTo(X(N),Y(i))}g.stroke();
+  // sóng theo hướng dòng chảy
+  const L=Math.hypot(nuoc[0],nuoc[1]);g.strokeStyle='rgba(190,225,255,.5)';g.lineWidth=2;for(let i=1;i<N;i+=3)for(let j=2;j<N;j+=3){const x=X(i+.5),y=Y(j+.5),u=nuoc[0]/L*k.S*.3,v=-nuoc[1]/L*k.S*.3;g.beginPath();g.moveTo(x-u,y-v);g.lineTo(x+u,y+v);g.lineTo(x+u-(u+v)*.45,y+v-(v-u)*.45);g.moveTo(x+u,y+v);g.lineTo(x+u-(u-v)*.45,y+v-(v+u)*.45);g.stroke()}
+  // bến
+  let x=X(ben[0]),y=Y(ben[1]),s=k.S;g.fillStyle='#f0d49a';g.beginPath();g.ellipse(x,y+s*.12,s*.8,s*.5,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.moveTo(x-s*.2,y+s*.1);g.lineTo(x-s*.12,y-s*.8);g.lineTo(x+s*.12,y-s*.8);g.lineTo(x+s*.2,y+s*.1);g.fill();g.fillStyle='#c8391f';g.fillRect(x-s*.18,y-s*.3,s*.36,s*.17);g.fillRect(x-s*.15,y-s*.65,s*.3,s*.15);g.beginPath();g.moveTo(x-s*.2,y-s*.8);g.lineTo(x,y-s*1.08);g.lineTo(x+s*.2,y-s*.8);g.fill();
+  // đá
+  da.forEach((d,i)=>{const x=X(d[0]),y=Y(d[1]);g.fillStyle='rgba(255,255,255,.35)';g.beginPath();g.ellipse(x,y+s*.2,s*.48,s*.2,0,0,7);g.fill();g.fillStyle='#46546e';g.beginPath();g.moveTo(x-s*.36,y+s*.22);g.lineTo(x-s*.26,y-s*.12);g.lineTo(x-s*(i%2?.02:.12),y-s*.36);g.lineTo(x+s*.2,y-s*.14);g.lineTo(x+s*.37,y+s*.22);g.fill();g.fillStyle='#6e7e9b';g.beginPath();g.moveTo(x-s*(i%2?.02:.12),y-s*.36);g.lineTo(x+s*.2,y-s*.14);g.lineTo(x+s*.02,y+s*.22);g.fill()});
+  // vectơ
+  const g0=chay?chay.tu:tau,mt=(a,b,m,d)=>muiTen(g,X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),m,d),dut=(a,b,m)=>{g.setLineDash([7,7]);g.strokeStyle=m;g.lineWidth=2.4;g.beginPath();g.moveTo(X(a[0]),Y(a[1]));g.lineTo(X(b[0]),Y(b[1]));g.stroke();g.setLineDash([])},a=chay?chay.a:keoV;
+  if(chay){const t=cong(g0,cong(a,nuoc));dut(cong(g0,nuoc),t,'#f8bd2f');dut(cong(g0,a),t,'#a9d4ff');mt(g0,t,'#ff6d4d',6)}
+  mt(g0,cong(g0,nuoc),'#a9d4ff',5);if(a)mt(g0,cong(g0,a),'#f8bd2f',5);
+  // tàu
+  const p=chay?[chay.tu[0]+(chay.den[0]-chay.tu[0])*chay.k,chay.tu[1]+(chay.den[1]-chay.tu[1])*chay.k]:tau;x=X(p[0]);y=Y(p[1]);g.fillStyle='#fff';g.beginPath();g.moveTo(x+s*.04,y-s*.75);g.lineTo(x+s*.04,y-s*.1);g.lineTo(x+s*.46,y-s*.1);g.fill();g.fillStyle='#f8bd2f';g.beginPath();g.moveTo(x-s*.04,y-s*.62);g.lineTo(x-s*.04,y-s*.1);g.lineTo(x-s*.36,y-s*.1);g.fill();g.fillStyle='#c8391f';g.beginPath();g.moveTo(x-s*.5,y);g.lineTo(x+s*.55,y);g.lineTo(x+s*.33,y+s*.28);g.lineTo(x-s*.33,y+s*.28);g.fill();
+}
+function o(p){const k=do1(),v=[Math.round((p.x-k.x)/k.S)-tau[0],Math.round((k.y-p.y)/k.S)-tau[1]];return v.map(t=>Math.max(-3,Math.min(3,t)))}
+keo(cv,p=>{if(chay||!$('#hop').hidden)return false;const k=do1();if(Math.hypot(p.x-k.x-tau[0]*k.S,p.y-k.y+tau[1]*k.S)>k.S*3.6)return false;keoV=o(p);chu(keoV);ve()},p=>{keoV=o(p);chu(keoV);ve()},()=>{const a=keoV;keoV=null;if(!a||(!a[0]&&!a[1])){chu();ve();return}di(a)});
+function kc(p,a,b){const l=(b[0]-a[0])**2+(b[1]-a[1])**2,t=l?Math.max(0,Math.min(1,((p[0]-a[0])*(b[0]-a[0])+(p[1]-a[1])*(b[1]-a[1]))/l)):0;return Math.hypot(p[0]-a[0]-t*(b[0]-a[0]),p[1]-a[1]-t*(b[1]-a[1]))}
+function di(a){su.push({tu:tau,a,b:nuoc});chay={a,tu:tau,den:cong(tau,cong(a,nuoc)),k:0};chu(a);const t0=Date.now();(function b(){if(!chay)return;chay.k=Math.min(1,(Date.now()-t0)/1100);ve();if(chay.k<1)requestAnimationFrame(b);else setTimeout(xong,350)})()}
+function xong(){if(!chay)return;const c=chay;tau=c.den;const ngoai=tau[0]<0||tau[1]<0||tau[0]>N||tau[1]>N,va=da.some(d=>kc(d,c.tu,c.den)<.45);
+  if(ngoai)return het1('Tàu ra khỏi hải đồ','Vectơ tổng '+td(cong(c.a,nuoc))+' đưa tàu ra ngoài lưới.',false);if(va)return het1('Tàu va đá ngầm','Đường đi của vectơ tổng '+td(cong(c.a,nuoc))+' chạm vào đá.',false);
+  if(tau[0]===ben[0]&&tau[1]===ben[1])return het1('Tàu đã về bến','Bạn đi hết '+su.length+' lượt. Thử bản đồ khác với ít lượt hơn nhé.',true);
+  chay=null;if(su.length%2===0){doiNuoc();bao('Dòng chảy đã đổi hướng.')}else bao('Tàu đang ở ('+tau.join('; ')+'), bến ở ('+ben.join('; ')+').');chu();ve()}
+function het1(t,m,th){ve();$('#hop h2').textContent=t;$('#hop p').textContent=m;const b=$('#hop button');b.textContent=th?'Bản đồ mới':'Lùi một bước';b.onclick=th?moi:lui;$('#hop').hidden=false}
+function lui(){$('#hop').hidden=true;chay=null;const s=su.pop();if(!s){bao('Chưa có bước nào để lùi.');return}tau=s.tu;nuoc=s.b;bao('Đã lùi một bước.');chu();ve()}
+$('#lui').onclick=()=>{if(!chay||!$('#hop').hidden)lui()};$('#moi').onclick=moi;addEventListener('resize',ve);moi();
 </script>
-
 </body>
 </html>

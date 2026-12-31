@@ -1,391 +1,127 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Khám phá dấu của giá trị lượng giác</title>
-    <style>
-        :root {
-            --cos-color: #2563eb;
-            --sin-color: #dc2626;
-            --tan-color: #059669;
-            --cot-color: #d97706;
-            --primary-color: #1e293b;
-        }
-
-        body {
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background-color: #f1f5f9;
-            display: flex;
-            justify-content: center;
-            padding: 10px;
-            margin: 0;
-        }
-
-        .container {
-            display: grid;
-            grid-template-columns: 410px 1fr;
-            gap: 15px;
-            max-width: 1100px;
-            background: #fff;
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        @media (max-width: 900px) {
-            .container { grid-template-columns: 1fr; }
-        }
-
-        .header-title {
-            margin: 0 0 10px 0;
-            color: var(--primary-color);
-            font-size: 0.85em;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border-left: 4px solid var(--cos-color);
-            padding-left: 10px;
-        }
-
-        .left-col {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        svg {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            touch-action: none;
-            user-select: none;
-        }
-
-        .axis { stroke: #64748b; stroke-width: 1.5; }
-        .circle-bg { fill: none; stroke: #e2e8f0; stroke-width: 2; }
-        .sweep-arc { fill: rgba(37, 99, 235, 0.1); stroke: var(--cos-color); stroke-width: 1.5; }
-        .point-m { fill: #1e293b; cursor: grab; }
-        .proj-line { stroke-width: 1.5; stroke-dasharray: 4; }
-        .quad-label { fill: #94a3b8; font-weight: bold; font-size: 16px; font-style: italic; opacity: 0.6; }
-
-        .data-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 6px;
-            width: 100%;
-        }
-
-        .data-card {
-            padding: 8px;
-            border-radius: 6px;
-            background: #f8fafc;
-            text-align: center;
-            border-bottom: 2px solid #ccc;
-        }
-
-        .label { font-size: 0.75em; color: #64748b; font-weight: bold; }
-        .value { font-size: 1em; font-weight: bold; }
-
-        .right-col {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .control-group {
-            background: #f8fafc;
-            padding: 12px;
-            border-radius: 8px;
-        }
-
-        .btn-toggle-group {
-            display: flex;
-            gap: 5px;
-            margin-bottom: 8px;
-        }
-
-        .btn-toggle {
-            flex: 1;
-            padding: 6px;
-            border: 1px solid #cbd5e1;
-            background: #fff;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.8em;
-        }
-
-        .btn-toggle.active {
-            background: var(--cos-color);
-            color: #fff;
-            border-color: var(--cos-color);
-        }
-
-        .special-angles {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr); /* Tăng số cột để tiết kiệm không gian */
-            gap: 3px;
-        }
-
-        .btn-angle {
-            padding: 4px 2px;
-            font-size: 0.7em; /* Nút nhỏ hơn */
-            cursor: pointer;
-            border: 1px solid #e2e8f0;
-            background: #fff;
-            border-radius: 3px;
-        }
-
-        .btn-angle:hover { background: #e2e8f0; }
-
-        .sign-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.85em;
-        }
-
-        .sign-table th, .sign-table td {
-            padding: 6px;
-            border: 1px solid #e2e8f0;
-            text-align: center;
-        }
-
-        .current-quadrant { background: #fef9c3; font-weight: bold; }
-        .sign-pos { color: #059669; }
-        .sign-neg { color: #dc2626; }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dấu của giá trị lượng giác, Toán 11</title>
+<meta name="description" content="Kéo điểm M trên đường tròn, xem dấu của sin, cos, tan, cot ở từng góc phần tư.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235f3aa6'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ===== Giao diện chung cho mô phỏng, công cụ, trò chơi ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff}.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb}.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2}.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:30px;color:var(--c)}h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.gd-thanh{flex:none;background:var(--cd);color:#fff}
+.gd-thanh>div{padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd)}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}.gd-thanh span{font-size:15px;opacity:.9}
+.khung{flex:none;display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 56px)}
+.ten{padding:26px 28px 0}.ten p{margin-top:8px;color:var(--phu)}
+.bang{grid-column:1;padding:8px 28px 28px;overflow-y:auto}
+.san{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;background-color:var(--cd);background-image:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.san.sang{background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;border-left:1px solid var(--vien)}
+.san canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghi{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font-size:14.5px;line-height:1.45;pointer-events:none}.sang .ghi{color:var(--phu)}
+.toan{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.12em}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-style:normal;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px 1px}.ps>:last-child{padding:1px 4px 0}
+.ct{background:var(--ct);border-radius:6px;padding:14px 16px;font-size:20px;margin:14px 0;overflow-x:auto}
+.nut{display:inline-block;border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:12px 20px;min-height:48px;line-height:1.3;white-space:nowrap}
+.nut:hover{background:var(--cd)}.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.nut.phu:hover{background:var(--ct)}
+.hang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.chon{display:grid;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon.ngang{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon button{border:0;background:none;padding:10px 14px;min-height:46px;text-align:left;border-top:1px solid var(--vien);line-height:1.35}.chon button:first-child{border-top:0}
+.chon.ngang button{text-align:center;border-top:0;border-left:1px solid var(--vien);padding:8px 6px}.chon.ngang button:first-child{border-left:0}
+.chon button:hover{background:var(--ct)}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.keo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:12px;align-items:center;min-height:46px}.keo output,.keo b{font-weight:700;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tich{display:flex;align-items:center;min-height:46px;cursor:pointer}.tich input{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--c)}
+.to{font:800 34px/1.1 var(--fd);color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--vien);padding:8px 6px;text-align:center;font-weight:600}
+.bao{min-height:26px;margin-top:12px;font-weight:600}.bao.d{color:var(--dung)}.bao.s{color:var(--sai)}
+@media(max-width:860px){
+ .khung{display:flex;flex-direction:column;height:auto}
+ .ten{padding:18px 16px 14px}.ten p{font-size:15.5px;margin-top:4px}h1{font-size:26px}
+ .san,.san.sang{position:-webkit-sticky;position:sticky;top:0;z-index:3;height:46vh;min-height:310px;max-height:480px;flex:none;border-left:0}
+ .bang{padding:14px 16px 36px;overflow:visible}.gd-thanh>div{padding:0 16px}
+ .ghi{left:12px;bottom:8px;font-size:13.5px}h2{margin:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#hv{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:none;cursor:grab}#hv *{pointer-events:none}#hv text{font:700 15px var(--fb)}
+.gt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-gap:8px;margin-top:14px}.gt div{border-top:4px solid;padding:6px 0 0;font-weight:700;font-size:15px}.gt b{display:block;font-size:19px;color:var(--muc);white-space:nowrap}
+#bg td{font-size:17px}#bg .p{color:var(--dung)}#bg .m{color:var(--sai)}#bg tr.o td{background:#fff0c4}
+#ch button,#dv button{font-size:14.5px}.goc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:6px}.goc button{border:0;border-radius:6px;background:var(--ct);min-height:44px;font-weight:600;font-size:15px;padding:0}.goc button:hover{background:#dccff3}</style>
 </head>
-<body>
-
-<div class="container">
-    <div class="left-col">
-        <svg id="canvas" width="400" height="400" viewBox="0 0 400 400">
-            <defs>
-                <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b" />
-                </marker>
-            </defs>
-
-            <line class="axis" x1="20" y1="200" x2="385" y2="200" marker-end="url(#arrow)" />
-            <line class="axis" x1="200" y1="380" x2="200" y2="15" marker-end="url(#arrow)" />
-            
-            <text x="375" y="220" font-size="14" font-weight="bold" fill="#2563eb">cos</text>
-            <text x="215" y="25" font-size="14" font-weight="bold" fill="#dc2626">sin</text>
-            <text x="185" y="218" font-size="16" font-weight="bold">O</text>
-
-            <text x="270" y="130" class="quad-label">I</text>
-            <text x="120" y="130" class="quad-label">II</text>
-            <text x="120" y="280" class="quad-label">III</text>
-            <text x="270" y="280" class="quad-label">IV</text>
-
-            <circle class="circle-bg" cx="200" cy="200" r="150" />
-            
-            <path id="sweepArc" class="sweep-arc" d="" />
-
-            <line id="lineCos" class="proj-line" stroke="#2563eb" x1="200" y1="200" x2="200" y2="200" />
-            <line id="lineSin" class="proj-line" stroke="#dc2626" x1="200" y1="200" x2="200" y2="200" />
-
-            <line id="lineOM" stroke="#1e293b" stroke-width="2" x1="200" y1="200" x2="350" y2="200" />
-            <circle id="pointM" class="point-m" cx="350" cy="200" r="8" />
-
-            <text id="angleValueLabel" x="220" y="180" font-size="14" font-weight="bold" fill="#1e293b"></text>
-        </svg>
-
-        <div class="data-grid">
-            <div class="data-card" style="border-color: var(--cos-color);">
-                <div class="label">cos α</div><div id="valCos" class="value">1.000</div>
-            </div>
-            <div class="data-card" style="border-color: var(--sin-color);">
-                <div class="label">sin α</div><div id="valSin" class="value">0.000</div>
-            </div>
-            <div class="data-card" style="border-color: var(--tan-color);">
-                <div class="label">tan α</div><div id="valTan" class="value">0.000</div>
-            </div>
-            <div class="data-card" style="border-color: var(--cot-color);">
-                <div class="label">cot α</div><div id="valCot" class="value">∞</div>
-            </div>
-        </div>
-    </div>
-
-    <div class="right-col">
-        <h1 class="header-title">Khám phá dấu của giá trị lượng giác</h1>
-
-        <div class="control-group">
-            <table class="sign-table">
-                <thead><tr><th>Góc</th><th>sin</th><th>cos</th><th>tan</th><th>cot</th></tr></thead>
-                <tbody id="signBody">
-                    <tr id="quad1"><td>I</td><td>+</td><td>+</td><td>+</td><td>+</td></tr>
-                    <tr id="quad2"><td>II</td><td>+</td><td>-</td><td>-</td><td>-</td></tr>
-                    <tr id="quad3"><td>III</td><td>-</td><td>-</td><td>+</td><td>+</td></tr>
-                    <tr id="quad4"><td>IV</td><td>-</td><td>+</td><td>-</td><td>-</td></tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="control-group">
-            <div class="label" style="margin-bottom: 5px;">Đơn vị:</div>
-            <div class="btn-toggle-group">
-                <button id="unitDeg" class="btn-toggle active" onclick="setUnit('deg')">Độ (°)</button>
-                <button id="unitRad" class="btn-toggle" onclick="setUnit('rad')">Radian (π)</button>
-            </div>
-
-            <div class="label" style="margin-bottom: 5px;">Hướng đo & Góc đặc biệt:</div>
-            <div class="btn-toggle-group">
-                <button id="dirPos" class="btn-toggle active" onclick="setDirection('pos')">Chiều dương (+)</button>
-                <button id="dirNeg" class="btn-toggle" onclick="setDirection('neg')">Chiều âm (-)</button>
-            </div>
-            <div class="special-angles" id="angleButtons"></div>
-        </div>
-    </div>
+<body class="lg">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 11</span></div></div>
+<main class="khung">
+<div class="ten"><h1>Dấu của giá trị lượng giác</h1><p>Kéo điểm M trên đường tròn, xem dấu của sin, cos, tan, cot ở từng góc phần tư.</p></div>
+<div class="san sang"><svg id="hv" viewBox="-210 -205 420 410" role="img" aria-label="Đường tròn lượng giác"></svg></div>
+<div class="bang">
+  <div class="gt" id="gt"></div>
+  <h2>Bảng dấu</h2><table id="bg"></table>
+  <h2>Góc đặc biệt</h2>
+  <div class="hang" style="margin:0 0 10px"><div class="chon ngang" id="dv"><button value="do" aria-pressed="true">Độ</button><button value="rad">Radian</button></div><div class="chon ngang" id="ch"><button value="1" aria-pressed="true">Chiều dương</button><button value="-1">Chiều âm</button></div></div>
+  <div class="goc" id="goc"></div>
 </div>
-
+</main>
 <script>
-    const canvas = document.getElementById('canvas');
-    const pointM = document.getElementById('pointM');
-    const lineOM = document.getElementById('lineOM');
-    const lineCos = document.getElementById('lineCos');
-    const lineSin = document.getElementById('lineSin');
-    const sweepArc = document.getElementById('sweepArc');
-    const angleValueLabel = document.getElementById('angleValueLabel');
-    
-    const centerX = 200, centerY = 200, radius = 150;
-    let currentAngle = 0; 
-    let unit = 'deg';
-    let direction = 'pos';
+/* Hàm dùng chung: chọn phần tử, viết số kiểu Việt Nam, canvas nét, kéo bằng chuột hoặc ngón tay */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function so(x,n){var t=(+x).toFixed(n===undefined?2:n);if(+t===0)t=t.replace('-','');return t.replace('.',',').replace('-','−')}
+function gon(x,n){var t=so(x,n===undefined?2:n);return t.indexOf(',')<0?t:t.replace(/,?0+$/,'')}
+function net(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,g=cv.getContext('2d');cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);return{g:g,W:r.width,H:r.height}}
+function keo(el,bat,di,tha){
+  function v(e){var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e,r=el.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  var dang=false,luc=0;
+  function b(e){if(e.touches)luc=Date.now();else if(e.button||Date.now()-luc<900)return;if(bat(v(e))===false)return;dang=true;if(e.cancelable)e.preventDefault()}
+  function d(e){if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()}
+  function t(e){if(!dang)return;dang=false;if(tha)tha(v(e))}
+  el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);
+  el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t);
+}
+function nhom(goc,ham){var ds=$$(goc+' button');ds.forEach(function(b){b.addEventListener('click',function(){ds.forEach(function(x){x.setAttribute('aria-pressed',x===b)});ham(b.value)})})}
+function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L=Math.hypot(x2-x1,y2-y1);if(L<2)return;g.strokeStyle=g.fillStyle=mau;g.lineWidth=day;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-q*.7*Math.cos(a),y2-q*.7*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-q*Math.cos(a-.45),y2-q*Math.sin(a-.45));g.lineTo(x2-q*Math.cos(a+.45),y2-q*Math.sin(a+.45));g.fill()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
-    // Danh sách góc phong phú hơn
-    const posAngles = [0, 30, 45, 60, 90, 120, 135, 150, 180, 210, 225, 240, 270, 300, 315, 330, 360];
-    const negAngles = [0, -30, -45, -60, -90, -120, -135, -150, -180, -210, -225, -240, -270, -300, -315, -330, -360];
-
-    // Hàm rút gọn phân số để hiển thị Radian
-    function getFractionStr(deg) {
-        if (deg === 0) return "0";
-        let num = Math.abs(deg);
-        let den = 180;
-        const gcd = (a, b) => b ? gcd(b, a % b) : a;
-        let common = gcd(num, den);
-        num /= common;
-        den /= common;
-
-        let sign = deg < 0 ? "-" : "";
-        let nStr = num === 1 ? "π" : num + "π";
-        return den === 1 ? sign + nStr : sign + (num === 1 ? "π/" : nStr + "/") + den;
-    }
-
-    function initButtons() {
-        const container = document.getElementById('angleButtons');
-        container.innerHTML = '';
-        const list = direction === 'pos' ? posAngles : negAngles;
-        
-        list.forEach(degVal => {
-            const btn = document.createElement('button');
-            btn.className = 'btn-angle';
-            btn.innerText = unit === 'deg' ? degVal + '°' : getFractionStr(degVal);
-            btn.onclick = () => {
-                currentAngle = degVal * Math.PI / 180;
-                updateDisplay();
-            };
-            container.appendChild(btn);
-        });
-    }
-
-    function setUnit(u) {
-        unit = u;
-        document.getElementById('unitDeg').classList.toggle('active', u === 'deg');
-        document.getElementById('unitRad').classList.toggle('active', u === 'rad');
-        initButtons();
-        updateDisplay();
-    }
-
-    function setDirection(d) {
-        direction = d;
-        document.getElementById('dirPos').classList.toggle('active', d === 'pos');
-        document.getElementById('dirNeg').classList.toggle('active', d === 'neg');
-        initButtons();
-        updateDisplay();
-    }
-
-    function updateDisplay() {
-        const x = centerX + radius * Math.cos(currentAngle);
-        const y = centerY - radius * Math.sin(currentAngle);
-
-        pointM.setAttribute('cx', x);
-        pointM.setAttribute('cy', y);
-        lineOM.setAttribute('x2', x);
-        lineOM.setAttribute('y2', y);
-
-        // Hình chiếu
-        lineCos.setAttribute('x2', x);
-        lineCos.setAttribute('y1', centerY);
-        lineCos.setAttribute('y2', centerY);
-        lineSin.setAttribute('x1', centerX);
-        lineSin.setAttribute('x2', centerX);
-        lineSin.setAttribute('y1', centerY);
-        lineSin.setAttribute('y2', y);
-
-        // Góc quét
-        const arcRadius = 40;
-        const endX = centerX + arcRadius * Math.cos(currentAngle);
-        const endY = centerY - arcRadius * Math.sin(currentAngle);
-        let dPath = "";
-        
-        if (Math.abs(currentAngle) > 0.001) {
-            let angleForSweep = currentAngle % (2 * Math.PI);
-            let largeArc = Math.abs(angleForSweep) > Math.PI ? 1 : 0;
-            let sweepFlag = currentAngle > 0 ? 0 : 1;
-            dPath = `M ${centerX + arcRadius} ${centerY} A ${arcRadius} ${arcRadius} 0 ${largeArc} ${sweepFlag} ${endX} ${endY} L ${centerX} ${centerY} Z`;
-        }
-        sweepArc.setAttribute('d', dPath);
-
-        // Giá trị số
-        const deg = Math.round(currentAngle * 180 / Math.PI);
-        const s = Math.sin(currentAngle);
-        const c = Math.cos(currentAngle);
-        
-        document.getElementById('valSin').innerText = s.toFixed(3);
-        document.getElementById('valCos').innerText = c.toFixed(3);
-        document.getElementById('valTan').innerText = Math.abs(c) < 0.001 ? "∞" : (s/c).toFixed(3);
-        document.getElementById('valCot').innerText = Math.abs(s) < 0.001 ? "∞" : (c/s).toFixed(3);
-
-        // Nhãn góc hiển thị
-        angleValueLabel.innerText = unit === 'deg' ? deg + "°" : getFractionStr(deg);
-
-        // Highlight bảng dấu (luôn dùng góc dương 0-360 để xác định góc phần tư)
-        let normalizedDeg = deg % 360;
-        if (normalizedDeg < 0) normalizedDeg += 360;
-        
-        document.querySelectorAll('tr').forEach(tr => tr.classList.remove('current-quadrant'));
-        let qId = "";
-        if (normalizedDeg > 0 && normalizedDeg < 90) qId = "quad1";
-        else if (normalizedDeg > 90 && normalizedDeg < 180) qId = "quad2";
-        else if (normalizedDeg > 180 && normalizedDeg < 270) qId = "quad3";
-        else if (normalizedDeg > 270 && normalizedDeg < 360) qId = "quad4";
-        if (qId) document.getElementById(qId).classList.add('current-quadrant');
-    }
-
-    function handleMove(e) {
-        if (e.buttons !== 1 && e.type !== 'touchmove') return;
-        const rect = canvas.getBoundingClientRect();
-        const clientX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
-        const clientY = e.type === 'touchmove' ? e.touches[0].clientY : e.clientY;
-        const x = clientX - rect.left - centerX;
-        const y = clientY - rect.top - centerY;
-        
-        let ang = -Math.atan2(y, x);
-        // Nếu đang ở chế độ góc âm, ta cho phép kéo ra giá trị âm
-        if (direction === 'neg' && ang > 0) ang -= 2 * Math.PI;
-        if (direction === 'pos' && ang < 0) ang += 2 * Math.PI;
-        
-        currentAngle = ang;
-        updateDisplay();
-    }
-
-    canvas.addEventListener('mousemove', handleMove);
-    canvas.addEventListener('touchmove', handleMove);
-    initButtons();
-    updateDisplay();
+/* ===== Phần riêng của trang này ===== */
+const GOC=[0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330,360],M={sin:'#c8391f',cos:'#1b4fd0',tan:'#0e6f63',cot:'#a86a00'},R=150;let g=40,dv='do',ch=1;
+const uoc=(a,b)=>b?uoc(b,a%b):a;
+function rad(d){if(!d)return'0';const u=uoc(Math.abs(d),180),t=Math.abs(d)/u,m=180/u;return(d<0?'−':'')+(t===1?'':t)+'π'+(m===1?'':'/'+m)}
+const ten=d=>dv==='do'?String(d).replace('-','−')+'°':rad(d);
+$('#bg').innerHTML='<tr><th>Góc phần tư</th>'+Object.keys(M).map(k=>'<th style="color:'+M[k]+'">'+k+'</th>').join('')+'</tr>'+[['I','++++'],['II','+---'],['III','--++'],['IV','-+--']].map(r=>'<tr><td>'+r[0]+'</td>'+r[1].split('').map(c=>'<td class="'+(c==='+'?'p':'m')+'">'+(c==='+'?'+':'−')+'</td>').join('')+'</tr>').join('');
+function nut(){$('#goc').innerHTML=GOC.map(d=>'<button type="button" value="'+(d*ch)+'">'+ten(d*ch)+'</button>').join('');$$('#goc button').forEach(b=>b.onclick=()=>{g=+b.value;ve()})}
+function ve(){
+  const a=g*Math.PI/180,c=Math.cos(a),s=Math.sin(a),x=R*c,y=-R*s,k=((g%360)+360)%360,q=k%90===0?-1:Math.floor(k/90),dg=(v,m)=>Math.abs(v)<1e-9?'0':(v>0?'':'')+so(v,3);
+  const gt={sin:so(s,3),cos:so(c,3),tan:Math.abs(c)<1e-9?'Không xđ':so(s/c,3),cot:Math.abs(s)<1e-9?'Không xđ':so(c/s,3)};
+  $('#gt').innerHTML=Object.keys(M).map(t=>'<div style="border-color:'+M[t]+';color:'+M[t]+'">'+t+' α<b'+(gt[t][0]==='K'?' style="font-size:14px;line-height:30px"':'')+'>'+gt[t]+'</b></div>').join('');
+  $$('#bg tr').forEach((r,i)=>r.className=i-1===q?'o':'');
+  const A=Math.min(359.9,Math.abs(g))*Math.PI/180*(g<0?-1:1),cung='M0 0L42 0A42 42 0 '+(Math.abs(A)>Math.PI?1:0)+' '+(g<0?1:0)+' '+42*Math.cos(A)+' '+-42*Math.sin(A)+'Z';
+  const o=[[1,-1],[-1,-1],[-1,1],[1,1]].map((d,i)=>'<path d="M0 0H'+d[0]*R+'A'+R+' '+R+' 0 0 '+(d[0]*d[1]>0?1:0)+' 0 '+d[1]*R+'Z" fill="'+(i===q?'#fff0c4':'#fff')+'"/>').join('');
+  $('#hv').innerHTML=o+'<circle r="'+R+'" fill="none" stroke="#5f3aa6" stroke-width="3"/><path d="M-195 0H190M0 192V-188" stroke="#10254a" stroke-width="2"/><path d="M197 0l-12-5v10zM0-195l-5 12h10z" fill="#10254a"/>'
+   +[['I',56,-54],['II',-56,-54],['III',-56,66],['IV',56,66]].map((t,i)=>'<text x="'+t[1]+'" y="'+t[2]+'" text-anchor="middle" fill="'+(i===q?'#10254a':'#8ba0c4')+'">'+t[0]+'</text>').join('')
+   +'<path d="'+cung+'" fill="rgba(95,58,166,.2)" stroke="#5f3aa6" stroke-width="2"/><path d="M'+x+' '+y+'V0M'+x+' '+y+'H0" stroke="#4c6083" stroke-width="1.6" stroke-dasharray="5 5"/>'
+   +'<path d="M0 0H'+x+'" stroke="'+M.cos+'" stroke-width="6"/><path d="M0 0V'+y+'" stroke="'+M.sin+'" stroke-width="6"/><path d="M0 0L'+x+' '+y+'" stroke="#10254a" stroke-width="2.5"/>'
+   +'<text x="184" y="22" text-anchor="end" fill="'+M.cos+'">cos</text><text x="10" y="-178" fill="'+M.sin+'">sin</text><text x="-15" y="19" fill="#10254a">O</text>'
+   +'<circle cx="'+x+'" cy="'+y+'" r="12" fill="#f8bd2f" stroke="#10254a" stroke-width="2.5"/><text x="'+x*1.16+'" y="'+(y*1.16+5)+'" text-anchor="middle" fill="#10254a">M</text>'
+   +'<text x="-200" y="-182" fill="#10254a" style="font-size:19px">α = '+ten(Math.round(g))+'</text>'}
+const sv=$('#hv');function di(p){const r=sv.getBoundingClientRect(),k=Math.min(r.width/420,r.height/410),x=p.x-r.width/2,y=p.y-r.height/2;let d=-Math.atan2(y,x)*180/Math.PI;if(ch>0&&d<0)d+=360;if(ch<0&&d>0)d-=360;const gan=GOC.map(t=>t*ch).filter(t=>Math.abs(t-d)<2.5)[0];g=gan===undefined?Math.round(d):gan;ve()}
+keo(sv,di,di);nhom('#dv',v=>{dv=v;nut();ve()});nhom('#ch',v=>{ch=+v;if(g*ch<0)g=g+360*ch;nut();ve()});nut();ve();
 </script>
-
 </body>
 </html>

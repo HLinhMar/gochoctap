@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Học liệu Tương tác: Các số đặc trưng đo mức độ phân tán (v2)</title>
+    <title>Các số đặc trưng đo mức độ phân tán, Toán 10</title>
+<meta name="description" content="Hai bạn cùng điểm trung bình, bạn nào học đều hơn?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8391f'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <script>
@@ -25,20 +27,20 @@
 
     <style>
         :root {
-            --primary: #4338ca;
-            --secondary: #8b5cf6;
-            --accent: #10b981;
-            --bg-body: #eef2ff;
+            --primary: #3861ca;
+            --secondary: #9c7cd6;
+            --accent: #137d6f;
+            --bg-body: #f0f4fd;
             --bg-card: #ffffff;
-            --text-main: #334155;
-            --text-muted: #64748b;
-            --success: #10b981;
-            --danger: #ef4444;
-            --warning: #f59e0b;
+            --text-main: #273c61;
+            --text-muted: #4e6da1;
+            --success: #137d6f;
+            --danger: #de3b1e;
+            --warning: #f6b30a;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Be Vietnam Pro', sans-serif;
             background-color: var(--bg-body);
             color: var(--text-main);
             line-height: 1.7;
@@ -46,13 +48,13 @@
         }
 
         h1, h2, h3, h4 {
-            font-family: 'Merriweather', serif;
+            font-family: 'Bricolage Grotesque', serif;
             color: var(--primary);
             margin-top: 0;
         }
 
         header {
-            background: linear-gradient(135deg, var(--primary) 0%, #312e81 100%);
+            background: linear-gradient(var(--primary),var(--primary));
             color: white;
             padding: 5rem 2rem;
             text-align: center;
@@ -73,16 +75,16 @@
 
         .header-badge {
             display: inline-block;
-            background: rgba(139,92,246,0.3);
-            border: 1px solid rgba(167,139,250,0.5);
-            color: #ddd6fe;
+            background: rgba(156,124,214,0.3);
+            border: 1px solid rgba(184,158,231,0.5);
+            color: #e6ddf7;
             padding: 8px 20px;
             border-radius: 30px;
             font-size: 0.95rem;
             font-weight: 600;
             margin-bottom: 1.5rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
+            letter-spacing:0;
+            text-transform:none;
             position: relative;
             z-index: 1;
         }
@@ -93,12 +95,12 @@
             margin-bottom: 1rem;
             position: relative;
             z-index: 1;
-            text-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            text-shadow:none;
         }
 
         header p {
             font-size: 1.2rem;
-            color: #c7d2fe;
+            color: #ccd9f9;
             max-width: 800px;
             margin: 0 auto;
             position: relative;
@@ -116,7 +118,7 @@
             border-radius: 16px;
             padding: 3rem;
             margin-bottom: 3rem;
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
+            box-shadow:none;
             position: relative;
             overflow: hidden;
         }
@@ -136,7 +138,7 @@
             display: flex;
             align-items: center;
             gap: 15px;
-            border-bottom: 2px solid #e2e8f0;
+            border-bottom: 2px solid #dee6f4;
             padding-bottom: 1rem;
         }
 
@@ -144,8 +146,8 @@
 
         /* --- Concept boxes --- */
         .concept-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            background: #f8f9fc;
+            border: 1px solid #dee6f4;
             border-radius: 12px;
             padding: 2rem;
             margin-bottom: 2rem;
@@ -157,9 +159,9 @@
             gap: 10px;
             font-size: 1.5rem;
             color: var(--primary);
-            font-family: 'Merriweather', serif;
+            font-family: 'Bricolage Grotesque', serif;
             margin-bottom: 1rem;
-            border-bottom: 1px solid #cbd5e1;
+            border-bottom: 1px solid #c4d1e8;
             padding-bottom: 10px;
         }
 
@@ -177,26 +179,26 @@
         }
 
         .note-box {
-            background-color: #f0fdf4;
-            border-left: 4px solid var(--accent);
+            background-color: #f0fdfa;
+            border-left:0;
             padding: 1.5rem;
-            border-radius: 0 8px 8px 0;
+            border-radius:6px;
             margin: 1.5rem 0;
         }
 
         .alert-box {
-            background-color: #fff1f2;
-            border-left: 4px solid var(--danger);
+            background-color: #fdf4f3;
+            border-left:0;
             padding: 1.5rem;
-            border-radius: 0 8px 8px 0;
+            border-radius:6px;
             margin: 1.5rem 0;
         }
 
         .warning-box {
-            background-color: #fffbeb;
-            border-left: 4px solid var(--warning);
+            background-color: #fef9ec;
+            border-left:0;
             padding: 1.5rem;
-            border-radius: 0 8px 8px 0;
+            border-radius:6px;
             margin: 1.5rem 0;
         }
 
@@ -208,8 +210,8 @@
             padding: 1.5rem;
             background: white;
             border-radius: 8px;
-            border: 1px dashed #cbd5e1;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            border: 1px dashed #c4d1e8;
+            box-shadow:none;
         }
 
         table.stat-table {
@@ -219,17 +221,17 @@
             background: white;
         }
         table.stat-table th, table.stat-table td {
-            border: 1px solid #cbd5e1;
+            border: 1px solid #c4d1e8;
             padding: 12px;
             text-align: center;
         }
         table.stat-table th {
-            background-color: #eef2ff;
+            background-color: #f0f4fd;
             color: var(--primary);
             font-weight: 600;
         }
         table.stat-table tr:nth-child(even) td {
-            background-color: #f8fafc;
+            background-color: #f8f9fc;
         }
 
         /* ---- Summary Comparison Table ---- */
@@ -240,10 +242,10 @@
             background: white;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+            box-shadow:none;
         }
         table.compare-table th, table.compare-table td {
-            border: 1px solid #e2e8f0;
+            border: 1px solid #dee6f4;
             padding: 12px 14px;
             text-align: center;
             font-size: 0.95rem;
@@ -256,21 +258,21 @@
         table.compare-table td:first-child {
             font-weight: 700;
             color: var(--secondary);
-            background-color: #f5f3ff;
+            background-color: #f8f5fd;
         }
-        table.compare-table tr:hover td { background-color: #f0fdf4; }
-        table.compare-table .tag-good { background: #d1fae5; color: #065f46; border-radius: 6px; padding: 2px 8px; font-size: 0.85rem; display: inline-block; }
-        table.compare-table .tag-bad  { background: #fee2e2; color: #991b1b; border-radius: 6px; padding: 2px 8px; font-size: 0.85rem; display: inline-block; }
+        table.compare-table tr:hover td { background-color: #f0fdfa; }
+        table.compare-table .tag-good { background: #d3f8ef; color: #0e574e; border-radius: 6px; padding: 2px 8px; font-size: 0.85rem; display: inline-block; }
+        table.compare-table .tag-bad  { background: #fbe8e5; color: #992e1b; border-radius: 6px; padding: 2px 8px; font-size: 0.85rem; display: inline-block; }
 
         /* --- Applet --- */
         .applet-container {
             background: white;
-            border: 2px solid #e2e8f0;
+            border: 2px solid #dee6f4;
             border-radius: 12px;
             padding: 2rem;
             margin: 2rem 0;
             text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow:none;
         }
         .slider-container {
             margin: 20px 0;
@@ -286,9 +288,9 @@
         }
         #dispersionCanvas {
             max-width: 100%;
-            background: #f8fafc;
+            background: #f8f9fc;
             border-radius: 8px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #c4d1e8;
             margin: 10px 0;
         }
         .stat-value {
@@ -299,14 +301,14 @@
             margin: 5px 10px;
             font-size: 1.1rem;
         }
-        .var-val { background: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
-        .std-val { background: #d1fae5; color: #059669; border: 1px solid #6ee7b7; }
-        .range-val { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+        .var-val { background: #fbe8e5; color: #b6341d; border: 1px solid #f4b8ad; }
+        .std-val { background: #d3f8ef; color: #158677; border: 1px solid #71e4c7; }
+        .range-val { background: #dee6fb; color: #1d52d8; border: 1px solid #9cb5f4; }
 
         /* --- Drag & Drop --- */
         .dnd-wrapper {
-            background: #f8fafc;
-            border: 2px dashed #cbd5e1;
+            background: #f8f9fc;
+            border: 2px dashed #c4d1e8;
             border-radius: 12px;
             padding: 2rem;
             margin: 2rem 0;
@@ -320,8 +322,8 @@
             padding: 15px;
             margin-bottom: 10px;
             border-radius: 8px;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border: 1px solid #dee6f4;
+            box-shadow:none;
             gap: 10px;
         }
 
@@ -335,7 +337,7 @@
             justify-content: center;
             width: 130px;
             min-height: 45px;
-            background: #e2e8f0;
+            background: #dee6f4;
             border: 2px dashed var(--secondary);
             border-radius: 6px;
             font-weight: 600;
@@ -345,7 +347,7 @@
         }
 
         .drop-zone.drag-over {
-            background: #ede9fe;
+            background: #f1edfa;
             border-color: var(--secondary);
             transform: scale(1.05);
         }
@@ -359,7 +361,7 @@
             padding: 1.5rem;
             background: white;
             border-radius: 8px;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #c4d1e8;
         }
 
         .draggable-item {
@@ -374,12 +376,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            box-shadow:none;
         }
 
-        .draggable-item:hover { box-shadow: 0 4px 12px rgba(67,56,202,0.35); transform: translateY(-1px); }
+        .draggable-item:hover { box-shadow:none; transform: translateY(-1px); }
         .draggable-item:active { cursor: grabbing; transform: scale(0.95); }
-        .draggable-item.in-zone { background: transparent; color: var(--primary); padding: 0; box-shadow: none; }
+        .draggable-item.in-zone { background: transparent; color: var(--primary); padding: 0; box-shadow:none; }
 
         .btn {
             display: inline-block;
@@ -393,20 +395,20 @@
             cursor: pointer;
             transition: background 0.3s;
         }
-        .btn:hover { background: #6d28d9; }
-        .btn-reset { background: #64748b; margin-left: 10px; }
-        .btn-reset:hover { background: #475569; }
+        .btn:hover { background: #6d3fc2; }
+        .btn-reset { background: #4e6da1; margin-left: 10px; }
+        .btn-reset:hover { background: #374f79; }
 
         /* --- Accordion --- */
         .accordion {
-            border: 1px solid #e2e8f0;
+            border: 1px solid #dee6f4;
             border-radius: 8px;
             margin-bottom: 1rem;
             overflow: hidden;
             background: white;
         }
         .accordion-header {
-            background: #f8fafc;
+            background: #f8f9fc;
             padding: 1rem 1.5rem;
             cursor: pointer;
             display: flex;
@@ -416,7 +418,7 @@
             color: var(--primary);
             transition: background 0.2s;
         }
-        .accordion-header:hover { background: #eef2ff; }
+        .accordion-header:hover { background: #f0f4fd; }
         .accordion-content {
             padding: 0;
             max-height: 0;
@@ -426,7 +428,7 @@
         .accordion-content.active {
             padding: 1.5rem;
             max-height: 1200px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid #dee6f4;
         }
 
         /* Worked example table inside accordion */
@@ -437,13 +439,13 @@
             font-size: 0.95rem;
         }
         table.worked-table th, table.worked-table td {
-            border: 1px solid #cbd5e1;
+            border: 1px solid #c4d1e8;
             padding: 10px 12px;
             text-align: center;
         }
-        table.worked-table th { background: #4338ca; color: white; }
-        table.worked-table tr:nth-child(even) td { background: #f8fafc; }
-        table.worked-table td.total { background: #eef2ff; font-weight: 700; }
+        table.worked-table th { background: #3861ca; color: white; }
+        table.worked-table tr:nth-child(even) td { background: #f8f9fc; }
+        table.worked-table td.total { background: #f0f4fd; font-weight: 700; }
 
         /* Step-by-step numbering */
         .step {
@@ -472,9 +474,9 @@
         .quiz-question {
             margin-bottom: 2rem;
             padding: 2rem;
-            background: #f8fafc;
+            background: #f8f9fc;
             border-radius: 12px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid #dee6f4;
         }
         .quiz-question-text {
             font-size: 1.15rem;
@@ -490,7 +492,7 @@
         }
         .quiz-option {
             background: white;
-            border: 2px solid #cbd5e1;
+            border: 2px solid #c4d1e8;
             padding: 1rem;
             border-radius: 8px;
             cursor: pointer;
@@ -501,7 +503,7 @@
         }
         .quiz-option:hover:not(.disabled) {
             border-color: var(--secondary);
-            background: #f5f3ff;
+            background: #f8f5fd;
         }
         .quiz-option.disabled { cursor: not-allowed; opacity: 0.7; }
         .quiz-option .opt-label {
@@ -517,17 +519,17 @@
             color: var(--text-muted);
             flex-shrink: 0;
         }
-        .quiz-option.correct { border-color: var(--success) !important; background: #ecfdf5 !important; opacity: 1; }
+        .quiz-option.correct { border-color: var(--success) !important; background: #edfcf8 !important; opacity: 1; }
         .quiz-option.correct .opt-label { background: var(--success); color: white; }
-        .quiz-option.wrong { border-color: var(--danger) !important; background: #fef2f2 !important; }
+        .quiz-option.wrong { border-color: var(--danger) !important; background: #fdf4f3 !important; }
         .quiz-option.wrong .opt-label { background: var(--danger); color: white; }
 
         .quiz-explanation {
             margin-top: 1.5rem;
             padding: 1rem;
-            background: #fff;
-            border-left: 4px solid var(--secondary);
-            border-radius: 0 8px 8px 0;
+            background: #ffffff;
+            border-left:0;
+            border-radius:6px;
             display: none;
             animation: fadeIn 0.5s ease;
         }
@@ -548,7 +550,7 @@
             text-align: center;
             font-weight: 600;
             font-size: 1.05rem;
-            box-shadow: 0 4px 14px rgba(67,56,202,0.4);
+            box-shadow:none;
             z-index: 99;
             transition: all 0.3s;
             display: none;
@@ -568,19 +570,169 @@
             .dnd-row { flex-direction: column; text-align: center; gap: 10px; }
         }
     </style>
+<style>
+/* ===== Giao diện chung của gochoctap: vở ô li ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+body.bg.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff;--cv:#bccff7}
+body.bg.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb;--cv:#cfc0ec}
+body.bg.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2;--cv:#a9d5cd}
+body.bg.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec;--cv:#f0c0b4}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;overflow-x:hidden;overflow-x:clip}
+.bg h1,.bg h2,.bg h3,.bg h4,.bg h5{font-family:var(--fd);letter-spacing:-.01em;line-height:1.25;color:var(--muc);text-align:inherit}
+.bg a:focus-visible,.bg button:focus-visible,.bg [tabindex]:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.hinh{display:block;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hinh .m{opacity:.42}.hinh .v{stroke:var(--vang)}.hinh .d,.hinh .to{fill:var(--vang);stroke:none}
+
+/* Thanh trên cùng */
+.gd-thanh{position:sticky;top:0;z-index:200;background:var(--cd);color:#fff}
+.gd-thanh>div{max-width:1200px;margin:0 auto;padding:0 20px;height:56px;display:flex;align-items:center}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd);margin-right:auto}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}
+.gd-thanh button{display:none;border:0;background:none;color:#fff;font:600 16px/1 var(--fb);min-height:44px;padding:0;cursor:pointer}
+.gd-thanh button::after{content:"";display:inline-block;width:8px;height:8px;margin:0 2px 3px 10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.gd-thanh i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--vang);transform:scaleX(0);transform-origin:0 0}
+
+/* Bìa bài */
+.bg .gd-bia{position:relative;overflow:hidden;padding:0;border:0;text-align:left;color:#fff;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:32px 32px}
+.bg .gd-bia::before,.bg .gd-bia::after{content:none}
+.gd-bia>div{max-width:1200px;margin:0 auto;padding:44px 20px;min-height:300px;display:grid;grid-template-columns:minmax(0,1fr) 390px;grid-gap:40px;align-items:center}
+.bg .gd-bia h1{color:#fff;font-weight:800;font-size:44px;font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 16px;text-shadow:none;text-align:left;text-wrap:balance}
+.bg .gd-bia p{color:#fff;opacity:.9;font-size:18px;line-height:1.55;max-width:34em;margin:0;text-align:left}
+.bg .gd-bia p+p{margin-top:18px;font-weight:600;font-size:16px;opacity:1}
+.gd-bia .hinh{width:100%;height:auto}
+
+/* Bố cục: mục lục bên trái, vở bên phải */
+.gd-than{max-width:1200px;margin:0 auto;padding:36px 20px 56px;display:grid;grid-template-columns:216px minmax(0,1fr);grid-gap:36px;align-items:start}
+.bg .gd-muc{background:none;box-shadow:none;border:0;padding:0;margin:0;position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+.gd-muc a{display:block;padding:9px 0 9px 14px;border-left:3px solid var(--vien);color:var(--phu);text-decoration:none;font-size:15px;line-height:1.4}
+.gd-muc a:hover{color:var(--c)}.gd-muc a.dang{border-color:var(--c);color:var(--c);font-weight:600}
+.bg .gd-than>.container,.bg .gd-than>main,.bg .gd-than>.lesson-body{max-width:none;width:auto;margin:0;padding:0}
+
+/* Trang vở */
+.bg .section-card,.bg .card{position:relative;background:#fff;border:1px solid var(--vien);border-radius:6px;box-shadow:none;padding:38px 44px 42px 76px;margin:0 0 28px;overflow:visible;opacity:1;transform:none}
+.bg .section-card::before,.bg .card::before{content:"";position:absolute;top:0;bottom:0;left:48px;width:1px;height:auto;background:rgba(226,83,66,.55);border-radius:0}
+.bg .section-title,.bg .card-ttl,.bg .sec-title{display:block;font:800 29px/1.2 var(--fd);letter-spacing:-.015em;color:var(--c);border:0;padding:0;margin:0 0 20px}
+.bg .section-title>i,.bg .sec-icon,.bg .icon-box,.bg .card-sub,.bg .sec-title small,.bg .card-head .icon,.bg .sect-label{display:none}
+.bg .sec-header,.bg .card-hdr,.bg .card-head{display:block;border:0;padding:0;margin:0 0 20px;background:none}
+.bg .card-hdr .card-ttl,.bg .sec-header .sec-title{margin:0}
+.bg .card-head{font:800 29px/1.2 var(--fd);letter-spacing:-.015em;color:var(--c)}.bg .card-body{padding:0}
+.bg .section-card h3,.bg .card h3{font-size:21px;font-weight:800}
+.bg .section-card h4,.bg .card h4{font-size:18px;font-weight:800}
+.bg p{line-height:1.7}
+.gd-bt{color:var(--c);font-size:.86em}
+
+/* Riêng cho vài bài có khung khác */
+.bg .section-card,.bg .card{border-color:var(--vien)!important}.bg .card::before{background:rgba(226,83,66,.55)!important}
+.bg section.card[style]{width:auto!important;padding:38px 44px 42px 76px!important}
+.bg section.card .card-ttl{color:var(--c)!important;font-size:29px!important}
+.bg .dark-card{background:#fff}.bg .dark-card>p{color:var(--muc)!important}
+.bg #main{max-width:none;margin:0;padding:0}
+.bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
+.bg .box-in{padding:16px 20px;border-radius:6px}
+.bg .sign-tbl th.col-root{color:var(--cd)}
+.bg .chip{cursor:pointer}
+
+/* Hộp, công thức, bảng */
+.bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
+.bg .info-box,.bg .note-box{background:var(--ct)}.bg .warning-box,.bg .warn-box{background:#fff6dc}.bg .danger-box{background:#fdf0ec}
+.bg .math-display{background:var(--ct);border:0;border-radius:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bg mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+.bg table{border-radius:0;box-shadow:none}
+.bg th{font-weight:600}
+.bg .accordion{border:0;border-bottom:1px solid var(--vien);border-radius:0;margin:0;box-shadow:none;background:none}
+.bg .accordion-header{background:none;padding:15px 0;font-size:17px;color:var(--muc);min-height:52px}
+.bg .accordion-header:hover{background:none;color:var(--c)}
+.bg .accordion-content{padding-left:0;padding-right:0;background:none}
+.bg .accordion-content.active{max-height:none;padding:4px 0 20px;border-top:0}
+
+/* Nút bấm */
+.bg .btn{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 16px/1.3 var(--fb);padding:13px 22px;min-height:46px;box-shadow:none;transition:background .15s;transform:none;text-align:center;justify-content:center}
+.bg .btn:hover{background:var(--cd);transform:none}
+.bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
+.bg input[type=range]{accent-color:var(--c);min-height:32px}
+
+/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
+.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
+.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
+.bg .drag-pool:empty{min-height:56px}
+.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
+.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
+.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
+.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
+.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
+.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+
+/* Trắc nghiệm */
+.bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
+.bg .concept-header,.bg .concept-header *{font-weight:800}
+.bg .quiz-question-text{color:var(--muc);font-size:17px;font-weight:600;line-height:1.6;margin-bottom:16px}
+.bg .quiz-options{grid-gap:10px}
+.bg .quiz-option{border:1.5px solid var(--vien);border-radius:6px;padding:10px 14px;min-height:52px;background:#fff;box-shadow:none;transform:none;transition:border-color .12s}
+.bg .quiz-option:hover{border-color:var(--c);background:var(--ct);transform:none}
+.bg .quiz-option .opt-label{flex:none;background:none;border:1.5px solid var(--c);color:var(--c);font-weight:700;font-size:15px;width:30px;height:30px;margin-right:12px}
+.bg .quiz-option.correct{border-color:#0f7350;background:#e2f5ec}.bg .quiz-option.correct .opt-label{background:#0f7350;border-color:#0f7350;color:#fff}
+.bg .quiz-option.wrong{border-color:#bd3220;background:#fff1ee}.bg .quiz-option.wrong .opt-label{background:#bd3220;border-color:#bd3220;color:#fff}
+.bg .quiz-explanation{border:0;border-radius:6px;background:var(--ct);padding:14px 18px;margin-top:14px;animation:none}
+
+/* Ảnh minh họa không tải được thì thay bằng một ô vẽ */
+.gd-mat{display:flex;align-items:center;justify-content:center;min-height:150px;width:100%;padding:16px;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:24px 24px}
+.gd-mat .hinh{width:130px;height:auto;flex:none}
+.bg canvas{max-width:100%}
+
+/* Chân trang */
+.bg .gd-chan{background:var(--cd);color:#fff;padding:0;margin:0;border:0;text-align:left}
+.gd-chan>div{max-width:1200px;margin:0 auto;padding:30px 20px 34px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.gd-chan p{margin:6px 0;font-size:15px;opacity:.9}
+.gd-chan a{display:block;color:#fff;font:800 22px/1.3 var(--fd);text-underline-offset:5px;text-decoration-thickness:2px;padding:6px 0}
+
+@media(max-width:980px){
+ .gd-than{display:block;padding-top:24px}
+ .gd-thanh button{display:block}
+ .bg .gd-muc{display:none;position:fixed;top:56px;left:0;right:0;z-index:199;max-height:calc(100vh - 56px);background:#fff;padding:8px 20px 20px;border-bottom:1px solid var(--vien)}
+ .bg .gd-muc.mo{display:block}.gd-muc a{font-size:17px;padding:12px 0 12px 14px}
+ .gd-bia>div{grid-template-columns:minmax(0,1fr) 250px;min-height:0;padding:34px 20px}
+}
+@media(max-width:640px){
+ .gd-bia>div{display:block;padding:26px 20px 28px}.gd-bia .hinh{width:200px;margin:20px 0 0 -8px}
+ .gd-than{padding:14px 0 36px}
+ .bg .section-card,.bg .card{padding:26px 16px 28px 30px;margin-bottom:14px;border-left:0;border-right:0;border-radius:0}
+ .bg section.card[style]{padding:26px 16px 28px 30px!important}
+ .bg section.card .card-ttl{font-size:25px!important}
+ .bg .section-card::before,.bg .card::before{left:15px}
+ .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
+ .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
+ .bg .btn{width:100%;margin:12px 0 0}
+ .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
+ .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
+ .bg .pascal-container .in-zone{padding:0}
+ .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .bg th,.bg td{padding:9px 8px;font-size:15px}
+ .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
+ .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
+ .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
+ .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
+ .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
+}
+@media(prefers-reduced-motion:reduce){.bg *,.bg *::before,.bg *::after{animation:none!important;transition:none!important}}
+@media print{.gd-thanh,.gd-muc{display:none}.gd-than{display:block}}
+
+body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
+</style>
 </head>
-<body>
+<body class="bg tk">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><button type="button" aria-expanded="false">Mục lục</button></div><i></i></div>
 
-<header>
-    <div class="header-badge"><i class="fa-solid fa-arrows-left-right"></i> Toán học 10 — Chương trình 2018</div>
-    <h1>Các số đặc trưng đo<br>Mức độ phân tán</h1>
-    <p>Hai học sinh có cùng điểm trung bình, nhưng ai học đều hơn ai? Hãy dùng độ phân tán để giải mã!</p>
-</header>
+<header class="gd-bia"><div><div><h1>Các số đặc trưng đo mức độ phân tán</h1><p>Hai bạn cùng điểm trung bình, bạn nào học đều hơn?</p><p>Toán 10, Thống kê và xác suất</p></div><svg class="hinh" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 68H112" class="m"/><path d="M14 38H36M84 38H108M14 30V46M108 30V46"/><rect x="36" y="22" width="48" height="32"/><path d="M56 22V54" class="v"/></svg></div></header>
 
+<div class="gd-than"><nav class="gd-muc" aria-label="Mục lục bài học"></nav>
 <div class="container">
 
     <div class="section-card">
-        <h2 class="section-title"><i class="fa-solid fa-question-circle"></i> I. Tại sao Trung bình là chưa đủ?</h2>
+        <h2 class="section-title"><i class="fa-solid fa-question-circle"></i> I. Tại sao trung bình là chưa đủ?</h2>
 
         <p>Xét điểm kiểm tra toán (thang điểm 12 câu trắc nghiệm) trong 5 bài của hai bạn A và B:</p>
         <ul>
@@ -596,7 +748,7 @@
     </div>
 
     <div class="section-card">
-        <h2 class="section-title"><i class="fa-solid fa-book-open"></i> II. Bốn Đại lượng Phân tán</h2>
+        <h2 class="section-title"><i class="fa-solid fa-book-open"></i> II. Bốn đại lượng phân tán</h2>
 
         <div class="concept-box">
             <div class="concept-header">
@@ -616,13 +768,13 @@
             <p><em>Ý nghĩa:</em> Đo độ phân tán của <strong>50% số liệu nằm ở giữa</strong> mẫu. Rất bền vững, không bị ảnh hưởng bởi các giá trị quá lớn hoặc quá bé.</p>
         </div>
 
-        <div class="concept-box" style="border-color: #fca5a5;">
-            <div class="concept-header" style="color: var(--danger); border-bottom-color: #fca5a5;">
+        <div class="concept-box" style="border-color: #f4b8ad;">
+            <div class="concept-header" style="color: var(--danger); border-bottom-color: #f4b8ad;">
                 <div class="concept-icon" style="background: var(--danger);">!</div>
                 Phát hiện Giá trị ngoại lệ (Outlier) — Ứng dụng của $\Delta_Q$
             </div>
             <p>Khoảng tứ phân vị được dùng làm "thước đo" để bắt các giá trị lạc loài. Một giá trị $x$ bị coi là <strong>giá trị ngoại lệ</strong> nếu nó vi phạm 1 trong 2 điều kiện dưới đây (quy tắc hàng rào Tukey):</p>
-            <div class="math-display" style="background: #fff1f2; border-color: #fca5a5; color: var(--danger);">
+            <div class="math-display" style="background: #fdf4f3; border-color: #f4b8ad; color: var(--danger);">
                 $$ x < Q_1 - 1{,}5\,\Delta_Q \quad \text{HOẶC} \quad x > Q_3 + 1{,}5\,\Delta_Q $$
             </div>
             <div class="accordion" style="margin-top: 1rem;">
@@ -693,7 +845,7 @@
             <div class="warning-box">
                 <strong><i class="fa-solid fa-table"></i> Mở rộng: Phương sai cho bảng tần số</strong><br>
                 Khi số liệu cho dưới dạng bảng tần số (giá trị $x_i$ xuất hiện $n_i$ lần, tổng tần số $n = n_1 + n_2 + \dots + n_k$), công thức phương sai là:
-                <div class="math-display" style="background: #fffbeb; border-color: #fcd34d; font-size: 1.1rem; margin-top: 0.8rem;">
+                <div class="math-display" style="background: #fef9ec; border-color: #f9c950; font-size: 1.1rem; margin-top: 0.8rem;">
                     $$ S^2 = \frac{1}{n} \left[ n_1 (x_1 - \bar{x})^2 + n_2 (x_2 - \bar{x})^2 + \dots + n_k (x_k - \bar{x})^2 \right] $$
                 </div>
                 Hoặc dạng rút gọn: $\displaystyle S^2 = \frac{1}{n}(n_1 x_1^2 + n_2 x_2^2 + \dots + n_k x_k^2) - \bar{x}^2$
@@ -777,7 +929,7 @@
             </div>
 
             <p style="margin-top: 1.5rem;"><strong>Độ lệch chuẩn</strong> là căn bậc hai của phương sai, đưa đơn vị đo trở về giống với đơn vị của số liệu gốc.</p>
-            <div class="math-display" style="background: #ecfdf5; border-color: #6ee7b7; color: var(--success);">
+            <div class="math-display" style="background: #edfcf8; border-color: #71e4c7; color: var(--success);">
                 $$ S = \sqrt{S^2} $$
             </div>
 
@@ -789,8 +941,8 @@
             </div>
         </div>
 
-        <div class="concept-box" style="background: linear-gradient(135deg, #f5f3ff, #f0fdf4); border-color: #a5b4fc;">
-            <div class="concept-header" style="color: var(--primary); border-color: #c4b5fd;">
+        <div class="concept-box" style="background: linear-gradient(#f8f5fd,#f8f5fd); border-color: #abc0f6;">
+            <div class="concept-header" style="color: var(--primary); border-color: #d2c2f0;">
                 <div class="concept-icon" style="background: var(--accent);"><i class="fa-solid fa-table-list"></i></div>
                 Bảng so sánh tổng hợp 4 đại lượng
             </div>
@@ -842,7 +994,7 @@
     </div>
 
     <div class="section-card">
-        <h2 class="section-title"><i class="fa-solid fa-puzzle-piece"></i> III. Thử thách Ghép Ký hiệu &amp; Công thức (Kéo - Thả)</h2>
+        <h2 class="section-title"><i class="fa-solid fa-puzzle-piece"></i> III. Thử thách ghép ký hiệu &amp; công thức (kéo - thả)</h2>
         <p>Em hãy <strong>kéo</strong> thẻ ký hiệu/công thức ở bên dưới và <strong>thả</strong> vào mô tả tương ứng. Chú ý: có 2 hàng ghép theo <em>tên</em> và 2 hàng ghép theo <em>công thức</em>.</p>
 
         <div class="dnd-wrapper" id="dnd-container">
@@ -862,11 +1014,11 @@
                 <span><strong>[Tên]</strong> Khoảng tứ phân vị — hiệu của $Q_3$ và $Q_1$</span>
                 <span class="drop-zone" data-answer="ΔQ"></span>
             </div>
-            <div class="dnd-row" style="border-left: 4px solid var(--secondary);">
+            <div class="dnd-row" style="border-left:0;">
                 <span><strong>[Công thức]</strong> $\dfrac{1}{n}(x_1^2 + x_2^2 + \dots + x_n^2) - \bar{x}^2$</span>
                 <span class="drop-zone" data-answer="S²"></span>
             </div>
-            <div class="dnd-row" style="border-left: 4px solid var(--secondary);">
+            <div class="dnd-row" style="border-left:0;">
                 <span><strong>[Công thức]</strong> $\sqrt{\dfrac{1}{n} [ (x_1 - \bar{x})^2 + \dots + (x_n - \bar{x})^2 ] }$</span>
                 <span class="drop-zone" data-answer="S"></span>
             </div>
@@ -889,20 +1041,17 @@
     </div>
 
     <div class="section-card" id="quiz-section">
-        <h2 class="section-title"><i class="fa-solid fa-list-check"></i> IV. Bài tập Rèn luyện (20 câu Trắc nghiệm)</h2>
+        <h2 class="section-title"><i class="fa-solid fa-list-check"></i> IV. Bài tập rèn luyện (20 câu trắc nghiệm)</h2>
         <p style="margin-bottom: 2rem;">Hãy chọn đáp án đúng nhất. Kết quả và lời giải thích sẽ hiển thị ngay sau khi em chọn.</p>
         <div id="quiz-container"></div>
     </div>
 
-    <div id="quiz-score-bar">📊 Điểm của em: <span id="score-correct">0</span> / <span id="score-total">0</span> câu đúng</div>
+    <div id="quiz-score-bar">Điểm của em: <span id="score-correct">0</span> / <span id="score-total">0</span> câu đúng</div>
 
 </div>
 
-<footer>
-    <h3 style="color: white; margin-bottom: 10px;">Học liệu Toán học Mở</h3>
-    <p>Biên soạn bởi Lê Nguyễn Hồng Linh.</p>
-    <p style="opacity: 0.6; font-size: 0.9rem; margin-top: 20px;">© Cấu trúc và Mã nguồn AI được hiệu chỉnh cho GDPT 2018 · Phiên bản 2.1</p>
-</footer>
+</div>
+<footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo Chương trình Giáo dục phổ thông 2018.</p><p>Bài cùng chủ đề<a href="BaiGiangQuytacdem.html">Quy tắc cộng và quy tắc nhân</a></p></div></footer>
 
 <script>
 // ==========================================
@@ -954,26 +1103,26 @@ function drawDispersionCanvas() {
 
     ctx.beginPath();
     ctx.moveTo(padL, cy); ctx.lineTo(w - 20, cy);
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.strokeStyle = '#849dc8'; ctx.lineWidth = 3; ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(w - 20, cy - 6); ctx.lineTo(w - 10, cy); ctx.lineTo(w - 20, cy + 6);
-    ctx.fillStyle = '#94a3b8'; ctx.fill();
+    ctx.fillStyle = '#849dc8'; ctx.fill();
 
-    ctx.fillStyle = '#64748b'; ctx.font = '13px Arial'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#4e6da1'; ctx.font = '13px Arial'; ctx.textAlign = 'center';
     for (let i = Math.ceil(minAxis); i <= Math.floor(maxAxis); i += 2) {
         let xp = getX(i);
         if (xp < padL || xp > w - 20) continue;
         ctx.beginPath(); ctx.moveTo(xp, cy - 5); ctx.lineTo(xp, cy + 5);
-        ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.strokeStyle = '#849dc8'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillText(i, xp, cy + 22);
     }
 
     const meanX = getX(7);
     ctx.beginPath();
     ctx.moveTo(meanX, cy - 55); ctx.lineTo(meanX, cy + 15);
-    ctx.strokeStyle = '#ef4444'; ctx.setLineDash([5, 5]); ctx.lineWidth = 2; ctx.stroke();
+    ctx.strokeStyle = '#de3b1e'; ctx.setLineDash([5, 5]); ctx.lineWidth = 2; ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#ef4444'; ctx.textAlign = 'center'; ctx.font = 'bold 13px Arial';
+    ctx.fillStyle = '#de3b1e'; ctx.textAlign = 'center'; ctx.font = 'bold 13px Arial';
     ctx.fillText('x̄ = 7', meanX, cy - 62);
 
     if (range > 0) {
@@ -981,32 +1130,32 @@ function drawDispersionCanvas() {
         const ry = cy + 38;
         ctx.beginPath();
         ctx.moveTo(x0, ry); ctx.lineTo(x1, ry);
-        ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = '#4775ea'; ctx.lineWidth = 2; ctx.stroke();
         ctx.beginPath();
         ctx.moveTo(x0 + 8, ry - 5); ctx.lineTo(x0, ry); ctx.lineTo(x0 + 8, ry + 5);
         ctx.moveTo(x1 - 8, ry - 5); ctx.lineTo(x1, ry); ctx.lineTo(x1 - 8, ry + 5);
-        ctx.strokeStyle = '#3b82f6'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#2563eb'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
+        ctx.strokeStyle = '#4775ea'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#295fe7'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
         ctx.fillText('R = ' + range.toFixed(1), (x0 + x1) / 2, ry - 8);
     }
 
     if (stdDev > 0) {
         const sLeft = getX(7 - stdDev), sRight = getX(7 + stdDev);
-        ctx.fillStyle = 'rgba(16,185,129,0.15)';
+        ctx.fillStyle = 'rgba(19,125,111,0.15)';
         ctx.fillRect(sLeft, cy - 50, sRight - sLeft, 48);
         ctx.beginPath();
         ctx.moveTo(meanX, cy - 20); ctx.lineTo(sRight, cy - 20);
-        ctx.strokeStyle = '#059669'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#047857'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
+        ctx.strokeStyle = '#158677'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#116b5f'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
         ctx.fillText('S', meanX + (sRight - meanX) / 2, cy - 26);
     }
 
     data.forEach(v => {
         const xp = getX(v);
         ctx.beginPath(); ctx.arc(xp, cy, 10, 0, 2 * Math.PI);
-        ctx.fillStyle = '#4338ca'; ctx.fill();
-        ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
-        ctx.fillStyle = '#1e1b4b'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
+        ctx.fillStyle = '#3861ca'; ctx.fill();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = '#1b294b'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Arial';
         ctx.fillText(v.toFixed(1), xp, cy - 16);
     });
 }
@@ -1102,20 +1251,20 @@ function checkDnD() {
         if (zone.children.length > 0) {
             const val = zone.children[0].getAttribute('data-val');
             if (val === ans) {
-                zone.style.borderColor = 'var(--success)'; zone.style.backgroundColor = '#d1fae5'; correct++;
+                zone.style.borderColor = 'var(--success)'; zone.style.backgroundColor = '#d3f8ef'; correct++;
             } else {
-                zone.style.borderColor = 'var(--danger)'; zone.style.backgroundColor = '#fee2e2';
+                zone.style.borderColor = 'var(--danger)'; zone.style.backgroundColor = '#fbe8e5';
             }
         } else {
-            zone.style.borderColor = 'var(--danger)'; zone.style.backgroundColor = '#fee2e2';
+            zone.style.borderColor = 'var(--danger)'; zone.style.backgroundColor = '#fbe8e5';
         }
     });
     const fb = document.getElementById('dnd-feedback');
     if (correct === zones.length) {
-        fb.textContent = '🎉 Hoàn toàn chính xác! Em đã nhớ đúng tất cả ký hiệu và công thức.';
+        fb.textContent = 'Hoàn toàn chính xác! Em đã nhớ đúng tất cả ký hiệu và công thức.';
         fb.style.color = 'var(--success)';
     } else {
-        fb.textContent = `⚠️ Em ghép đúng ${correct}/${zones.length} vị trí. Hãy xem lại các ô màu đỏ.`;
+        fb.textContent = `Em ghép đúng ${correct}/${zones.length} vị trí. Hãy xem lại các ô màu đỏ.`;
         fb.style.color = 'var(--danger)';
     }
 }
@@ -1126,7 +1275,7 @@ function resetDnD() {
     zones.forEach(zone => {
         zone.innerHTML = '';
         zone.style.borderColor = 'var(--secondary)';
-        zone.style.backgroundColor = '#e2e8f0';
+        zone.style.backgroundColor = '#dee6f4';
     });
     document.getElementById('dnd-feedback').textContent = '';
     initializeDnD();
@@ -1283,7 +1432,7 @@ quizData.forEach((item, index) => {
 
     const explainDiv = document.createElement('div');
     explainDiv.className = 'quiz-explanation';
-    explainDiv.innerHTML = `<strong>💡 Giải thích:</strong> ${item.explain}`;
+    explainDiv.innerHTML = `<strong>Giải thích:</strong> ${item.explain}`;
 
     item.options.forEach((optText, optIndex) => {
         const btn = document.createElement('div');
@@ -1316,7 +1465,7 @@ quizData.forEach((item, index) => {
             document.getElementById('score-total').textContent = scoreAnswered;
             bar.style.display = 'block';
             bar.style.background = scoreCorrect === scoreAnswered
-                ? 'linear-gradient(90deg, #059669, #10b981)'
+                ? 'linear-gradient(90deg, #158677, #137d6f)'
                 : 'linear-gradient(90deg, var(--primary), var(--secondary))';
         });
 
@@ -1331,6 +1480,50 @@ quizData.forEach((item, index) => {
 window.addEventListener('load', () => {
     if (window.MathJax) MathJax.typesetPromise().catch(e => console.log(e));
 });
+</script>
+<script>
+/* ===== Phần dùng chung: mục lục, chạm để đặt thẻ, ảnh dự phòng ===== */
+(function(){
+  var het=function(s,g){return Array.prototype.slice.call((g||document).querySelectorAll(s))},bd=document.body;
+  /* Mục lục lấy từ tên các phần */
+  var muc=document.querySelector('.gd-muc'),nut=document.querySelector('.gd-thanh button'),ds=[];
+  het('.section-card,section.card').forEach(function(s,i){
+    var t=s.querySelector('.section-title,.card-ttl,.sec-title,.card-head span:nth-child(2)');if(!t)return;
+    if(!s.id)s.id='phan-'+(i+1);
+    var k=t.cloneNode(true);het('small,i',k).forEach(function(x){x.parentNode.removeChild(x)});
+    var a=document.createElement('a');a.href='#'+s.id;a.innerHTML=k.innerHTML;muc.appendChild(a);ds.push([s,a]);
+  });
+  function dong(m){muc.classList.toggle('mo',m);nut.setAttribute('aria-expanded',m)}
+  nut.addEventListener('click',function(){dong(!muc.classList.contains('mo'))});
+  muc.addEventListener('click',function(){dong(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')dong(false)});
+  var thanh=document.querySelector('.gd-thanh i'),cho=false;
+  function cuon(){cho=false;var h=document.documentElement.scrollHeight-innerHeight,d=null;thanh.style.transform='scaleX('+(h>0?Math.min(1,pageYOffset/h):0)+')';
+    ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
+  addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
+
+  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
+  var chon=null;
+  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
+  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
+  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
+  document.addEventListener('click',function(e){
+    if(!e.target.closest)return;
+    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
+    if(chon&&o&&!(the&&the===chon)){dat(o);return}
+    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
+    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
+    bo();
+  });
+  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+
+  /* Mở lời giải bằng bàn phím */
+  het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
+
+  /* Ảnh lấy từ trang khác đôi khi mất, khi đó hiện hình vẽ của bài */
+  function thay(i){if(i.gd)return;i.gd=1;var d=document.createElement('div');d.className='gd-mat';d.setAttribute('role','img');d.setAttribute('aria-label',i.alt||'');d.style.height=Math.max(150,Math.min(260,i.clientHeight||170))+'px';var h=document.querySelector('.gd-bia .hinh');if(h)d.appendChild(h.cloneNode(true));i.parentNode.replaceChild(d,i)}
+  het('.gd-than img').forEach(function(i){if(i.complete&&!i.naturalWidth)thay(i);else i.addEventListener('error',function(){thay(i)})});
+})();
 </script>
 </body>
 </html>

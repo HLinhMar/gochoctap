@@ -1,257 +1,134 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nghịch lý Zeno: Achilles và Rùa - Bản Cao Cấp</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <script>
-        window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] } };
-    </script>
-
-    <style>
-        body, html { margin: 0; padding: 0; width: 100vw; height: 100vh; background-color: #0f172a; display: flex; justify-content: center; align-items: center; overflow: hidden; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        
-        .main-container { width: 100vw; height: 100vh; display: flex; flex-direction: column; background-color: #ffffff; }
-
-        #visual-wrapper { width: 100%; height: 75%; position: relative; background: #e0f2fe; overflow: hidden; }
-        
-        #bottom-panel { width: 100%; height: 25%; background: #f8fafc; border-top: 4px solid #e2e8f0; display: flex; flex-direction: row; align-items: center; padding: 0 2vw; }
-
-        canvas#simCanvas { width: 100%; height: 100%; display: block; }
-
-        input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; }
-        input[type=range]:focus { outline: none; }
-        input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 12px; cursor: pointer; background: #cbd5e1; border-radius: 6px; }
-        input[type=range]::-webkit-slider-thumb { height: 30px; width: 30px; border-radius: 50%; background: #0284c7; cursor: pointer; -webkit-appearance: none; margin-top: -9px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-
-        /* Tăng cỡ chữ công thức MathJax */
-        .mjx-chtml { font-size: 130% !important; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achilles và rùa, Toán 11</title>
+<meta name="description" content="Achilles đuổi theo rùa, mỗi bước khoảng cách còn một nửa. Liệu có đuổi kịp?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b4fd0'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* ===== Giao diện chung cho mô phỏng, công cụ, trò chơi ===== */
+:root{--giay:#f3f7ff;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+.ds{--c:#1b4fd0;--cd:#163f9f;--ct:#edf3ff}.lg{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb}.hh{--c:#0e6f63;--cd:#0a5249;--ct:#e8f5f2}.tk{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.6 var(--fb);color:var(--muc);background:#fff;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--fd);font-weight:800;line-height:1.12;letter-spacing:-.015em}
+h1{font-size:30px;color:var(--c)}h2{font-size:19px;margin:26px 0 10px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--vang);outline-offset:2px}
+.gd-thanh{flex:none;background:var(--cd);color:#fff}
+.gd-thanh>div{padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.gd-thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 18px/1 var(--fd)}
+.gd-thanh a:hover{text-decoration:underline;text-underline-offset:5px}
+.gd-thanh a svg{width:26px;height:26px;margin-right:10px}.gd-thanh span{font-size:15px;opacity:.9}
+.khung{flex:none;display:grid;grid-template-columns:minmax(330px,392px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 56px)}
+.ten{padding:26px 28px 0}.ten p{margin-top:8px;color:var(--phu)}
+.bang{grid-column:1;padding:8px 28px 28px;overflow-y:auto}
+.san{grid-column:2;grid-row:1/3;position:relative;overflow:hidden;background-color:var(--cd);background-image:linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:32px 32px}
+.san.sang{background-color:var(--giay);background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px;border-left:1px solid var(--vien)}
+.san canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.ghi{position:absolute;left:18px;bottom:14px;margin:0;color:#fff;font-size:14.5px;line-height:1.45;pointer-events:none}.sang .ghi{color:var(--phu)}
+.toan{font-family:"Times New Roman",Times,serif;font-style:italic;font-size:1.12em}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;font-style:normal;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px 1px}.ps>:last-child{padding:1px 4px 0}
+.ct{background:var(--ct);border-radius:6px;padding:14px 16px;font-size:20px;margin:14px 0;overflow-x:auto}
+.nut{display:inline-block;border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:12px 20px;min-height:48px;line-height:1.3;white-space:nowrap}
+.nut:hover{background:var(--cd)}.nut:disabled{opacity:.5;cursor:default}
+.nut.phu{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.nut.phu:hover{background:var(--ct)}
+.hang{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.chon{display:grid;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon.ngang{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.chon button{border:0;background:none;padding:10px 14px;min-height:46px;text-align:left;border-top:1px solid var(--vien);line-height:1.35}.chon button:first-child{border-top:0}
+.chon.ngang button{text-align:center;border-top:0;border-left:1px solid var(--vien);padding:8px 6px}.chon.ngang button:first-child{border-left:0}
+.chon button:hover{background:var(--ct)}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.keo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-gap:12px;align-items:center;min-height:46px}.keo output,.keo b{font-weight:700;min-width:48px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:36px;margin:0;background:none}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11.5px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--vien)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--vang);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.tich{display:flex;align-items:center;min-height:46px;cursor:pointer}.tich input{width:22px;height:22px;margin:0 12px 0 0;accent-color:var(--c)}
+.to{font:800 34px/1.1 var(--fd);color:var(--c)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--vien);padding:8px 6px;text-align:center;font-weight:600}
+.bao{min-height:26px;margin-top:12px;font-weight:600}.bao.d{color:var(--dung)}.bao.s{color:var(--sai)}
+@media(max-width:860px){
+ .khung{display:flex;flex-direction:column;height:auto}
+ .ten{padding:18px 16px 14px}.ten p{font-size:15.5px;margin-top:4px}h1{font-size:26px}
+ .san,.san.sang{position:-webkit-sticky;position:sticky;top:0;z-index:3;height:46vh;min-height:310px;max-height:480px;flex:none;border-left:0}
+ .bang{padding:14px 16px 36px;overflow:visible}.gd-thanh>div{padding:0 16px}
+ .ghi{left:12px;bottom:8px;font-size:13.5px}h2{margin:20px 0 8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
-<body>
-
-    <div class="main-container">
-        <div id="visual-wrapper">
-            <canvas id="simCanvas"></canvas>
-        </div>
-
-        <div id="bottom-panel">
-            <div class="w-1/3 pr-8 border-r border-slate-200">
-                <h1 class="text-3xl font-black text-sky-800 uppercase tracking-widest">Nghịch Lý Zeno</h1>
-                <p class="text-sm text-slate-600 mt-2">Mô phỏng bước chạy của Achilles và Rùa qua dãy số \( u_n = (1/2)^{n-1} \).</p>
-            </div>
-
-            <div class="w-1/3 px-10 flex flex-col justify-center">
-                <div class="flex justify-between items-center mb-2">
-                    <span class="font-bold text-slate-700 text-lg uppercase">Bước chạy (n):</span>
-                    <span id="n-display" class="font-mono font-bold text-4xl text-sky-600">1</span>
-                </div>
-                <input type="range" id="n-slider" min="1" max="10" step="1" value="1">
-                <div class="flex justify-between text-sm text-slate-400 font-bold mt-1">
-                    <span>BẮT ĐẦU (1)</span>
-                    <span>KẾT THÚC (10)</span>
-                </div>
-            </div>
-
-            <div class="w-1/3 pl-8 flex items-center justify-between">
-                <div class="text-left">
-                    <p class="text-sm font-bold text-slate-500 uppercase">Khoảng cách d:</p>
-                    <p class="font-mono text-rose-600 font-black text-3xl"><span id="dist-display">1.000000</span> km</p>
-                </div>
-                <div class="flex gap-3">
-                    <button id="btn-play" class="bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all uppercase text-xl">▶</button>
-                    <button id="btn-reset" class="bg-slate-300 hover:bg-slate-400 text-slate-700 font-bold py-3 px-4 rounded-xl shadow-md transition-all text-xl">↺</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
+<body class="ds">
+<div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 11</span></div></div>
+<main class="khung">
+<div class="ten"><h1>Achilles và rùa</h1><p>Achilles đuổi theo rùa, mỗi bước khoảng cách còn một nửa. Liệu có đuổi kịp?</p></div>
+<div class="san"><canvas id="cv"></canvas></div>
+<div class="bang">
+  <div class="ct"><span class="toan">u<sub>n</sub></span> = <span class="ps"><span>1</span><span>2<sup class="toan">n−1</sup></span></span> km</div>
+  <div class="keo"><label for="n">Bước <span class="toan">n</span></label><input type="range" id="n" min="1" max="10" step="1" value="1"><output id="nn">1</output></div>
+  <h2>Khoảng cách còn lại</h2><p class="to"><span id="kc"></span> km</p>
+  <h2>Quãng đường Achilles đã chạy</h2><p id="tong" class="toan"></p>
+  <div class="hang"><button class="nut" id="chay">Chạy</button><button class="nut phu" id="lai">Về bước 1</button></div>
+</div>
+</main>
 <script>
-    const slider = document.getElementById('n-slider');
-    const nDisp = document.getElementById('n-display');
-    const distDisp = document.getElementById('dist-display');
-    const btnPlay = document.getElementById('btn-play');
-    const btnReset = document.getElementById('btn-reset');
-    const canvas = document.getElementById('simCanvas');
-    const ctx = canvas.getContext('2d');
+/* Hàm dùng chung: chọn phần tử, viết số kiểu Việt Nam, canvas nét, kéo bằng chuột hoặc ngón tay */
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function so(x,n){var t=(+x).toFixed(n===undefined?2:n);if(+t===0)t=t.replace('-','');return t.replace('.',',').replace('-','−')}
+function gon(x,n){var t=so(x,n===undefined?2:n);return t.indexOf(',')<0?t:t.replace(/,?0+$/,'')}
+function net(cv){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1,g=cv.getContext('2d');cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);g.setTransform(d,0,0,d,0,0);return{g:g,W:r.width,H:r.height}}
+function keo(el,bat,di,tha){
+  function v(e){var t=e.touches&&e.touches[0]||e.changedTouches&&e.changedTouches[0]||e,r=el.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top}}
+  var dang=false,luc=0;
+  function b(e){if(e.touches)luc=Date.now();else if(e.button||Date.now()-luc<900)return;if(bat(v(e))===false)return;dang=true;if(e.cancelable)e.preventDefault()}
+  function d(e){if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()}
+  function t(e){if(!dang)return;dang=false;if(tha)tha(v(e))}
+  el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);
+  el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t);
+}
+function nhom(goc,ham){var ds=$$(goc+' button');ds.forEach(function(b){b.addEventListener('click',function(){ds.forEach(function(x){x.setAttribute('aria-pressed',x===b)});ham(b.value)})})}
+function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L=Math.hypot(x2-x1,y2-y1);if(L<2)return;g.strokeStyle=g.fillStyle=mau;g.lineWidth=day;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2-q*.7*Math.cos(a),y2-q*.7*Math.sin(a));g.stroke();g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-q*Math.cos(a-.45),y2-q*Math.sin(a-.45));g.lineTo(x2-q*Math.cos(a+.45),y2-q*Math.sin(a+.45));g.fill()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
-    let W, H;
-    let isPlaying = false;
-    let waitingForNext = false;
-    let targetN = 1;
-    let visualN = 1; 
-
-    function getAchillesPos(n) { return 2 - Math.pow(2, 2 - n); }
-    function getTortoisePos(n) { return 2 - Math.pow(2, 1 - n); }
-    function getDistance(n) { return Math.pow(0.5, n - 1); }
-
-    function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        W = rect.width; H = rect.height;
-        canvas.width = W * dpr; canvas.height = H * dpr;
-        ctx.scale(dpr, dpr);
-    }
-    window.addEventListener('resize', resize);
-
-    function updateUI() {
-        let n = parseInt(slider.value);
-        nDisp.innerText = n.toString();
-        let dist = getDistance(n);
-        distDisp.innerText = dist.toFixed(6);
-    }
-
-    function draw(renderN) {
-        ctx.clearRect(0, 0, W, H);
-        let posA = getAchillesPos(renderN);
-        let posT = getTortoisePos(renderN);
-        const padX = W * 0.1;
-        const trackW = W * 0.8;
-        const trackY = H * 0.75;
-        function valToPx(val) { return padX + (val / 2.5) * trackW; }
-
-        // --- 1. PHÔNG NỀN VÀ BẦU TRỜI ---
-        ctx.fillStyle = '#e0f2fe'; ctx.fillRect(0, 0, W, H);
-        
-        // Mặt trời rực rỡ
-        let sunGrad = ctx.createRadialGradient(W*0.85, H*0.15, 5, W*0.85, H*0.15, 50);
-        sunGrad.addColorStop(0, '#fef9c3'); sunGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
-        ctx.fillStyle = sunGrad; ctx.beginPath(); ctx.arc(W*0.85, H*0.15, 60, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(W*0.85, H*0.15, 30, 0, Math.PI*2); ctx.fill();
-
-        // --- 2. DÃY NÚI CHI TIẾT (Sophisticated Mountains) ---
-        function drawMountain(x, height, width, color, hasSnow) {
-            ctx.fillStyle = color;
-            ctx.beginPath();
-            ctx.moveTo(x - width/2, trackY);
-            ctx.lineTo(x, trackY - height);
-            ctx.lineTo(x + width/2, trackY);
-            ctx.fill();
-            if(hasSnow) {
-                ctx.fillStyle = 'white';
-                ctx.beginPath();
-                ctx.moveTo(x, trackY - height);
-                ctx.lineTo(x - width*0.1, trackY - height*0.7);
-                ctx.lineTo(x + width*0.1, trackY - height*0.7);
-                ctx.fill();
-            }
-        }
-        drawMountain(W*0.15, H*0.35, W*0.5, '#bae6fd', true);
-        drawMountain(W*0.4, H*0.45, W*0.6, '#7dd3fc', true);
-        drawMountain(W*0.75, H*0.3, W*0.4, '#38bdf8', false);
-
-        // --- 3. THẢM CỎ ---
-        let grassGrad = ctx.createLinearGradient(0, trackY - 40, 0, H);
-        grassGrad.addColorStop(0, '#4ade80'); grassGrad.addColorStop(1, '#166534');
-        ctx.fillStyle = grassGrad; ctx.fillRect(0, trackY - 40, W, H);
-
-        // Vật trang trí cỏ
-        const drawBoulder = (x, y) => {
-            ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.ellipse(x, y, 12, 7, 0.5, 0, Math.PI*2); ctx.fill();
-        };
-        const drawFarTree = (x, y) => {
-            ctx.fillStyle = '#451a03'; ctx.fillRect(x - 2, y, 4, 10);
-            ctx.fillStyle = '#065f46'; ctx.beginPath(); ctx.moveTo(x, y-20); ctx.lineTo(x-10, y); ctx.lineTo(x+10, y); ctx.fill();
-        };
-        for (let i = 0; i < W; i += 150) {
-            drawFarTree(i + 20, trackY - 30);
-            if(i % 300 === 0) drawBoulder(i + 100, trackY + 60);
-        }
-
-        // --- 4. ĐƯỜNG ĐẤT TƯƠI SÁNG (Brighter Road) ---
-        let roadGrad = ctx.createLinearGradient(0, trackY - 15, 0, trackY + 25);
-        roadGrad.addColorStop(0, '#78350f');   
-        roadGrad.addColorStop(0.3, '#b45309'); // Brighter amber-brown
-        roadGrad.addColorStop(0.7, '#d97706'); // Brightest dirt
-        roadGrad.addColorStop(1, '#78350f');   
-        ctx.fillStyle = roadGrad; ctx.fillRect(0, trackY - 15, W, 45);
-
-        // Vệt đất mòn
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)'; ctx.lineWidth = 1;
-        ctx.beginPath();
-        for(let i = 0; i < W; i += 100) {
-            ctx.moveTo(i, trackY); ctx.lineTo(i + 50, trackY);
-            ctx.moveTo(i + 25, trackY + 15); ctx.lineTo(i + 75, trackY + 15);
-        }
-        ctx.stroke();
-
-        // Vạch mốc (Tăng cỡ chữ)
-        ctx.textAlign = 'center'; ctx.font = 'bold 18px Arial'; 
-        [0, 1, 1.5, 1.75, 2].forEach(m => {
-            let px = valToPx(m);
-            ctx.strokeStyle = 'rgba(255,255,255,0.3)'; ctx.beginPath(); ctx.moveTo(px, trackY-15); ctx.lineTo(px, trackY+30); ctx.stroke();
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'; ctx.fillRect(px - 25, trackY + 35, 50, 22);
-            ctx.fillStyle = '#1e293b'; ctx.fillText(m + ' km', px, trackY + 52);
-        });
-
-        // --- 5. NHÂN VẬT ---
-        let pxA = valToPx(posA), pxT = valToPx(posT);
-
-        // Rùa
-        ctx.save(); ctx.translate(pxT, trackY + 8);
-        ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(0, 0, 16, Math.PI, 0); ctx.fill();
-        ctx.fillStyle = '#059669'; ctx.fillRect(12, -10, 10, 10);
-        ctx.fillStyle = 'white'; ctx.fillRect(-25, -45, 50, 24); // Nhãn trắng lớn hơn
-        ctx.fillStyle = '#064e3b'; ctx.font = 'bold 16px Arial'; ctx.fillText('Rùa', 0, -28);
-        ctx.restore();
-
-        // Achilles (Gold Warrior)
-        ctx.save(); ctx.translate(pxA, trackY + 8);
-        ctx.fillStyle = '#eab308'; ctx.fillRect(-8, -35, 16, 25); // Giáp
-        ctx.fillStyle = '#fcd34d'; ctx.beginPath(); ctx.arc(0, -42, 10, 0, Math.PI*2); ctx.fill(); // Mũ
-        ctx.fillStyle = '#ef4444'; ctx.beginPath(); ctx.arc(0, -52, 9, Math.PI, 0); ctx.fill(); // Chóp mũ
-        ctx.strokeStyle = '#334155'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(2, -20); ctx.lineTo(35, -55); ctx.stroke(); // Giáo
-        ctx.fillStyle = '#ca8a04'; ctx.beginPath(); ctx.arc(-4, -22, 15, 0, Math.PI*2); ctx.fill(); // Khiên
-        ctx.fillStyle = 'white'; ctx.fillRect(-35, -85, 70, 24); // Nhãn trắng lớn hơn
-        ctx.fillStyle = '#0f172a'; ctx.font = 'bold 16px Arial'; ctx.fillText('Achilles', 0, -68);
-        ctx.restore();
-
-        // --- 6. ĐOẠN THẲNG KHOẢNG CÁCH ---
-        if (pxT - pxA > 1) {
-            let dimY = trackY + 85;
-            ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3;
-            ctx.beginPath(); ctx.moveTo(pxA, dimY); ctx.lineTo(pxT, dimY); ctx.stroke();
-            ctx.fillStyle = 'white'; ctx.fillRect((pxA+pxT)/2 - 40, dimY - 32, 80, 22);
-            ctx.fillStyle = '#0284c7'; ctx.font = 'bold 16px Arial';
-            ctx.fillText('d = ' + getDistance(renderN).toFixed(3), (pxA + pxT)/2, dimY - 15);
-        }
-    }
-
-    function renderLoop() {
-        if (Math.abs(targetN - visualN) > 0.005) { visualN += (targetN - visualN) * 0.06; } 
-        else {
-            visualN = targetN; 
-            if (isPlaying && !waitingForNext) {
-                if (targetN < 10) {
-                    waitingForNext = true;
-                    setTimeout(() => {
-                        if (isPlaying) { targetN++; slider.value = targetN; updateUI(); }
-                        waitingForNext = false;
-                    }, 800);
-                } else { togglePlayState(false); }
-            }
-        }
-        draw(visualN);
-        requestAnimationFrame(renderLoop); 
-    }
-
-    function togglePlayState(playing) {
-        isPlaying = playing;
-        btnPlay.innerHTML = isPlaying ? '⏸' : '▶';
-    }
-
-    slider.addEventListener('input', () => { togglePlayState(false); targetN = parseInt(slider.value); updateUI(); });
-    btnPlay.addEventListener('click', () => {
-        if (!isPlaying) { if (targetN >= 10) { targetN = 1; visualN = 1; slider.value = 1; updateUI(); } togglePlayState(true); } 
-        else { togglePlayState(false); }
-    });
-    btnReset.addEventListener('click', () => { togglePlayState(false); targetN = 1; visualN = 1; slider.value = 1; updateUI(); });
-
-    setTimeout(() => { resize(); updateUI(); requestAnimationFrame(renderLoop); }, 100);
+/* ===== Phần riêng của trang này ===== */
+let n=1,hien=1,dang=false,cho=0;
+const cv=$('#cv'),A=k=>2-Math.pow(2,2-k),R=k=>2-Math.pow(2,1-k),D=k=>Math.pow(.5,k-1);
+function chu(){$('#nn').textContent=n;$('#kc').textContent=so(D(n),6);
+  const h=[];for(let i=1;i<n&&i<=4;i++)h.push(i===1?'1':'1/'+Math.pow(2,i-1));
+  $('#tong').textContent=n===1?'S = 0 km':'S = '+h.join(' + ')+(n>5?' + … + 1/'+Math.pow(2,n-2):'')+' = '+gon(A(n),6)+' km'}
+function ve(){
+  const {g,W,H}=net(cv),y=H*.66,x0=W*.09,rong=W*.82,X=v=>x0+v/2.12*rong,k=Math.max(.8,Math.min(1.25,W/760));
+  // núi và nắng
+  g.fillStyle='#f8bd2f';g.beginPath();g.arc(W*.8,H*.2,26*k,0,7);g.fill();
+  [[.2,.3,.5,'#2f63d6'],[.62,.4,.62,'#3f73e2'],[.95,.26,.4,'#2f63d6']].forEach(m=>{g.fillStyle=m[3];g.beginPath();g.moveTo(W*(m[0]-m[2]/2),y);g.lineTo(W*m[0],y-H*m[1]);g.lineTo(W*(m[0]+m[2]/2),y);g.fill();g.fillStyle='#fff';g.beginPath();const h=H*m[1],w=W*m[2]/2;g.moveTo(W*m[0],y-h);g.lineTo(W*m[0]-w*.2,y-h*.8);g.lineTo(W*m[0]-w*.06,y-h*.84);g.lineTo(W*m[0]+w*.05,y-h*.76);g.lineTo(W*m[0]+w*.2,y-h*.8);g.fill()});
+  g.fillStyle='#0e6f63';g.fillRect(0,y,W,H-y);g.fillStyle='#f0d49a';g.fillRect(0,y+6,W,24*k);
+  // mốc
+  g.textAlign='center';g.font='600 '+(14*k)+'px "Be Vietnam Pro",sans-serif';
+  [0,1,1.5,1.75,2].forEach(m=>{if(W<520&&m===1.75)return;g.strokeStyle='#10254a';g.lineWidth=2;g.beginPath();g.moveTo(X(m),y+6);g.lineTo(X(m),y+6+24*k);g.stroke();g.fillStyle='#fff';g.fillText(String(m).replace('.',','),X(m),y+50*k)});
+  g.textAlign='right';g.fillText('km',W-8,y+50*k);g.textAlign='center';
+  const a=X(A(hien)),r=X(R(hien)),d=y+16*k;
+  // rùa
+  g.save();g.translate(r,d);g.scale(k,k);g.fillStyle='#7ed0a8';g.fillRect(-13,-4,6,8);g.fillRect(7,-4,6,8);g.beginPath();g.ellipse(22,-9,8,6,0,0,7);g.fill();g.fillStyle='#10254a';g.beginPath();g.arc(25,-11,1.6,0,7);g.fill();g.fillStyle='#0a5249';g.beginPath();g.arc(0,-3,18,Math.PI,0);g.fill();g.strokeStyle='#7ed0a8';g.lineWidth=2;g.beginPath();g.moveTo(-6,-4);g.lineTo(-3,-19);g.moveTo(6,-4);g.lineTo(3,-19);g.stroke();g.restore();
+  // Achilles
+  const nh=dang||Math.abs(hien-n)>.02?Math.sin(Date.now()/70)*9:5;
+  g.save();g.translate(a,d);g.scale(k,k);g.lineCap='round';g.strokeStyle='#e9b48c';g.lineWidth=6;g.beginPath();g.moveTo(0,-20);g.lineTo(nh,2);g.moveTo(0,-20);g.lineTo(-nh,2);g.stroke();g.fillStyle='#c8391f';g.beginPath();g.moveTo(-9,-46);g.lineTo(9,-46);g.lineTo(11,-18);g.lineTo(-11,-18);g.fill();g.fillStyle='#e9b48c';g.beginPath();g.arc(0,-55,8,0,7);g.fill();g.fillStyle='#f8bd2f';g.beginPath();g.arc(0,-57,9,Math.PI,0);g.fill();g.fillStyle='#c8391f';g.fillRect(-10,-70,20,5);g.fillStyle='#f8bd2f';g.beginPath();g.arc(8,-32,10,0,7);g.fill();g.fillStyle='#c8391f';g.beginPath();g.arc(8,-32,4,0,7);g.fill();g.restore();
+  g.fillStyle='#fff';g.font='700 '+(16*k)+'px "Be Vietnam Pro",sans-serif';g.fillText('Achilles',Math.max(a,40),d-84*k);if(r-a>54||hien<3)g.fillText('Rùa',r+4,d-30*k);
+  if(r-a>3){const h=y+78*k;g.strokeStyle='#f8bd2f';g.lineWidth=3;g.beginPath();g.moveTo(a,h);g.lineTo(r,h);g.moveTo(a,h-6);g.lineTo(a,h+6);g.moveTo(r,h-6);g.lineTo(r,h+6);g.stroke();g.fillStyle='#fff';g.fillText('d = '+so(D(hien),3)+' km',Math.min(W-70,Math.max(70,(a+r)/2)),h+26*k)}
+}
+function vong(){
+  if(Math.abs(n-hien)>.005)hien+=(n-hien)*.06;else{hien=n;if(dang&&!cho){if(n<10)cho=setTimeout(()=>{cho=0;if(dang){n++;$('#n').value=n;chu()}},700);else dung(false)}}
+  ve();requestAnimationFrame(vong)}
+function dung(b){dang=b;$('#chay').textContent=b?'Tạm dừng':'Chạy'}
+$('#n').oninput=function(){dung(false);n=+this.value;chu()};
+$('#chay').onclick=()=>{if(!dang&&n>=10){n=hien=1;$('#n').value=1;chu()}dung(!dang)};
+$('#lai').onclick=()=>{dung(false);n=hien=1;$('#n').value=1;chu()};
+chu();vong();
 </script>
 </body>
 </html>
