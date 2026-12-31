@@ -397,18 +397,6 @@ nav {
   font-family: 'Bricolage Grotesque', serif;
 }
 
-/* ═══════════════════════════════════════════════════
-   DRAG & DROP
-═══════════════════════════════════════════════════ */
-.dnd-area {
-  display: grid; grid-template-columns: 1fr 2fr; gap: 20px;
-}
-@media(max-width:600px){ .dnd-area { grid-template-columns: 1fr; } }
-.dnd-col-label {
-  font-size: .78rem; font-weight: 800; text-transform:none;
-  letter-spacing:0; color: var(--muted); margin-bottom: 10px;
-}
-.dnd-sources { display: flex; flex-direction: column; gap: 10px; }
 .source-row {
   display: flex; align-items: center; gap: 10px;
   background: var(--bg); border: 1.5px solid var(--border);
@@ -423,7 +411,6 @@ nav {
   transition: border-color .2s, background .2s;
   font-size: .85rem; color: var(--muted); position: relative;
 }
-.drop-z.drag-over { border-color: var(--indigo-l); background: var(--indigo-p); }
 .drop-z.correct   { border-color: var(--green) !important; background: var(--green-l); }
 .drop-z.wrong     { border-color: var(--red) !important;   background: var(--red-l); }
 .drop-z .drop-hint { font-style: italic; font-size: .82rem; }
@@ -434,22 +421,6 @@ nav {
 .drop-z.correct .drop-label { color: var(--green); }
 .drop-z.wrong   .drop-label { color: var(--red); }
 .chips-pool { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
-.chip {
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--indigo); color: #ffffff;
-  border-radius: 100px; padding: 7px 18px; min-height: 44px;
-  font-size: .86rem; font-weight: 700;
-  cursor: grab; user-select: none;
-  box-shadow:none;
-  transition: transform .15s, box-shadow .15s, opacity .2s;
-  touch-action: none;
-}
-.chip:active { cursor: grabbing; transform: scale(1.05); }
-.chip.placed    { opacity: .4; cursor: default; pointer-events: none; }
-.chip.in-zone   { background: var(--green); }
-.chip.wrong-chip{ background: var(--red); }
-.dnd-controls { margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap; }
-.dnd-score { font-weight: 800; color: var(--text); font-size: .93rem; align-self: center; margin-left: 4px; }
 
 /* ═══════════════════════════════════════════════════
    BUTTONS
@@ -537,42 +508,7 @@ nav {
   .score-bar { font-size: .8rem; padding: .45rem 1rem; }
   .score-track { width: 90px; }
 }
-
-/* ═══════════════════════════════════════════════════
-   FLASHCARDS
-═══════════════════════════════════════════════════ */
-.fc-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
-  gap: 16px; margin: 1rem 0;
-}
 .fc { height: 165px; perspective: 800px; cursor: pointer; }
-.fc-inner {
-  position: relative; width: 100%; height: 100%;
-  transform-style: preserve-3d;
-  transition: transform .55s cubic-bezier(.4,0,.2,1);
-  border-radius: 13px;
-}
-.fc.flipped .fc-inner { transform: rotateY(180deg); }
-.fc-front, .fc-back {
-  position: absolute; inset: 0; backface-visibility: hidden;
-  -webkit-backface-visibility: hidden; border-radius: 13px;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  padding: 1.2rem; text-align: center;
-  box-shadow:none;
-}
-.fc-front { background: linear-gradient(var(--indigo-d),var(--indigo-d)); color: #ffffff; }
-.fc-back  {
-  background: linear-gradient(#fef8e8,#fef8e8);
-  border: 2px solid #f9c950; color: var(--indigo);
-  transform: rotateY(180deg);
-}
-.fc-q    { font-weight: 800; font-size: 1.05rem; line-height: 1.4; }
-.fc-hint { font-size: .7rem; opacity: .5; margin-top: 9px; font-style: italic; }
-.fc-ans  { font-weight: 800; font-size: 1rem; line-height: 1.5; }
-.fc-label{ font-size: .73rem; color: var(--muted); margin-top: 7px; font-style: italic; }
-.fc-tap-hint { text-align: center; margin-top: 12px; font-size: .78rem; color: var(--muted); }
 
 /* ═══════════════════════════════════════════════════
    FOOTER
@@ -652,7 +588,6 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
 .bg .box-in{padding:16px 20px;border-radius:6px}
 .bg .sign-tbl th.col-root{color:var(--cd)}
-.bg .chip{cursor:pointer}
 
 /* Hộp, công thức, bảng */
 .bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
@@ -673,16 +608,17 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
 .bg input[type=range]{accent-color:var(--c);min-height:32px}
 
-/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
-.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
-.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
-.bg .drag-pool:empty{min-height:56px}
-.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
-.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
-.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
-.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
-.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
-.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
 
 /* Trắc nghiệm */
 .bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
@@ -724,16 +660,13 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
  .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
  .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
  .bg .btn{width:100%;margin:12px 0 0}
- .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
- .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
  .bg .pascal-container .in-zone{padding:0}
  .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bg th,.bg td{padding:9px 8px;font-size:15px}
  .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
- .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
  .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
  .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
- .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
  .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
  .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
 }
@@ -741,7 +674,7 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 @media print{.gd-thanh,.gd-muc{display:none}.gd-than{display:block}}
 
 body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
-@media(min-width:900px){.bg .fc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 </style>
 </head>
 <body class="bg ds">
@@ -1396,287 +1329,10 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
 </section>
 
 
-<!-- ══════════════════════════════════════════
-     SECTION 4 – DRAG & DROP (.dnd-area)
-══════════════════════════════════════════ -->
-<section class="card c-rose">
-  <div class="card-head">
-    <span class="icon"><i class="fa-solid fa-gamepad gd-bt"></i></span>
-    <span>Bài tập: Ghép nối công thức</span>
-    <span class="sect-label">Mục 4</span>
-  </div>
-  <div class="card-body">
-    <p class="section-intro">Kéo mỗi <strong>chip công thức</strong> từ bên dưới và thả vào ô kết quả đúng ở bên phải.</p>
-
-    <div class="dnd-area" id="dnd-area">
-      <!-- Left: source formulas -->
-      <div>
-        <p class="dnd-col-label">Biểu thức</p>
-        <div class="dnd-sources" id="dnd-sources">
-          <div class="source-row" data-id="s1">
-            <span class="formula-label">\(\log_a(M \cdot N)\)</span>
-          </div>
-          <div class="source-row" data-id="s2">
-            <span class="formula-label">\(\log_a\!\left(\dfrac{M}{N}\right)\)</span>
-          </div>
-          <div class="source-row" data-id="s3">
-            <span class="formula-label">\(\log_a M^\alpha\)</span>
-          </div>
-          <div class="source-row" data-id="s4">
-            <span class="formula-label">\(\log_a b\)</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: drop zones -->
-      <div>
-        <p class="dnd-col-label">Kết quả tương ứng</p>
-        <div class="drop-grid">
-          <div class="drop-z" id="drop-s1" data-accept="chip-s1">
-            <span class="drop-hint">Thả kết quả cho \(\log_a(M \cdot N)\) vào đây…</span>
-          </div>
-          <div class="drop-z" id="drop-s2" data-accept="chip-s2">
-            <span class="drop-hint">Thả kết quả cho \(\log_a(M/N)\) vào đây…</span>
-          </div>
-          <div class="drop-z" id="drop-s3" data-accept="chip-s3">
-            <span class="drop-hint">Thả kết quả cho \(\log_a M^\alpha\) vào đây…</span>
-          </div>
-          <div class="drop-z" id="drop-s4" data-accept="chip-s4">
-            <span class="drop-hint">Thả kết quả cho \(\log_a b\) (đổi cơ số) vào đây…</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Chips pool -->
-    <p class="dnd-col-label" style="margin-top:20px">Chips — kéo từ đây:</p>
-    <div class="chips-pool" id="chips-pool">
-      <div class="chip" id="chip-s3" draggable="true" data-target="drop-s3">\(\alpha \log_a M\)</div>
-      <div class="chip" id="chip-s1" draggable="true" data-target="drop-s1">\(\log_a M + \log_a N\)</div>
-      <div class="chip" id="chip-s4" draggable="true" data-target="drop-s4">\(\dfrac{1}{\log_b a}\)</div>
-      <div class="chip" id="chip-s2" draggable="true" data-target="drop-s2">\(\log_a M - \log_a N\)</div>
-    </div>
-
-    <div class="dnd-controls">
-      <button class="btn btn-primary" onclick="checkDnd()">Kiểm tra</button>
-      <button class="btn btn-ghost" onclick="resetDnd()">Làm lại</button>
-      <span class="dnd-score" id="dnd-score"></span>
-    </div>
-  </div>
-</section>
 
 
-<!-- ══════════════════════════════════════════
-     SECTION 5 – FLASHCARDS (.fc-grid)
-══════════════════════════════════════════ -->
-<section class="card c-indigo">
-  <div class="card-head">
-    <span class="icon"><i class="fa-solid fa-clone gd-bt"></i></span>
-    <span>Thẻ ghi nhớ nhanh — Flashcards</span>
-    <span class="sect-label">Mục 5</span>
-  </div>
-  <div class="card-body">
-    <p class="section-intro">Nhấn vào mỗi thẻ để lật và xem kết quả. Ôn lại cho đến khi thuộc lòng!</p>
 
-    <!-- ── Nhóm 1: Tính chất cơ bản ── -->
-    <p style="font-size:.75rem;font-weight:800;text-transform:none;letter-spacing:0;color:var(--muted);margin:.25rem 0 .75rem">
-      Nhóm 1 · Tính chất cơ bản
-    </p>
-    <div class="fc-grid" style="margin-bottom:1.5rem">
 
-      <!-- FC 1 -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a 1 = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\log_a 1 = 0\)</div>
-            <div class="fc-label">Vì \(a^0 = 1\)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 2 -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a a = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\log_a a = 1\)</div>
-            <div class="fc-label">Vì \(a^1 = a\)</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 3 -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a a^\alpha = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\log_a a^\alpha = \alpha\)</div>
-            <div class="fc-label">Lôgarit &amp; lũy thừa triệt tiêu nhau</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 4 -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(a^{\log_a b} = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(a^{\log_a b} = b\)</div>
-            <div class="fc-label">Lũy thừa &amp; lôgarit triệt tiêu nhau</div>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /.fc-grid nhóm 1 -->
-
-    <!-- ── Nhóm 2: Tích · Thương · Lũy thừa ── -->
-    <p style="font-size:.75rem;font-weight:800;text-transform:none;letter-spacing:0;color:var(--muted);margin:.25rem 0 .75rem">
-      Nhóm 2 · Lôgarit Tích · Thương · Lũy thừa
-    </p>
-    <div class="fc-grid" style="margin-bottom:1.5rem">
-
-      <!-- FC 5: log tích -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a(M\!\cdot\!N) = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\log_a M + \log_a N\)</div>
-            <div class="fc-label">Lôgarit của tích = tổng lôgarit</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 6: log thương -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a\!\dfrac{M}{N} = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\log_a M - \log_a N\)</div>
-            <div class="fc-label">Lôgarit của thương = hiệu lôgarit</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 7: log lũy thừa -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a M^\alpha = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\alpha \cdot \log_a M\)</div>
-            <div class="fc-label">Số mũ "rơi xuống" thành hệ số</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 8: log căn bậc n -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a \sqrt[n]{M} = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\dfrac{1}{n}\,\log_a M\)</div>
-            <div class="fc-label">Vì \(\sqrt[n]{M}=M^{1/n}\), dùng TC lũy thừa</div>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /.fc-grid nhóm 2 -->
-
-    <!-- ── Nhóm 3: Đổi cơ số ── -->
-    <p style="font-size:.75rem;font-weight:800;text-transform:none;letter-spacing:0;color:var(--muted);margin:.25rem 0 .75rem">
-      Nhóm 3 · Công thức đổi cơ số
-    </p>
-    <div class="fc-grid" style="margin-bottom:.5rem">
-
-      <!-- FC 9: đổi cơ số tổng quát -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q" style="font-size:.9rem">Đổi \(\log_a b\) sang cơ số \(c\)?</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\log_a b = \dfrac{\log_c b}{\log_c a}\)</div>
-            <div class="fc-label">Tử: log đối số · Mẫu: log cơ số</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 10: nghịch đảo cơ số -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a b = \;?\) (qua \(\log_b a\))</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\log_a b = \dfrac{1}{\log_b a}\)</div>
-            <div class="fc-label">Đảo cơ số và đối số thì lấy nghịch đảo</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 11: lôgarit xích -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q">\(\log_a b \cdot \log_b c = \;?\)</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans">\(\log_a b \cdot \log_b c = \log_a c\)</div>
-            <div class="fc-label">Quy tắc "xích" — cơ số trung gian triệt tiêu</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- FC 12: đổi sang log / ln -->
-      <div class="fc" onclick="flipCard(this)">
-        <div class="fc-inner">
-          <div class="fc-front">
-            <div class="fc-q" style="font-size:.9rem">Đổi \(\log_a b\) sang \(\log\) hoặc \(\ln\)?</div>
-            <div class="fc-hint">↩ Nhấn để lật</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-ans" style="font-size:.9rem">\(\dfrac{\log b}{\log a} = \dfrac{\ln b}{\ln a}\)</div>
-            <div class="fc-label">Dùng máy tính: bấm log hoặc ln đều được</div>
-          </div>
-        </div>
-      </div>
-
-    </div><!-- /.fc-grid nhóm 3 -->
-
-    <div style="display:flex;justify-content:center;margin-top:1.25rem">
-      <button class="btn btn-ghost" onclick="resetAllCards()">
-        <i class="fa-solid fa-rotate-left" style="margin-right:.4rem"></i>Lật tất cả về mặt trước
-      </button>
-    </div>
-  </div>
-</section>
 
 
 <!-- ══════════════════════════════════════════
@@ -1689,7 +1345,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
     <span class="sect-label">Mục 6</span>
   </div>
   <div class="card-body">
-    <p class="section-intro">12 câu trắc nghiệm chọn lọc — chọn đáp án để kiểm tra ngay. Bảng điểm bám đáy màn hình sẽ cập nhật trong lúc bạn làm.</p>
+    <p class="section-intro">12 câu trắc nghiệm chọn lọc — chọn đáp án để kiểm tra ngay.</p>
 
     <div class="quiz-list" id="quiz-list"><!-- JS renders here --></div>
 
@@ -1749,17 +1405,6 @@ function toggleAcc(id) {
     setTimeout(() => MathJax.typesetPromise([item]).catch(() => {}), 50);
 }
 
-/* ─────────────────────────────────────────────
-   FLASHCARD FLIP
-───────────────────────────────────────────── */
-function flipCard(el) { el.classList.toggle('flipped'); }
-function resetAllCards() {
-  document.querySelectorAll('.fc').forEach(c => c.classList.remove('flipped'));
-}
-
-/* ─────────────────────────────────────────────
-   DRAG & DROP
-───────────────────────────────────────────── */
 const DND_ANSWERS = {
   'chip-s1': 'drop-s1',
   'chip-s2': 'drop-s2',
@@ -1767,167 +1412,6 @@ const DND_ANSWERS = {
   'chip-s4': 'drop-s4'
 };
 let dragging = null;
-
-function initDnd() {
-  /* ── Desktop drag ── */
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('dragstart', e => {
-      dragging = chip;
-      e.dataTransfer.effectAllowed = 'move';
-      setTimeout(() => chip.style.opacity = '.35', 0);
-    });
-    chip.addEventListener('dragend', () => {
-      chip.style.opacity = '';
-      dragging = null;
-    });
-  });
-
-  document.querySelectorAll('.drop-z').forEach(zone => {
-    zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag-over'); });
-    zone.addEventListener('dragleave', () => zone.classList.remove('drag-over'));
-    zone.addEventListener('drop', e => {
-      e.preventDefault();
-      zone.classList.remove('drag-over');
-      if (!dragging) return;
-      _doPlace(zone, dragging);
-    });
-  });
-
-  /* ── Touch drag ── */
-  let tChip = null, tClone = null;
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('touchstart', e => {
-      tChip = chip;
-      const r = chip.getBoundingClientRect();
-      tClone = chip.cloneNode(true);
-      tClone.style.cssText = `position:fixed;top:${r.top}px;left:${r.left}px;
-        width:${r.width}px;opacity:.82;pointer-events:none;z-index:9999;margin:0;`;
-      document.body.appendChild(tClone);
-    }, { passive: true });
-
-    chip.addEventListener('touchmove', e => {
-      if (!tClone) return;
-      const t = e.touches[0];
-      tClone.style.top  = (t.clientY - tClone.offsetHeight / 2) + 'px';
-      tClone.style.left = (t.clientX - tClone.offsetWidth  / 2) + 'px';
-      document.querySelectorAll('.drop-z').forEach(z => {
-        const r = z.getBoundingClientRect();
-        z.classList.toggle('drag-over',
-          t.clientX >= r.left && t.clientX <= r.right &&
-          t.clientY >= r.top  && t.clientY <= r.bottom);
-      });
-    }, { passive: true });
-
-    chip.addEventListener('touchend', e => {
-      if (!tChip || !tClone) return;
-      tClone.remove(); tClone = null;
-      const t = e.changedTouches[0];
-      document.querySelectorAll('.drop-z').forEach(z => {
-        z.classList.remove('drag-over');
-        const r = z.getBoundingClientRect();
-        if (t.clientX >= r.left && t.clientX <= r.right &&
-            t.clientY >= r.top  && t.clientY <= r.bottom)
-          _doPlace(z, tChip);
-      });
-      tChip = null;
-    });
-  });
-}
-
-function _doPlace(zone, chip) {
-  /* return existing chip in that zone to pool */
-  const prevChipId = zone.dataset.chip;
-  if (prevChipId) {
-    const prevChip = document.getElementById(prevChipId);
-    if (prevChip) {
-      prevChip.style.opacity = '';
-      document.getElementById('chips-pool').appendChild(prevChip);
-    }
-    zone.dataset.chip = '';
-    zone.classList.remove('correct', 'wrong');
-    const oldLbl = zone.querySelector('.drop-label');
-    if (oldLbl) oldLbl.remove();
-  }
-  /* remove chip from its previous zone */
-  document.querySelectorAll('.drop-z').forEach(z => {
-    if (z.dataset.chip === chip.id) {
-      z.dataset.chip = '';
-      z.classList.remove('correct', 'wrong');
-      const lbl = z.querySelector('.drop-label');
-      if (lbl) lbl.remove();
-      _restoreHint(z);
-    }
-  });
-  /* clear hint text and append chip */
-  const hint = zone.querySelector('.drop-hint');
-  if (hint) hint.style.display = 'none';
-  zone.appendChild(chip);
-  chip.style.opacity = '';
-  zone.dataset.chip = chip.id;
-}
-
-function _restoreHint(zone) {
-  let hint = zone.querySelector('.drop-hint');
-  if (!hint) {
-    hint = document.createElement('span');
-    hint.className = 'drop-hint';
-    hint.textContent = zone.dataset.hint || '';
-    zone.appendChild(hint);
-  }
-  hint.style.display = '';
-}
-
-function checkDnd() {
-  let correct = 0, total = 0;
-  document.querySelectorAll('.drop-z').forEach(zone => {
-    const chipId = zone.dataset.chip;
-    if (!chipId) return;
-    total++;
-    const isRight = DND_ANSWERS[chipId] === zone.id;
-    if (isRight) { correct++; zone.classList.add('correct');  zone.classList.remove('wrong'); }
-    else          {            zone.classList.add('wrong');    zone.classList.remove('correct'); }
-    let lbl = zone.querySelector('.drop-label');
-    if (!lbl) { lbl = document.createElement('span'); lbl.className = 'drop-label'; zone.appendChild(lbl); }
-    lbl.textContent = isRight ? '✓ Đúng' : '✗ Sai';
-  });
-  const scoreEl = document.getElementById('dnd-score');
-  if (!scoreEl) return;
-  scoreEl.textContent = total === 0
-    ? 'Chưa thả chip nào!'
-    : `${correct}/${total} đúng ${correct === total ? 'Xuất sắc!' : '— Thử lại nhé!'}`;
-}
-
-function resetDnd() {
-  const pool = document.getElementById('chips-pool');
-  document.querySelectorAll('.chip').forEach(chip => {
-    chip.classList.remove('placed', 'in-zone', 'wrong-chip');
-    chip.style.opacity = '';
-    pool.appendChild(chip);
-  });
-  const hints = [
-    'Thả kết quả cho \\(\\log_a(M \\cdot N)\\) vào đây…',
-    'Thả kết quả cho \\(\\log_a(M/N)\\) vào đây…',
-    'Thả kết quả cho \\(\\log_a M^\\alpha\\) vào đây…',
-    'Thả kết quả cho \\(\\log_a b\\) (đổi cơ số) vào đây…'
-  ];
-  document.querySelectorAll('.drop-z').forEach((z, i) => {
-    z.dataset.chip = '';
-    z.classList.remove('correct', 'wrong', 'drag-over');
-    const lbl = z.querySelector('.drop-label');
-    if (lbl) lbl.remove();
-    let hint = z.querySelector('.drop-hint');
-    if (!hint) { hint = document.createElement('span'); hint.className = 'drop-hint'; z.appendChild(hint); }
-    hint.textContent = hints[i] || '';
-    hint.style.display = '';
-    z.dataset.hint = hints[i] || '';
-  });
-  const scoreEl = document.getElementById('dnd-score');
-  if (scoreEl) scoreEl.textContent = '';
-  if (window.MathJax) {
-    const area = document.getElementById('dnd-area');
-    if (area) MathJax.typesetPromise([area]).catch(() => {});
-  }
-}
 
 /* ─────────────────────────────────────────────
    QUIZ – 12 CÂU TRẮC NGHIỆM
@@ -2087,7 +1571,7 @@ function renderQuiz() {
   `).join('');
   QUIZ_STATE.length = 0;
   for (let i = 0; i < QUIZ.length; i++) QUIZ_STATE.push(null);
-  if (window.MathJax) setTimeout(() => MathJax.typesetPromise([root]).catch(()=>{}), 30);
+  if (window.MathJax && MathJax.typesetPromise) setTimeout(() => MathJax.typesetPromise([root]).catch(()=>{}), 30);
 }
 
 function pickAnswer(qi, ci) {
@@ -2104,7 +1588,7 @@ function pickAnswer(qi, ci) {
   item.classList.add('done');
   document.getElementById('qe-' + qi).classList.add('show');
   updateScore();
-  if (window.MathJax) setTimeout(() => MathJax.typesetPromise([item]).catch(()=>{}), 30);
+  if (window.MathJax && MathJax.typesetPromise) setTimeout(() => MathJax.typesetPromise([item]).catch(()=>{}), 30);
 }
 
 function updateScore() {
@@ -2135,7 +1619,7 @@ function resetQuiz() {
    INIT
 ───────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
-  initDnd();
+  
   document.querySelectorAll('.drop-z').forEach(z => {
     z.dataset.hint = z.querySelector('.drop-hint')?.textContent || '';
   });
@@ -2143,7 +1627,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 window.addEventListener('load', () => {
-  if (window.MathJax) MathJax.typesetPromise().catch(() => {});
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().catch(() => {});
 });
 </script>
 
@@ -2168,20 +1652,23 @@ window.addEventListener('load', () => {
     ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
   addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
 
-  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
-  var chon=null;
-  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
-  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
-  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
-  document.addEventListener('click',function(e){
-    if(!e.target.closest)return;
-    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
-    if(chon&&o&&!(the&&the===chon)){dat(o);return}
-    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
-    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
-    bo();
-  });
-  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
 
   /* Mở lời giải bằng bàn phím */
   het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});

@@ -172,75 +172,6 @@
             margin: 1.5rem 0;
         }
 
-        /* --- Drag & Drop --- */
-        .drag-activity-container {
-            background: #f8f9fc;
-            border: 2px dashed #c4d1e8;
-            border-radius: 12px;
-            padding: 2rem;
-            text-align: justify;
-            font-size: 1.1rem;
-            line-height: 2.2;
-        }
-
-        .drop-zone {
-            display: inline-block;
-            min-width: 180px;
-            height: 38px;
-            background: #dee6f4;
-            border: 2px dashed var(--secondary);
-            border-radius: 6px;
-            vertical-align: middle;
-            margin: 0 8px;
-            padding: 0 10px;
-            text-align: center;
-            line-height: 34px;
-            font-weight: 600;
-            color: var(--primary);
-            transition: all 0.2s;
-        }
-
-        .drop-zone.drag-over {
-            background: #dee6fb;
-            border-color: var(--secondary);
-            transform: scale(1.05);
-        }
-
-        .drag-pool {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-top: 2rem;
-            padding: 1.5rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow:none;
-        }
-
-        .draggable-item {
-            background: var(--primary);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            cursor: grab;
-            user-select: none;
-            font-weight: 500;
-            transition: transform 0.1s, box-shadow 0.1s;
-        }
-
-        .draggable-item:active {
-            cursor: grabbing;
-            transform: scale(0.95);
-        }
-
-        .draggable-item.in-zone {
-            background: transparent;
-            color: var(--primary);
-            padding: 0;
-            box-shadow:none;
-        }
-
         .btn {
             display: inline-block;
             background: var(--secondary);
@@ -431,15 +362,6 @@
             box-shadow:none;
         }
 
-        .intro-img {
-            width: 100%;
-            height: 180px;
-            object-fit: cover; /* Giúp ảnh tự động cắt cúp vừa khung mà không bị méo */
-            border-bottom: 3px solid var(--secondary);
-            background-color: #dee6f4; /* Màu nền xám nhạt hiển thị khi chưa có link ảnh */
-            display: block;
-        }
-
         .intro-content {
             padding: 1.5rem;
         }
@@ -521,7 +443,6 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
 .bg .box-in{padding:16px 20px;border-radius:6px}
 .bg .sign-tbl th.col-root{color:var(--cd)}
-.bg .chip{cursor:pointer}
 
 /* Hộp, công thức, bảng */
 .bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
@@ -542,16 +463,17 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
 .bg input[type=range]{accent-color:var(--c);min-height:32px}
 
-/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
-.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
-.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
-.bg .drag-pool:empty{min-height:56px}
-.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
-.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
-.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
-.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
-.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
-.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
 
 /* Trắc nghiệm */
 .bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
@@ -593,16 +515,13 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
  .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
  .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
  .bg .btn{width:100%;margin:12px 0 0}
- .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
- .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
  .bg .pascal-container .in-zone{padding:0}
  .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bg th,.bg td{padding:9px 8px;font-size:15px}
  .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
- .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
  .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
  .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
- .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
  .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
  .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
 }
@@ -628,7 +547,6 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             <div class="intro-grid">
                 <!-- Ví dụ 1: Thiên văn học -->
                 <div class="intro-card">
-                    <img src="https://hoc247.net/fckeditorimg/upload/images/quy-dao-chuyen-dong-cua-Trai-Dat-quanh-Mat-Troi.png?enablejsapi=1" alt="Quỹ đạo hành tinh" class="intro-img">
                     <div class="intro-content">
                         <h3>Thiên văn học</h3>
                         <p>Định luật Kepler thứ nhất chỉ ra rằng: <em>"Mọi hành tinh đều chuyển động quanh Mặt Trời theo các quỹ đạo là những đường elip, mà Mặt Trời nằm ở một tiêu điểm."</em></p>
@@ -637,7 +555,6 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
                 <!-- Ví dụ 2: Y học -->
                 <div class="intro-card">
-                    <img src="https://img.loigiaihay.com/picture/2022/0912/20.PNG" alt="Tán sỏi thận" class="intro-img">
                     <div class="intro-content">
                         <h3>Y học</h3>
                         <p>Công nghệ tán sỏi thận ngoài cơ thể sử dụng buồng phản xạ hình elip. Sóng xung kích phát ra từ một tiêu điểm sẽ phản xạ và hội tụ lại chính xác ở tiêu điểm thứ hai (nơi chứa sỏi), phá vỡ sỏi an toàn.</p>
@@ -646,7 +563,6 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
                 <!-- Ví dụ 3: Kiến trúc -->
                 <div class="intro-card">
-                    <img src="https://i.redd.it/wcrzjd4dsq761.jpg" alt="Phòng thì thầm" class="intro-img">
                     <div class="intro-content">
                         <h3>Kiến trúc</h3>
                         <p>Những "phòng thì thầm" (Whispering Galleries) thiết kế theo hình vòm elip cho phép hai người đứng ở hai tiêu điểm có thể nghe rõ tiếng thì thầm của nhau dù cách xa hàng chục mét.</p>
@@ -655,9 +571,8 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
             </div>
         </div>
 
-        <!-- PHẦN 2: HÌNH THÀNH KHÁI NIỆM & KÉO THẢ -->
         <div class="section-card">
-            <h2 class="section-title"><i class="fa-solid fa-pencil"></i> II. Định nghĩa & hoạt động tương tác</h2>
+            <h2 class="section-title"><i class="fa-solid fa-pencil"></i> II. Định nghĩa</h2>
             
             <p><strong>Cách vẽ Elip:</strong> Đóng 2 chiếc đinh cố định lên mặt gỗ. Cố định 2 đầu một sợi dây không đàn hồi vào 2 chiếc đinh đó (sợi dây phải dài hơn khoảng cách giữa 2 đinh). Dùng đầu bút chì căng sợi dây và di chuyển bút trên mặt gỗ. Đường vạch ra chính là một đường Elip!</p>
             <!-- KHUNG MÔ PHỎNG VẼ ELIP -->
@@ -669,38 +584,23 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
                 </button>
             </div>
             <!-- KẾT THÚC KHUNG MÔ PHỎNG -->
-            <div class="warning-box">
-                <strong>Hoạt động:</strong> Dựa vào mô tả cách vẽ bằng sợi dây phía trên, em hãy <strong>kéo thả</strong> các thẻ từ vựng bên dưới vào ô trống để hoàn thiện định nghĩa chính tả của đường Elip.
-            </div>
+            
 
-            <!-- Vùng Kéo Thả -->
-            <div class="drag-activity-container" id="def-container">
+            <div class="gd-dn" id="def-container"><strong>Định nghĩa.</strong> 
                 Cho hai điểm cố định $F_1, F_2$. Tập hợp các điểm $M$ trong mặt phẳng sao cho 
-                <span class="drop-zone" data-answer="tổng khoảng cách"></span> 
+                <strong>tổng khoảng cách</strong> 
                 từ $M$ đến $F_1$ và $F_2$ bằng 
-                <span class="drop-zone" data-answer="một số không đổi 2a"></span> 
+                <strong>một số không đổi $2a$</strong> 
                 (với điều kiện $2a > F_1F_2$) được gọi là đường elip. Hai điểm $F_1, F_2$ được gọi là 
-                <span class="drop-zone" data-answer="các tiêu điểm"></span>
+                <strong>các tiêu điểm</strong>
                 và độ dài đoạn thẳng $F_1F_2 = 2c$ được gọi là 
-                <span class="drop-zone" data-answer="tiêu cự"></span>.
+                <strong>tiêu cự</strong>.
             </div>
 
             <!-- Các thẻ có thể kéo -->
-            <div class="drag-pool" id="drag-pool">
-                <div class="draggable-item" draggable="true" id="item1">tổng khoảng cách</div>
-                <div class="draggable-item" draggable="true" id="item2">hiệu khoảng cách</div>
-                <div class="draggable-item" draggable="true" id="item3">một số không đổi 2a</div>
-                <div class="draggable-item" draggable="true" id="item4">một số không đổi 2c</div>
-                <div class="draggable-item" draggable="true" id="item5">các tiêu điểm</div>
-                <div class="draggable-item" draggable="true" id="item6">các đỉnh</div>
-                <div class="draggable-item" draggable="true" id="item7">tiêu cự</div>
-            </div>
+            
 
-            <div style="text-align: center;">
-                <button class="btn" onclick="checkDragAndDrop()">Kiểm tra kết quả</button>
-                <button class="btn btn-reset" onclick="resetDragAndDrop()">Làm lại</button>
-                <p id="drag-feedback" style="margin-top: 1rem; font-weight: bold; font-size: 1.1rem;"></p>
-            </div>
+            
         </div>
 
         <!-- PHẦN 3: PHƯƠNG TRÌNH CHÍNH TẮC & TÍNH CHẤT -->
@@ -909,127 +809,10 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
     <!-- LOGIC XỬ LÝ SỰ KIỆN -->
     <script>
-        // === 1. LOGIC KÉO THẢ (DRAG & DROP) ===
-        const draggables = document.querySelectorAll('.draggable-item');
-        const dropZones = document.querySelectorAll('.drop-zone');
-        const dragPool = document.getElementById('drag-pool');
-        
-        let draggedItem = null;
 
         // Lưu trạng thái ban đầu để reset
-        const initialPoolState = dragPool.innerHTML;
-
-        function initializeDragAndDrop() {
-            const currentDraggables = document.querySelectorAll('.draggable-item');
-            currentDraggables.forEach(item => {
-                item.addEventListener('dragstart', function(e) {
-                    draggedItem = this;
-                    setTimeout(() => this.style.opacity = '0.5', 0);
-                });
-                
-                item.addEventListener('dragend', function() {
-                    setTimeout(() => this.style.opacity = '1', 0);
-                    draggedItem = null;
-                });
-            });
-
-            dropZones.forEach(zone => {
-                // Xóa event listener cũ (nếu có) khi reset
-                const newZone = zone.cloneNode(true);
-                zone.parentNode.replaceChild(newZone, zone);
-                
-                newZone.addEventListener('dragover', e => {
-                    e.preventDefault();
-                    newZone.classList.add('drag-over');
-                });
-
-                newZone.addEventListener('dragleave', () => {
-                    newZone.classList.remove('drag-over');
-                });
-
-                newZone.addEventListener('drop', function(e) {
-                    e.preventDefault();
-                    this.classList.remove('drag-over');
-                    
-                    if (draggedItem) {
-                        // Nếu zone đã có con, đưa con cũ về pool
-                        if (this.children.length > 0) {
-                            const existingItem = this.children[0];
-                            existingItem.classList.remove('in-zone');
-                            dragPool.appendChild(existingItem);
-                        }
-
-                        // Đưa item mới vào zone
-                        draggedItem.parentNode.removeChild(draggedItem);
-                        this.appendChild(draggedItem);
-                        draggedItem.classList.add('in-zone');
-                        
-                        // Xóa text node rỗng nếu có để căn giữa
-                        this.childNodes.forEach(node => {
-                            if (node.nodeType === 3) node.remove();
-                        });
-                    }
-                });
-            });
-
-            // Cho phép thả lại về Pool
-            dragPool.addEventListener('dragover', e => e.preventDefault());
-            dragPool.addEventListener('drop', function(e) {
-                e.preventDefault();
-                if (draggedItem) {
-                    draggedItem.parentNode.removeChild(draggedItem);
-                    this.appendChild(draggedItem);
-                    draggedItem.classList.remove('in-zone');
-                }
-            });
-        }
-
-        function checkDragAndDrop() {
-            let correctCount = 0;
-            const currentDropZones = document.querySelectorAll('.drop-zone');
-            
-            currentDropZones.forEach(zone => {
-                const answer = zone.getAttribute('data-answer');
-                if (zone.children.length > 0) {
-                    const studentAnswer = zone.children[0].innerText.trim();
-                    if (studentAnswer === answer) {
-                        zone.style.borderColor = "var(--success)";
-                        zone.style.backgroundColor = "#d3f8ef";
-                        correctCount++;
-                    } else {
-                        zone.style.borderColor = "var(--danger)";
-                        zone.style.backgroundColor = "#fbe8e5";
-                    }
-                } else {
-                    zone.style.borderColor = "var(--danger)";
-                    zone.style.backgroundColor = "#fbe8e5";
-                }
-            });
-
-            const feedback = document.getElementById('drag-feedback');
-            if (correctCount === currentDropZones.length) {
-                feedback.innerText = "Tuyệt vời! Em đã điền đúng toàn bộ định nghĩa.";
-                feedback.style.color = "var(--success)";
-            } else {
-                feedback.innerText = `Em điền đúng ${correctCount}/${currentDropZones.length} vị trí. Hãy xem lại những ô màu đỏ nhé!`;
-                feedback.style.color = "var(--danger)";
-            }
-        }
-
-        function resetDragAndDrop() {
-            dragPool.innerHTML = initialPoolState;
-            const currentDropZones = document.querySelectorAll('.drop-zone');
-            currentDropZones.forEach(zone => {
-                zone.innerHTML = '';
-                zone.style.borderColor = "var(--secondary)";
-                zone.style.backgroundColor = "#dee6f4";
-            });
-            document.getElementById('drag-feedback').innerText = "";
-            initializeDragAndDrop();
-        }
 
         // Khởi tạo ban đầu
-        initializeDragAndDrop();
 
         // === 2. LOGIC ACCORDION (Đóng/Mở Ví dụ) ===
         function toggleAccordion(headerElement) {
@@ -1204,20 +987,23 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
     ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
   addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
 
-  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
-  var chon=null;
-  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
-  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
-  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
-  document.addEventListener('click',function(e){
-    if(!e.target.closest)return;
-    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
-    if(chon&&o&&!(the&&the===chon)){dat(o);return}
-    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
-    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
-    bo();
-  });
-  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
 
   /* Mở lời giải bằng bàn phím */
   het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});

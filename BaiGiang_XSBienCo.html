@@ -88,30 +88,7 @@ input[type="range"]{width:100%;cursor:pointer;margin-top:8px;}
 #mcCanvas{max-width:100%;border-radius:10px;border:1px solid #dee6f4;display:block;margin:0 auto;}
 .mc-stats{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:1rem 0;}
 .mc-stat{padding:8px 16px;border-radius:10px;font-weight:700;font-size:1rem;}
-/* NUMBER LINE GAME */
-.numline-wrap{background:#f8f9fc;border:2px dashed #c4d1e8;border-radius:14px;padding:2rem;margin:2rem 0;}
-.numline-events{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:1.5rem;}
-.numline-event{background:var(--teal);color:#ffffff;padding:8px 16px;border-radius:10px;cursor:grab;user-select:none;font-size:.9rem;font-weight:700;box-shadow:none;transition:transform .1s,box-shadow .1s;}
-.numline-event:hover{transform:translateY(-2px);box-shadow:none;}
-.numline-event:active{cursor:grabbing;}
-.numline-event.placed{opacity:.5;pointer-events:none;}
-.numline-svg-wrap{position:relative;margin:1rem 0;user-select:none;}
-.numline-drop{position:absolute;width:60px;height:40px;transform:translateX(-50%);top:10px;border:2px dashed var(--teal);border-radius:8px;background:rgba(18,115,102,.07);display:flex;align-items:center;justify-content:center;transition:background .2s;}
-.numline-drop.drag-over{background:rgba(18,115,102,.2);}
-.numline-drop.correct{background:#d3f8ef;border-color:var(--success);}
-.numline-drop.wrong{background:#fbe8e5;border-color:var(--danger);}
-.numline-placed-item{font-size:.75rem;font-weight:800;color:var(--teal);text-align:center;padding:2px;}
-/* DnD */
 .dnd-wrapper{background:#f8f9fc;border:2px dashed #c4d1e8;border-radius:14px;padding:2rem;margin:2rem 0;}
-.dnd-row{display:flex;align-items:center;justify-content:space-between;background:#ffffff;padding:14px 16px;margin-bottom:10px;border-radius:10px;border:1px solid #dee6f4;box-shadow:none;gap:14px;}
-.dnd-row span:first-child{flex:1;font-size:1rem;}
-.drop-zone{display:inline-flex;align-items:center;justify-content:center;min-width:155px;min-height:46px;background:#dee6f4;border:2px dashed var(--amber);border-radius:8px;font-weight:700;color:var(--teal);transition:all .2s;flex-shrink:0;padding:0 10px;}
-.drop-zone.drag-over{background:#fdeec8;border-color:var(--amber);transform:scale(1.04);}
-.drag-pool{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:1.5rem;padding:1.5rem;background:#ffffff;border-radius:10px;border:1px solid #c4d1e8;}
-.draggable-item{background:var(--teal);color:#ffffff;padding:10px 18px;border-radius:10px;cursor:grab;user-select:none;font-size:1rem;transition:transform .12s,box-shadow .12s;display:flex;align-items:center;justify-content:center;box-shadow:none;}
-.draggable-item:hover{transform:translateY(-2px);box-shadow:none;}
-.draggable-item:active{cursor:grabbing;transform:scale(.95);}
-.draggable-item.in-zone{background:transparent;color:var(--teal);padding:0;box-shadow:none;font-weight:800;}
 /* BUTTONS */
 .btn{display:inline-block;background:var(--amber);color:#ffffff;padding:11px 22px;border:none;border-radius:10px;font-size:1rem;font-weight:700;cursor:pointer;transition:background .25s,transform .1s;font-family:'Be Vietnam Pro',sans-serif;}
 .btn:hover{background:#af5e0e;transform:translateY(-1px);}
@@ -148,7 +125,7 @@ input[type="range"]{width:100%;cursor:pointer;margin-top:8px;}
 footer{background:var(--teal-dark);color:#ffffff;text-align:center;padding:3rem;margin-top:4rem;}
 footer h3{color:#ffffff;margin-bottom:.8rem;}
 /* RESPONSIVE */
-@media(max-width:768px){.quiz-options,.prop-grid{grid-template-columns:1fr;}.section-card{padding:1.5rem;}.dnd-row{flex-direction:column;text-align:center;}.img-card{min-width:140px;}}
+@media(max-width:768px){.quiz-options,.prop-grid{grid-template-columns:1fr;}.section-card{padding:1.5rem;}.img-card{min-width:140px;}}
 /* BALL ANIMATION */
 @keyframes ballPop{0%{transform:scale(0);opacity:0;}60%{transform:scale(1.2);}100%{transform:scale(1);opacity:1;}}
 .ball-anim{animation:ballPop .3s ease;}
@@ -215,7 +192,6 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
 .bg .box-in{padding:16px 20px;border-radius:6px}
 .bg .sign-tbl th.col-root{color:var(--cd)}
-.bg .chip{cursor:pointer}
 
 /* Hộp, công thức, bảng */
 .bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
@@ -236,16 +212,17 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
 .bg input[type=range]{accent-color:var(--c);min-height:32px}
 
-/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
-.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
-.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
-.bg .drag-pool:empty{min-height:56px}
-.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
-.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
-.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
-.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
-.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
-.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
 
 /* Trắc nghiệm */
 .bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
@@ -287,16 +264,13 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
  .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
  .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
  .bg .btn{width:100%;margin:12px 0 0}
- .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
- .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
  .bg .pascal-container .in-zone{padding:0}
  .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bg th,.bg td{padding:9px 8px;font-size:15px}
  .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
- .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
  .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
  .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
- .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
  .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
  .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
 }
@@ -479,16 +453,16 @@ body.bg{--teal:var(--c);--teal-dark:var(--c);--sky:var(--c);}
           <rect x="70" y="70" width="12" height="12" rx="1" fill="#f1f3f9" stroke="#ffffff" stroke-width="1"/>
         </g>
         <!-- Annotation -->
-        <g transform="translate(115,10)">
+        <g transform="translate(138,44)">
           <rect width="30" height="14" rx="3" fill="#127366"/><text x="15" y="11" font-size="9" text-anchor="middle" fill="#ffffff">4 ô</text>
-          <text x="38" y="11" font-size="11" fill="#273c61">= kết quả thuận lợi $n(A)=4$</text>
+          <text x="38" y="11" font-size="11" fill="#273c61">= kết quả thuận lợi n(A) = 4</text>
           <rect y="22" width="30" height="14" rx="3" fill="#dee6f4"/><text x="15" y="33" font-size="9" text-anchor="middle" fill="#273c61">32 ô</text>
           <text x="38" y="33" font-size="11" fill="#273c61">= kết quả không thuận lợi</text>
           <line x1="0" y1="50" x2="200" y2="50" stroke="#dee6f4" stroke-width="1"/>
-          <text x="0" y="68" font-size="12" fill="#127366" font-weight="bold">$P(A) = \dfrac{4}{36} = \dfrac{1}{9} \approx 0{,}111$</text>
+          <text x="0" y="68" font-size="12" fill="#127366" font-weight="bold">P(A) = 4/36 = 1/9 ≈ 0,111</text>
         </g>
         <!-- Bar representing P(A) -->
-        <g transform="translate(380,20)">
+        <g transform="translate(400,44)">
           <text x="0" y="14" font-size="11" fill="#273c61" font-weight="bold">Mức độ:</text>
           <rect x="60" y="4" width="200" height="16" rx="8" fill="#dee6f4"/>
           <rect x="60" y="4" width="22" height="16" rx="8" fill="#127366"/>
@@ -529,26 +503,7 @@ body.bg{--teal:var(--c);--teal-dark:var(--c);--sky:var(--c);}
   </div>
 
   <!-- APPLET: Pie chart -->
-  <div class="applet-container">
-    <h3 style="color:var(--teal);margin-top:0;">Trải nghiệm 1: Bánh xe Xác suất &amp; Biến cố đối</h3>
-    <p style="margin-bottom:1.2rem;">Kéo thanh trượt để thay đổi số bi xanh/đỏ. Quan sát $P(A)$ và $P(\overline{A})$ thay đổi — nhưng tổng luôn bằng 1!</p>
-    <div class="slider-wrapper">
-      <div class="slider-group">
-        <label style="font-weight:700;color:#1442b5;">Số Bi Xanh: <span id="blueVal">5</span></label>
-        <input type="range" id="blueSlider" min="0" max="20" value="5" oninput="updateProb()">
-      </div>
-      <div class="slider-group">
-        <label style="font-weight:700;color:#de3b1e;">Số Bi Đỏ: <span id="redVal">5</span></label>
-        <input type="range" id="redSlider" min="0" max="20" value="5" oninput="updateProb()">
-      </div>
-    </div>
-    <canvas id="probCanvas" width="220" height="220"></canvas>
-    <div style="margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
-      <div style="padding:10px 18px;border-radius:10px;font-weight:700;background:#e2e9fc;color:#103694;border:1px solid #87a5f2;">$P(A)$ Xanh = <span id="pA">0.50</span></div>
-      <div style="padding:10px 18px;border-radius:10px;font-weight:700;background:#fbe8e5;color:#b9341c;border:1px solid #f4b8ad;">$P(\overline{A})$ Đỏ = <span id="pAbar">0.50</span></div>
-    </div>
-    <p style="margin-top:12px;font-weight:700;font-size:1.1rem;color:var(--amber);">Tổng $P(A) + P(\overline{A}) = 1$ — <em>Luôn luôn đúng!</em></p>
-  </div>
+  
 
   <!-- CONCEPT 3: SMALL PROBABILITY PRINCIPLE -->
   <div class="concept-box" style="border-color:#f4b8ad;">
@@ -565,7 +520,7 @@ body.bg{--teal:var(--c);--teal-dark:var(--c);--sky:var(--c);}
 
 <!-- ========== III. MONTE CARLO SIMULATION (NEW) ========== -->
 <div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-rotate"></i> III. Trải nghiệm 2: Mô phỏng Monte Carlo</h2>
+  <h2 class="section-title"><i class="fa-solid fa-rotate"></i> III. Mô phỏng: tần suất và xác suất</h2>
   <p>Tại sao $P(A) = \dfrac{n(A)}{n(\Omega)}$ lại đúng? Hãy tự <em>chạy thí nghiệm</em> và quan sát tần suất thực nghiệm hội tụ về xác suất lý thuyết!</p>
 
   <div class="applet-container" style="text-align:left;">
@@ -599,115 +554,14 @@ body.bg{--teal:var(--c);--teal-dark:var(--c);--sky:var(--c);}
   </div>
 </div>
 
-<!-- ========== IV. TRỤC SỐ XÁC SUẤT (NEW GAME) ========== -->
-<div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-gamepad"></i> IV. Trò chơi: Đặt biến cố lên trục số xác suất</h2>
-  <p>Kéo từng biến cố và thả vào vùng trục số thích hợp. Hãy ước lượng xác suất của mỗi biến cố!</p>
 
-  <div class="numline-wrap" id="numlineWrap">
-    <p style="font-weight:700;color:var(--teal);margin-bottom:.8rem;">Các biến cố cần đặt:</p>
-    <div class="numline-events" id="numlinePool">
-      <div class="numline-event" draggable="true" data-val="0" id="ne0">Tổng 2 xúc xắc = 13</div>
-      <div class="numline-event" draggable="true" data-val="0.5" id="ne1">Tung xu ra Sấp</div>
-      <div class="numline-event" draggable="true" data-val="1" id="ne2">Tổng 2 xúc xắc ≤ 12</div>
-      <div class="numline-event" draggable="true" data-val="0.5" id="ne3">Gieo 1 xúc xắc ra chẵn</div>
-      <div class="numline-event" draggable="true" data-val="0.167" id="ne4">Gieo 1 xúc xắc ra mặt 6</div>
-    </div>
 
-    <!-- Number line SVG -->
-    <div style="position:relative;margin:1.5rem 0 0.5rem;padding:0 20px;">
-      <svg id="numlineSVG" viewBox="0 0 800 90" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
-        <!-- Axis -->
-        <line x1="40" y1="55" x2="760" y2="55" stroke="#273c61" stroke-width="3"/>
-        <!-- Arrow -->
-        <polygon points="760,50 770,55 760,60" fill="#273c61"/>
-        <!-- Ticks -->
-        <line x1="40"  y1="48" x2="40"  y2="62" stroke="#273c61" stroke-width="2"/>
-        <line x1="184" y1="48" x2="184" y2="62" stroke="#849dc8" stroke-width="1.5"/>
-        <line x1="328" y1="48" x2="328" y2="62" stroke="#849dc8" stroke-width="1.5"/>
-        <line x1="472" y1="48" x2="472" y2="62" stroke="#849dc8" stroke-width="1.5"/>
-        <line x1="616" y1="48" x2="616" y2="62" stroke="#849dc8" stroke-width="1.5"/>
-        <line x1="750" y1="48" x2="750" y2="62" stroke="#273c61" stroke-width="2"/>
-        <!-- Labels -->
-        <text x="40"  y="78" text-anchor="middle" font-size="13" fill="#273c61" font-weight="bold">0</text>
-        <text x="184" y="78" text-anchor="middle" font-size="12" fill="#4e6da1">0,25</text>
-        <text x="328" y="78" text-anchor="middle" font-size="12" fill="#4e6da1">0,5</text>
-        <text x="472" y="78" text-anchor="middle" font-size="12" fill="#4e6da1">0,75</text>
-        <text x="750" y="78" text-anchor="middle" font-size="13" fill="#273c61" font-weight="bold">1</text>
-        <!-- Zone labels -->
-        <text x="40"  y="20" text-anchor="middle" font-size="10" fill="#de3b1e">Không thể</text>
-        <text x="328" y="20" text-anchor="middle" font-size="10" fill="#1442b5">Ngẫu nhiên</text>
-        <text x="750" y="20" text-anchor="middle" font-size="10" fill="#158677">Chắc chắn</text>
-        <!-- Drop zones at 0, 1/6≈0.167, 0.5, 1 -->
-        <!-- zone at x=40 (val=0) -->
-        <rect id="nlz0" x="14" y="38" width="52" height="34" rx="8" fill="rgba(18,115,102,0.07)" stroke="#127366" stroke-width="1.5" stroke-dasharray="5 3"/>
-        <!-- zone at x=184 (val=0.167 → 1/6) : x = 40 + 0.167*710 = 40+118=158, but let's say 155-->
-        <rect id="nlz1" x="155" y="38" width="58" height="34" rx="8" fill="rgba(18,115,102,0.07)" stroke="#127366" stroke-width="1.5" stroke-dasharray="5 3"/>
-        <!-- zone at x=328 (val=0.5) -->
-        <rect id="nlz2" x="302" y="38" width="52" height="34" rx="8" fill="rgba(18,115,102,0.07)" stroke="#127366" stroke-width="1.5" stroke-dasharray="5 3"/>
-        <!-- zone at x=328 duplicate (second val=0.5) -->
-        <rect id="nlz3" x="360" y="38" width="52" height="34" rx="8" fill="rgba(18,115,102,0.07)" stroke="#127366" stroke-width="1.5" stroke-dasharray="5 3"/>
-        <!-- zone at x=750 (val=1) -->
-        <rect id="nlz4" x="724" y="38" width="52" height="34" rx="8" fill="rgba(18,115,102,0.07)" stroke="#127366" stroke-width="1.5" stroke-dasharray="5 3"/>
-      </svg>
-    </div>
 
-    <div style="text-align:center;margin-top:1rem;">
-      <button class="btn" onclick="checkNumline()">Kiểm tra</button>
-      <button class="btn btn-reset" onclick="resetNumline()">↺ Làm lại</button>
-      <p id="nl-feedback" style="margin-top:.8rem;font-weight:700;font-size:1.05rem;"></p>
-    </div>
-  </div>
-
-  <div class="note-box">
-    <strong>Đáp án tham khảo:</strong>
-    "Tổng = 13" → $P=0$ (không thể) &nbsp;|&nbsp;
-    "Tung xu Sấp" → $P=0{,}5$ &nbsp;|&nbsp;
-    "Tổng ≤ 12" → $P=1$ (chắc chắn) &nbsp;|&nbsp;
-    "Xúc xắc ra chẵn" → $P=0{,}5$ &nbsp;|&nbsp;
-    "Xúc xắc ra mặt 6" → $P=\frac{1}{6}\approx 0{,}167$
-  </div>
-</div>
-
-<!-- ========== V. KÉO THẢ ========== -->
-<div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-puzzle-piece"></i> V. Thử thách kéo - thả ký hiệu</h2>
-  <p>Kéo thẻ công thức ở dưới và thả vào mô tả tương ứng.</p>
-  <div class="dnd-wrapper" id="dnd-container">
-    <div class="dnd-row">
-      <span>1. Xác suất của biến cố $A$ tính bằng công thức nào?</span>
-      <span class="drop-zone" data-answer="n(A)/n(Omega)"></span>
-    </div>
-    <div class="dnd-row">
-      <span>2. Xác suất của <strong>Biến cố chắc chắn</strong> $\Omega$ bằng bao nhiêu?</span>
-      <span class="drop-zone" data-answer="1"></span>
-    </div>
-    <div class="dnd-row">
-      <span>3. Xác suất của <strong>Biến cố không thể</strong> $\emptyset$ bằng bao nhiêu?</span>
-      <span class="drop-zone" data-answer="0"></span>
-    </div>
-    <div class="dnd-row">
-      <span>4. Nếu biết $P(A)$, cách tính xác suất biến cố đối $\overline{A}$ là?</span>
-      <span class="drop-zone" data-answer="1-P(A)"></span>
-    </div>
-    <div class="drag-pool" id="drag-pool">
-      <div class="draggable-item" draggable="true" data-val="1-P(A)">$1 - P(A)$</div>
-      <div class="draggable-item" draggable="true" data-val="0">$0$</div>
-      <div class="draggable-item" draggable="true" data-val="n(A)/n(Omega)">$\dfrac{n(A)}{n(\Omega)}$</div>
-      <div class="draggable-item" draggable="true" data-val="1">$1$</div>
-    </div>
-    <div style="text-align:center;margin-top:1.5rem;">
-      <button class="btn" onclick="checkDnD()">Kiểm tra kết quả</button>
-      <button class="btn btn-reset" onclick="resetDnD()">↺ Làm lại</button>
-      <p id="dnd-feedback" style="margin-top:1rem;font-weight:700;font-size:1.1rem;"></p>
-    </div>
-  </div>
-</div>
 
 <!-- ========== VI. VÍ DỤ ========== -->
 <div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> VI. Các ví dụ phân tích từng bước</h2>
-  <p><strong>Bí quyết 2 bước:</strong> ① Tìm $n(\Omega)$ &nbsp;→&nbsp; ② Tìm $n(A)$ &nbsp;→&nbsp; ③ Lập tỉ số $P(A)=\dfrac{n(A)}{n(\Omega)}$.</p>
+  <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> IV. Các ví dụ phân tích từng bước</h2>
+  <p><strong>Bí quyết 3 bước:</strong> ① Tìm $n(\Omega)$ &nbsp;→&nbsp; ② Tìm $n(A)$ &nbsp;→&nbsp; ③ Lập tỉ số $P(A)=\dfrac{n(A)}{n(\Omega)}$.</p>
 
   <div class="accordion">
     <div class="accordion-header" onclick="toggleAccordion(this)">
@@ -766,7 +620,7 @@ body.bg{--teal:var(--c);--teal-dark:var(--c);--sky:var(--c);}
 
 <!-- ========== VII. TRẮC NGHIỆM ========== -->
 <div class="section-card reveal" id="quiz-section">
-  <h2 class="section-title"><i class="fa-solid fa-list-check"></i> VII. Bài tập rèn luyện (10 câu trắc nghiệm)</h2>
+  <h2 class="section-title"><i class="fa-solid fa-list-check"></i> V. Bài tập rèn luyện (10 câu trắc nghiệm)</h2>
   <p style="margin-bottom:2rem;">Chọn đáp án đúng nhất. Kết quả và giải thích hiển thị ngay sau khi em chọn.</p>
   <div id="quiz-container"></div>
 </div>
@@ -782,37 +636,11 @@ body.bg{--teal:var(--c);--teal-dark:var(--c);--sky:var(--c);}
 <script>
 // ===== SCROLL REVEAL =====
 const revEls=document.querySelectorAll('.reveal');
-new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.08}).observe
-=function(el){};
+
 const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.08});
 revEls.forEach(el=>ro.observe(el));
 
 // ===== APPLET: PIE CHART =====
-function updateProb(){
-  const b=+document.getElementById('blueSlider').value;
-  const r=+document.getElementById('redSlider').value;
-  document.getElementById('blueVal').textContent=b;
-  document.getElementById('redVal').textContent=r;
-  const tot=b+r;
-  const pB=tot===0?0:b/tot, pR=tot===0?0:r/tot;
-  document.getElementById('pA').textContent=pB.toFixed(2);
-  document.getElementById('pAbar').textContent=pR.toFixed(2);
-  drawPie(pB,pR);
-}
-function drawPie(pB,pR){
-  const cv=document.getElementById('probCanvas');
-  const ctx=cv.getContext('2d');
-  const cx=cv.width/2, cy=cv.height/2, r=cv.width/2-14;
-  ctx.clearRect(0,0,cv.width,cv.height);
-  if(pB===0&&pR===0){ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.fillStyle='#dee6f4';ctx.fill();return;}
-  const endB=pB*2*Math.PI;
-  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+endB);ctx.fillStyle='#1442b5';ctx.fill();
-  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,-Math.PI/2+endB,-Math.PI/2+2*Math.PI);ctx.fillStyle='#de3b1e';ctx.fill();
-  ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.strokeStyle='#ffffff';ctx.lineWidth=4;ctx.stroke();
-  // Labels
-  if(pB>0.08){const a=-Math.PI/2+endB/2;ctx.fillStyle='#ffffff';ctx.font='bold 14px Be Vietnam Pro';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((pB*100).toFixed(0)+'%',cx+Math.cos(a)*(r*.6),cy+Math.sin(a)*(r*.6));}
-  if(pR>0.08){const a=-Math.PI/2+endB+pR*Math.PI;ctx.fillStyle='#ffffff';ctx.font='bold 14px Be Vietnam Pro';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText((pR*100).toFixed(0)+'%',cx+Math.cos(a)*(r*.6),cy+Math.sin(a)*(r*.6));}
-}
 
 // ===== MONTE CARLO =====
 let mcData=[]; // array of {n,freq}
@@ -883,7 +711,6 @@ function drawMC(){
 }
 
 // ===== NUMBER LINE GAME =====
-// Simple approach: click-to-assign (drag on SVG is complex, use pool click)
 let nlAnswers={}; // zone_id -> event_id
 const nlZoneAnswers=['0','0.167','0.5','0.5','1']; // what each zone expects
 const nlEventVals={'ne0':'0','ne1':'0.5','ne2':'1','ne3':'0.5','ne4':'0.167'};
@@ -893,35 +720,7 @@ const nlZoneIds=['nlz0','nlz1','nlz2','nlz3','nlz4'];
 let nlPlaced={}; // eventId -> zoneIdx (-1=not placed)
 let nlZoneOccupied={}; // zoneIdx -> eventId
 
-function initNumline(){
-  nlPlaced={ne0:-1,ne1:-1,ne2:-1,ne3:-1,ne4:-1};
-  nlZoneOccupied={0:null,1:null,2:null,3:null,4:null};
-  document.querySelectorAll('.numline-event').forEach(el=>{
-    el.classList.remove('placed');
-    el.onclick=function(){nlPickEvent(this.id);};
-  });
-  nlSelectedEvent=null;
-  renderNumlineSVGLabels();
-  document.getElementById('nl-feedback').textContent='';
-}
-
 let nlSelectedEvent=null;
-
-function nlPickEvent(id){
-  if(nlPlaced[id]>=0){
-    // unplace
-    const zi=nlPlaced[id];
-    nlZoneOccupied[zi]=null;
-    nlPlaced[id]=-1;
-    document.getElementById(id).classList.remove('placed');
-    nlSelectedEvent=null;
-    renderNumlineSVGLabels();
-    return;
-  }
-  document.querySelectorAll('.numline-event').forEach(e=>e.style.outline='none');
-  document.getElementById(id).style.outline='3px solid var(--amber)';
-  nlSelectedEvent=id;
-}
 
 // Click on SVG zones
 function initSVGZones(){
@@ -947,117 +746,20 @@ function initSVGZones(){
   });
 }
 
-function renderNumlineSVGLabels(){
-  // Remove old labels
-  document.querySelectorAll('.nl-svg-label').forEach(e=>e.remove());
-  const svg=document.getElementById('numlineSVG');
-  const zoneX=[14,155,302,360,724]; // x of each zone rect
-  const zoneW=[52,58,52,52,52];
-  Object.entries(nlZoneOccupied).forEach(([zi,eid])=>{
-    if(!eid)return;
-    const el=document.getElementById(eid);
-    if(!el)return;
-    const text=el.textContent.trim().substring(0,12);
-    const t=document.createElementNS('http://www.w3.org/2000/svg','text');
-    t.setAttribute('x',zoneX[zi]+zoneW[zi]/2);
-    t.setAttribute('y',59);
-    t.setAttribute('text-anchor','middle');
-    t.setAttribute('font-size','8');
-    t.setAttribute('fill','#127366');
-    t.setAttribute('font-weight','bold');
-    t.setAttribute('class','nl-svg-label');
-    t.textContent=text;
-    svg.appendChild(t);
-  });
-}
-
-function checkNumline(){
-  let correct=0,total=0;
-  // Reset zone colors
-  nlZoneIds.forEach((zid,zi)=>{
-    const el=document.getElementById(zid);
-    if(!el)return;
-    const eid=nlZoneOccupied[zi];
-    if(!eid){el.setAttribute('fill','rgba(222,59,30,0.15)');el.setAttribute('stroke','#de3b1e');total++;return;}
-    total++;
-    const expected=nlZoneAnswers[zi];
-    const actual=nlEventVals[eid];
-    if(actual===expected){el.setAttribute('fill','rgba(19,125,111,0.2)');el.setAttribute('stroke','#137d6f');correct++;}
-    else{el.setAttribute('fill','rgba(222,59,30,0.15)');el.setAttribute('stroke','#de3b1e');}
-  });
-  const fb=document.getElementById('nl-feedback');
-  if(correct===5){fb.textContent='Xuất sắc! Em đã đặt đúng tất cả các biến cố!';fb.style.color='var(--success)';}
-  else{fb.textContent=`Em đặt đúng ${correct}/5 biến cố. Ô xanh = đúng, ô đỏ = sai.`;fb.style.color='var(--danger)';}
-}
-function resetNumline(){
-  nlZoneIds.forEach(zid=>{
-    const el=document.getElementById(zid);
-    if(!el)return;
-    el.setAttribute('fill','rgba(18,115,102,0.07)');el.setAttribute('stroke','#127366');
-  });
-  document.querySelectorAll('.nl-svg-label').forEach(e=>e.remove());
-  initNumline();
-}
-
 // ===== ACCORDION =====
 function toggleAccordion(h){
   const c=h.nextElementSibling;
   const ic=h.querySelector('i.fa-chevron-down');
   if(c.classList.contains('active')){c.classList.remove('active');ic.style.transform='rotate(0deg)';}
-  else{c.classList.add('active');ic.style.transform='rotate(180deg)';ic.style.transition='transform .3s';if(window.MathJax)MathJax.typesetPromise([c]).catch(e=>console.log(e));}
+  else{c.classList.add('active');ic.style.transform='rotate(180deg)';ic.style.transition='transform .3s';if (window.MathJax && MathJax.typesetPromise)MathJax.typesetPromise([c]).catch(e=>console.log(e));}
 }
 
-// ===== DRAG & DROP =====
-const dragPool=document.getElementById('drag-pool');
-let draggedItem=null,initialPoolHTML='';
 window.addEventListener('DOMContentLoaded',()=>{
-  initialPoolHTML=dragPool.innerHTML;
-  initializeDnD();
-  initNumline();
+
   initSVGZones();
   drawMC();
-  updateProb();
+  
 });
-function initializeDnD(){
-  document.querySelectorAll('.draggable-item').forEach(item=>{
-    item.addEventListener('dragstart',function(){draggedItem=this;setTimeout(()=>this.style.opacity='.45',0);});
-    item.addEventListener('dragend',function(){setTimeout(()=>this.style.opacity='1',0);draggedItem=null;});
-  });
-  document.querySelectorAll('.drop-zone').forEach(zone=>{
-    const nz=zone.cloneNode(true);zone.parentNode.replaceChild(nz,zone);
-    nz.addEventListener('dragover',e=>{e.preventDefault();nz.classList.add('drag-over');});
-    nz.addEventListener('dragleave',()=>nz.classList.remove('drag-over'));
-    nz.addEventListener('drop',function(e){
-      e.preventDefault();this.classList.remove('drag-over');
-      if(draggedItem){
-        if(this.children.length>0){const old=this.children[0];old.classList.remove('in-zone');dragPool.appendChild(old);}
-        draggedItem.parentNode.removeChild(draggedItem);this.appendChild(draggedItem);draggedItem.classList.add('in-zone');
-        this.childNodes.forEach(n=>{if(n.nodeType===3)n.remove();});
-        if(window.MathJax)MathJax.typesetPromise([this]).catch(e=>console.log(e));
-      }
-    });
-  });
-  dragPool.addEventListener('dragover',e=>e.preventDefault());
-  dragPool.addEventListener('drop',function(e){e.preventDefault();if(draggedItem){draggedItem.parentNode.removeChild(draggedItem);this.appendChild(draggedItem);draggedItem.classList.remove('in-zone');}});
-}
-function checkDnD(){
-  let correct=0;
-  document.querySelectorAll('.drop-zone').forEach(zone=>{
-    const ans=zone.getAttribute('data-answer');
-    if(zone.children.length>0){const val=zone.children[0].getAttribute('data-val');if(val===ans){zone.style.borderColor='var(--success)';zone.style.backgroundColor='#d3f8ef';correct++;}else{zone.style.borderColor='var(--danger)';zone.style.backgroundColor='#fbe8e5';}}else{zone.style.borderColor='var(--danger)';zone.style.backgroundColor='#fbe8e5';}
-  });
-  const total=document.querySelectorAll('.drop-zone').length;
-  const fb=document.getElementById('dnd-feedback');
-  if(correct===total){fb.textContent='Tuyệt vời! Em đã ghép đúng tất cả!';fb.style.color='var(--success)';}
-  else{fb.textContent=`Em ghép đúng ${correct}/${total}. Hãy xem lại ô màu đỏ.`;fb.style.color='var(--danger)';}
-}
-function resetDnD(){
-  dragPool.innerHTML=initialPoolHTML;
-  document.querySelectorAll('.drop-zone').forEach(z=>{z.innerHTML='';z.style.borderColor='var(--amber)';z.style.backgroundColor='#dee6f4';});
-  document.getElementById('dnd-feedback').textContent='';
-  initializeDnD();
-  if(window.MathJax)MathJax.typesetPromise([dragPool]).catch(e=>console.log(e));
-}
 
 // ===== QUIZ =====
 const quizData=[
@@ -1093,7 +795,7 @@ quizData.forEach((item,idx)=>{
       if(oi===item.correct){this.classList.add('correct');exDiv.style.borderLeftColor='var(--success)';scoreC++;}
       else{this.classList.add('wrong');og.querySelectorAll('.quiz-option')[item.correct].classList.add('correct');exDiv.style.borderLeftColor='var(--danger)';}
       exDiv.style.display='block';
-      if(window.MathJax)MathJax.typesetPromise([exDiv]).catch(e=>console.log(e));
+      if (window.MathJax && MathJax.typesetPromise)MathJax.typesetPromise([exDiv]).catch(e=>console.log(e));
       const bar=document.getElementById('quiz-score-bar');
       document.getElementById('score-correct').textContent=scoreC;
       document.getElementById('score-total').textContent=scoreA;
@@ -1105,7 +807,7 @@ quizData.forEach((item,idx)=>{
   qDiv.appendChild(og);qDiv.appendChild(exDiv);qContainer.appendChild(qDiv);
 });
 
-window.addEventListener('load',()=>{if(window.MathJax)MathJax.typesetPromise().catch(e=>console.log(e));});
+window.addEventListener('load',()=>{if (window.MathJax && MathJax.typesetPromise)MathJax.typesetPromise().catch(e=>console.log(e));});
 </script>
 <script>
 /* ===== Phần dùng chung: mục lục, chạm để đặt thẻ, ảnh dự phòng ===== */
@@ -1128,20 +830,23 @@ window.addEventListener('load',()=>{if(window.MathJax)MathJax.typesetPromise().c
     ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
   addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
 
-  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
-  var chon=null;
-  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
-  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
-  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
-  document.addEventListener('click',function(e){
-    if(!e.target.closest)return;
-    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
-    if(chon&&o&&!(the&&the===chon)){dat(o);return}
-    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
-    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
-    bo();
-  });
-  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
 
   /* Mở lời giải bằng bàn phím */
   het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});

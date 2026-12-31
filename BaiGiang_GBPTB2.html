@@ -94,34 +94,7 @@ select{padding:7px 11px;border-radius:6px;border:1px solid #c4d1e8;font-size:1re
 #ineqCanvas{max-width:100%;background:#ffffff;border-radius:8px;border:1px solid #c4d1e8;margin:10px 0;}
 .sol-badge{display:inline-block;padding:9px 18px;border-radius:8px;font-weight:700;margin:4px;font-size:1.05rem;}
 
-/* NUMBER LINE GAME */
-.nl-wrap{background:#f8f9fc;border:2px dashed #c4d1e8;border-radius:12px;padding:1.8rem;margin:1.8rem 0;}
-.nl-problem{font-size:1.05rem;font-weight:700;color:var(--purple);margin-bottom:.5rem;}
-.nl-sub{font-size:.88rem;color:var(--muted);margin-bottom:1rem;}
-.nl-axis{display:flex;align-items:center;justify-content:center;gap:0;margin:1.2rem 0;flex-wrap:nowrap;overflow-x:auto;}
-.nl-seg{height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-top:3px solid #849dc8;border-bottom:3px solid #849dc8;min-width:90px;font-size:.82rem;font-weight:700;color:var(--muted);background:#f1f3f9;transition:background .2s,color .2s;user-select:none;padding:0 8px;}
-.nl-seg.selected{background:#e6ddf7;color:var(--purple);border-color:var(--purple-mid);}
-.nl-seg.nl-inf{border-left:none;min-width:70px;}
-.nl-seg.nl-inf-r{border-right:none;min-width:70px;}
-.nl-point{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.82rem;font-weight:800;border:3px solid #849dc8;background:#ffffff;color:var(--muted);transition:all .2s;user-select:none;flex-shrink:0;position:relative;}
-.nl-point.open-sel{border-color:var(--purple-mid);background:#ffffff;color:var(--purple-mid);}
-.nl-point.closed-sel{border-color:var(--purple-mid);background:var(--purple-mid);color:#ffffff;}
-.nl-point .pt-label{position:absolute;top:46px;font-size:.75rem;color:var(--muted);white-space:nowrap;}
-.nl-legend{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;margin:.8rem 0;font-size:.83rem;color:var(--muted);}
-.nl-legend span{display:flex;align-items:center;gap:6px;}
-.nl-arrow{font-size:1.2rem;color:#849dc8;flex-shrink:0;}
-
-/* DnD */
 .dnd-wrapper{background:#f8f9fc;border:2px dashed #c4d1e8;border-radius:12px;padding:1.8rem;margin:1.8rem 0;}
-.dnd-row{display:flex;align-items:center;justify-content:space-between;background:#ffffff;padding:13px 15px;margin-bottom:9px;border-radius:8px;border:1px solid #dee6f4;gap:14px;}
-.dnd-row span:first-child{flex:1;font-size:.97rem;}
-.drop-zone{display:inline-flex;align-items:center;justify-content:center;width:230px;min-height:44px;background:#dee6f4;border:2px dashed var(--purple-mid);border-radius:6px;font-weight:700;color:var(--purple);transition:all .2s;flex-shrink:0;padding:0 10px;}
-.drop-zone.drag-over{background:#f9f7fd;border-color:var(--purple-mid);transform:scale(1.03);}
-.drag-pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:1.3rem;padding:1.3rem;background:#ffffff;border-radius:8px;border:1px solid #c4d1e8;}
-.draggable-item{background:var(--purple);color:#ffffff;padding:9px 18px;border-radius:8px;cursor:grab;user-select:none;font-size:1rem;transition:transform .1s,box-shadow .1s;display:flex;align-items:center;justify-content:center;box-shadow:none;}
-.draggable-item:hover{box-shadow:none;transform:translateY(-1px);}
-.draggable-item:active{cursor:grabbing;transform:scale(.95);}
-.draggable-item.in-zone{background:transparent;color:var(--purple);padding:0;box-shadow:none;font-weight:800;}
 
 /* BUTTON */
 .btn{display:inline-block;background:var(--purple-mid);color:#ffffff;padding:10px 22px;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;transition:background .25s,transform .1s;font-family:'Be Vietnam Pro',sans-serif;}
@@ -165,7 +138,6 @@ footer h3{color:#ffffff;margin-bottom:.7rem;}
 @media(max-width:720px){
   .quiz-options,.case-row{grid-template-columns:1fr;}
   .section-card{padding:1.5rem;}
-  .dnd-row{flex-direction:column;text-align:center;}
   header h1{font-size:2rem;}
 }
 </style>
@@ -231,7 +203,6 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
 .bg .box-in{padding:16px 20px;border-radius:6px}
 .bg .sign-tbl th.col-root{color:var(--cd)}
-.bg .chip{cursor:pointer}
 
 /* Hộp, công thức, bảng */
 .bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
@@ -252,16 +223,17 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
 .bg input[type=range]{accent-color:var(--c);min-height:32px}
 
-/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
-.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
-.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
-.bg .drag-pool:empty{min-height:56px}
-.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
-.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
-.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
-.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
-.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
-.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
 
 /* Trắc nghiệm */
 .bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
@@ -303,16 +275,13 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
  .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
  .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
  .bg .btn{width:100%;margin:12px 0 0}
- .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
- .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
  .bg .pascal-container .in-zone{padding:0}
  .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bg th,.bg td{padding:9px 8px;font-size:15px}
  .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
- .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
  .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
  .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
- .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
  .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
  .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
 }
@@ -562,98 +531,13 @@ body.bg{--purple:var(--c);--purple-mid:var(--c);--purple-light:var(--c);}
   </div>
 </div>
 
-<!-- ======== III. TÔ MÀU TẬP NGHIỆM (NEW) ======== -->
-<div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-paintbrush"></i> III. Hoạt động: Tô màu tập nghiệm</h2>
-  <p>Nhấp vào các <strong>vùng</strong> hoặc <strong>điểm</strong> trên trục số để chọn tập nghiệm. Nhấp nhiều lần vào điểm để chọn trên các vùng. </p>
 
-  <div class="nl-wrap">
-    <p class="nl-problem">Giải bất phương trình: $f(x) = x^2 - 3x - 4 \ge 0$</p>
-    <p class="nl-sub">$a = 1 > 0$; phương trình $f(x)=0$ có nghiệm $x_1 = -1$ và $x_2 = 4$. Em hãy tô màu đúng Tập nghiệm trên trục số bên dưới.</p>
 
-    <!-- Number Line -->
-    <div class="nl-axis" id="nlAxis">
-      <div class="nl-arrow">←</div>
-      <div class="nl-seg nl-inf selected" id="nlLeft" onclick="toggleNLSeg('nlLeft')" title="x &lt; -1">$(-\infty;-1)$</div>
-      <div class="nl-point closed-sel" id="nlP1" onclick="cycleNLPoint('nlP1')" title="điểm x=-1">
-        −1
-        <span class="pt-label">x₁</span>
-      </div>
-      <div class="nl-seg" id="nlMid" onclick="toggleNLSeg('nlMid')" title="-1 &lt; x &lt; 4">$(−1;\;4)$</div>
-      <div class="nl-point closed-sel" id="nlP2" onclick="cycleNLPoint('nlP2')" title="điểm x=4">
-        4
-        <span class="pt-label">x₂</span>
-      </div>
-      <div class="nl-seg nl-inf-r selected" id="nlRight" onclick="toggleNLSeg('nlRight')" title="x &gt; 4">$(4;+\infty)$</div>
-      <div class="nl-arrow">→</div>
-    </div>
 
-    <div class="nl-legend">
-      <span>
-        <svg width="20" height="20"><rect width="20" height="20" rx="4" fill="#e6ddf7" stroke="#835ccb" stroke-width="1.5"/></svg>
-        Vùng được chọn
-      </span>
-      <span>
-        <svg width="20" height="20"><circle cx="10" cy="10" r="8" fill="white" stroke="#835ccb" stroke-width="2"/></svg>
-        Không lấy tại hai đầu mút
-      </span>
-      <span>
-        <svg width="20" height="20"><circle cx="10" cy="10" r="8" fill="#835ccb" stroke="#835ccb" stroke-width="2"/></svg>
-        Lấy tại hai đầu mút
-      </span>
-    </div>
-
-    <div style="text-align:center;margin-top:1rem;">
-      <button class="btn" onclick="checkNL()">Kiểm tra</button>
-      <button class="btn btn-reset" onclick="resetNL()">↺ Làm lại</button>
-      <p id="nl-feedback" style="margin-top:.8rem;font-weight:700;font-size:1rem;"></p>
-    </div>
-
-    <div class="success-box" style="margin-top:1rem;">
-      <strong>Gợi ý:</strong> $a=1>0$, $\Delta>0$. BPT $\ge 0$ → lấy phần "ngoài cùng" <em>và bằng 0</em>.<br>
-      Kết quả: $S = (-\infty;\,-1] \cup [4;\,+\infty)$ — hai đoạn bên ngoài, <em>lấy cả</em> tại $x_1$ và $x_2$.
-    </div>
-  </div>
-</div>
-
-<!-- ======== IV. KÉO THẢ (GIỮ NGUYÊN, SỬA BUG) ======== -->
-<div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-puzzle-piece"></i> IV. Thử thách kéo - thả tập nghiệm</h2>
-  <p>Cho $f(x)=ax^2+bx+c$ với $a>0$ và 2 nghiệm phân biệt $x_1 < x_2$. Kéo tập nghiệm đúng vào từng bất phương trình.</p>
-  <div class="dnd-wrapper" id="dnd-container">
-    <div class="dnd-row">
-      <span>1. $f(x) < 0$ — lấy phần <em>"Trong trái"</em> (không lấy đầu mút)</span>
-      <span class="drop-zone" data-answer="(x_1; x_2)"></span>
-    </div>
-    <div class="dnd-row">
-      <span>2. $f(x) \le 0$ — lấy phần âm và bằng 0 (lấy cả đầu mút)</span>
-      <span class="drop-zone" data-answer="[x_1; x_2]"></span>
-    </div>
-    <div class="dnd-row">
-      <span>3. $f(x) > 0$ — lấy phần <em>"Ngoài cùng"</em> (không lấy đầu mút)</span>
-      <span class="drop-zone" data-answer="(-inf; x_1) U (x_2; +inf)"></span>
-    </div>
-    <div class="dnd-row">
-      <span>4. $f(x) \ge 0$ — lấy phần dương và bằng 0 (lấy cả đầu mút)</span>
-      <span class="drop-zone" data-answer="(-inf; x_1] U [x_2; +inf)"></span>
-    </div>
-    <div class="drag-pool" id="drag-pool">
-      <div class="draggable-item" draggable="true" data-val="(-inf; x_1) U (x_2; +inf)">$(-\infty; x_1) \cup (x_2; +\infty)$</div>
-      <div class="draggable-item" draggable="true" data-val="[x_1; x_2]">$[x_1; x_2]$</div>
-      <div class="draggable-item" draggable="true" data-val="(x_1; x_2)">$(x_1; x_2)$</div>
-      <div class="draggable-item" draggable="true" data-val="(-inf; x_1] U [x_2; +inf)">$(-\infty; x_1] \cup [x_2; +\infty)$</div>
-    </div>
-    <div style="text-align:center;margin-top:1.3rem;">
-      <button class="btn" onclick="checkDnD()">Kiểm tra kết quả</button>
-      <button class="btn btn-reset" onclick="resetDnD()">↺ Làm lại</button>
-      <p id="dnd-feedback" style="margin-top:.8rem;font-weight:700;font-size:1rem;"></p>
-    </div>
-  </div>
-</div>
 
 <!-- ======== V. VÍ DỤ (GIỮ NGUYÊN) ======== -->
 <div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> V. Ví dụ phân tích từng bước</h2>
+  <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> III. Ví dụ phân tích từng bước</h2>
 
   <div class="accordion">
     <div class="accordion-header" onclick="toggleAccordion(this)">
@@ -705,7 +589,7 @@ body.bg{--purple:var(--c);--purple-mid:var(--c);--purple-light:var(--c);}
 
 <!-- ======== VI. TRẮC NGHIỆM (GIỮ NGUYÊN, SỬA Q7) ======== -->
 <div class="section-card reveal" id="quiz-section">
-  <h2 class="section-title"><i class="fa-solid fa-list-check"></i> VI. Bài tập trắc nghiệm (10 câu)</h2>
+  <h2 class="section-title"><i class="fa-solid fa-list-check"></i> IV. Bài tập trắc nghiệm (10 câu)</h2>
   <p style="margin-bottom:1.5rem;color:var(--muted);">Chọn đáp án đúng nhất. Kết quả và giải thích hiển thị ngay sau khi em chọn.</p>
   <div id="quiz-container"></div>
 </div>
@@ -726,7 +610,7 @@ document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
 function toggleAccordion(h){
   const c=h.nextElementSibling,ic=h.querySelector('i.fa-chevron-down');
   if(c.classList.contains('active')){c.classList.remove('active');ic.style.transform='rotate(0deg)';}
-  else{c.classList.add('active');ic.style.transform='rotate(180deg)';ic.style.transition='transform .3s';if(window.MathJax)MathJax.typesetPromise([c]).catch(e=>console.log(e));}
+  else{c.classList.add('active');ic.style.transform='rotate(180deg)';ic.style.transition='transform .3s';if (window.MathJax && MathJax.typesetPromise)MathJax.typesetPromise([c]).catch(e=>console.log(e));}
 }
 
 /* ===== APPLET ===== */
@@ -788,7 +672,7 @@ function updateApplet(){
 
   const solEl=document.getElementById('solutionText');
   solEl.innerHTML=`$${sol}$`;
-  if(window.MathJax)MathJax.typesetPromise([solEl]).catch(e=>console.log(e));
+  if (window.MathJax && MathJax.typesetPromise)MathJax.typesetPromise([solEl]).catch(e=>console.log(e));
   drawAppletGraph(a,b,c,sign,delta,roots);
 }
 
@@ -837,96 +721,6 @@ window.addEventListener('load',()=>{updateApplet();});
 const NL_CORRECT={nlLeft:true,nlP1:'closed',nlMid:false,nlP2:'closed',nlRight:true};
 const NL_POINT_STATES=['none','open','closed'];
 
-function toggleNLSeg(id){
-  const el=document.getElementById(id);
-  el.classList.toggle('selected');
-  el.style.outline='';
-}
-
-function cycleNLPoint(id){
-  const el=document.getElementById(id);
-  const cur=NL_POINT_STATES.findIndex(s=>el.classList.contains(s+'-sel'));
-  const next=(cur+1)%NL_POINT_STATES.length;
-  NL_POINT_STATES.forEach(s=>el.classList.remove(s+'-sel'));
-  if(NL_POINT_STATES[next]!=='none')el.classList.add(NL_POINT_STATES[next]+'-sel');
-  el.style.outline='';
-}
-
-function checkNL(){
-  let ok=0,total=5;
-  // Check segments
-  const segCheck=(id,correct)=>{
-    const el=document.getElementById(id);
-    const selected=el.classList.contains('selected');
-    if(selected===correct){el.style.outline='2px solid var(--success)';ok++;}
-    else el.style.outline='2px solid var(--danger)';
-  };
-  const ptCheck=(id,correct)=>{
-    const el=document.getElementById(id);
-    const state=NL_POINT_STATES.find(s=>el.classList.contains(s+'-sel'))||'none';
-    if(state===correct){el.style.outline='2px solid var(--success)';ok++;}
-    else el.style.outline='2px solid var(--danger)';
-  };
-  segCheck('nlLeft',true);ptCheck('nlP1','closed');segCheck('nlMid',false);ptCheck('nlP2','closed');segCheck('nlRight',true);
-  const fb=document.getElementById('nl-feedback');
-  if(ok===total){fb.textContent='Hoàn toàn chính xác! Tập nghiệm $S=(-\\infty;-1]\\cup[4;+\\infty)$.';fb.style.color='var(--success)';}
-  else{fb.textContent=`Đúng ${ok}/${total} phần. Viền đỏ = cần xem lại.`;fb.style.color='var(--danger)';}
-  if(window.MathJax)MathJax.typesetPromise([fb]).catch(e=>console.log(e));
-}
-
-function resetNL(){
-  ['nlLeft','nlRight'].forEach(id=>{document.getElementById(id).classList.add('selected');document.getElementById(id).style.outline='';});
-  document.getElementById('nlMid').classList.remove('selected');document.getElementById('nlMid').style.outline='';
-  ['nlP1','nlP2'].forEach(id=>{const el=document.getElementById(id);NL_POINT_STATES.forEach(s=>el.classList.remove(s+'-sel'));el.classList.add('closed-sel');el.style.outline='';});
-  document.getElementById('nl-feedback').textContent='';
-}
-
-/* ===== DRAG & DROP ===== */
-const dragPool=document.getElementById('drag-pool');
-let draggedItem=null,initialPoolHTML='';
-window.addEventListener('DOMContentLoaded',()=>{initialPoolHTML=dragPool.innerHTML;initializeDnD();});
-function initializeDnD(){
-  document.querySelectorAll('.draggable-item').forEach(item=>{
-    item.addEventListener('dragstart',function(){draggedItem=this;setTimeout(()=>this.style.opacity='.45',0);});
-    item.addEventListener('dragend',function(){setTimeout(()=>this.style.opacity='1',0);draggedItem=null;});
-  });
-  document.querySelectorAll('.drop-zone').forEach(zone=>{
-    const nz=zone.cloneNode(true);zone.parentNode.replaceChild(nz,zone);
-    nz.addEventListener('dragover',e=>{e.preventDefault();nz.classList.add('drag-over');});
-    nz.addEventListener('dragleave',()=>nz.classList.remove('drag-over'));
-    nz.addEventListener('drop',function(e){
-      e.preventDefault();this.classList.remove('drag-over');
-      if(draggedItem){
-        if(this.children.length>0){const old=this.children[0];old.classList.remove('in-zone');dragPool.appendChild(old);}
-        draggedItem.parentNode.removeChild(draggedItem);this.appendChild(draggedItem);draggedItem.classList.add('in-zone');
-        this.childNodes.forEach(n=>{if(n.nodeType===3)n.remove();});
-        if(window.MathJax)MathJax.typesetPromise([this]).catch(e=>console.log(e));
-      }
-    });
-  });
-  dragPool.addEventListener('dragover',e=>e.preventDefault());
-  dragPool.addEventListener('drop',function(e){e.preventDefault();if(draggedItem){draggedItem.parentNode.removeChild(draggedItem);this.appendChild(draggedItem);draggedItem.classList.remove('in-zone');}});
-}
-function checkDnD(){
-  let ok=0;
-  document.querySelectorAll('.drop-zone').forEach(zone=>{
-    const ans=zone.getAttribute('data-answer');
-    if(zone.children.length>0){const val=zone.children[0].getAttribute('data-val');if(val===ans){zone.style.borderColor='var(--success)';zone.style.backgroundColor='#d3f8ef';ok++;}else{zone.style.borderColor='var(--danger)';zone.style.backgroundColor='#fbe8e5';}}
-    else{zone.style.borderColor='var(--danger)';zone.style.backgroundColor='#fbe8e5';}
-  });
-  const total=document.querySelectorAll('.drop-zone').length;
-  const fb=document.getElementById('dnd-feedback');
-  if(ok===total){fb.textContent='Tuyệt vời! Em đã ghép đúng tất cả.';fb.style.color='var(--success)';}
-  else{fb.textContent=`Em ghép đúng ${ok}/${total}. Xem lại ô màu đỏ nhé.`;fb.style.color='var(--danger)';}
-}
-function resetDnD(){
-  dragPool.innerHTML=initialPoolHTML;
-  document.querySelectorAll('.drop-zone').forEach(z=>{z.innerHTML='';z.style.borderColor='var(--purple-mid)';z.style.backgroundColor='#dee6f4';});
-  document.getElementById('dnd-feedback').textContent='';
-  initializeDnD();
-  if(window.MathJax)MathJax.typesetPromise([dragPool]).catch(e=>console.log(e));
-}
-
 /* ===== QUIZ (Q7 fixed: 51.67 not 51.6) ===== */
 const quizData=[
   {q:"Bất phương trình nào sau đây là bất phương trình bậc hai một ẩn?",options:["$x^2+x-3\\ge 0$","$3x^3+x^2-1\\le 0$","$x+2>0$","$\\dfrac{1}{x^2}+x<0$"],correct:0,explain:"Bất phương trình bậc hai có dạng $ax^2+bx+c\\ge 0$ (hoặc $>,<,\\le$) với $a\\ne 0$. Đáp án A thỏa mãn."},
@@ -961,7 +755,7 @@ quizData.forEach((item,idx)=>{
       if(oi===item.correct){this.classList.add('correct');exDiv.style.borderLeftColor='var(--success)';sC++;}
       else{this.classList.add('wrong');og.querySelectorAll('.quiz-option')[item.correct].classList.add('correct');exDiv.style.borderLeftColor='var(--danger)';}
       exDiv.style.display='block';
-      if(window.MathJax)MathJax.typesetPromise([exDiv]).catch(e=>console.log(e));
+      if (window.MathJax && MathJax.typesetPromise)MathJax.typesetPromise([exDiv]).catch(e=>console.log(e));
       const bar=document.getElementById('quiz-score-bar');
       document.getElementById('score-correct').textContent=sC;
       document.getElementById('score-total').textContent=sA;
@@ -972,7 +766,7 @@ quizData.forEach((item,idx)=>{
   });
   qDiv.appendChild(og);qDiv.appendChild(exDiv);qCont.appendChild(qDiv);
 });
-window.addEventListener('load',()=>{if(window.MathJax)MathJax.typesetPromise().catch(e=>console.log(e));});
+window.addEventListener('load',()=>{if (window.MathJax && MathJax.typesetPromise)MathJax.typesetPromise().catch(e=>console.log(e));});
 </script>
 <script>
 /* ===== Phần dùng chung: mục lục, chạm để đặt thẻ, ảnh dự phòng ===== */
@@ -995,20 +789,23 @@ window.addEventListener('load',()=>{if(window.MathJax)MathJax.typesetPromise().c
     ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
   addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
 
-  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
-  var chon=null;
-  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
-  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
-  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
-  document.addEventListener('click',function(e){
-    if(!e.target.closest)return;
-    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
-    if(chon&&o&&!(the&&the===chon)){dat(o);return}
-    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
-    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
-    bo();
-  });
-  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
 
   /* Mở lời giải bằng bàn phím */
   het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});

@@ -190,38 +190,7 @@ header p{font-size:1.2rem; color:#bfcff8; max-width:800px; margin:0 auto 1.5rem;
 .diagram-wrap p{font-size:.88rem; color:var(--muted); margin:.5rem 0 0;}
 .diagram-title{font-weight:700; color:var(--navy); font-size:1rem; margin-bottom:.8rem;}
 
-/* ======= DRAG & DROP ======= */
 .dnd-wrapper{background:#f8f9fc; border:2px dashed #c4d1e8; border-radius:14px; padding:2rem; margin:2rem 0;}
-.dnd-row{
-  display:flex; align-items:center; justify-content:space-between;
-  background:#ffffff; padding:14px 16px; margin-bottom:10px;
-  border-radius:10px; border:1px solid #dee6f4;
-  box-shadow:none; gap:14px;
-}
-.dnd-row span:first-child{flex:1; font-size:1rem;}
-.drop-zone{
-  display:inline-flex; align-items:center; justify-content:center;
-  min-width:160px; min-height:46px;
-  background:#dee6f4; border:2px dashed var(--sky);
-  border-radius:8px; font-weight:700; color:var(--navy);
-  transition:all .2s; flex-shrink:0; padding:0 10px;
-}
-.drop-zone.drag-over{background:#e2e9fc; border-color:var(--sky); transform:scale(1.04);}
-.drag-pool{
-  display:flex; flex-wrap:wrap; gap:14px; justify-content:center;
-  margin-top:1.5rem; padding:1.5rem; background:#ffffff;
-  border-radius:10px; border:1px solid #c4d1e8;
-}
-.draggable-item{
-  background:var(--navy); color:#ffffff; padding:10px 18px;
-  border-radius:10px; cursor:grab; user-select:none; font-size:1rem;
-  transition:transform .15s, box-shadow .15s;
-  display:flex; align-items:center; justify-content:center;
-  box-shadow:none;
-}
-.draggable-item:hover{box-shadow:none; transform:translateY(-2px);}
-.draggable-item:active{cursor:grabbing; transform:scale(.95);}
-.draggable-item.in-zone{background:transparent; color:var(--navy); padding:0; box-shadow:none; font-weight:800;}
 
 /* ======= BUTTON ======= */
 .btn{
@@ -300,7 +269,6 @@ footer p{opacity:.8; font-size:.9rem;}
 @media(max-width:768px){
   .quiz-options,.sim-wrapper{grid-template-columns:1fr;}
   .section-card{padding:1.5rem;}
-  .dnd-row{flex-direction:column; text-align:center;}
   header h1{font-size:2rem;}
   .img-card{min-width:140px;}
 }
@@ -314,18 +282,6 @@ footer p{opacity:.8; font-size:.9rem;}
 .tag-certain{background:#d3f8ef; color:#0e574e; border-radius:6px; padding:2px 10px; font-weight:700; font-size:.9rem;}
 .tag-impossible{background:#fbe8e5; color:#992e1b; border-radius:6px; padding:2px 10px; font-weight:700; font-size:.9rem;}
 .tag-random{background:#dee6fb; color:#1e47af; border-radius:6px; padding:2px 10px; font-weight:700; font-size:.9rem;}
-
-/* ======= KNOWLEDGE MAP ======= */
-.kmap{display:flex; gap:14px; flex-wrap:wrap; margin:1.5rem 0;}
-.kmap-item{
-  flex:1; min-width:160px; background:#ffffff; border-radius:14px;
-  border:2px solid #dee6f4; padding:1.25rem 1rem; text-align:center;
-  transition:transform .25s, box-shadow .25s, border-color .25s;
-}
-.kmap-item:hover{transform:translateY(-4px); box-shadow:none; border-color:var(--sky);}
-.kmap-icon{font-size:2.2rem; margin-bottom:.5rem;}
-.kmap-title{font-weight:800; color:var(--navy); font-size:.95rem;}
-.kmap-sub{font-size:.82rem; color:var(--muted); margin-top:.3rem;}
 </style>
 <style>
 /* ===== Giao diện chung của gochoctap: vở ô li ===== */
@@ -389,7 +345,6 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
 .bg .box-in{padding:16px 20px;border-radius:6px}
 .bg .sign-tbl th.col-root{color:var(--cd)}
-.bg .chip{cursor:pointer}
 
 /* Hộp, công thức, bảng */
 .bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
@@ -410,16 +365,17 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
 .bg input[type=range]{accent-color:var(--c);min-height:32px}
 
-/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
-.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
-.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
-.bg .drag-pool:empty{min-height:56px}
-.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
-.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
-.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
-.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
-.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
-.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
 
 /* Trắc nghiệm */
 .bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
@@ -461,16 +417,13 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
  .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
  .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
  .bg .btn{width:100%;margin:12px 0 0}
- .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
- .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
  .bg .pascal-container .in-zone{padding:0}
  .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bg th,.bg td{padding:9px 8px;font-size:15px}
  .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
- .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
  .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
  .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
- .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
  .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
  .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
 }
@@ -498,20 +451,14 @@ body.bg{--navy:var(--c);--sky:var(--c);}
   <!-- IMAGES ROW -->
   <div class="img-row" style="margin:1.8rem 0;">
     <div class="img-card">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/300px-Tsunami_by_hokusai_19th_century.jpg"
-           alt="Minh hoạ đồng xu" style="height:140px; object-fit:contain; padding:10px; background:#f8f9fc;">
       <strong>Tung đồng xu</strong>
       <p>Biết trước: Sấp hoặc Ngửa<br>Không biết: Lần này ra mặt nào</p>
     </div>
     <div class="img-card">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/300px-Tsunami_by_hokusai_19th_century.jpg"
-           alt="Xúc xắc" style="height:140px; object-fit:contain; padding:10px; background:#fef9ec;">
       <strong>Gieo xúc xắc</strong>
       <p>Biết trước: Từ 1 đến 6 chấm<br>Không biết: Lần này ra số mấy</p>
     </div>
     <div class="img-card">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/300px-Tsunami_by_hokusai_19th_century.jpg"
-           alt="Rút thẻ" style="height:140px; object-fit:contain; padding:10px; background:#f0fdfa;">
       <strong>Rút thẻ ngẫu nhiên</strong>
       <p>Biết trước: Tập thẻ đã có<br>Không biết: Rút ra thẻ số mấy</p>
     </div>
@@ -520,67 +467,14 @@ body.bg{--navy:var(--c);--sky:var(--c);}
   <p>Để nghiên cứu và <em>lượng hóa</em> những sự kiện ngẫu nhiên này, Toán học xây dựng khái niệm về <strong>Không gian mẫu</strong> và <strong>Biến cố</strong> — hai nền tảng của lý thuyết Xác suất.</p>
 
   <!-- KNOWLEDGE MAP -->
-  <div class="kmap">
-    <div class="kmap-item">
-      <div class="kmap-icon"><i class="fa-solid fa-dice gd-bt"></i></div>
-      <div class="kmap-title">Phép thử ngẫu nhiên</div>
-      <div class="kmap-sub">Hành động không đoán trước kết quả</div>
-    </div>
-    <div class="kmap-item" style="border-color:#bfcff8; background:#f2f5fd;">
-      <div class="kmap-icon"><i class="fa-solid fa-globe gd-bt"></i></div>
-      <div class="kmap-title">Không gian mẫu $\Omega$</div>
-      <div class="kmap-sub">Toàn bộ kết quả có thể xảy ra</div>
-    </div>
-    <div class="kmap-item" style="border-color:#fbdb8c; background:#fef9ec;">
-      <div class="kmap-icon"><i class="fa-solid fa-bullseye gd-bt"></i></div>
-      <div class="kmap-title">Biến cố $A, B, C...$</div>
-      <div class="kmap-sub">Tập con của Ω ta quan tâm</div>
-    </div>
-    <div class="kmap-item" style="border-color:#bdf5e7; background:#f0fdfa;">
-      <div class="kmap-icon"><i class="fa-solid fa-check gd-bt"></i></div>
-      <div class="kmap-title">Kết quả thuận lợi</div>
-      <div class="kmap-sub">Kết quả làm biến cố xảy ra</div>
-    </div>
-  </div>
+  
 </div>
 
-<!-- ====================== SECTION II: THỰC HÀNH MÔ PHỎNG ====================== -->
-<div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-flask"></i> II. Mô phỏng tương tác: Tự trải nghiệm!</h2>
-  <p>Hãy <strong>nhấp vào</strong> đồng xu hoặc xúc xắc để thực hiện phép thử ngẫu nhiên. Quan sát kết quả và cảm nhận sự <em>ngẫu nhiên</em> thực sự!</p>
 
-  <div class="sim-wrapper">
-    <!-- COIN FLIP -->
-    <div class="sim-card">
-      <h4><i class="fa-solid fa-coins" style="color:var(--amber);"></i> Tung đồng xu</h4>
-      <canvas id="coinCanvas" class="sim-canvas" width="160" height="160" title="Nhấp để tung xu!"></canvas>
-      <p class="sim-hint"><i class="fa-solid fa-hand-pointer"></i> Nhấp để tung!</p>
-      <div class="sim-history" id="coinHistory"></div>
-      <div style="font-size:.85rem; color:var(--muted); margin-top:.4rem;">
-        S: <strong id="coinS">0</strong> lần &nbsp;|&nbsp; N: <strong id="coinN">0</strong> lần &nbsp;|&nbsp; Tổng: <strong id="coinTotal">0</strong>
-      </div>
-    </div>
-
-    <!-- DICE ROLL -->
-    <div class="sim-card">
-      <h4><i class="fa-solid fa-dice-five" style="color:var(--rose);"></i> Gieo xúc xắc</h4>
-      <canvas id="diceCanvas" class="sim-canvas" width="160" height="160" title="Nhấp để gieo!"></canvas>
-      <p class="sim-hint"><i class="fa-solid fa-hand-pointer"></i> Nhấp để gieo!</p>
-      <div class="sim-history" id="diceHistory"></div>
-      <div style="font-size:.85rem; color:var(--muted); margin-top:.4rem;">
-        Tổng đã gieo: <strong id="diceTotal">0</strong> lần
-      </div>
-    </div>
-  </div>
-
-  <div class="note-box">
-    <i class="fa-solid fa-lightbulb"></i> <strong>Nhận xét sau khi trải nghiệm:</strong> Mỗi lần tung/gieo cho một kết quả trong tập hợp đã biết trước — đó chính là <em>không gian mẫu $\Omega$</em>. Nhưng kết quả cụ thể từng lần là không đoán được — đó chính là <em>tính ngẫu nhiên</em>.
-  </div>
-</div>
 
 <!-- ====================== SECTION III: LÝ THUYẾT ====================== -->
 <div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-book-open"></i> III. Các khái niệm nền tảng</h2>
+  <h2 class="section-title"><i class="fa-solid fa-book-open"></i> II. Các khái niệm nền tảng</h2>
 
   <!-- CONCEPT 1 -->
   <div class="concept-box">
@@ -747,47 +641,11 @@ body.bg{--navy:var(--c);--sky:var(--c);}
   </div>
 </div>
 
-<!-- ====================== SECTION IV: KÉO THẢ ====================== -->
-<div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-puzzle-piece"></i> IV. Thử thách phân loại (kéo - thả)</h2>
-  <p>Dựa vào các định nghĩa trên, em hãy <strong>kéo</strong> tập hợp ở bên dưới và <strong>thả</strong> vào phép thử / biến cố tương ứng nhé!</p>
 
-  <div class="dnd-wrapper" id="dnd-container">
-    <div class="dnd-row">
-      <span>Không gian mẫu của phép thử <strong>Tung 1 đồng xu</strong></span>
-      <span class="drop-zone" data-answer="{S, N}"></span>
-    </div>
-    <div class="dnd-row">
-      <span>Không gian mẫu của phép thử <strong>Tung 2 đồng xu</strong></span>
-      <span class="drop-zone" data-answer="{SS, SN, NS, NN}"></span>
-    </div>
-    <div class="dnd-row">
-      <span>Ký hiệu của <strong>Biến cố không thể</strong></span>
-      <span class="drop-zone" data-answer="\emptyset"></span>
-    </div>
-    <div class="dnd-row">
-      <span>Không gian mẫu — <strong>Lấy ngẫu nhiên 1 quả bóng</strong> từ hộp có 4 quả bóng số 1, 2, 3, 4</span>
-      <span class="drop-zone" data-answer="{1, 2, 3, 4}"></span>
-    </div>
-
-    <div class="drag-pool" id="drag-pool">
-      <div class="draggable-item" draggable="true" data-val="{S, N}">$\{S, N\}$</div>
-      <div class="draggable-item" draggable="true" data-val="\emptyset">$\emptyset$</div>
-      <div class="draggable-item" draggable="true" data-val="{1, 2, 3, 4}">$\{1, 2, 3, 4\}$</div>
-      <div class="draggable-item" draggable="true" data-val="{SS, SN, NS, NN}">$\{SS, SN, NS, NN\}$</div>
-    </div>
-
-    <div style="text-align:center; margin-top:1.5rem;">
-      <button class="btn" onclick="checkDnD()">Kiểm tra kết quả</button>
-      <button class="btn btn-reset" onclick="resetDnD()">Làm lại</button>
-      <p id="dnd-feedback" style="margin-top:1rem; font-weight:700; font-size:1.1rem;"></p>
-    </div>
-  </div>
-</div>
 
 <!-- ====================== SECTION V: VÍ DỤ ====================== -->
 <div class="section-card reveal">
-  <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> V. Các ví dụ phân tích từng bước</h2>
+  <h2 class="section-title"><i class="fa-solid fa-chalkboard-user"></i> III. Các ví dụ phân tích từng bước</h2>
   <p>Nhấp vào từng ví dụ để xem cách liệt kê phần tử hoặc sử dụng quy tắc đếm để tìm Không gian mẫu và số kết quả thuận lợi.</p>
 
   <!-- VÍ DỤ 1 -->
@@ -894,7 +752,7 @@ body.bg{--navy:var(--c);--sky:var(--c);}
 
 <!-- ====================== SECTION VI: TRẮC NGHIỆM ====================== -->
 <div class="section-card reveal" id="quiz-section">
-  <h2 class="section-title"><i class="fa-solid fa-list-check"></i> VI. Bài tập rèn luyện (10 câu trắc nghiệm)</h2>
+  <h2 class="section-title"><i class="fa-solid fa-list-check"></i> IV. Bài tập rèn luyện (10 câu trắc nghiệm)</h2>
   <p style="margin-bottom:2rem;">Hãy chọn đáp án đúng nhất để kiểm tra khả năng liệt kê và sử dụng công thức Tổ hợp của em.</p>
   <div id="quiz-container"></div>
 </div>
@@ -923,209 +781,10 @@ revealEls.forEach(el => revealObserver.observe(el));
 // ======================================================
 // 1. COIN FLIP SIMULATOR
 // ======================================================
-(function(){
-  const canvas = document.getElementById('coinCanvas');
-  const ctx = canvas.getContext('2d');
-  let result = null;
-  let flipping = false;
-  let countS = 0, countN = 0, total = 0;
-
-  function drawCoin(face, scale=1, angle=0) {
-    const cx = 80, cy = 80, R = 60;
-    ctx.clearRect(0,0,160,160);
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(Math.abs(Math.cos(angle)), 1);
-
-    // Shadow
-    ctx.beginPath();
-    ctx.ellipse(0, 8, R*Math.abs(Math.cos(angle)), 12, 0, 0, Math.PI*2);
-    ctx.fillStyle = 'rgba(0,0,0,0.12)';
-    ctx.fill();
-
-    // Coin body
-    const grad = ctx.createRadialGradient(-15,-15,5, 0,0,R);
-    if(face==='S') {
-      grad.addColorStop(0,'#fdeec8');
-      grad.addColorStop(0.5,'#f6b30a');
-      grad.addColorStop(1,'#af5e0e');
-    } else {
-      grad.addColorStop(0,'#e2e9fc');
-      grad.addColorStop(0.5,'#4674ea');
-      grad.addColorStop(1,'#103694');
-    }
-    ctx.beginPath();
-    ctx.ellipse(0, 0, R*Math.abs(Math.cos(angle)), R, 0, 0, Math.PI*2);
-    ctx.fillStyle = grad;
-    ctx.fill();
-    ctx.strokeStyle = face==='S'?'#94500c':'#0e2e7e';
-    ctx.lineWidth = 3;
-    ctx.stroke();
-
-    // Text
-    if(Math.abs(Math.cos(angle)) > 0.3) {
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 32px Be Vietnam Pro';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(face==='S'?'S':'N', 0, 0);
-      ctx.font = '11px Be Vietnam Pro';
-      ctx.fillStyle = 'rgba(255,255,255,0.8)';
-      ctx.fillText(face==='S'?'SẤP':'NGỬA', 0, 22);
-    }
-    ctx.restore();
-  }
-
-  function drawIdle() {
-    drawCoin('?', 1, 0);
-    const cx=80, cy=80, R=60;
-    ctx.clearRect(0,0,160,160);
-    // Shadow
-    ctx.beginPath();
-    ctx.ellipse(cx, cy+8, R, 12, 0, 0, Math.PI*2);
-    ctx.fillStyle='rgba(0,0,0,0.1)';
-    ctx.fill();
-    // Coin
-    const grad=ctx.createRadialGradient(cx-15,cy-15,5,cx,cy,R);
-    grad.addColorStop(0,'#f1f3f9'); grad.addColorStop(1,'#849dc8');
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI*2);
-    ctx.fillStyle=grad; ctx.fill();
-    ctx.strokeStyle='#4e6da1'; ctx.lineWidth=3; ctx.stroke();
-    ctx.fillStyle='#273c61'; ctx.font='bold 24px Be Vietnam Pro';
-    ctx.textAlign='center'; ctx.textBaseline='middle';
-    ctx.fillText('?', cx, cy);
-    ctx.font='11px Be Vietnam Pro'; ctx.fillStyle='#4e6da1';
-    ctx.fillText('Nhấp để tung', cx, cy+22);
-  }
-
-  function flip() {
-    if(flipping) return;
-    flipping = true;
-    const newResult = Math.random()<0.5?'S':'N';
-    let angle = 0;
-    const duration = 700, start = performance.now();
-    function animate(now) {
-      const t = Math.min((now-start)/duration, 1);
-      angle = t * Math.PI * 4;
-      drawCoin(t<0.5?'S':'N', 1, angle);
-      if(t<1) requestAnimationFrame(animate);
-      else {
-        result = newResult;
-        drawCoin(newResult, 1, 0);
-        flipping = false;
-        // Update counts
-        total++;
-        if(newResult==='S') countS++; else countN++;
-        document.getElementById('coinS').textContent = countS;
-        document.getElementById('coinN').textContent = countN;
-        document.getElementById('coinTotal').textContent = total;
-        // History badge
-        const hist = document.getElementById('coinHistory');
-        if(hist.children.length >= 12) hist.removeChild(hist.firstChild);
-        const b = document.createElement('span');
-        b.className = `sim-badge badge-${newResult}`;
-        b.textContent = newResult;
-        hist.appendChild(b);
-      }
-    }
-    requestAnimationFrame(animate);
-  }
-
-  canvas.addEventListener('click', flip);
-  drawIdle();
-})();
 
 // ======================================================
 // 2. DICE ROLL SIMULATOR
 // ======================================================
-(function(){
-  const canvas = document.getElementById('diceCanvas');
-  const ctx = canvas.getContext('2d');
-  let rolling = false;
-  let totalRolls = 0;
-
-  const DOT_POSITIONS = {
-    1:[[0.5,0.5]],
-    2:[[0.28,0.28],[0.72,0.72]],
-    3:[[0.28,0.28],[0.5,0.5],[0.72,0.72]],
-    4:[[0.28,0.28],[0.72,0.28],[0.28,0.72],[0.72,0.72]],
-    5:[[0.28,0.28],[0.72,0.28],[0.5,0.5],[0.28,0.72],[0.72,0.72]],
-    6:[[0.28,0.25],[0.72,0.25],[0.28,0.5],[0.72,0.5],[0.28,0.75],[0.72,0.75]]
-  };
-
-  const COLORS = {
-    1:'#fdeec8',2:'#d3f8ef',3:'#f1edfa',4:'#fbe8e5',5:'#e2e9fc',6:'#f0fdfa'
-  };
-  const DOT_COLORS = {
-    1:'#94500c',2:'#0e574e',3:'#5b34a3',4:'#992e1b',5:'#103694',6:'#186359'
-  };
-
-  function drawDice(n) {
-    const W=160, H=160, pad=18, R=18;
-    ctx.clearRect(0,0,W,H);
-    // Shadow
-    ctx.beginPath();
-    ctx.roundRect(pad+4, pad+4, W-pad*2, H-pad*2, R);
-    ctx.fillStyle='rgba(0,0,0,0.15)';
-    ctx.fill();
-    // Body
-    ctx.beginPath();
-    ctx.roundRect(pad, pad, W-pad*2, H-pad*2, R);
-    const grad=ctx.createLinearGradient(pad,pad,W-pad,H-pad);
-    grad.addColorStop(0,'#ffffff');
-    grad.addColorStop(1, n ? COLORS[n] : '#f1f3f9');
-    ctx.fillStyle = grad; ctx.fill();
-    ctx.strokeStyle='#c4d1e8'; ctx.lineWidth=2; ctx.stroke();
-    // Dots or ?
-    if(!n) {
-      ctx.fillStyle='#849dc8'; ctx.font='bold 32px Be Vietnam Pro';
-      ctx.textAlign='center'; ctx.textBaseline='middle';
-      ctx.fillText('?', W/2, H/2);
-      ctx.font='11px Be Vietnam Pro'; ctx.fillStyle='#849dc8';
-      ctx.fillText('Nhấp để gieo', W/2, H/2+24);
-    } else {
-      const positions = DOT_POSITIONS[n];
-      const bx=pad, by=pad, bw=W-pad*2, bh=H-pad*2;
-      positions.forEach(([fx,fy])=>{
-        const x=bx+bw*fx, y=by+bh*fy;
-        ctx.beginPath();
-        ctx.arc(x,y,10,0,Math.PI*2);
-        ctx.fillStyle=DOT_COLORS[n]; ctx.fill();
-      });
-    }
-  }
-
-  function roll() {
-    if(rolling) return;
-    rolling = true;
-    const finalN = Math.ceil(Math.random()*6);
-    let frames = 0, maxFrames = 22;
-    function animate() {
-      frames++;
-      drawDice(Math.ceil(Math.random()*6));
-      if(frames < maxFrames) {
-        setTimeout(()=>requestAnimationFrame(animate), frames < 12 ? 40 : 80);
-      } else {
-        drawDice(finalN);
-        rolling = false;
-        totalRolls++;
-        document.getElementById('diceTotal').textContent = totalRolls;
-        // History
-        const hist = document.getElementById('diceHistory');
-        if(hist.children.length >= 12) hist.removeChild(hist.firstChild);
-        const b = document.createElement('span');
-        b.className = `sim-badge badge-${finalN}`;
-        b.textContent = finalN;
-        hist.appendChild(b);
-      }
-    }
-    requestAnimationFrame(animate);
-  }
-
-  canvas.addEventListener('click', roll);
-  drawDice(null);
-})();
 
 // ======================================================
 // 3. ACCORDION
@@ -1140,89 +799,12 @@ function toggleAccordion(headerEl) {
     content.classList.add('active');
     icon.style.transform = 'rotate(180deg)';
     icon.style.transition = 'transform .3s';
-    if(window.MathJax) MathJax.typesetPromise([content]).catch(e=>console.log(e));
+    if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([content]).catch(e=>console.log(e));
   }
 }
 
 // ======================================================
-// 4. DRAG & DROP
 // ======================================================
-const dragPool = document.getElementById('drag-pool');
-let draggedItem = null;
-let initialPoolHTML = '';
-
-window.addEventListener('DOMContentLoaded', () => {
-  initialPoolHTML = dragPool.innerHTML;
-  initializeDnD();
-});
-
-function initializeDnD() {
-  document.querySelectorAll('.draggable-item').forEach(item => {
-    item.addEventListener('dragstart', function() {
-      draggedItem = this;
-      setTimeout(()=>this.style.opacity='.4', 0);
-    });
-    item.addEventListener('dragend', function() {
-      setTimeout(()=>this.style.opacity='1', 0);
-      draggedItem = null;
-    });
-  });
-
-  document.querySelectorAll('.drop-zone').forEach(zone => {
-    const nz = zone.cloneNode(true);
-    zone.parentNode.replaceChild(nz, zone);
-    nz.addEventListener('dragover', e=>{e.preventDefault(); nz.classList.add('drag-over');});
-    nz.addEventListener('dragleave', ()=>nz.classList.remove('drag-over'));
-    nz.addEventListener('drop', function(e) {
-      e.preventDefault(); this.classList.remove('drag-over');
-      if(draggedItem) {
-        if(this.children.length>0){
-          const old=this.children[0]; old.classList.remove('in-zone'); dragPool.appendChild(old);
-        }
-        draggedItem.parentNode.removeChild(draggedItem);
-        this.appendChild(draggedItem);
-        draggedItem.classList.add('in-zone');
-        this.childNodes.forEach(n=>{if(n.nodeType===3) n.remove();});
-        if(window.MathJax) MathJax.typesetPromise([this]).catch(e=>console.log(e));
-      }
-    });
-  });
-  dragPool.addEventListener('dragover', e=>e.preventDefault());
-  dragPool.addEventListener('drop', function(e) {
-    e.preventDefault();
-    if(draggedItem){
-      draggedItem.parentNode.removeChild(draggedItem);
-      this.appendChild(draggedItem);
-      draggedItem.classList.remove('in-zone');
-    }
-  });
-}
-
-function checkDnD() {
-  let correct=0;
-  document.querySelectorAll('.drop-zone').forEach(zone=>{
-    const ans=zone.getAttribute('data-answer');
-    if(zone.children.length>0){
-      const val=zone.children[0].getAttribute('data-val');
-      if(val===ans){zone.style.borderColor='var(--success)'; zone.style.backgroundColor='#d3f8ef'; correct++;}
-      else{zone.style.borderColor='var(--danger)'; zone.style.backgroundColor='#fbe8e5';}
-    } else {zone.style.borderColor='var(--danger)'; zone.style.backgroundColor='#fbe8e5';}
-  });
-  const total=document.querySelectorAll('.drop-zone').length;
-  const fb=document.getElementById('dnd-feedback');
-  if(correct===total){fb.textContent='Tuyệt vời! Em đã phân loại đúng tất cả!'; fb.style.color='var(--success)';}
-  else{fb.textContent=`Em ghép đúng ${correct}/${total} vị trí. Hãy xem lại các ô màu đỏ nhé.`; fb.style.color='var(--danger)';}
-}
-
-function resetDnD() {
-  dragPool.innerHTML=initialPoolHTML;
-  document.querySelectorAll('.drop-zone').forEach(zone=>{
-    zone.innerHTML=''; zone.style.borderColor='var(--sky)'; zone.style.backgroundColor='#dee6f4';
-  });
-  document.getElementById('dnd-feedback').textContent='';
-  initializeDnD();
-  if(window.MathJax) MathJax.typesetPromise([dragPool]).catch(e=>console.log(e));
-}
 
 // ======================================================
 // 5. QUIZ
@@ -1328,7 +910,7 @@ quizData.forEach((item, index) => {
         explainDiv.style.borderLeftColor='var(--danger)';
       }
       explainDiv.style.display='block';
-      if(window.MathJax) MathJax.typesetPromise([explainDiv]).catch(e=>console.log(e));
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([explainDiv]).catch(e=>console.log(e));
 
       const bar = document.getElementById('quiz-score-bar');
       document.getElementById('score-correct').textContent = scoreCorrect;
@@ -1347,7 +929,7 @@ quizData.forEach((item, index) => {
 });
 
 window.addEventListener('load', ()=>{
-  if(window.MathJax) MathJax.typesetPromise().catch(e=>console.log(e));
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().catch(e=>console.log(e));
 });
 </script>
 <script>
@@ -1371,20 +953,23 @@ window.addEventListener('load', ()=>{
     ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
   addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
 
-  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
-  var chon=null;
-  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
-  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
-  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
-  document.addEventListener('click',function(e){
-    if(!e.target.closest)return;
-    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
-    if(chon&&o&&!(the&&the===chon)){dat(o);return}
-    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
-    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
-    bo();
-  });
-  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
 
   /* Mở lời giải bằng bàn phím */
   het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});

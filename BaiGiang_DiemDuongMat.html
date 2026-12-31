@@ -393,20 +393,6 @@ figure.ph figcaption {
   border: 1px solid rgba(70,116,234,.25); border-radius: 100px;
   padding: 3px 12px;
 }
-
-/* ═══════════════════════════════════════════════════
-   DRAG & DROP
-═══════════════════════════════════════════════════ */
-.dnd-area {
-  background: var(--bg); border: 2px dashed var(--border);
-  border-radius: var(--radius-sm); padding: 1.5rem; margin: 1.25rem 0;
-}
-.dnd-row {
-  display: flex; align-items: center; gap: 14px;
-  background: var(--card); padding: 11px 15px; margin-bottom: 9px;
-  border-radius: var(--radius-sm); border: 1px solid var(--border); flex-wrap: wrap;
-}
-.dnd-lbl { flex: 1; font-size: .87rem; min-width: 120px; }
 .drop-z {
   display: inline-flex; align-items: center; justify-content: center;
   min-width: 210px; min-height: 42px;
@@ -417,11 +403,6 @@ figure.ph figcaption {
 .drop-z.over { background: var(--cyan-l); transform: scale(1.02); }
 .drop-z.ok   { border-color: var(--green) !important; background: var(--green-l); }
 .drop-z.bad  { border-color: var(--red)   !important; background: var(--red-l); }
-.drag-pool {
-  display: flex; flex-wrap: wrap; gap: 9px; justify-content: center;
-  margin-top: 1.25rem; padding: 1.25rem;
-  background: var(--card); border-radius: var(--radius-sm); border: 1px solid var(--border);
-}
 .chip {
   background: var(--indigo); color: #ffffff;
   padding: 8px 15px; border-radius: 8px;
@@ -430,7 +411,6 @@ figure.ph figcaption {
 }
 .chip:hover { background: var(--indigo-m); transform: translateY(-2px); }
 .chip.dragging { opacity: .35; }
-.chip.in-zone { background: transparent; color: var(--indigo); box-shadow:none; font-size: .82rem; }
 @media(max-width: 520px) { .drop-z { min-width: 100%; } }
 
 /* ═══════════════════════════════════════════════════
@@ -529,33 +509,7 @@ figure.ph figcaption {
 .btn.primary:hover { background: #158979; }
 .btn.secondary { background: var(--border); color: var(--muted); }
 .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1.25rem; justify-content: center; }
-
-/* ═══════════════════════════════════════════════════
-   FLASHCARDS
-═══════════════════════════════════════════════════ */
-.fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 16px; margin: 1rem 0; }
 .fc { height: 155px; perspective: 800px; cursor: pointer; }
-.fc-inner {
-  position: relative; width: 100%; height: 100%;
-  transform-style: preserve-3d;
-  transition: transform .55s cubic-bezier(.4,0,.2,1);
-  border-radius: 13px;
-}
-.fc.flipped .fc-inner { transform: rotateY(180deg); }
-.fc-front, .fc-back {
-  position: absolute; inset: 0; backface-visibility: hidden;
-  -webkit-backface-visibility: hidden; border-radius: 13px;
-  display: flex; flex-direction: column; align-items: center;
-  justify-content: center; padding: 1.1rem; text-align: center;
-  box-shadow:none;
-}
-.fc-front { background: linear-gradient(var(--indigo-d),var(--indigo-d)); color: #ffffff; }
-.fc-back  { background: linear-gradient(#fef8e8,#fef8e8); border: 2px solid #f9c950; color: var(--indigo); transform: rotateY(180deg); }
-.fc-lbl { font-size: 10px; font-weight: 900; letter-spacing:0; opacity: .6; text-transform:none; margin-bottom: 6px; font-family: 'Be Vietnam Pro',sans-serif; }
-.fc-q { font-weight: 800; font-size: .88rem; line-height: 1.4; font-family: 'Be Vietnam Pro',sans-serif; }
-.fc-hint { font-size: .68rem; opacity: .45; margin-top: 9px; font-family: 'Be Vietnam Pro',sans-serif; }
-.fc-ans { font-weight: 700; font-size: .86rem; line-height: 1.5; }
-.fc-sub { font-size: .73rem; color: var(--muted); margin-top: 7px; font-style: italic; }
 
 /* ═══════════════════════════════════════════════════
    FOOTER
@@ -647,16 +601,17 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
 .bg input[type=range]{accent-color:var(--c);min-height:32px}
 
-/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
-.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
-.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
-.bg .drag-pool:empty{min-height:56px}
-.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
-.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
-.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
-.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
-.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
-.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
 
 /* Trắc nghiệm */
 .bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
@@ -698,16 +653,13 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
  .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
  .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
  .bg .btn{width:100%;margin:12px 0 0}
- .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
- .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
  .bg .pascal-container .in-zone{padding:0}
  .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bg th,.bg td{padding:9px 8px;font-size:15px}
  .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
- .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
  .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
  .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
- .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
  .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
  .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
 }
@@ -742,7 +694,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
     </div>
   </div>
 
-  <div class="g2" style="align-items:start">
+  <div>
     <div>
       <p>Trong chương trình THCS, em đã học <strong>Hình học phẳng</strong> — mọi hình đều nằm trên cùng một mặt phẳng: tam giác, hình tròn, tứ giác...</p>
       <p>Thế giới thực của chúng ta là <strong>3 chiều</strong>. Kim tự tháp Ai Cập, những tòa nhà, hộp sữa — không thứ nào mô tả được chỉ bằng một tờ giấy phẳng.</p>
@@ -753,11 +705,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
         <p style="color:var(--muted);font-size:.82rem;margin-top:5px"><em>Gợi ý: mặt bàn, mặt bảng, mặt sàn, mặt tường, mặt cửa sổ…</em></p>
       </div>
     </div>
-    <figure class="ph">
-      <img class="h240" src="https://media-cdn-v2.laodong.vn/storage/newsportal/2024/8/8/1377669/Kim-Tu-Thap.jpg"
-           alt="Kim tự tháp Giza – hình chóp tứ giác khổng lồ">
-      <figcaption>Kim tự tháp Giza – một hình chóp tứ giác khổng lồ!</figcaption>
-    </figure>
+    
   </div>
 
   <!-- 2D vs 3D comparison SVG -->
@@ -830,25 +778,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
   </div>
 
   <!-- Real-world image grid -->
-  <h3 style="margin:1.5rem 0 .8rem;font-size:1rem;color:var(--cyan)"><i class="fas fa-images"></i> Hình ảnh thực tế của mặt phẳng và hình khối</h3>
-  <div class="ga">
-    <figure class="ph">
-      <img class="h160" src="https://lamtruongphat.vn/wp-content/uploads/2023/05/06-1.jpg" alt="Mặt bàn phẳng">
-      <figcaption>Mặt bàn → hình ảnh một phần mặt phẳng</figcaption>
-    </figure>
-    <figure class="ph">
-      <img class="h160" src="https://media.istockphoto.com/id/1169664981/vi/anh/c%E1%BA%A3nh-bi%E1%BB%83n-tr%C3%AAn-kh%C3%B4ng-t%E1%BB%91i-gi%E1%BA%A3n-b%E1%BA%A7u-tr%E1%BB%9Di-u-%C3%A1m-tr%C3%AAn-m%E1%BA%B7t-n%C6%B0%E1%BB%9Bc-t%C4%A9nh-l%E1%BA%B7ng-v%C3%A0-m%E1%BB%8Bn-m%C3%A0ng.jpg?s=612x612&w=0&k=20&c=YatW76GeWTWmQ7B2UPchJGUx4kimflh0iZda_BXhOY0=" alt="Mặt hồ nước yên tĩnh">
-      <figcaption>Mặt hồ yên lặng ≈ mặt phẳng vô hạn</figcaption>
-    </figure>
-    <figure class="ph">
-      <img class="h160" src="https://nhomkinhauviet.com/wp-content/uploads/2022/09/a0_6376894115190948570.jpg" alt="Tòa nhà kiến trúc">
-      <figcaption>Mặt tường tòa nhà = mặt phẳng trong KG</figcaption>
-    </figure>
-    <figure class="ph">
-      <img class="h160" src="https://ta-img.tatinta.com/resize/1024/webp/destination/file-1754653210462.jpg" alt="Kim tự tháp kính Louvre Paris">
-      <figcaption>Kim tự tháp kính Louvre – hình chóp tứ giác hiện đại</figcaption>
-    </figure>
-  </div>
+  
 </section>
 
 <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -980,7 +910,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
         </ol>
       </div>
       <div class="tip">
-        <i class="fas fa-rotate"></i> <strong>Quan trọng:</strong> Nét đứt/liền phụ thuộc vào <em>góc nhìn</em>! Khi xoay hình, cạnh đang nét đứt có thể chuyển thành nét liền — hãy xem 3D Viewer ở Phần 7!
+        <i class="fas fa-rotate"></i> <strong>Quan trọng:</strong> Nét đứt/liền phụ thuộc vào <em>góc nhìn</em>! Khi xoay hình, cạnh đang nét đứt có thể chuyển thành nét liền — hãy xoay thử ở mục Mô hình 3D bên dưới!
       </div>
     </div>
     <!-- Hình hộp với nét đứt minh họa -->
@@ -1389,6 +1319,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
     &nbsp; 3 điểm thẳng hàng → vô số mp &nbsp;|&nbsp; 2 đường thẳng chéo nhau → không mp chung.
 	</div>
 
+</div>
 </section>
 
 <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -1531,25 +1462,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
   </div>
 
   <!-- Real-world images of pyramids -->
-  <h3 style="margin:1.5rem 0 .8rem;font-size:1rem;color:var(--orange)"><i class="fas fa-images"></i> Hình chóp trong thực tế</h3>
-  <div class="ga">
-    <figure class="ph">
-      <img class="h160" src="https://cand.com.vn/Files/Image/linhchi/2018/11/02/d2609d63-687b-479d-a957-9330a06c1584.jpg" alt="Kim tự tháp Giza">
-      <figcaption>Giza – hình chóp tứ giác cổ đại, ~2560 TCN</figcaption>
-    </figure>
-    <figure class="ph">
-      <img class="h160" src="https://images.tuyensinh247.com/picture/images_question/1715572365-p0x5.jpg" alt="Mái che giếng trời dạng hình chóp tứ giác">
-      <figcaption>Mái che giếng trời – hình chóp tứ giác trong kiến trúc</figcaption>
-    </figure>
-    <figure class="ph">
-      <img class="h160" src="https://focusasiatravel.vn/wp-content/uploads/2019/01/sapa-cat-cat-ham-rong-cap-treo-fansipan-3n2d.jpg" alt="Chóp inox đỉnh núi Fansipan">
-      <figcaption>Chóp inox đặt trên đỉnh núi Fansipan - Hình chóp tam giác</figcaption>
-    </figure>
-    <figure class="ph">
-      <img class="h160" src="https://topkid.eduall.vn/wp-content/uploads/2025/06/hinh-khoi-co-ban-2.jpg" alt="Các khối gỗ trang trí">
-      <figcaption>Các khối hình ba chiều trang trí bằng gỗ</figcaption>
-    </figure>
-  </div>
+  
 </section>
 
 <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
@@ -1657,7 +1570,7 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
     <div class="icon-box ib-wh"><i class="fas fa-vr-cardboard"></i></div>
     <div>
       <span class="card-sub" style="color:#3b5073; font-size: 0.8rem;">Phần 7 – Thí nghiệm ảo</span>
-      <h2 class="card-ttl" style="margin: 0; font-size: 1.25rem;">3D Geometry Viewer</h2>
+      <h2 class="card-ttl" style="margin: 0; font-size: 1.25rem;">Mô hình 3D: xoay để nhìn hình từ mọi phía</h2>
     </div>
   </div>
 
@@ -1713,231 +1626,9 @@ body.bg{--indigo:var(--c);--indigo-d:var(--c);--indigo-m:var(--c);}
   </div>
 </section>
 
-<!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-     PHẦN 8 – SƠ ĐỒ TƯ DUY + FLASHCARD
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
-<section class="card c-green" id="p8">
-  <div class="card-hdr">
-    <div class="icon-box ib-gr"><i class="fas fa-diagram-project"></i></div>
-    <div>
-      <span class="card-sub">Phần 8 – Ôn tập & Ghi nhớ</span>
-      <h2 class="card-ttl">Sơ đồ tư duy & Thẻ ghi nhớ</h2>
-    </div>
-  </div>
 
-  <!-- Mind map SVG -->
-  <h3 style="font-size:1rem;margin-bottom:1rem;color:var(--green)"><i class="fas fa-brain"></i> Sơ đồ tư duy toàn bài</h3>
-  <div class="svg-w">
-    <svg viewBox="0 0 780 460" xmlns="http://www.w3.org/2000/svg" style="max-width:820px;background:#f0fdfa;border-radius:12px;border:1px solid #bdf5e7">
-      <!-- Center -->
-      <ellipse cx="390" cy="230" rx="92" ry="44" fill="#158677" opacity=".9"/>
-      <text x="390" y="224" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif">Điểm, Đường thẳng</text>
-      <text x="390" y="242" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif">&amp; Mặt phẳng</text>
 
-      <!-- Branch: Mặt phẳng -->
-      <line x1="318" y1="200" x2="190" y2="95" stroke="#127467" stroke-width="2.5"/>
-      <rect x="96" y="60" width="188" height="66" rx="10" fill="#e2e9fc" stroke="#127467" stroke-width="1.5"/>
-      <text x="190" y="84" text-anchor="middle" font-size="12" font-weight="800" fill="#158979" font-family="Be Vietnam Pro,sans-serif">MẶT PHẲNG</text>
-      <text x="190" y="101" text-anchor="middle" font-size="11" fill="#127467" font-family="Be Vietnam Pro,sans-serif">Không bề dày, vô hạn</text>
-      <text x="190" y="118" text-anchor="middle" font-size="11" fill="#127467" font-family="Be Vietnam Pro,sans-serif">KH: (P),(Q),(α),(β)</text>
 
-      <!-- Branch: 6 TC -->
-      <line x1="390" y1="186" x2="390" y2="108" stroke="#835ccb" stroke-width="2.5"/>
-      <rect x="300" y="42" width="180" height="64" rx="10" fill="#f1edfa" stroke="#835ccb" stroke-width="1.5"/>
-      <text x="390" y="65" text-anchor="middle" font-size="12" font-weight="800" fill="#5b34a3" font-family="Be Vietnam Pro,sans-serif">6 TÍNH CHẤT</text>
-      <text x="390" y="83" text-anchor="middle" font-size="11" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">THỪA NHẬN</text>
-      <text x="390" y="100" text-anchor="middle" font-size="10" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">Nền tảng HH không gian</text>
-
-      <!-- Branch: Biểu diễn -->
-      <line x1="462" y1="200" x2="574" y2="95" stroke="#158677" stroke-width="2.5"/>
-      <rect x="490" y="58" width="178" height="66" rx="10" fill="#d3f8ef" stroke="#158677" stroke-width="1.5"/>
-      <text x="579" y="82" text-anchor="middle" font-size="12" font-weight="800" fill="#0e574e" font-family="Be Vietnam Pro,sans-serif">BIỂU DIỄN HÌNH</text>
-      <text x="579" y="99" text-anchor="middle" font-size="11" fill="#158677" font-family="Be Vietnam Pro,sans-serif">Nét liền: nhìn thấy</text>
-      <text x="579" y="116" text-anchor="middle" font-size="11" fill="#158677" font-family="Be Vietnam Pro,sans-serif">Nét đứt: bị khuất</text>
-
-      <!-- Branch: Xác định mp -->
-      <line x1="298" y1="230" x2="178" y2="230" stroke="#ce7011" stroke-width="2.5"/>
-      <rect x="24" y="200" width="152" height="60" rx="10" fill="#fdeec8" stroke="#ce7011" stroke-width="1.5"/>
-      <text x="100" y="224" text-anchor="middle" font-size="12" font-weight="800" fill="#af5e0e" font-family="Be Vietnam Pro,sans-serif">XÁC ĐỊNH MP</text>
-      <text x="100" y="241" text-anchor="middle" font-size="10" fill="#94500c" font-family="Be Vietnam Pro,sans-serif">3 cách xác định</text>
-      <text x="100" y="256" text-anchor="middle" font-size="10" fill="#94500c" font-family="Be Vietnam Pro,sans-serif">duy nhất 1 mp</text>
-
-      <!-- Branch: Hình chóp -->
-      <line x1="482" y1="230" x2="602" y2="230" stroke="#b6341d" stroke-width="2.5"/>
-      <rect x="604" y="198" width="162" height="62" rx="10" fill="#fbe8e5" stroke="#b6341d" stroke-width="1.5"/>
-      <text x="685" y="222" text-anchor="middle" font-size="12" font-weight="800" fill="#b9341c" font-family="Be Vietnam Pro,sans-serif">HÌNH CHÓP</text>
-      <text x="685" y="239" text-anchor="middle" font-size="11" fill="#b6341d" font-family="Be Vietnam Pro,sans-serif">S.A₁…Aₙ</text>
-      <text x="685" y="254" text-anchor="middle" font-size="10" fill="#b6341d" font-family="Be Vietnam Pro,sans-serif">n+1 mặt · 2n cạnh</text>
-
-      <!-- Branch: Tứ diện -->
-      <line x1="334" y1="265" x2="225" y2="358" stroke="#1d52d8" stroke-width="2.5"/>
-      <rect x="96" y="346" width="172" height="66" rx="10" fill="#dee6fb" stroke="#1d52d8" stroke-width="1.5"/>
-      <text x="182" y="370" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3d8a" font-family="Be Vietnam Pro,sans-serif">TỨ DIỆN ABCD</text>
-      <text x="182" y="387" text-anchor="middle" font-size="11" fill="#1d52d8" font-family="Be Vietnam Pro,sans-serif">4 đỉnh không đồng phẳng</text>
-      <text x="182" y="404" text-anchor="middle" font-size="10" fill="#1d52d8" font-family="Be Vietnam Pro,sans-serif">4 mặt · 6 cạnh</text>
-
-      <!-- Branch: Dạng bài tập -->
-      <line x1="390" y1="274" x2="390" y2="355" stroke="#835ccb" stroke-width="2.5"/>
-      <rect x="286" y="352" width="208" height="76" rx="10" fill="#f1edfa" stroke="#835ccb" stroke-width="1.5"/>
-      <text x="390" y="375" text-anchor="middle" font-size="12" font-weight="800" fill="#5b34a3" font-family="Be Vietnam Pro,sans-serif">3 DẠNG BÀI TẬP</text>
-      <text x="390" y="392" text-anchor="middle" font-size="10" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">① Tìm giao tuyến 2 mp</text>
-      <text x="390" y="408" text-anchor="middle" font-size="10" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">② 3 điểm thẳng hàng</text>
-      <text x="390" y="424" text-anchor="middle" font-size="10" fill="#835ccb" font-family="Be Vietnam Pro,sans-serif">③ Chứng minh điểm ∈ mp</text>
-
-      <!-- Branch: Giao tuyến -->
-      <line x1="446" y1="265" x2="548" y2="358" stroke="#158677" stroke-width="2.5"/>
-      <rect x="502" y="344" width="178" height="68" rx="10" fill="#d3f8ef" stroke="#158677" stroke-width="1.5"/>
-      <text x="591" y="366" text-anchor="middle" font-size="12" font-weight="800" fill="#0e574e" font-family="Be Vietnam Pro,sans-serif">GIAO TUYẾN</text>
-      <text x="591" y="383" text-anchor="middle" font-size="11" fill="#158677" font-family="Be Vietnam Pro,sans-serif">d = (P) ∩ (Q)</text>
-      <text x="591" y="400" text-anchor="middle" font-size="10" fill="#158677" font-family="Be Vietnam Pro,sans-serif">Tìm qua 2 điểm chung</text>
-    </svg>
-    <p class="svg-cap">Sơ đồ tư duy tổng quan bài "Điểm, đường thẳng và mặt phẳng trong không gian"</p>
-  </div>
-
-<!-- Thêm CSS Grid để ép bố cục 3 cột đều nhau -->
-  <style>
-    .fc-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr); /* Ép buộc chia thành đúng 3 cột */
-      gap: 16px; /* Khoảng cách giữa các thẻ */
-    }
-    
-    /* Thiết lập responsive cho màn hình nhỏ hơn */
-    @media (max-width: 900px) {
-      .fc-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 cột trên máy tính bảng */
-      }
-    }
-    
-    @media (max-width: 600px) {
-      .fc-grid {
-        grid-template-columns: 1fr; /* 1 cột trên điện thoại */
-      }
-    }
-  </style>
-
-  <!-- Flashcards -->
-  <h3 style="margin:1.75rem 0 1rem;font-size:1rem;color:var(--green)"><i class="fas fa-layer-group"></i> Thẻ ghi nhớ: 6 Tính chất thừa nhận (nhấn để lật)</h3>
-  <div class="fc-grid">
-    <div class="fc" onclick="this.classList.toggle('flipped')">
-      <div class="fc-inner">
-        <div class="fc-front"><div class="fc-lbl">TC 1</div><div class="fc-q">Qua 2 điểm phân biệt có mấy đường thẳng?</div><div class="fc-hint">Nhấn để xem ↻</div></div>
-        <div class="fc-back"><div class="fc-ans">Có <strong>một và chỉ một</strong> đường thẳng</div><div class="fc-sub">Giống hệt HH phẳng THCS</div></div>
-      </div>
-    </div>
-    <div class="fc" onclick="this.classList.toggle('flipped')">
-      <div class="fc-inner">
-        <div class="fc-front"><div class="fc-lbl">TC 2</div><div class="fc-q">Qua 3 điểm không TH có mấy mặt phẳng?</div><div class="fc-hint">Nhấn để xem ↻</div></div>
-        <div class="fc-back"><div class="fc-ans">Có <strong>một và chỉ một</strong> mặt phẳng, kí hiệu $(ABC)$</div><div class="fc-sub">3 điểm TH → vô số mp!</div></div>
-      </div>
-    </div>
-    <div class="fc" onclick="this.classList.toggle('flipped')">
-      <div class="fc-inner">
-        <div class="fc-front"><div class="fc-lbl">TC 3</div><div class="fc-q">Đường thẳng có 2 điểm ∈ mp thì sao?</div><div class="fc-hint">Nhấn để xem ↻</div></div>
-        <div class="fc-back"><div class="fc-ans">Toàn bộ đường thẳng <strong>nằm trong mp</strong>: $d \subset (P)$</div><div class="fc-sub">Cần ít nhất 2 điểm — không phải 1!</div></div>
-      </div>
-    </div>
-    <div class="fc" onclick="this.classList.toggle('flipped')">
-      <div class="fc-inner">
-        <div class="fc-front"><div class="fc-lbl">TC 4</div><div class="fc-q">Có tồn tại 4 điểm không đồng phẳng không?</div><div class="fc-hint">Nhấn để xem ↻</div></div>
-        <div class="fc-back"><div class="fc-ans">Có, <strong>luôn tồn tại</strong> 4 điểm không đồng phẳng</div><div class="fc-sub">Đảm bảo tứ diện tồn tại</div></div>
-      </div>
-    </div>
-    <div class="fc" onclick="this.classList.toggle('flipped')">
-      <div class="fc-inner">
-        <div class="fc-front"><div class="fc-lbl">TC 5</div><div class="fc-q">2 mp có điểm chung thì có bao nhiêu đt chung?</div><div class="fc-hint">Nhấn để xem ↻</div></div>
-        <div class="fc-back"><div class="fc-ans">Có <strong>đúng một giao tuyến</strong>: $d = (P) \cap (Q)$</div><div class="fc-sub">Hình ảnh: đường mép tường</div></div>
-      </div>
-    </div>
-    <div class="fc" onclick="this.classList.toggle('flipped')">
-      <div class="fc-inner">
-        <div class="fc-front"><div class="fc-lbl">TC 6</div><div class="fc-q">Trong từng mp, kết quả HH phẳng có dùng được không?</div><div class="fc-hint">Nhấn để xem ↻</div></div>
-        <div class="fc-back"><div class="fc-ans"><strong>Dùng được tất cả</strong> — Pythagoras, Thales, đồng dạng...</div><div class="fc-sub">Áp dụng trong từng mp cụ thể</div></div>
-      </div>
-    </div>
-  </div>
-  <div style="text-align:center;margin-top:1rem">
-    <button class="btn secondary" onclick="document.querySelectorAll('.fc').forEach(c=>c.classList.remove('flipped'))">
-      <i class="fas fa-undo"></i> Lật về mặt câu hỏi
-    </button>
-  </div>
-</section>
-
-<!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
-     PHẦN 9 – LUYỆN TẬP KÉO–THẢ
-▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓ -->
-<section class="card c-indigo" id="p9" style="padding: 1.2rem 1.5rem;">
-  <!-- Bổ sung CSS ép gọn bố cục (Compact layout) -->
-  <style>
-    /* Giảm khoảng cách hàng và đệm bên trong */
-    .dnd-row {
-      padding: 0.4rem 0.8rem !important; 
-      margin-bottom: 0.4rem !important;
-    }
-    /* Thu nhỏ font chữ của câu hỏi */
-    .dnd-lbl {
-      font-size: 0.9rem !important;
-      line-height: 1.3 !important;
-    }
-    /* Ép nhỏ chiều cao của ô thả chữ */
-    .drop-z {
-      min-height: 32px !important;
-      min-width: 180px !important;
-      padding: 2px 8px !important;
-    }
-    /* Gắn chặt các thẻ kéo thả lại gần nhau hơn */
-    .drag-pool {
-      gap: 6px !important;
-      margin: 0.8rem 0 !important;
-    }
-    .chip {
-      padding: 4px 12px !important;
-      font-size: 0.85rem !important;
-      margin: 0 !important;
-    }
-    /* Căn chỉnh lại nút bấm cho gọn */
-    #p9 .btn-row {
-      margin-top: 0.5rem !important;
-    }
-    #p9 .btn {
-      padding: 6px 16px !important;
-      font-size: 0.85rem !important;
-    }
-  </style>
-
-  <div class="card-hdr" style="margin-bottom: 0.5rem; padding-bottom: 0.5rem;">
-    <div class="icon-box ib-in"><i class="fas fa-puzzle-piece"></i></div>
-    <div>
-      <span class="card-sub" style="font-size: 0.8rem;">Phần 9</span>
-      <h2 class="card-ttl" style="margin: 0; font-size: 1.25rem;">Thử thách: Mảnh ghép Không gian</h2>
-    </div>
-  </div>
-  <p style="font-size: 0.9rem; margin-bottom: 0.8rem;">Kéo từng cụm từ bên dưới và thả vào ô trống phù hợp để hoàn thành các tính chất hình học không gian!</p>
-
-  <div class="dnd-area" id="dndArea" style="padding: 0.5rem;">
-    <div class="dnd-row"><span class="dnd-lbl">1. Hai mặt phẳng phân biệt có 1 điểm chung thì chúng có chung một…</span><span class="drop-z" data-ans="Giao tuyến duy nhất" id="dz0"></span></div>
-    <div class="dnd-row"><span class="dnd-lbl">2. Đường thẳng có 2 điểm phân biệt ∈ mp $(P)$ thì đường thẳng đó…</span><span class="drop-z" data-ans="Nằm trong mặt phẳng (P)" id="dz1"></span></div>
-    <div class="dnd-row"><span class="dnd-lbl">3. Để xác định duy nhất 1 mặt phẳng, điều kiện tối thiểu là cho…</span><span class="drop-z" data-ans="3 điểm không thẳng hàng" id="dz2"></span></div>
-    <div class="dnd-row"><span class="dnd-lbl">4. Hình chóp có đáy là tam giác còn được gọi là…</span><span class="drop-z" data-ans="Tứ diện" id="dz3"></span></div>
-    <div class="dnd-row"><span class="dnd-lbl">5. Tứ diện ABCD có tổng cộng bao nhiêu cạnh?</span><span class="drop-z" data-ans="6 cạnh" id="dz4"></span></div>
-
-    <div class="drag-pool" id="dndPool">
-      <div class="chip" draggable="true" data-v="Giao tuyến duy nhất">Giao tuyến duy nhất</div>
-      <div class="chip" draggable="true" data-v="Nằm trong mặt phẳng (P)">Nằm trong mặt phẳng (P)</div>
-      <div class="chip" draggable="true" data-v="3 điểm không thẳng hàng">3 điểm không thẳng hàng</div>
-      <div class="chip" draggable="true" data-v="Tứ diện">Tứ diện</div>
-      <div class="chip" draggable="true" data-v="6 cạnh">6 cạnh</div>
-      <div class="chip" draggable="true" data-v="4 cạnh">4 cạnh</div>
-      <div class="chip" draggable="true" data-v="Song song với (P)">Song song với (P)</div>
-    </div>
-
-    <div class="btn-row">
-      <button class="btn primary" onclick="checkDnD()"><i class="fas fa-check-circle"></i> Kiểm tra</button>
-      <button class="btn secondary" onclick="resetDnD()"><i class="fas fa-redo"></i> Làm lại</button>
-    </div>
-    <p id="dndFb" style="text-align:center;font-weight:700;margin-top:0.5rem;font-size:.9rem; min-height: 1.2rem;"></p>
-  </div>
-</section>
 
 <!-- ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓
      PHẦN 10 – VÍ DỤ CÓ HƯỚNG DẪN
@@ -2214,10 +1905,6 @@ function accOpen(hdr) {
     MathJax.typesetPromise([body]).catch(()=>{});
 }
 
-/* ─────────────────────────────────────────────
-   3D GEOMETRY VIEWER
-   Back-face culling + mouse/touch drag
-───────────────────────────────────────────── */
 const cvShell = document.getElementById('cvShell');
 const cv      = document.getElementById('glCanvas');
 const ctx     = cv.getContext('2d');
@@ -2474,13 +2161,7 @@ window.addEventListener('resize', resizeCanvas);
 const resObs = new ResizeObserver(resizeCanvas);
 resObs.observe(cvShell);
 
-
-/* ─────────────────────────────────────────────
-   DRAG & DROP (Giữ nguyên đoạn Drag & Drop cũ của bạn ở đây...)
-───────────────────────────────────────────── */
-// ... (code drag & drop của bạn) ...
 // ... (code quiz của bạn) ...
-
 
 /* ─────────────────────────────────────────────
    INIT (Khởi tạo khi tải trang)
@@ -2489,10 +2170,9 @@ window.addEventListener('load', () => {
   // Gọi hàm resize 1 lần ngay sau khi DOM tải xong để khung 3D dàn đều
   setTimeout(resizeCanvas, 150);
   
-  if(window.MathJax) MathJax.typesetPromise().catch(()=>{});
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise().catch(()=>{});
 });
 
-/* ---- Mouse drag ---- */
 cvShell.addEventListener('mousedown', e => {
   dragging=true; lastX=e.clientX; lastY=e.clientY;
   if(autoOn) toggleAuto();
@@ -2506,7 +2186,6 @@ window.addEventListener('mousemove', e => {
 });
 window.addEventListener('mouseup', ()=>{ dragging=false; });
 
-/* ---- Touch drag ---- */
 cvShell.addEventListener('touchstart', e=>{
   if(e.touches.length!==1) return;
   dragging=true; lastX=e.touches[0].clientX; lastY=e.touches[0].clientY;
@@ -2529,67 +2208,10 @@ cvShell.addEventListener('wheel', e=>{
   draw3D();
 },{passive:false});
 
-/* ─────────────────────────────────────────────
-   DRAG & DROP
-───────────────────────────────────────────── */
-const dndPool = document.getElementById('dndPool');
 let dragged = null;
 const placed = {};  // zoneId → value
 
-function initDnD() {
-  document.querySelectorAll('.chip').forEach(c => {
-    c.addEventListener('dragstart', ()=>{ dragged=c; c.classList.add('dragging'); });
-    c.addEventListener('dragend', ()=> c.classList.remove('dragging'));
-    c.addEventListener('touchstart', ts, {passive:true});
-    c.addEventListener('touchmove',  tm, {passive:false});
-    c.addEventListener('touchend',   te);
-  });
-  document.querySelectorAll('.drop-z').forEach(z => {
-    z.addEventListener('dragover', e=>{ e.preventDefault(); z.classList.add('over'); });
-    z.addEventListener('dragleave',  ()=> z.classList.remove('over'));
-    z.addEventListener('drop', e=>{ e.preventDefault(); z.classList.remove('over'); doDrop(z,dragged); });
-  });
-}
-
 let tEl=null, tClone=null;
-function ts(){ tEl=this; dragged=this; tClone=this.cloneNode(true); tClone.style.cssText=`position:fixed;opacity:.7;pointer-events:none;z-index:9999;width:${this.offsetWidth}px;font-size:12px`; document.body.appendChild(tClone); }
-function tm(e){ e.preventDefault(); const t=e.touches[0]; if(tClone){tClone.style.left=(t.clientX-60)+'px'; tClone.style.top=(t.clientY-22)+'px';} document.querySelectorAll('.drop-z').forEach(z=>{const r=z.getBoundingClientRect(); z.classList.toggle('over',t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom);}); }
-function te(e){ if(tClone){tClone.remove();tClone=null;} const t=e.changedTouches[0]; document.querySelectorAll('.drop-z').forEach(z=>{z.classList.remove('over');const r=z.getBoundingClientRect();if(t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom)doDrop(z,dragged);}); }
-
-function doDrop(zone, item) {
-  if(!item) return;
-  // Return old chip from this zone
-  zone.querySelectorAll('.chip').forEach(c => { c.classList.remove('in-zone'); dndPool.appendChild(c); });
-  // Remove this chip from wherever it was
-  Object.keys(placed).forEach(k => { if(placed[k]===item.dataset.v) delete placed[k]; });
-  zone.appendChild(item);
-  item.classList.add('in-zone');
-  placed[zone.id] = item.dataset.v;
-}
-
-function checkDnD() {
-  let ok=0;
-  document.querySelectorAll('.drop-z').forEach(z => {
-    z.classList.remove('ok','bad');
-    if(!placed[z.id]) return;
-    if(placed[z.id]===z.dataset.ans){ z.classList.add('ok'); ok++; } else z.classList.add('bad');
-  });
-  const fb = document.getElementById('dndFb');
-  fb.innerHTML = ok===5
-    ? '<span style="color:var(--green)">Xuất sắc! Đúng cả 5/5 — em nắm vững lý thuyết!</span>'
-    : `<span style="color:var(--red)">Đúng ${ok}/5 — xem lại ô màu đỏ nhé!</span>`;
-}
-
-function resetDnD() {
-  document.querySelectorAll('.drop-z').forEach(z => {
-    z.querySelectorAll('.chip').forEach(c => { c.classList.remove('in-zone'); dndPool.appendChild(c); });
-    z.classList.remove('ok','bad');
-  });
-  Object.keys(placed).forEach(k=>delete placed[k]);
-  document.getElementById('dndFb').innerHTML='';
-}
-
-initDnD();
 
 /* ─────────────────────────────────────────────
    QUIZ
@@ -2632,7 +2254,7 @@ QUIZ.forEach((item, qi) => {
       document.getElementById('sbT').textContent=answered;
       document.getElementById('sbFill').style.width=(correct/QUIZ.length*100)+'%';
       document.getElementById('scorebar').style.display='block';
-      if(window.MathJax) MathJax.typesetPromise([card]).catch(()=>{});
+      if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([card]).catch(()=>{});
     });
     opts.appendChild(btn);
   });
@@ -2661,20 +2283,23 @@ QUIZ.forEach((item, qi) => {
     ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
   addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
 
-  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
-  var chon=null;
-  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
-  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
-  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
-  document.addEventListener('click',function(e){
-    if(!e.target.closest)return;
-    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
-    if(chon&&o&&!(the&&the===chon)){dat(o);return}
-    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
-    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
-    bo();
-  });
-  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
 
   /* Mở lời giải bằng bàn phím */
   het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});

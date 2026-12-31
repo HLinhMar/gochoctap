@@ -192,7 +192,6 @@
             font-size: 1.25rem;
         }
 
-        /* --- Drag & Drop Scoped Container --- */
         .dnd-wrapper {
             background: #f8f9fc;
             border: 2px dashed #c4d1e8;
@@ -206,55 +205,6 @@
             line-height: 2.4;
             text-align: justify;
         }
-
-        .drop-zone {
-            display: inline-block;
-            min-width: 140px;
-            height: 40px;
-            background: #dee6f4;
-            border: 2px dashed var(--secondary);
-            border-radius: 6px;
-            vertical-align: middle;
-            margin: 0 8px;
-            padding: 0 10px;
-            text-align: center;
-            line-height: 36px;
-            font-weight: 600;
-            color: var(--primary);
-            transition: all 0.2s;
-        }
-
-        .drop-zone.drag-over {
-            background: #e2e9fc;
-            border-color: var(--secondary);
-            transform: scale(1.05);
-        }
-
-        .drag-pool {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            justify-content: center;
-            margin-top: 1.5rem;
-            padding: 1rem;
-            background: white;
-            border-radius: 8px;
-            box-shadow:none;
-        }
-
-        .draggable-item {
-            background: var(--primary);
-            color: white;
-            padding: 8px 16px;
-            border-radius: 8px;
-            cursor: grab;
-            user-select: none;
-            font-weight: 500;
-            transition: transform 0.1s;
-        }
-
-        .draggable-item:active { cursor: grabbing; transform: scale(0.95); }
-        .draggable-item.in-zone { background: transparent; color: var(--primary); padding: 0; }
 
         .btn {
             display: inline-block;
@@ -453,7 +403,6 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
 .bg .box-in{padding:16px 20px;border-radius:6px}
 .bg .sign-tbl th.col-root{color:var(--cd)}
-.bg .chip{cursor:pointer}
 
 /* Hộp, công thức, bảng */
 .bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
@@ -474,16 +423,17 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
 .bg input[type=range]{accent-color:var(--c);min-height:32px}
 
-/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
-.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
-.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
-.bg .drag-pool:empty{min-height:56px}
-.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
-.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
-.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
-.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
-.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
-.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
 
 /* Trắc nghiệm */
 .bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
@@ -525,16 +475,13 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
  .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
  .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
  .bg .btn{width:100%;margin:12px 0 0}
- .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
- .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
  .bg .pascal-container .in-zone{padding:0}
  .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bg th,.bg td{padding:9px 8px;font-size:15px}
  .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
- .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
  .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
  .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
- .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
  .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
  .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
 }
@@ -574,18 +521,10 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
             <div class="dnd-wrapper" id="dnd1">
                 <div class="dnd-sentence">
-                    <strong>Hoạt động:</strong> Phương trình $\sin x = 1$ có nghiệm đặc biệt là $x =$ <span class="drop-zone" data-answer="π/2 + k2π"></span>. Phương trình $\sin x = 0$ có nghiệm là $x =$ <span class="drop-zone" data-answer="kπ"></span>.
+                    <strong>Trường hợp đặc biệt:</strong> Phương trình $\sin x = 1$ có nghiệm đặc biệt là $x =$ $\dfrac{\pi}{2} + k2\pi $. Phương trình $\sin x = 0$ có nghiệm là $x =$ $k\pi $.
                 </div>
-                <div class="drag-pool">
-                    <div class="draggable-item" draggable="true">π/2 + k2π</div>
-                    <div class="draggable-item" draggable="true">kπ</div>
-                    <div class="draggable-item" draggable="true">−π/2 + k2π</div>
-                </div>
-                <div style="text-align: center;">
-                    <button class="btn" onclick="checkDnD('dnd1')">Kiểm tra</button>
-                    <button class="btn btn-reset" onclick="resetDnD('dnd1')">Làm lại</button>
-                    <p class="feedback" style="margin-top: 10px; font-weight: bold;"></p>
-                </div>
+                
+                
             </div>
 
             <h3 style="margin-top: 2rem; color: var(--primary);">Ví dụ phân tích:</h3>
@@ -646,18 +585,10 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
             <div class="dnd-wrapper" id="dnd2">
                 <div class="dnd-sentence">
-                    <strong>Hoạt động:</strong> Phương trình $\cos x = 1$ có nghiệm là $x =$ <span class="drop-zone" data-answer="k2π"></span>. Phương trình $\cos x = -1$ có nghiệm là $x =$ <span class="drop-zone" data-answer="π + k2π"></span>.
+                    <strong>Trường hợp đặc biệt:</strong> Phương trình $\cos x = 1$ có nghiệm là $x =$ $k2\pi $. Phương trình $\cos x = -1$ có nghiệm là $x =$ $\pi  + k2\pi $.
                 </div>
-                <div class="drag-pool">
-                    <div class="draggable-item" draggable="true">k2π</div>
-                    <div class="draggable-item" draggable="true">π + k2π</div>
-                    <div class="draggable-item" draggable="true">kπ</div>
-                </div>
-                <div style="text-align: center;">
-                    <button class="btn" onclick="checkDnD('dnd2')">Kiểm tra</button>
-                    <button class="btn btn-reset" onclick="resetDnD('dnd2')">Làm lại</button>
-                    <p class="feedback" style="margin-top: 10px; font-weight: bold;"></p>
-                </div>
+                
+                
             </div>
 
             <h3 style="margin-top: 2rem; color: var(--primary);">Ví dụ phân tích:</h3>
@@ -713,18 +644,10 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 
             <div class="dnd-wrapper" id="dnd3">
                 <div class="dnd-sentence">
-                    <strong>Hoạt động:</strong> Hàm $\tan$ và $\cot$ có chu kỳ tuần hoàn là <span class="drop-zone" data-answer="π"></span>, do đó đuôi nghiệm luôn cộng thêm <span class="drop-zone" data-answer="kπ"></span> chứ không phải $k2\pi$.
+                    <strong>Lưu ý:</strong> Hàm $\tan$ và $\cot$ có chu kỳ tuần hoàn là $\pi $, do đó đuôi nghiệm luôn cộng thêm $k\pi $ chứ không phải $k2\pi$.
                 </div>
-                <div class="drag-pool">
-                    <div class="draggable-item" draggable="true">π</div>
-                    <div class="draggable-item" draggable="true">kπ</div>
-                    <div class="draggable-item" draggable="true">2π</div>
-                </div>
-                <div style="text-align: center;">
-                    <button class="btn" onclick="checkDnD('dnd3')">Kiểm tra</button>
-                    <button class="btn btn-reset" onclick="resetDnD('dnd3')">Làm lại</button>
-                    <p class="feedback" style="margin-top: 10px; font-weight: bold;"></p>
-                </div>
+                
+                
             </div>
 
             <h3 style="margin-top: 2rem; color: var(--primary);">Ví dụ phân tích:</h3>
@@ -1023,143 +946,11 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo Chương trình Giáo dục phổ thông 2018.</p><p>Bài cùng chủ đề<a href="BaiGiangHSLG.html">Hàm số lượng giác</a></p></div></footer>
 
     <script>
-        // === LOGIC KÉO THẢ (DRAG & DROP) CHO NHIỀU VÙNG ĐỘC LẬP ===
-        let draggedItem = null;
         let sourcePool = null;
 
         // Lưu trạng thái ban đầu của các pool
-        const initialStates = {};
-
-        function initializeDnD() {
-            const wrappers = document.querySelectorAll('.dnd-wrapper');
-            
-            wrappers.forEach(wrapper => {
-                const wrapperId = wrapper.id;
-                const pool = wrapper.querySelector('.drag-pool');
-                
-                // Lưu HTML ban đầu của pool nếu chưa có
-                if (!initialStates[wrapperId]) {
-                    initialStates[wrapperId] = pool.innerHTML;
-                }
-
-                const items = wrapper.querySelectorAll('.draggable-item');
-                const zones = wrapper.querySelectorAll('.drop-zone');
-
-                // Xóa event cũ bằng cách clone node (để an toàn khi reset)
-                zones.forEach(zone => {
-                    const newZone = zone.cloneNode(true);
-                    zone.parentNode.replaceChild(newZone, zone);
-                    
-                    newZone.addEventListener('dragover', e => {
-                        e.preventDefault();
-                        newZone.classList.add('drag-over');
-                    });
-
-                    newZone.addEventListener('dragleave', () => {
-                        newZone.classList.remove('drag-over');
-                    });
-
-                    newZone.addEventListener('drop', function(e) {
-                        e.preventDefault();
-                        this.classList.remove('drag-over');
-                        
-                        // Chỉ cho phép thả từ pool cùng khu vực
-                        if (draggedItem && sourcePool === pool) {
-                            if (this.children.length > 0) {
-                                const existingItem = this.children[0];
-                                existingItem.classList.remove('in-zone');
-                                pool.appendChild(existingItem);
-                            }
-                            draggedItem.parentNode.removeChild(draggedItem);
-                            this.appendChild(draggedItem);
-                            draggedItem.classList.add('in-zone');
-                        }
-                    });
-                });
-
-                // Set event cho items (phải lấy lại node do có thể vừa render lại từ initial state)
-                wrapper.querySelectorAll('.draggable-item').forEach(item => {
-                    item.addEventListener('dragstart', function(e) {
-                        draggedItem = this;
-                        sourcePool = pool;
-                        setTimeout(() => this.style.opacity = '0.5', 0);
-                    });
-                    
-                    item.addEventListener('dragend', function() {
-                        setTimeout(() => this.style.opacity = '1', 0);
-                        draggedItem = null;
-                        sourcePool = null;
-                    });
-                });
-
-                // Cho phép thả lại về pool
-                pool.addEventListener('dragover', e => e.preventDefault());
-                pool.addEventListener('drop', function(e) {
-                    e.preventDefault();
-                    if (draggedItem && sourcePool === pool) {
-                        draggedItem.parentNode.removeChild(draggedItem);
-                        this.appendChild(draggedItem);
-                        draggedItem.classList.remove('in-zone');
-                    }
-                });
-            });
-        }
-
-        function checkDnD(wrapperId) {
-            const wrapper = document.getElementById(wrapperId);
-            const zones = wrapper.querySelectorAll('.drop-zone');
-            let correctCount = 0;
-
-            zones.forEach(zone => {
-                const answer = zone.getAttribute('data-answer');
-                if (zone.children.length > 0) {
-                    const studentAnswer = zone.children[0].innerText.trim();
-                    if (studentAnswer === answer) {
-                        zone.style.borderColor = "var(--success)";
-                        zone.style.backgroundColor = "#d3f8ef";
-                        correctCount++;
-                    } else {
-                        zone.style.borderColor = "var(--danger)";
-                        zone.style.backgroundColor = "#fbe8e5";
-                    }
-                } else {
-                    zone.style.borderColor = "var(--danger)";
-                    zone.style.backgroundColor = "#fbe8e5";
-                }
-            });
-
-            const feedback = wrapper.querySelector('.feedback');
-            if (correctCount === zones.length) {
-                feedback.innerText = "Hoàn toàn chính xác!";
-                feedback.style.color = "var(--success)";
-            } else {
-                feedback.innerText = `Đúng ${correctCount}/${zones.length} vị trí. Thử lại nhé!`;
-                feedback.style.color = "var(--danger)";
-            }
-        }
-
-        function resetDnD(wrapperId) {
-            const wrapper = document.getElementById(wrapperId);
-            const pool = wrapper.querySelector('.drag-pool');
-            const zones = wrapper.querySelectorAll('.drop-zone');
-            const feedback = wrapper.querySelector('.feedback');
-
-            // Khôi phục pool
-            pool.innerHTML = initialStates[wrapperId];
-            
-            // Xóa vùng thả
-            zones.forEach(zone => {
-                zone.innerHTML = '';
-                zone.style.borderColor = "var(--secondary)";
-                zone.style.backgroundColor = "#dee6f4";
-            });
-            
-            feedback.innerText = "";
-            initializeDnD(); // Gán lại event
-        }
 
         // Khởi tạo ban đầu
-        initializeDnD();
 
         // === LOGIC ACCORDION ===
         function toggleAccordion(headerElement) {
@@ -1224,20 +1015,23 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
     ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
   addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
 
-  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
-  var chon=null;
-  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
-  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
-  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
-  document.addEventListener('click',function(e){
-    if(!e.target.closest)return;
-    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
-    if(chon&&o&&!(the&&the===chon)){dat(o);return}
-    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
-    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
-    bo();
-  });
-  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
 
   /* Mở lời giải bằng bàn phím */
   het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});

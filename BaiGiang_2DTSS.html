@@ -311,82 +311,7 @@ em { font-style: italic; }
 }
 .step-content { flex: 1; }
 
-/* =============================================
-   FLASHCARDS
-   ============================================= */
-#flashcard-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
-}
-@media (max-width: 700px) {
-  #flashcard-grid { grid-template-columns: 1fr; }
-}
-.fc-scene {
-  perspective: 1000px; height: 180px; cursor: pointer;
-}
-.fc-card {
-  width: 100%; height: 100%; position: relative;
-  transform-style: preserve-3d; transition: transform .55s ease;
-}
-.fc-scene.flipped .fc-card { transform: rotateY(180deg); }
-.fc-front, .fc-back {
-  position: absolute; inset: 0; border-radius: var(--radius-md);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  padding: 20px; text-align: center; backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  box-shadow:none;
-}
-.fc-front {
-  background: linear-gradient(var(--indigo-900),var(--indigo-900));
-  color: var(--white);
-}
-.fc-front .fc-q { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
-.fc-front .fc-hint { font-size: .78rem; opacity: .65; }
-.fc-back {
-  background: var(--green-50); border: 2px solid var(--green-100);
-  transform: rotateY(180deg);
-}
-.fc-back .fc-a { font-size: .97rem; font-weight: 600; color: var(--slate-800); }
-.fc-back .fc-label {
-  font-size: .75rem; font-weight: 800; text-transform:none;
-  letter-spacing:0; color: var(--green-600); margin-bottom: 8px;
-}
-
-/* =============================================
-   DRAG & DROP
-   ============================================= */
-#dd-chips {
-  display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;
-  min-height: 50px; padding: 12px; background: var(--slate-50);
-  border-radius: var(--radius-md); border: 2px dashed var(--slate-200);
-}
-.chip {
-  padding: 8px 18px; border-radius: 100px; cursor: grab; user-select: none;
-  font-weight: 700; font-size: .9rem; transition: transform .2s, box-shadow .2s;
-  border: 2px solid transparent;
-}
-.chip:active { cursor: grabbing; transform: scale(1.05); }
-.chip.dragging { opacity: .4; }
-.chip.c-indigo { background: var(--indigo-50);  color: var(--indigo-700);  border-color: var(--indigo-100); }
-.chip.c-cyan   { background: var(--cyan-50);    color: var(--cyan-700);    border-color: var(--cyan-100); }
-.chip.c-amber  { background: var(--amber-50);   color: var(--amber-600);   border-color: var(--amber-100); }
-.chip.c-green  { background: var(--green-50);   color: var(--green-600);   border-color: var(--green-100); }
-.chip.c-red    { background: var(--red-50);     color: var(--red-600);     border-color: var(--red-100); }
-.chip.c-neutral { background: var(--slate-100); color: var(--slate-700);   border-color: var(--slate-300); }
-
 .dd-zones { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 16px; }
-.drop-zone {
-  border: 2px dashed var(--slate-300); border-radius: var(--radius-md);
-  padding: 16px; min-height: 100px; transition: border-color .2s, background .2s;
-}
-.drop-zone.over { border-color: var(--indigo-600); background: var(--indigo-50); }
-.drop-zone .dz-label {
-  font-weight: 700; font-size: .85rem; color: var(--slate-600);
-  margin-bottom: 10px; display: flex; align-items: center; gap: 8px;
-}
-.drop-zone .dz-sub { font-size: .78rem; color: var(--slate-400); font-style: italic; margin-bottom: 8px; }
-.drop-zone.correct { border-color: var(--green-600); background: var(--green-50); }
-.drop-zone.wrong   { border-color: var(--red-600);   background: var(--red-50); }
-.drop-zone .chip   { margin-top: 4px; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -472,11 +397,6 @@ em { font-style: italic; }
   border-radius: 100px; transition: width .6s ease;
 }
 #score-bar .bar-count { font-weight: 800; color: var(--indigo-700); font-size: .95rem; white-space: nowrap; }
-
-/* =============================================
-   MINDMAP (SVG inline)
-   ============================================= */
-.mindmap-wrap { overflow-x: auto; }
 
 /* =============================================
    INTERACTIVE 3D CANVAS VIEWER
@@ -606,7 +526,6 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .box,.bg .theorem,.bg .quiz-explain{border-left:0;border-radius:6px}
 .bg .box-in{padding:16px 20px;border-radius:6px}
 .bg .sign-tbl th.col-root{color:var(--cd)}
-.bg .chip{cursor:pointer}
 
 /* Hộp, công thức, bảng */
 .bg .info-box,.bg .warning-box,.bg .note-box,.bg .warn-box,.bg .danger-box{border:0;border-radius:6px;padding:18px 22px;margin:20px 0}
@@ -627,16 +546,17 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
 .bg .btn-reset{background:#fff;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}.bg .btn-reset:hover{background:var(--ct);color:var(--cd)}
 .bg input[type=range]{accent-color:var(--c);min-height:32px}
 
-/* Thẻ kéo thả: kéo bằng chuột, hoặc chạm thẻ rồi chạm ô */
-.bg .drag-activity-container{background:none;border:0;padding:0;text-align:left}
-.bg .drag-pool{background:var(--ct);border:0;border-radius:6px;box-shadow:none;justify-content:flex-start}
-.bg .drag-pool:empty{min-height:56px}
-.bg .draggable-item{background:#fff;color:var(--muc);border:1.5px solid var(--c);border-radius:6px;font-weight:600;padding:9px 15px;box-shadow:none;transition:background .12s;-webkit-tap-highlight-color:transparent}
-.bg .draggable-item.in-zone{background:none;border:0;padding:2px 4px;color:var(--muc)}
-.bg .draggable-item.gd-chon,.bg .draggable-item.in-zone.gd-chon{background:var(--vang);border-color:var(--vang);border-radius:6px}
-.bg .drop-zone{border:2px dashed var(--c);background-color:#fff;border-radius:6px;transition:none;transform:none;height:auto;min-height:42px;cursor:pointer}
-.bg.gd-dangchon .drop-zone{background-color:#fff6dc!important;border-color:#d99a00!important}
-.gd-chi{font-size:15px;color:var(--phu);margin:18px 0 -8px}
+/* Định nghĩa, gợi ý, bảng tổng hợp */
+.bg #def-container{background:var(--ct);border:0;border-radius:6px;padding:20px 24px;margin:22px 0;font-size:17px;line-height:1.8;text-align:left}
+.bg .dnd-wrapper{background:var(--ct);border:0;border-radius:6px;padding:18px 22px;margin:20px 0}.bg .dnd-sentence{line-height:2.2;margin:0;text-align:left}
+.bg .dnd-table td{padding:14px 10px}
+.bg .intro-grid{display:block;margin:18px 0}.bg .intro-card{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;box-shadow:none;transform:none;overflow:visible}
+.bg .intro-content{display:grid;grid-template-columns:200px minmax(0,1fr);grid-gap:0 24px;padding:16px 0}.bg .intro-content h3{margin:0;font-size:18px;grid-row:1/3}.bg .intro-content p{margin:0;grid-column:2;font-size:16px}
+mjx-assistive-mml{width:1px!important;height:1px!important;overflow:hidden!important}mjx-assistive-mml mjx-container{display:none!important}
+mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:3px 0}
+.bg .concept-header>span,.bg .quiz-option>*,.bg .quiz-choice>*,.bg .formula-row>*,.bg .calc-card,.bg .tc-card{min-width:0}
+.gd-goi summary{cursor:pointer;color:var(--c);font-weight:600;padding:12px 0;min-height:44px}
+@media(max-width:640px){.bg [style*="1fr 1fr"],.bg .calc-grid,.bg .tc{grid-template-columns:minmax(0,1fr)!important}.bg .comparison-table{overflow:visible}.bg .comparison-table thead{display:none}.bg .comparison-table tbody,.bg .comparison-table tr,.bg .comparison-table td{display:block;width:100%;box-sizing:border-box}.bg .comparison-table td{padding:16px 14px}.bg .comparison-table td:before{content:attr(data-ten);display:block;font:700 19px 'Bricolage Grotesque',sans-serif;color:var(--c);margin-bottom:6px}.bg .dnd-table td,.bg .dnd-table th{padding:12px 5px;font-size:14px}.bg .quiz-choices{grid-template-columns:minmax(0,1fr)!important}.bg .keys-container{flex-wrap:wrap;padding-left:8px;padding-right:8px}.bg .key{padding:8px 11px;margin:3px}.bg .intro-content{display:block}.bg .intro-content h3{margin-bottom:4px}.bg #def-container{padding:16px}}
 
 /* Trắc nghiệm */
 .bg .quiz-question{background:none;border:0;border-top:1px solid var(--vien);border-radius:0;padding:26px 0 0;margin:0 0 26px;box-shadow:none}
@@ -678,16 +598,13 @@ body.bg{margin:0;padding:0;font:16.5px/1.7 var(--fb);color:var(--muc);background
  .bg .section-title,.bg .card-ttl,.bg .sec-title,.bg .card-head{font-size:25px}
  .bg .quiz-options{grid-template-columns:minmax(0,1fr)}
  .bg .btn{width:100%;margin:12px 0 0}
- .bg p .drop-zone,.bg .drag-activity-container .drop-zone{min-width:110px;margin:0 4px}
- .bg .pascal-container .drop-zone{width:38px;min-width:38px;height:38px;min-height:38px;margin:0 2px;padding:0}
  .bg .pascal-container .in-zone{padding:0}
  .bg table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
  .bg th,.bg td{padding:9px 8px;font-size:15px}
  .bg .concept-box{background:none!important;border:0!important;padding:0!important;margin-bottom:32px}
- .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper,.bg .drag-pool{padding:14px 12px}
+ .bg .applet-container,.bg .applet-box,.bg .dnd-wrapper{padding:14px 12px}
  .bg .info-box,.bg .note-box,.bg .warning-box,.bg .warn-box,.bg .danger-box{padding:14px 16px}
  .bg .formula-hero{padding:18px 10px}.bg .formula-hero .big-formula{font-size:1.45rem}
- .bg .numline-wrap{padding:16px 10px}.bg .numline-svg-wrap{overflow-x:auto}.bg .numline-svg-wrap svg{min-width:560px}
  .bg .viewer-layout{display:block}.bg .canvas-shell,.bg .panel3d{width:auto;max-width:100%}.bg .panel3d{margin-top:10px}
  .gd-mat{min-height:110px;max-height:130px}.gd-mat .hinh{width:96px}
 }
@@ -1217,207 +1134,11 @@ body.bg{--indigo-900:var(--c);--indigo-700:var(--c);--indigo-600:var(--c);}
     </p>
   </section>
 
-  <!-- ========================
-       SECTION 4: SƠ ĐỒ TƯ DUY
-       ======================== -->
-  <section class="card green" id="sec-mm">
-    <div class="sec-header">
-      <div class="sec-icon green"><i class="fa-solid fa-sitemap"></i></div>
-      <div>
-        <div class="sec-title">
-          <small>Tổng kết kiến thức</small>
-          Sơ đồ tư duy
-        </div>
-      </div>
-    </div>
-    <div class="mindmap-wrap">
-      <svg viewBox="0 0 880 420" width="100%" style="min-width:620px;">
-        <defs>
-          <filter id="sdw" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="rgba(0,0,0,0.20)"/>
-          </filter>
-          <linearGradient id="gc" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#2e4681"/>
-            <stop offset="100%" stop-color="#4673e5"/>
-          </linearGradient>
-          <linearGradient id="gcy" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#158979"/>
-            <stop offset="100%" stop-color="#158879"/>
-          </linearGradient>
-          <linearGradient id="ggr" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#116b5f"/>
-            <stop offset="100%" stop-color="#137d6f"/>
-          </linearGradient>
-          <linearGradient id="gam" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#94500c"/>
-            <stop offset="100%" stop-color="#f6b30a"/>
-          </linearGradient>
-          <linearGradient id="gvi" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#4b2b87"/>
-            <stop offset="100%" stop-color="#835ccb"/>
-          </linearGradient>
-        </defs>
+  
 
-        <!-- ── Kết nối chính ── -->
+  
 
-        <!-- Trung tâm → Vị trí tương đối -->
-        <path d="M 308,220 C 284,220 262,220 230,220" stroke="#158879" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.75"/>
-
-        <!-- Trung tâm → Tính chất (từ vùng trên-phải của center) -->
-        <path d="M 530,185 C 534,166 548,156 562,140" stroke="#137d6f" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.75"/>
-
-        <!-- Trung tâm → Ứng dụng (từ vùng dưới-phải của center) -->
-        <path d="M 530,255 C 534,272 548,292 562,304" stroke="#f6b30a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.75"/>
-
-        <!-- Trung tâm → Kí hiệu (xuống) -->
-        <path d="M 440,255 C 440,293 440,333 440,356" stroke="#835ccb" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0.75"/>
-
-        <!-- Vị trí → Đồng phẳng -->
-        <path d="M 155,196 C 148,177 136,163 118,144" stroke="#127467" stroke-width="1.7" fill="none" opacity="0.65"/>
-
-        <!-- Vị trí → Chéo nhau -->
-        <path d="M 155,244 C 148,268 136,296 118,308" stroke="#3861ca" stroke-width="1.7" fill="none" opacity="0.65"/>
-
-        <!-- Đồng phẳng → Trùng nhau -->
-        <path d="M 72,106 C 62,96 46,86 38,80" stroke="#ce7011" stroke-width="1.3" fill="none" opacity="0.6"/>
-        <!-- Đồng phẳng → Song song -->
-        <line x1="118" y1="106" x2="118" y2="80" stroke="#158677" stroke-width="1.3" opacity="0.6"/>
-        <!-- Đồng phẳng → Cắt nhau -->
-        <path d="M 164,106 C 174,96 190,86 198,80" stroke="#b6341d" stroke-width="1.3" fill="none" opacity="0.6"/>
-
-        <!-- Tính chất → Định lí 1, 2, 3 (từ cạnh phải của Tính chất x=716) -->
-        <path d="M 716,132 C 728,114 742,100 750,82" stroke="#137d6f" stroke-width="1.3" fill="none" opacity="0.55"/>
-        <line x1="716" y1="140" x2="750" y2="140" stroke="#137d6f" stroke-width="1.3" opacity="0.55"/>
-        <path d="M 716,148 C 728,166 742,182 750,198" stroke="#137d6f" stroke-width="1.3" fill="none" opacity="0.55"/>
-
-        <!-- Ứng dụng → Giao tuyến, Hệ quả (từ cạnh phải của Ứng dụng x=716) -->
-        <path d="M 716,296 C 728,288 740,282 750,278" stroke="#f6b30a" stroke-width="1.3" fill="none" opacity="0.55"/>
-        <path d="M 716,312 C 728,324 740,334 750,336" stroke="#f6b30a" stroke-width="1.3" fill="none" opacity="0.55"/>
-
-        <!-- ── Lá (level 3) ── -->
-        <rect x="4" y="52" width="68" height="30" rx="8" fill="#fdeec8" stroke="#ce7011" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="38" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#94500c" font-family="Be Vietnam Pro,sans-serif">Trùng nhau (≡)</text>
-
-        <rect x="84" y="52" width="68" height="30" rx="8" fill="#d3f8ef" stroke="#158677" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="118" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0e574e" font-family="Be Vietnam Pro,sans-serif">Song song (∥)</text>
-
-        <rect x="164" y="52" width="68" height="30" rx="8" fill="#fbe8e5" stroke="#b6341d" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="198" y="71" text-anchor="middle" font-size="9.5" font-weight="700" fill="#992e1b" font-family="Be Vietnam Pro,sans-serif">Cắt nhau (∩)</text>
-
-        <!-- ── Định lí sub-nodes (x=750, tách xa Tính chất x=562–716) ── -->
-        <rect x="750" y="68" width="106" height="28" rx="8" fill="#d3f8ef" stroke="#158677" stroke-width="1.2" filter="url(#sdw)"/>
-        <text x="803" y="86" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0e574e" font-family="Be Vietnam Pro,sans-serif">Định lí 1 – Duy nhất</text>
-
-        <rect x="750" y="126" width="106" height="28" rx="8" fill="#d3f8ef" stroke="#158677" stroke-width="1.2" filter="url(#sdw)"/>
-        <text x="803" y="144" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0e574e" font-family="Be Vietnam Pro,sans-serif">Định lí 2 – Giao tuyến</text>
-
-        <rect x="750" y="184" width="106" height="28" rx="8" fill="#d3f8ef" stroke="#158677" stroke-width="1.2" filter="url(#sdw)"/>
-        <text x="803" y="202" text-anchor="middle" font-size="9.5" font-weight="600" fill="#0e574e" font-family="Be Vietnam Pro,sans-serif">Định lí 3 – Bắc cầu</text>
-
-        <!-- ── Ứng dụng sub-nodes (x=750, tách xa Ứng dụng x=562–716) ── -->
-        <rect x="750" y="264" width="106" height="28" rx="8" fill="#fdeec8" stroke="#ce7011" stroke-width="1.2" filter="url(#sdw)"/>
-        <text x="803" y="282" text-anchor="middle" font-size="9.5" font-weight="600" fill="#94500c" font-family="Be Vietnam Pro,sans-serif">Giao tuyến mp</text>
-
-        <rect x="750" y="322" width="106" height="28" rx="8" fill="#fdeec8" stroke="#ce7011" stroke-width="1.2" filter="url(#sdw)"/>
-        <text x="803" y="340" text-anchor="middle" font-size="9.5" font-weight="600" fill="#94500c" font-family="Be Vietnam Pro,sans-serif">Hệ quả Định lí 2</text>
-
-        <!-- ── Nhánh cấp 2 ── -->
-
-        <!-- Đồng phẳng -->
-        <rect x="28" y="106" width="180" height="38" rx="10" fill="#e2e9fc" stroke="#127467" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="118" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#158979" font-family="Be Vietnam Pro,sans-serif">Đồng phẳng (3 TH)</text>
-
-        <!-- Chéo nhau -->
-        <rect x="28" y="308" width="180" height="44" rx="10" fill="#f0f4fd" stroke="#3861ca" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="118" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#2e4681" font-family="Be Vietnam Pro,sans-serif">Không đồng phẳng</text>
-        <text x="118" y="344" text-anchor="middle" font-size="10" font-weight="600" fill="#3861ca" font-family="Be Vietnam Pro,sans-serif">⟶ Chéo nhau</text>
-
-        <!-- ── Nhánh chính cấp 1 ── -->
-
-        <!-- Trái: Vị trí tương đối -->
-        <rect x="80" y="196" width="150" height="48" rx="13" fill="url(#gcy)" stroke="#d5f8ef" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="155" y="217" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif">Vị trí tương đối</text>
-        <text x="155" y="234" text-anchor="middle" font-size="9.5" fill="#e1f9f3" font-family="Be Vietnam Pro,sans-serif">hai đường thẳng</text>
-
-        <!-- Phải trên: Tính chất (dịch trái sang x=562, right edge=716, tách xa children x=750) -->
-        <rect x="562" y="116" width="154" height="48" rx="13" fill="url(#ggr)" stroke="#d3f8ef" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="639" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif">Tính chất</text>
-        <text x="639" y="154" text-anchor="middle" font-size="9.5" fill="#d3f8ef" font-family="Be Vietnam Pro,sans-serif">&amp; Định lí quan trọng</text>
-
-        <!-- Phải dưới: Ứng dụng (dịch trái sang x=562, right edge=716, tách xa children x=750) -->
-        <rect x="562" y="280" width="154" height="48" rx="13" fill="url(#gam)" stroke="#fdeec8" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="639" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif">Ứng dụng</text>
-        <text x="639" y="318" text-anchor="middle" font-size="9.5" fill="#fdeec8" font-family="Be Vietnam Pro,sans-serif">trong hình học không gian</text>
-
-        <!-- Dưới: Kí hiệu -->
-        <rect x="322" y="356" width="236" height="52" rx="13" fill="url(#gvi)" stroke="#e6ddf7" stroke-width="1.5" filter="url(#sdw)"/>
-        <text x="440" y="377" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif">Kí hiệu &amp; Tính chất bắc cầu</text>
-        <text x="440" y="397" text-anchor="middle" font-size="13" fill="#e6ddf7" font-family="Georgia,serif" font-style="italic">a ∥ b,  b ∥ c  ⟹  a ∥ c</text>
-
-        <!-- ── Trung tâm (vẽ sau cùng) ── -->
-        <!-- Vòng phát sáng ngoài -->
-        <rect x="300" y="177" width="280" height="86" rx="22" fill="none" stroke="#87a5f2" stroke-width="8" opacity="0.25"/>
-        <rect x="304" y="181" width="272" height="78" rx="20" fill="none" stroke="#abc0f6" stroke-width="3.5" opacity="0.5"/>
-        <!-- Node chính -->
-        <rect x="308" y="185" width="264" height="70" rx="18" fill="url(#gc)" stroke="#abc0f6" stroke-width="3" filter="url(#sdw)"/>
-        <text x="440" y="213" text-anchor="middle" font-size="17" font-weight="800" fill="#ffffff" font-family="Be Vietnam Pro,sans-serif" letter-spacing="0.5">Hai đường thẳng</text>
-        <text x="440" y="236" text-anchor="middle" font-size="13" font-weight="700" fill="#e3eafc" font-family="Be Vietnam Pro,sans-serif">trong không gian</text>
-      </svg>
-    </div>
-  </section>
-
-  <!-- ========================
-       SECTION 5: FLASHCARDS
-       ======================== -->
-  <section class="card" id="sec-fc" style="border-left-color:var(--cyan-600);">
-    <div class="sec-header">
-      <div class="sec-icon cyan"><i class="fa-solid fa-layer-group"></i></div>
-      <div>
-        <div class="sec-title">
-          <small>Ôn tập nhanh</small>
-          Thẻ ghi nhớ – nhấp để lật!
-        </div>
-      </div>
-    </div>
-    <p style="margin-bottom:20px; color:var(--slate-600);">Nhấp vào thẻ để lật xem đáp án. Ôn lại các khái niệm cốt lõi!</p>
-    <div id="flashcard-grid">
-      <!-- Flashcards sẽ được render bằng JS -->
-    </div>
-  </section>
-
-  <!-- ========================
-       SECTION 6: DRAG & DROP
-       ======================== -->
-  <section class="card orange" id="sec-dd">
-    <div class="sec-header">
-      <div class="sec-icon orange"><i class="fa-solid fa-hand-pointer"></i></div>
-      <div>
-        <div class="sec-title">
-          <small>Luyện tập – Kéo thả</small>
-          Ghép tính chất ứng với định nghĩa
-        </div>
-      </div>
-    </div>
-    <p style="margin-bottom:16px; color:var(--slate-600);">Kéo các kí hiệu/cụm từ vào ô đúng với vị trí tương đối tương ứng. Sau đó nhấn <strong>"Kiểm tra"</strong>.</p>
-
-    <div id="dd-chips" aria-label="Ngân hàng từ khóa cần kéo">
-      <!-- chips render bởi JS -->
-    </div>
-
-    <div class="dd-zones" id="dd-zones">
-      <!-- zones render bởi JS -->
-    </div>
-
-    <div style="display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;">
-      <button class="btn btn-primary" id="btn-check-dd">
-        <i class="fa-solid fa-check"></i> Kiểm tra
-      </button>
-      <button class="btn btn-outline" id="btn-reset-dd">
-        <i class="fa-solid fa-rotate-left"></i> Làm lại
-      </button>
-    </div>
-    <div id="dd-result" style="margin-top:14px; font-weight:700; display:none;"></div>
-  </section>
+  
 
   <!-- ========================
        SECTION 7: VÍ DỤ MẪU
@@ -1604,173 +1325,7 @@ function toggleAcc(id) {
   }
 }
 
-/* =============================================
-   FLASHCARDS DATA & RENDER
-   ============================================= */
-const flashcardData = [
-  { q: 'Hai đường thẳng chéo nhau là gì?', a: 'Hai đường thẳng KHÔNG CÙNG NẰM trong bất kỳ mặt phẳng nào (không đồng phẳng), không có điểm chung.' },
-  { q: 'Kí hiệu hai đường thẳng song song?', a: '$a \\parallel b$' },
-  { q: 'Định lí 1 (Sự tồn tại duy nhất) phát biểu gì?', a: 'Qua điểm $M$ nằm ngoài đường thẳng $d$, có DUY NHẤT một đường thẳng song song với $d$.' },
-  { q: 'Định lí 3 (Bắc cầu) phát biểu gì?', a: 'Nếu $a \\parallel c$ và $b \\parallel c$ thì $a \\parallel b$ (hai đường cùng song song với đường thứ ba thì song song nhau).' },
-  { q: 'Trong không gian, hai đường thẳng không có điểm chung thì...?', a: 'Chúng có thể SONG SONG hoặc CHÉO NHAU — không nhất thiết là song song như trong mặt phẳng!' },
-  { q: 'Có bao nhiêu mặt phẳng chứa 2 đường thẳng song song $a$ và $b$?', a: 'Có DUY NHẤT một mặt phẳng chứa $a$ và $b$, kí hiệu $mp(a,b)$.' },
-  { q: '3 giao tuyến của 3 mặt phẳng đôi một cắt nhau thì...?', a: 'Hoặc ĐỒNG QUY tại một điểm, hoặc ĐÔI MỘT SONG SONG nhau.' },
-  { q: 'Trong tứ diện ABCD, cặp cạnh nào chéo nhau?', a: 'Ba cặp: (AB, CD), (AC, BD), (AD, BC) — mỗi cặp cạnh đối (không chung đỉnh) đều chéo nhau.' }
-];
-
-const fcGrid = document.getElementById('flashcard-grid');
-flashcardData.forEach((d, i) => {
-  const scene = document.createElement('div');
-  scene.className = 'fc-scene';
-  scene.innerHTML = `
-    <div class="fc-card">
-      <div class="fc-front">
-        <div class="fc-q">${d.q}</div>
-        <div class="fc-hint"><i class="fa-solid fa-hand-pointer"></i> Nhấp để xem đáp án</div>
-      </div>
-      <div class="fc-back">
-        <div class="fc-label"><i class="fa-solid fa-check-circle"></i> Đáp án</div>
-        <div class="fc-a">${d.a}</div>
-      </div>
-    </div>`;
-  scene.addEventListener('click', () => scene.classList.toggle('flipped'));
-  fcGrid.appendChild(scene);
-});
-// Re-render MathJax for flashcards
-if (window.MathJax) MathJax.typesetPromise && MathJax.typesetPromise([fcGrid]);
-
-/* =============================================
-   DRAG & DROP
-   ============================================= */
-const ddZonesData = [
-  { id: 'dz-trung', label: 'Trùng nhau', icon: 'fa-equals', color: '#ce7011', answers: ['a ≡ b', 'Vô số điểm chung'] },
-  { id: 'dz-cat',   label: 'Cắt nhau',  icon: 'fa-xmark',  color: '#b6341d', answers: ['a ∩ b = {M}', '1 điểm chung'] },
-  { id: 'dz-song',  label: 'Song song', icon: 'fa-grip-lines', color: '#158677', answers: ['a ∥ b', 'Đồng phẳng, không điểm chung'] },
-  { id: 'dz-cheo',  label: 'Chéo nhau', icon: 'fa-cube', color: '#3861ca', answers: ['Không đồng phẳng', 'Không điểm chung, không song song'] },
-];
-const ddChipsData = [
-  { id: 'c1', text: 'a ≡ b',   zone: 'dz-trung', cls: 'c-neutral' },
-  { id: 'c2', text: 'a ∩ b = {M}', zone: 'dz-cat', cls: 'c-neutral' },
-  { id: 'c3', text: 'a ∥ b',  zone: 'dz-song', cls: 'c-neutral' },
-  { id: 'c4', text: 'Không đồng phẳng', zone: 'dz-cheo', cls: 'c-neutral' },
-  { id: 'c5', text: 'Vô số điểm chung', zone: 'dz-trung', cls: 'c-neutral' },
-  { id: 'c6', text: '1 điểm chung', zone: 'dz-cat', cls: 'c-neutral' },
-  { id: 'c7', text: 'Đồng phẳng, không điểm chung', zone: 'dz-song', cls: 'c-neutral' },
-  { id: 'c8', text: 'Không điểm chung, không song song', zone: 'dz-cheo', cls: 'c-neutral' },
-];
-
-const ddChipsEl = document.getElementById('dd-chips');
-const ddZonesEl = document.getElementById('dd-zones');
 let draggedChip = null;
-
-function shuffleArr(a) {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function renderDD() {
-  ddChipsEl.innerHTML = '';
-  ddZonesEl.innerHTML = '';
-  // Render zones
-  ddZonesData.forEach(z => {
-    const div = document.createElement('div');
-    div.className = 'drop-zone';
-    div.id = z.id;
-    div.innerHTML = `<div class="dz-label"><i class="fa-solid ${z.icon}" style="color:${z.color}"></i> ${z.label}</div>
-                     <div class="dz-sub">Kéo thả vào đây</div>`;
-    ddZonesEl.appendChild(div);
-    // Drop events
-    div.addEventListener('dragover', e => { e.preventDefault(); div.classList.add('over'); });
-    div.addEventListener('dragleave', () => div.classList.remove('over'));
-    div.addEventListener('drop', e => {
-      e.preventDefault(); div.classList.remove('over');
-      if (draggedChip) { div.appendChild(draggedChip); draggedChip.classList.remove('dragging'); draggedChip = null; }
-    });
-    // Touch drop handled by touchend
-  });
-  // Render chips (shuffled)
-  shuffleArr([...ddChipsData]).forEach(c => {
-    const chip = createChip(c);
-    ddChipsEl.appendChild(chip);
-  });
-}
-
-function createChip(c) {
-  const chip = document.createElement('div');
-  chip.className = `chip ${c.cls}`;
-  chip.id = c.id;
-  chip.textContent = c.text;
-  chip.dataset.zone = c.zone;
-  chip.draggable = true;
-  chip.addEventListener('dragstart', e => {
-    draggedChip = chip;
-    chip.classList.add('dragging');
-    e.dataTransfer.effectAllowed = 'move';
-  });
-  chip.addEventListener('dragend', () => chip.classList.remove('dragging'));
-  // Touch events
-  let touchStart = null;
-  chip.addEventListener('touchstart', e => {
-    touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    draggedChip = chip;
-    chip.style.opacity = '.5';
-  }, { passive: true });
-  chip.addEventListener('touchmove', e => {
-    e.preventDefault();
-    const t = e.touches[0];
-    chip.style.position = 'fixed';
-    chip.style.zIndex = '9999';
-    chip.style.left = (t.clientX - 60) + 'px';
-    chip.style.top  = (t.clientY - 20) + 'px';
-  }, { passive: false });
-  chip.addEventListener('touchend', e => {
-    chip.style.position = '';
-    chip.style.zIndex = '';
-    chip.style.left = '';
-    chip.style.top  = '';
-    chip.style.opacity = '1';
-    const t = e.changedTouches[0];
-    const el = document.elementFromPoint(t.clientX, t.clientY);
-    const zone = el && (el.classList.contains('drop-zone') ? el : el.closest('.drop-zone'));
-    if (zone) { zone.appendChild(chip); }
-    draggedChip = null;
-  }, { passive: true });
-  return chip;
-}
-
-function checkDD() {
-  let correct = 0; let total = 0;
-  ddZonesData.forEach(z => {
-    const zone = document.getElementById(z.id);
-    const chips = zone.querySelectorAll('.chip');
-    let zoneCorrect = chips.length > 0;
-    chips.forEach(chip => {
-      total++;
-      if (chip.dataset.zone === z.id) correct++;
-      else zoneCorrect = false;
-    });
-    zone.classList.remove('correct', 'wrong');
-    if (chips.length > 0) zone.classList.add(zoneCorrect ? 'correct' : 'wrong');
-  });
-  const res = document.getElementById('dd-result');
-  res.style.display = 'block';
-  const pct = Math.round((correct / total) * 100);
-  if (pct === 100) {
-    res.innerHTML = `<span style="color:var(--green-600)"><i class="fa-solid fa-trophy"></i> Xuất sắc! Bạn đúng tất cả ${correct}/${total} câu!</span>`;
-  } else {
-    res.innerHTML = `<span style="color:var(--amber-600)"><i class="fa-solid fa-circle-info"></i> Bạn đúng ${correct}/${total}. Hãy xem lại các ô màu đỏ!</span>`;
-  }
-}
-
-document.getElementById('btn-check-dd').addEventListener('click', checkDD);
-document.getElementById('btn-reset-dd').addEventListener('click', () => {
-  document.getElementById('dd-result').style.display = 'none';
-  renderDD();
-});
-renderDD();
 
 /* =============================================
    QUIZ DATA & RENDER
@@ -1878,7 +1433,7 @@ function renderQuiz() {
     `;
     quizContainer.appendChild(div);
   });
-  if (window.MathJax) MathJax.typesetPromise && MathJax.typesetPromise([quizContainer]);
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise && MathJax.typesetPromise([quizContainer]);
   document.getElementById('quiz-actions').style.display = 'flex';
 }
 
@@ -1899,7 +1454,7 @@ function selectOpt(qi, oi) {
   if (correct) quizScore++;
   quizAnswered++;
   updateScoreBar(quizScore, quizData.length);
-  if (window.MathJax) MathJax.typesetPromise && MathJax.typesetPromise([expEl]);
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise && MathJax.typesetPromise([expEl]);
 }
 
 let quizSectionVisible = false;
@@ -2179,20 +1734,23 @@ resizeCanvas();
     ds.forEach(function(x){if(x[0].getBoundingClientRect().top<160)d=x});ds.forEach(function(x){x[1].classList.toggle('dang',x===d)})}
   addEventListener('scroll',function(){if(!cho){cho=true;requestAnimationFrame(cuon)}},{passive:true});cuon();
 
-  /* Chạm một thẻ, rồi chạm ô trống. Dùng lại đúng các hàm kéo thả sẵn có của bài. */
-  var chon=null;
-  function bo(){if(chon)chon.classList.remove('gd-chon');chon=null;bd.classList.remove('gd-dangchon')}
-  function phat(el,ten){var e;try{e=new DragEvent(ten,{bubbles:true,cancelable:true,dataTransfer:new DataTransfer()})}catch(x){e=document.createEvent('Event');e.initEvent(ten,true,true)}el.dispatchEvent(e)}
-  function dat(o){var t=chon;bo();phat(t,'dragstart');phat(o,'drop');phat(t,'dragend')}
-  document.addEventListener('click',function(e){
-    if(!e.target.closest)return;
-    var the=e.target.closest('.draggable-item'),o=e.target.closest('.drop-zone'),kho=e.target.closest('.drag-pool');
-    if(chon&&o&&!(the&&the===chon)){dat(o);return}
-    if(the){var cu=the===chon;bo();if(!cu){chon=the;the.classList.add('gd-chon');bd.classList.add('gd-dangchon')}return}
-    if(chon&&kho&&chon.classList.contains('in-zone')){dat(kho);return}
-    bo();
-  });
-  het('.drag-pool').forEach(function(k){if(!k.querySelector('.draggable-item'))return;var p=document.createElement('p');p.className='gd-chi';p.textContent='Kéo thẻ vào ô trống, hoặc chạm vào thẻ rồi chạm vào ô.';k.parentNode.insertBefore(p,k)});
+  /* Công thức dài hơn khung (nhất là trên điện thoại): thu nhỏ vừa phải, vẫn chưa đủ thì cho trượt ngang */
+  function vua(){het('.gd-than mjx-container').forEach(function(m){
+    if(m.closest('mjx-assistive-mml'))return;var t=m.querySelector('mjx-math'),b=m.parentElement,p=m.closest('.section-card,section.card');if(!t||!p)return;
+    while(b!==p&&/^inline$|^contents$/.test(getComputedStyle(b).display))b=b.parentElement;
+    if(!b.clientWidth)return;
+    if(m.gdCo===undefined)m.gdCo=m.style.fontSize||'';
+    m.style.fontSize=m.gdCo;m.style.maxWidth='';m.classList.remove('gd-rong');
+    var c=getComputedStyle(b),q=getComputedStyle(p),trai=b.getBoundingClientRect().left+parseFloat(c.paddingLeft),
+      w=Math.min(b.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),p.getBoundingClientRect().right-parseFloat(q.paddingRight)-trai),r=w/t.getBoundingClientRect().width;
+    if(w<40||r>=1)return;
+    m.style.fontSize=(parseFloat(getComputedStyle(m).fontSize)*Math.max(.74,r*.985)).toFixed(1)+'px';
+    if(t.getBoundingClientRect().width>w){m.style.maxWidth=Math.floor(w)+'px';m.classList.add('gd-rong')}
+  })}
+  var hen;function henVua(ms){clearTimeout(hen);hen=setTimeout(vua,ms||120)}
+  addEventListener('resize',function(){henVua(200)});addEventListener('load',function(){henVua(300);setTimeout(vua,1500)});
+  document.addEventListener('click',function(){setTimeout(vua,60);setTimeout(vua,500)});
+  if(window.MutationObserver)new MutationObserver(function(){henVua()}).observe(document.querySelector('.gd-than')||bd,{childList:true,subtree:true});
 
   /* Mở lời giải bằng bàn phím */
   het('.accordion-header').forEach(function(h){h.tabIndex=0;h.setAttribute('role','button');h.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();h.click()}})});
