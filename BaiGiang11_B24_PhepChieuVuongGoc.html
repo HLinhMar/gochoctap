@@ -247,7 +247,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <p>Nếu $a$ không vuông góc với $(P)$ thì <strong>góc giữa $a$ và hình chiếu $a'$ của nó trên $(P)$</strong> được gọi là góc giữa đường thẳng $a$ và mặt phẳng <span class="kn-nw">$(P)$.</span></p>
 <p>Góc giữa đường thẳng và mặt phẳng luôn từ $0^\circ$ đến <span class="kn-nw">$90^\circ$.</span></p></div>
 <div class="kn-k kn-cy"><span class="n">Quy trình tìm góc</span><ul><li>Tìm giao điểm $A$ của đường thẳng với mặt phẳng.</li><li>Lấy một điểm $S$ khác $A$ trên đường thẳng, hạ <span class="kn-nw">$SH\perp(P)$.</span></li><li>Góc cần tìm là <span class="kn-nw">$\widehat{SAH}$.</span></li></ul></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Thay đổi chiều cao $SA$ và xem góc giữa $SC$ với mặt đáy. Đáy là hình vuông cạnh 2.</figcaption></figure>
+<figure class="kn-h" id="h1"><figcaption class="tex">Góc giữa $SC$ và mặt đáy là góc <span class="kn-nw">$SCA$,</span> tạo bởi $SC$ (đỏ) và hình chiếu $AC$ của nó (vàng).</figcaption></figure>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>Cho hình chóp $S.ABCD$ có đáy là hình vuông cạnh <span class="kn-nw">$a$,</span> $SA\perp(ABCD)$ và <span class="kn-nw">$SA=a\sqrt2$.</span> Tính góc giữa:</p>
 <p>a) $SC$ và <span class="kn-nw">$(ABCD)$.</span></p>
 <p>b) $SB$ và $(ABCD)$ (tính tan).</p>
@@ -393,7 +393,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.kh('h1',{thanh:[['h','SA',0.5,4,0.1,2.8]],d:function(p){return {A:[0,0,0],B:[0,-2,0],C:[2,-2,0],D:[2,0,0],S:[0,0,p.h]}},m:['S A B','S B C','S C D','S D A','A B C D'],th:[['S','C','d'],['A','C','v']],vg:[['S','A','C']],gc:[['S','C','A','']],xoay:-25,nang:19,noi:function(p,so){return 'tan(SCA) = SA : AC = '+so(p.h)+' : 2√2, góc giữa SC và (ABCD) ≈ <b>'+so(Math.atan(p.h/2/Math.SQRT2)*180/Math.PI,1)+'°</b>'}});
+K.kh('h1',{d:{A:[0,0,0],B:[0,-2,0],C:[2,-2,0],D:[2,0,0],S:[0,0,2.828]},m:['S A B','S B C','S C D','S D A','A B C D'],th:[['S','C','d'],['A','C','v']],vg:[['S','A','C']],gc:[['S','C','A','']],xoay:-25,nang:19});
 K.bt();
 </script>
 <script>

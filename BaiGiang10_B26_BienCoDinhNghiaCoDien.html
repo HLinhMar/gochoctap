@@ -251,7 +251,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <p>$$P(E)=\frac{n(E)}{n(\Omega)},$$</p>
 <p>trong đó $n(\Omega)$ và $n(E)$ là số phần tử của tập $\Omega$ và tập <span class="kn-nw">$E$.</span></p>
 <p>Với mọi biến cố $E$ ta có <span class="kn-nw">$0\le P(E)\le 1$,</span> <span class="kn-nw">$P(\Omega)=1$,</span> <span class="kn-nw">$P(\varnothing)=0$.</span></p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Gieo hai con xúc xắc: 36 ô là 36 kết quả đồng khả năng. Ô vàng là kết quả có tổng bằng số đã chọn.</figcaption></figure>
+<figure class="kn-h" id="h1"><figcaption class="tex">36 ô là 36 kết quả đồng khả năng, số trong ô là tổng số chấm. Tổng 7 (vàng) có 6 ô, tổng 11 (đỏ) chỉ có 2 ô.</figcaption></figure>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>Gieo hai con xúc xắc cân đối. Tính xác suất của:</p>
 <p>a) <span class="kn-nw">$E$:</span> "Tổng số chấm bằng 7".</p>
 <p>b) <span class="kn-nw">$F$:</span> "Tổng số chấm bằng 11".</p>
@@ -405,7 +405,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-.6,6.1],y:[-.5,6.6],truc:0,deu:1,cao:420,thanh:[['s','Tổng số chấm',2,12,1,7]],ve:function(g,p){var i,j,k=0;for(i=1;i<=6;i++){g.chu(i-.5,6.3,String(i));g.chu(-.3,6-i+.5,String(i));for(j=1;j<=6;j++){var t=i+j===p.s;if(t)k++;g.da([[j-1+.05,6-i+.05],[j-.05,6-i+.05],[j-.05,7-i-.05],[j-1+.05,7-i-.05]],t?'fv':'fc');if(t)g.chu(j-.5,6-i+.5,String(i+j))}}return 'n(E) = '+k+', n(Ω) = 36, P(E) = '+k+'/36 ≈ <b>'+g.so(k/36,3)+'</b>'}});
+K.dt('h1',{x:[-.6,6.1],y:[-.05,6.6],truc:0,deu:1,cao:400,ve:function(g){var i,j,t;for(i=1;i<=6;i++){g.chu(i-.5,6.3,String(i));g.chu(-.3,6.5-i,String(i));for(j=1;j<=6;j++){t=i+j;g.da([[j-.95,6.05-i],[j-.05,6.05-i],[j-.05,6.95-i],[j-.95,6.95-i]],t===7?'fv':t===11?'fd':'fm');g.chu(j-.5,6.5-i,String(t))}}}});
 K.bt();
 </script>
 <script>

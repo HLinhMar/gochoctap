@@ -240,7 +240,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <p>$$(a+b)^5=C_5^0a^5+C_5^1a^4b+C_5^2a^3b^2+C_5^3a^2b^3+C_5^4ab^4+C_5^5b^5$$</p>
 <p>$$=a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5.$$</p></div>
 <div class="kn-k kn-cy"><span class="n">Ba điều dễ nhớ</span><p>Khai triển $(a+b)^n$ có $n+1$ số hạng. Số mũ của $a$ giảm dần từ $n$ về 0, số mũ của $b$ tăng dần từ 0 lên <span class="kn-nw">$n$,</span> tổng hai số mũ luôn bằng <span class="kn-nw">$n$.</span> Các hệ số đối xứng nhau.</p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Tam giác Pascal: mỗi số ở giữa bằng tổng hai số ngay phía trên. Hàng vàng cho hệ số của <span class="kn-nw">$(a+b)^n$.</span></figcaption></figure>
+<figure class="kn-h" id="h1"><figcaption class="tex">Tam giác Pascal: mỗi số ở giữa bằng tổng hai số ngay phía trên. Hai hàng tô vàng là hệ số của $(a+b)^4$ và <span class="kn-nw">$(a+b)^5$.</span></figcaption></figure>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 1</span><p>Khai triển:</p>
 <p>a) <span class="kn-nw">$(x+2)^4$.</span></p>
 <p>b) <span class="kn-nw">$(2x-1)^5$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) Thay <span class="kn-nw">$a=x$,</span> <span class="kn-nw">$b=2$:</span></p>
@@ -389,8 +389,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-3.6,3.6],y:[-6.1,.7],truc:0,cao:330,thanh:[['n','n',0,6,1,4]],ve:function(g,p){var C=[[1]],i,j,m=['⁰','¹','²','³','⁴','⁵','⁶'],n=p.n,t=[];for(i=0;i<=6;i++){if(i)C[i]=[1];for(j=1;j<=i;j++)C[i][j]=(C[i-1][j-1])+(C[i-1][j]||0);if(i===n)g.da([[-i/2-.45,-i*.92-.4],[i/2+.45,-i*.92-.4],[i/2+.45,-i*.92+.4],[-i/2-.45,-i*.92+.4]],'fv');for(j=0;j<=i;j++)g.chu(j-i/2,-i*.92,String(C[i][j]))}
-for(j=0;j<=n;j++){var a=n-j?'a'+(n-j>1?m[n-j]:''):'',b=j?'b'+(j>1?m[j]:''):'';t.push((C[n][j]>1||n===0?C[n][j]:'')+a+b)}return '(a + b)'+m[n]+' = <b>'+t.join(' + ')+'</b>'}});
+K.dt('h1',{x:[-3,3],y:[-5.1,.6],truc:0,cao:290,ve:function(g){var C=[[1]],i,j;for(i=0;i<=5;i++){if(i)C[i]=[1];for(j=1;j<=i;j++)C[i][j]=C[i-1][j-1]+(C[i-1][j]||0);if(i>3)g.da([[-i/2-.4,-i*.92-.38],[i/2+.4,-i*.92-.38],[i/2+.4,-i*.92+.38],[-i/2-.4,-i*.92+.38]],'fv');for(j=0;j<=i;j++)g.chu(j-i/2,-i*.92,String(C[i][j]))}}});
 K.bt();
 </script>
 <script>

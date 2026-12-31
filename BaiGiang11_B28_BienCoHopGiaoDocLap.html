@@ -235,7 +235,6 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <div class="kn-k kn-hd"><span class="n">Hoạt động 1. Thích đá bóng hoặc thích cầu lông</span><p>Một tổ có 8 bạn. An, Bình, Châu, Dũng thích đá bóng. Châu, Dũng, Giang thích cầu lông. Chọn ngẫu nhiên một bạn. Những bạn nào làm cho biến cố "Bạn được chọn thích đá bóng <strong>hoặc</strong> cầu lông" xảy ra?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>An, Bình, Châu, Dũng, Giang. Đó là hợp của hai tập hợp. Châu, Dũng thích cả hai môn nhưng chỉ tính một lần.</p></div></details></div>
 <div class="kn-k kn-kt"><span class="n">Biến cố hợp</span><p>Cho $A$ và $B$ là hai biến cố. Biến cố "$A$ <strong>hoặc</strong> $B$ xảy ra" được gọi là <strong>biến cố hợp</strong> của $A$ và <span class="kn-nw">$B$,</span> kí hiệu là <span class="kn-nw">$A\cup B$.</span></p>
 <p>Biến cố hợp của $A$ và $B$ là tập con $A\cup B$ của không gian mẫu <span class="kn-nw">$\Omega$.</span></p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Chọn cách ghép để xem vùng tương ứng trên biểu đồ Ven.</figcaption></figure>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 1</span><p>Gieo một con xúc xắc. Gọi <span class="kn-nw">$A$:</span> "Số chấm là số chẵn", <span class="kn-nw">$B$:</span> "Số chấm chia hết cho 3". Viết tập hợp ứng với $A\cup B$ và phát biểu biến cố đó.</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$A=\{2;4;6\}$,</span> <span class="kn-nw">$B=\{3;6\}$.</span> <span class="kn-nw">$A\cup B=\{2;3;4;6\}$:</span> "Số chấm là số chẵn hoặc chia hết cho 3".</p></div></div>
 </div>
 <div class="section-card" id="muc-2"><h2 class="section-title">2. Biến cố giao</h2>
@@ -244,6 +243,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <p>Biến cố giao của $A$ và $B$ là tập con $A\cap B$ của không gian mẫu <span class="kn-nw">$\Omega$.</span></p></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>Gieo hai con xúc xắc. Gọi <span class="kn-nw">$E$:</span> "Tổng số chấm bằng 8", <span class="kn-nw">$F$:</span> "Có ít nhất một con ra 6 chấm". Tìm <span class="kn-nw">$EF$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$E=\{(2;6);(3;5);(4;4);(5;3);(6;2)\}$.</span> Trong đó có mặt 6 chấm: $(2;6)$ và <span class="kn-nw">$(6;2)$.</span> Vậy <span class="kn-nw">$EF=\{(2;6);(6;2)\}$.</span></p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Một hộp có 15 thẻ đánh số từ 1 đến 15. Rút một thẻ. <span class="kn-nw">$A$:</span> "Số chia hết cho 2", <span class="kn-nw">$B$:</span> "Số lớn hơn 9". Viết $AB$ và <span class="kn-nw">$A\cup B$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$A=\{2;4;6;8;10;12;14\}$,</span> <span class="kn-nw">$B=\{10;11;12;13;14;15\}$.</span> <span class="kn-nw">$AB=\{10;12;14\}$.</span> <span class="kn-nw">$A\cup B=\{2;4;6;8;10;11;12;13;14;15\}$.</span></p></div></details></div>
+<figure class="kn-h" id="h1"><figcaption class="tex">Bên trái tô <span class="kn-nw">$A\cup B$:</span> thuộc ít nhất một trong hai. Bên phải tô <span class="kn-nw">$AB$:</span> thuộc cả hai.</figcaption></figure>
 </div>
 <div class="section-card" id="muc-3"><h2 class="section-title">3. Biến cố độc lập</h2>
 
@@ -396,11 +396,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-5,5],y:[-2.9,2.9],truc:0,deu:1,cao:330,thanh:[['k','Kéo để đổi: A ∪ B, AB, chỉ A',1,3,1,1,'']],ve:function(g,p){var r=1.9,d=1.15,i,t,a=Math.acos(d/r),L=[],R=[],G=[];for(i=0;i<=40;i++){t=a+(2*Math.PI-2*a)*i/40;L.push([-d+r*Math.cos(t),r*Math.sin(t)]);t=-Math.PI+a+(2*Math.PI-2*a)*i/40;R.push([d+r*Math.cos(t),r*Math.sin(t)])}for(i=0;i<=20;i++){t=-a+2*a*i/20;G.push([-d+r*Math.cos(t),r*Math.sin(t)])}for(i=0;i<=20;i++){t=Math.PI-a+2*a*i/20;G.push([d+r*Math.cos(t),r*Math.sin(t)])}
-var tl=[];for(i=0;i<=20;i++){t=Math.PI+a-2*a*i/20;tl.push([d+r*Math.cos(t),r*Math.sin(t)])}
-if(p.k===1)g.da(L.concat(R),'fv');if(p.k===2)g.da(G,'fv');if(p.k===3)g.da(L.concat(tl),'fv');
-g.doan(-4.6,-2.6,4.6,-2.6,'m');g.doan(-4.6,2.6,4.6,2.6,'m');g.doan(-4.6,-2.6,-4.6,2.6,'m');g.doan(4.6,-2.6,4.6,2.6,'m');g.tron(-d,0,r,'c');g.tron(d,0,r,'k');g.chu(-2,0,'A',0,0,'middle');g.chu(2,0,'B',0,0,'middle');g.chu(-4.2,2.1,'Ω',0,0,'middle');
-return ['','<b>A ∪ B</b>: A xảy ra, hoặc B xảy ra, hoặc cả hai cùng xảy ra.','<b>AB</b>: A và B cùng xảy ra.','A xảy ra nhưng B không xảy ra, tức là A giao với biến cố đối của B.'][p.k]}});
+K.dt('h1',{x:[-5.2,5.2],y:[-1.7,2.2],truc:0,deu:1,cao:260,ve:function(g){function V(g,cx,r,k){var d=r*.6,a=Math.acos(.6),L=[],R=[],G=[],i,t;for(i=0;i<=40;i++){t=a+(2*Math.PI-2*a)*i/40;L.push([cx-d+r*Math.cos(t),r*Math.sin(t)]);t=-Math.PI+a+(2*Math.PI-2*a)*i/40;R.push([cx+d+r*Math.cos(t),r*Math.sin(t)])}for(i=0;i<=20;i++){t=-a+2*a*i/20;G.push([cx-d+r*Math.cos(t),r*Math.sin(t)])}for(i=0;i<=20;i++){t=Math.PI-a+2*a*i/20;G.push([cx+d+r*Math.cos(t),r*Math.sin(t)])}g.da(k?G:L.concat(R),'fv');g.tron(cx-d,0,r,'c');g.tron(cx+d,0,r,'k');g.chu(cx-r*1.05,0,'A');g.chu(cx+r*1.05,0,'B')}V(g,-2.6,1.4,0);V(g,2.6,1.4,1);g.chu(-2.6,1.85,'A ∪ B');g.chu(2.6,1.85,'AB')}});
 K.bt();
 </script>
 <script>

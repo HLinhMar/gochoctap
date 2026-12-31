@@ -250,8 +250,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <div class="kn-k kn-hd"><span class="n">Hoạt động 2. Vận tốc thay đổi nhanh hay chậm?</span><p>Một vật chuyển động thẳng với $s(t)=t^3-3t^2+9t$ (m), $t$ tính bằng giây. Tính vận tốc <span class="kn-nw">$v(t)$.</span> Trong khoảng từ $t=2$ đến <span class="kn-nw">$t=2+h$,</span> vận tốc trung bình mỗi giây tăng bao nhiêu? Cho $h$ tiến về 0.</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p><span class="kn-nw">$v(t)=3t^2-6t+9$.</span> <span class="kn-nw">$\dfrac{v(2+h)-v(2)}h=6+3h$,</span> tiến tới 6 khi <span class="kn-nw">$h\to0$.</span> Số 6 chính là <span class="kn-nw">$v'(2)=s''(2)$.</span></p></div></details></div>
 <div class="kn-k kn-kt"><span class="n">Gia tốc</span><p>Đạo hàm cấp hai $s''(t)$ là <strong>gia tốc tức thời</strong> tại thời điểm $t$ của vật chuyển động có phương trình <span class="kn-nw">$s=s(t)$:</span></p>
 <p>$$a(t)=v'(t)=s''(t).$$</p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Vật chuyển động theo <span class="kn-nw">$s(t)=t^3-6t^2+9t$.</span> Kéo $t$ để đọc cùng lúc quãng đường, vận tốc, gia tốc.</figcaption></figure>
-<div class="kn-k kn-cy"><span class="n">Đọc dấu</span><p>Khi $v$ và $a$ <strong>cùng dấu</strong> thì vật chạy nhanh dần. Khi <strong>trái dấu</strong> thì vật chạy chậm dần. Trên hình, từ $t=0$ đến $t=1$ vận tốc dương mà gia tốc âm: vật đang chậm lại.</p></div>
+<div class="kn-k kn-cy"><span class="n">Đọc dấu</span><p>Khi $v$ và $a$ <strong>cùng dấu</strong> thì vật chạy nhanh dần. Khi <strong>trái dấu</strong> thì vật chạy chậm dần. Chẳng hạn $v=6$ m/s và $a=-2$ m/s² nghĩa là vật đang tiến về phía trước nhưng chậm lại.</p></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>Một vật có phương trình chuyển động $s(t)=\dfrac13t^3-2t^2+10t$ (m).</p>
 <p>a) Tính gia tốc tại <span class="kn-nw">$t=5$.</span></p>
 <p>b) Tìm vận tốc tại thời điểm gia tốc bằng 0.</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$v(t)=t^2-4t+10$,</span> <span class="kn-nw">$a(t)=2t-4$.</span></p>
@@ -398,7 +397,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-.3,4.6],y:[-13,17],cao:400,tx:'t',ty:'',lx:1,ly:4,thanh:[['t','t',0,4.5,0.1,1]],ve:function(g,p){var t=p.t,s=t*t*t-6*t*t+9*t,v=3*t*t-12*t+9,a=6*t-12;g.doan(t,-13,t,17,'m x');g.ham(function(x){return x*x*x-6*x*x+9*x},'c',0);g.ham(function(x){return 3*x*x-12*x+9},'v',0);g.ham(function(x){return 6*x-12},'d',0);g.diem(t,s,'s','pc',10,-10);g.diem(t,v,'v','pv',10,-10);g.diem(t,a,'a','pd',10,12);return 's = <b>'+g.so(s)+'</b> m, v = s′ = <b>'+g.so(v)+'</b> m/s, a = s″ = <b>'+g.so(a)+'</b> m/s²'}});
+
 K.bt();
 </script>
 <script>

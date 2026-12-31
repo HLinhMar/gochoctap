@@ -245,7 +245,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <div class="section-card" id="muc-2"><h2 class="section-title">2. Phương trình dạng $\sqrt{ax^2+bx+c}=dx+e$</h2>
 
 <div class="kn-k kn-hd"><span class="n">Hoạt động 2. Nghiệm nào là thật?</span><p>Xét phương trình <span class="kn-nw">$\sqrt{x+1}=x-1$.</span> Bình phương hai vế được <span class="kn-nw">$x+1=(x-1)^2$.</span> Hãy giải, rồi so với hình bên dưới.</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>$x^2-3x=0$ nên $x=0$ hoặc <span class="kn-nw">$x=3$.</span> Trên hình, đường thẳng chỉ cắt nửa đường cong màu xanh tại <span class="kn-nw">$x=3$.</span> Giá trị $x=0$ là giao điểm với nhánh <span class="kn-nw">$y=-\sqrt{x+1}$,</span> nhánh này chỉ xuất hiện do phép bình phương. Vậy $x=0$ không phải nghiệm.</p></div></details></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Đường xanh: <span class="kn-nw">$y=\sqrt{x+1}$.</span> Nét đứt đỏ: <span class="kn-nw">$y=-\sqrt{x+1}$,</span> do bình phương mà có thêm. Đường đen: <span class="kn-nw">$y=x-m$.</span></figcaption></figure>
+<figure class="kn-h" id="h1"><figcaption class="tex">Đường xanh <span class="kn-nw">$y=\sqrt{x+1}$,</span> đường đen <span class="kn-nw">$y=x-1$.</span> Nét đứt đỏ là <span class="kn-nw">$y=-\sqrt{x+1}$,</span> do bình phương mà có thêm. Điểm xanh cho nghiệm <span class="kn-nw">$x=3$,</span> điểm đỏ cho $x=0$ phải loại.</figcaption></figure>
 <div class="kn-k kn-kt"><span class="n">Cách giải</span><p>Để giải phương trình <span class="kn-nw">$\sqrt{ax^2+bx+c}=dx+e$,</span> ta làm như sau:</p>
 <ul><li>Bình phương hai vế và giải phương trình nhận được.</li><li><strong>Thử lại</strong> các giá trị $x$ tìm được vào phương trình đã cho rồi kết luận nghiệm.</li></ul></div>
 <div class="kn-k kn-cy"><span class="n">Vì sao phải thử lại?</span><p>Hai số đối nhau có bình phương bằng nhau: <span class="kn-nw">$(-2)^2=2^2$.</span> Bình phương hai vế làm mất dấu, nên có thể sinh thêm nghiệm của phương trình khác. Nhanh nhất là kiểm tra vế phải <span class="kn-nw">$dx+e\ge 0$:</span> khi đó biểu thức dưới căn bằng $(dx+e)^2$ nên tự động không âm.</p></div>
@@ -389,7 +389,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-2,7],y:[-3.2,4],deu:1,cao:400,thanh:[['m','m',-2,4,0.5,1]],ve:function(g,p){var m=p.m;g.ham(function(x){return Math.sqrt(x+1)},'c',-1);g.ham(function(x){return -Math.sqrt(x+1)},'d x',-1);g.ham(function(x){return x-m},'k');var D=(2*m+1)*(2*m+1)-4*(m*m-1),t=[];if(D<0)return 'Đường thẳng không cắt đường nào: phương trình <b>vô nghiệm</b>.';[(2*m+1-Math.sqrt(D))/2,(2*m+1+Math.sqrt(D))/2].forEach(function(x,i,a){if(i&&Math.abs(x-a[0])<1e-9)return;var ok=x-m>=-1e-9;g.diem(x,x-m,'',ok?'pc':'pd');t.push('x = '+g.so(x)+(ok?' là <b>nghiệm</b>':' phải <b>loại</b>'))});return '√(x + 1) = x'+(m?(m>0?' − ':' + ')+g.so(Math.abs(m)):'')+': '+t.join(', ')+'.'}});
+K.dt('h1',{x:[-2,7],y:[-3.2,4],deu:1,cao:400,ve:function(g){g.ham(function(x){return Math.sqrt(x+1)},'c',-1);g.ham(function(x){return -Math.sqrt(x+1)},'d x',-1);g.ham(function(x){return x-1},'k');g.diem(3,2,'x = 3','pc',-10,-10);g.diem(0,-1,'x = 0','pd',12,12)}});
 K.bt();
 </script>
 <script>

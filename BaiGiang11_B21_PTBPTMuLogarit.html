@@ -239,7 +239,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <div class="kn-k kn-kt"><span class="n">Phương trình mũ cơ bản</span><p><strong>Phương trình mũ cơ bản</strong> có dạng $a^x=b$ (với <span class="kn-nw">$0&lt;a\ne1$).</span></p>
 <ul><li>Nếu $b&gt;0$ thì phương trình có nghiệm duy nhất <span class="kn-nw">$x=\log_ab$.</span></li><li>Nếu $b\le0$ thì phương trình vô nghiệm.</li></ul>
 <p><strong>Đưa về cùng cơ số:</strong> với <span class="kn-nw">$0&lt;a\ne1$,</span> <span class="kn-nw">$a^{u}=a^{v}\Leftrightarrow u=v$.</span></p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Nghiệm của $a^x=b$ là hoành độ giao điểm của đường cong và đường thẳng nằm ngang <span class="kn-nw">$y=b$.</span></figcaption></figure>
+<figure class="kn-h" id="h1"><figcaption class="tex">Đường $y=5$ cắt đồ thị $y=2^x$ tại đúng một điểm, có hoành độ <span class="kn-nw">$\log_25\approx2{,}32$.</span> Đường $y=-1$ không cắt, nên $2^x=-1$ vô nghiệm.</figcaption></figure>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 1</span><p>Giải các phương trình:</p>
 <p>a) <span class="kn-nw">$3^{2x-1}=27$.</span></p>
 <p>b) <span class="kn-nw">$5\cdot2^{x}=35$.</span></p>
@@ -421,7 +421,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-4,4],y:[-2,7],cao:380,thanh:[['a','a',0.3,3,0.1,2],['b','b',-1.5,6,0.5,4]],ve:function(g,p){var a=p.a,b=p.b;if(Math.abs(a-1)<.01)return 'Cơ số phải khác 1.';g.ham(function(x){return Math.pow(a,x)});g.doan(-5,b,5,b,'v');g.chu(3.4,b,'y = b',0,-12);if(b<=0)return 'b = '+g.so(b)+' ≤ 0: đường thẳng nằm dưới đường cong, phương trình <b>vô nghiệm</b>.';var x=Math.log(b)/Math.log(a);g.doan(x,0,x,b,'d x');g.diem(x,b,'','pk');g.diem(x,0,'','pd');return 'Nghiệm x = log<sub>'+g.so(a)+'</sub>'+g.so(b)+' ≈ <b>'+g.so(x)+'</b>'}});
+K.dt('h1',{x:[-3.6,4],y:[-2,7],cao:360,ve:function(g){var x=Math.log(5)/Math.LN2;g.ham(function(t){return Math.pow(2,t)});g.doan(-5,5,5,5,'v');g.doan(-5,-1,5,-1,'m');g.doan(x,0,x,5,'d x');g.chu(-2.6,5,'y = 5',0,-12);g.chu(3,-1,'y = −1',0,14);g.diem(x,5,'','pk');g.diem(x,0,'log₂5','pd',0,-14)}});
 K.bt();
 </script>
 <script>

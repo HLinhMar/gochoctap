@@ -247,7 +247,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <div class="kn-k kn-kt"><span class="n">Công thức cộng xác suất</span><p>Cho hai biến cố $A$ và <span class="kn-nw">$B$.</span> Khi đó</p>
 <p>$$P(A\cup B)=P(A)+P(B)-P(AB).$$</p>
 <p>Khi $A$ và $B$ xung khắc thì $P(AB)=0$ và ta gặp lại công thức ở mục 1.</p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Hai hình tròn chồng lên nhau. Phần chồng (vàng) bị cộng hai lần nên phải trừ đi một lần.</figcaption></figure>
+<figure class="kn-h" id="h1"><figcaption class="tex">Cộng $P(A)$ với $P(B)$ thì phần chồng nhau $AB$ (vàng) bị tính hai lần, nên phải trừ đi một lần.</figcaption></figure>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>Lớp 11A có 40 học sinh, trong đó 22 bạn thích bóng đá, 15 bạn thích bóng rổ, 7 bạn thích cả hai môn. Chọn ngẫu nhiên một bạn. Tính xác suất để bạn đó thích ít nhất một trong hai môn.</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Gọi <span class="kn-nw">$A$:</span> "Thích bóng đá", <span class="kn-nw">$B$:</span> "Thích bóng rổ".</p>
 <p><span class="kn-nw">$P(A\cup B)=\dfrac{22}{40}+\dfrac{15}{40}-\dfrac7{40}=\dfrac{30}{40}=0{,}75$.</span></p></div></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Biết <span class="kn-nw">$P(A)=0{,}6$,</span> <span class="kn-nw">$P(B)=0{,}5$,</span> <span class="kn-nw">$P(A\cup B)=0{,}8$.</span> Tính $P(AB)$ và <span class="kn-nw">$P(\overline A\,\overline B)$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><span class="kn-nw">$P(AB)=P(A)+P(B)-P(A\cup B)=0{,}6+0{,}5-0{,}8=0{,}3$.</span></p>
@@ -389,7 +389,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-5,5],y:[-2.8,3],truc:0,deu:1,cao:330,thanh:[['x','P(AB)',0,0.3,0.05,0.2]],ve:function(g,p){var A=.5,B=.4,ra=2.1,rb=1.9,h=p.x/.4,d=(ra+rb)*(1-h*.62)+(p.x===0?.25:0),xa=-d/2-.1,xb=d/2-.1,i,t,G=[];g.tron(xa,0,ra,'fc');g.tron(xb,0,rb,'fc');if(p.x>0){var c=(d*d+ra*ra-rb*rb)/2/d,y=Math.sqrt(Math.max(0,ra*ra-c*c)),a=Math.atan2(y,c),b=Math.atan2(y,d-c);for(i=0;i<=20;i++){t=-a+2*a*i/20;G.push([xa+ra*Math.cos(t),ra*Math.sin(t)])}for(i=0;i<=20;i++){t=Math.PI-b+2*b*i/20;G.push([xb+rb*Math.cos(t),rb*Math.sin(t)])}g.da(G,'fv')}g.tron(xa,0,ra,'c');g.tron(xb,0,rb,'k');g.chu(xa-.9,0,'A',0,0,'middle');g.chu(xb+.9,0,'B',0,0,'middle');return 'P(A) = 0,5, P(B) = 0,4: P(A ∪ B) = 0,5 + 0,4 − '+g.so(p.x)+' = <b>'+g.so(.9-p.x)+'</b>'+(p.x===0?' (xung khắc)':'')}});
+K.dt('h1',{x:[-3.4,3.4],y:[-1.7,1.7],truc:0,deu:1,cao:260,ve:function(g){function V(g,cx,r,k){var d=r*.6,a=Math.acos(.6),L=[],R=[],G=[],i,t;for(i=0;i<=40;i++){t=a+(2*Math.PI-2*a)*i/40;L.push([cx-d+r*Math.cos(t),r*Math.sin(t)]);t=-Math.PI+a+(2*Math.PI-2*a)*i/40;R.push([cx+d+r*Math.cos(t),r*Math.sin(t)])}for(i=0;i<=20;i++){t=-a+2*a*i/20;G.push([cx-d+r*Math.cos(t),r*Math.sin(t)])}for(i=0;i<=20;i++){t=Math.PI-a+2*a*i/20;G.push([cx+d+r*Math.cos(t),r*Math.sin(t)])}g.da(k?G:L.concat(R),'fv');g.tron(cx-d,0,r,'c');g.tron(cx+d,0,r,'k');g.chu(cx-r*1.05,0,'A');g.chu(cx+r*1.05,0,'B')}V(g,0,1.5,1);g.chu(0,0,'AB')}});
 K.bt();
 </script>
 <script>

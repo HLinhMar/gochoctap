@@ -244,7 +244,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <p>b) <span class="kn-nw">$P(\overline A\,\overline B)=0{,}3\cdot0{,}4=0{,}12$.</span></p>
 <p>c) Biến cố đối của "cả hai cùng trượt": <span class="kn-nw">$1-0{,}12=0{,}88$.</span> Kiểm tra bằng công thức cộng: <span class="kn-nw">$0{,}7+0{,}6-0{,}42=0{,}88$.</span></p>
 <p>d) <span class="kn-nw">$P(A\overline B)+P(\overline AB)=0{,}7\cdot0{,}4+0{,}3\cdot0{,}6=0{,}28+0{,}18=0{,}46$.</span></p></div></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Diện tích bốn ô chính là xác suất của bốn khả năng. Cả hình vuông có diện tích bằng 1.</figcaption></figure>
+<figure class="kn-h" id="h1"><figcaption class="tex">Hình vuông diện tích 1 chia theo $P(A)=0{,}7$ và <span class="kn-nw">$P(B)=0{,}6$.</span> Ô vàng là <span class="kn-nw">$AB$,</span> diện tích <span class="kn-nw">$0{,}7\cdot0{,}6=0{,}42$.</span> Ô xám là cả hai cùng trượt, <span class="kn-nw">$0{,}12$.</span></figcaption></figure>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Hai máy hoạt động độc lập. Xác suất máy I bị hỏng trong ngày là 0,1, máy II là 0,05. Tính xác suất để trong ngày cả hai máy đều chạy tốt.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$0{,}9\cdot0{,}95=0{,}855$.</span></p></div></details></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 2. Sơ đồ hình cây với xác suất</span><p>Có hai hộp. Hộp I có 4 bi đỏ và 6 bi xanh, hộp II có 7 bi đỏ và 3 bi xanh. Lấy ngẫu nhiên từ mỗi hộp một viên. Tính xác suất để hai viên cùng màu.</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Ghi xác suất lên từng nhánh của sơ đồ hình cây: hộp I cho đỏ 0,4, xanh 0,6. Hộp II cho đỏ 0,7, xanh 0,3. Dọc theo một nhánh thì nhân, giữa các nhánh khác nhau thì cộng.</p>
 <p><span class="kn-nw">$P(\text{cùng đỏ})=0{,}4\cdot0{,}7=0{,}28$.</span> <span class="kn-nw">$P(\text{cùng xanh})=0{,}6\cdot0{,}3=0{,}18$.</span></p>
@@ -388,7 +388,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-.13,1.05],y:[-.04,1.13],truc:0,deu:1,cao:400,thanh:[['a','P(A)',0,1,0.05,0.7],['b','P(B)',0,1,0.05,0.6]],ve:function(g,p){var a=p.a,b=p.b,h=function(x0,y0,x1,y1,k,t){if(x1-x0<.001||y1-y0<.001)return;g.da([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],k);if(x1-x0>.16&&y1-y0>.06)g.chu((x0+x1)/2,(y0+y1)/2,t,0,0,'middle')};h(0,1-b,a,1,'fv',g.so(a*b,4));h(a,1-b,1,1,'fc',g.so((1-a)*b,4));h(0,0,a,1-b,'fc',g.so(a*(1-b),4));h(a,0,1,1-b,'fm',g.so((1-a)*(1-b),4));g.doan(0,0,1,0,'k');g.doan(1,0,1,1,'k');g.doan(1,1,0,1,'k');g.doan(0,1,0,0,'k');g.doan(a,0,a,1,'k');g.doan(0,1-b,1,1-b,'k');if(a>.05)g.chu(a/2,1.06,'A',0,0,'middle');if(b>.05)g.chu(-.06,1-b/2,'B',0,0,'middle');return 'Cả hai: <b>'+g.so(a*b,4)+'</b>. Đúng một: <b>'+g.so(a*(1-b)+b*(1-a),4)+'</b>. Ít nhất một: <b>'+g.so(1-(1-a)*(1-b),4)+'</b>'}});
+K.dt('h1',{x:[-.2,1.05],y:[-.04,1.13],truc:0,deu:1,cao:360,ve:function(g){function h(a,b,c,d,k,t){g.da([[a,b],[c,b],[c,d],[a,d]],k);g.chu((a+c)/2,(b+d)/2,t)}h(0,.4,.7,1,'fv','0,42');h(.7,.4,1,1,'fc','0,18');h(0,0,.7,.4,'fc','0,28');h(.7,0,1,.4,'fm','0,12');g.doan(0,0,1,0,'k');g.doan(1,0,1,1,'k');g.doan(1,1,0,1,'k');g.doan(0,1,0,0,'k');g.doan(.7,0,.7,1,'k');g.doan(0,.4,1,.4,'k');g.chu(.35,1.06,'A trúng');g.chu(.85,1.06,'A trượt');g.chu(-.1,.75,'B',0,-9);g.chu(-.1,.75,'trúng',0,9);g.chu(-.1,.2,'B',0,-9);g.chu(-.1,.2,'trượt',0,9)}});
 K.bt();
 </script>
 <script>

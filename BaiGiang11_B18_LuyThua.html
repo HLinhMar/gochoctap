@@ -274,7 +274,6 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <p>b) Không dùng máy tính, so sánh $5^{2\sqrt3}$ và <span class="kn-nw">$5^{3\sqrt2}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) Tử: <span class="kn-nw">$a^{\sqrt5+1+2-\sqrt5}=a^3$.</span> Mẫu: <span class="kn-nw">$a^{(\sqrt2-1)(\sqrt2+1)}=a^{1}$.</span> Vậy <span class="kn-nw">$A=a^2$.</span></p>
 <p>b) <span class="kn-nw">$2\sqrt3=\sqrt{12}$,</span> $3\sqrt2=\sqrt{18}$ nên <span class="kn-nw">$2\sqrt3&lt;3\sqrt2$.</span> Cơ số $5&gt;1$ nên <span class="kn-nw">$5^{2\sqrt3}&lt;5^{3\sqrt2}$.</span></p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>So sánh $\left(\dfrac34\right)^{\sqrt7}$ và <span class="kn-nw">$\left(\dfrac34\right)^{\sqrt5}$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$\sqrt7&gt;\sqrt5$ nhưng cơ số $\dfrac34$ nhỏ hơn 1 nên <span class="kn-nw">$\left(\dfrac34\right)^{\sqrt7}&lt;\left(\dfrac34\right)^{\sqrt5}$.</span></p></div></details></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Các điểm chấm là $a^x$ với $x$ hữu tỉ có mẫu là <span class="kn-nw">$n$.</span> Tăng <span class="kn-nw">$n$,</span> các điểm lấp dần thành một đường liền: đó là luỹ thừa với số mũ thực.</figcaption></figure>
 </div>
 <div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
 
@@ -411,7 +410,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[-3.2,3.2],y:[-.6,6.2],cao:360,thanh:[['a','Cơ số a',0.5,3,0.5,2],['n','Mẫu số n',1,12,1,1]],ve:function(g,p){g.ham(function(x){return Math.pow(p.a,x)},'m x');for(var k=-3*p.n;k<=3*p.n;k++){var y=Math.pow(p.a,k/p.n);if(y<6.3)g.diem(k/p.n,y,'','pc')}return p.n===1?'Số mũ nguyên: chỉ có các điểm rời nhau.':'Có thêm các số mũ k/'+p.n+', ví dụ '+g.so(p.a)+'<sup>1/'+p.n+'</sup> ≈ <b>'+g.so(Math.pow(p.a,1/p.n),3)+'</b>'}});
+
 K.bt();
 </script>
 <script>

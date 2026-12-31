@@ -284,8 +284,9 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <div class="section-card" id="muc-3"><h2 class="section-title">3. Lôgarit thập phân và lôgarit tự nhiên</h2>
 
 <div class="kn-k kn-kt"><span class="n">Lôgarit thập phân</span><p>Lôgarit cơ số 10 của một số dương $M$ gọi là <strong>lôgarit thập phân</strong> của <span class="kn-nw">$M$,</span> kí hiệu $\log M$ hoặc $\lg M$ (đọc là lốc của <span class="kn-nw">$M$).</span></p></div>
-<div class="kn-k kn-hd"><span class="n">Hoạt động 4. Lãi kép tính liên tục</span><p>Gửi 1 đồng với lãi suất 100% một năm, chia thành $n$ kì thì cuối năm có $\left(1+\dfrac1n\right)^n$ đồng. Kéo thanh trượt để tăng số kì. Số tiền có tăng mãi không?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Không. Giá trị tăng chậm dần và tiến tới khoảng <span class="kn-nw">$2{,}71828$.</span> Số đó kí hiệu là <span class="kn-nw">$e$.</span></p></div></details></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Mỗi điểm là giá trị <span class="kn-nw">$\left(1+\dfrac1n\right)^n$.</span> Đường nét đứt là số <span class="kn-nw">$e$.</span></figcaption></figure>
+<div class="kn-k kn-hd"><span class="n">Hoạt động 4. Lãi kép tính liên tục</span><p>Gửi 1 đồng với lãi suất 100% một năm, chia thành $n$ kì thì cuối năm có $\left(1+\dfrac1n\right)^n$ đồng. Tính lãi càng dày thì số tiền càng tăng:</p>
+<table><tr><th>$n$</th><th>1</th><th>12</th><th>365</th><th>1 000 000</th></tr><tr><th>Cuối năm có</th><td>2</td><td>2,6130</td><td>2,7146</td><td>2,7183</td></tr></table>
+<p>Số tiền có tăng mãi không?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Không. Giá trị tăng chậm dần và tiến tới khoảng <span class="kn-nw">$2{,}71828$.</span> Số đó kí hiệu là <span class="kn-nw">$e$.</span></p></div></details></div>
 <div class="kn-k kn-kt"><span class="n">Số e và lôgarit tự nhiên</span><p>$e=\lim\limits_{n\to+\infty}\left(1+\dfrac1n\right)^n\approx2{,}71828$ là một số vô tỉ.</p>
 <p>Lôgarit cơ số $e$ của một số dương $M$ gọi là <strong>lôgarit tự nhiên</strong> của <span class="kn-nw">$M$,</span> kí hiệu $\ln M$ (đọc là lôgarit nê-pe của <span class="kn-nw">$M$).</span></p></div>
 <div class="kn-k kn-cy"><span class="n">Bấm máy</span><p>Phím <strong>log</strong> cho lôgarit thập phân, phím <strong>ln</strong> cho lôgarit tự nhiên. Muốn tính $\log_27$ mà máy không có phím cơ số tuỳ ý thì bấm $\dfrac{\log7}{\log2}$ hoặc <span class="kn-nw">$\dfrac{\ln7}{\ln2}$.</span></p></div>
@@ -430,7 +431,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[0,41],y:[1.8,2.9],cao:300,tx:'n',ty:'',lx:10,ly:.2,thanh:[['n','Số kì n',1,40,1,12]],ve:function(g,p){g.doan(0,Math.E,41,Math.E,'d x');g.chu(41,Math.E,'e',-14,-12);for(var i=1;i<=p.n;i++)g.diem(i,Math.pow(1+1/i,i),'',i===p.n?'pv':'pc');return '(1 + 1/'+p.n+')<sup>'+p.n+'</sup> ≈ <b>'+g.so(Math.pow(1+1/p.n,p.n),5)+'</b>, còn e ≈ 2,71828'}});
+
 K.bt();
 </script>
 <script>

@@ -680,43 +680,23 @@ body.bg{--primary:var(--cd);--secondary:var(--c);--bg-body:var(--ct);}
         </div>
 
         <div class="applet-container">
-            <h3 style="color: var(--primary); margin-top: 0;">Khám phá: đổi toạ độ A và B, xem vectơ thay đổi</h3>
-            <p style="text-align: justify; margin-bottom: 1.5rem;">Dùng thanh trượt để di chuyển 2 điểm $A$ và $B$. Đồ thị sẽ tự động vẽ đoạn thẳng $AB$, hiển thị toạ độ vectơ $\overrightarrow{AB}$, tính khoảng cách và tìm luôn cả toạ độ trung điểm $M$!</p>
-
-            <div class="controls-wrapper">
-                <div class="slider-group">
-                    <label style="font-weight: bold; color: #b9341c;">$x_A$: <span id="valXA">-3</span></label>
-                    <input type="range" id="sliderXA" min="-8" max="8" value="-3" step="1" oninput="updateCoordinateApplet()">
-                </div>
-                <div class="slider-group">
-                    <label style="font-weight: bold; color: #b9341c;">$y_A$: <span id="valYA">2</span></label>
-                    <input type="range" id="sliderYA" min="-8" max="8" value="2" step="1" oninput="updateCoordinateApplet()">
-                </div>
-                <div class="slider-group">
-                    <label style="font-weight: bold; color: #103694;">$x_B$: <span id="valXB">4</span></label>
-                    <input type="range" id="sliderXB" min="-8" max="8" value="4" step="1" oninput="updateCoordinateApplet()">
-                </div>
-                <div class="slider-group">
-                    <label style="font-weight: bold; color: #103694;">$y_B$: <span id="valYB">5</span></label>
-                    <input type="range" id="sliderYB" min="-8" max="8" value="5" step="1" oninput="updateCoordinateApplet()">
-                </div>
-            </div>
-
-            <canvas id="coordCanvas" width="600" height="400"></canvas>
+            <h3 style="color: var(--primary); margin-top: 0;">Vì sao lấy toạ độ ngọn trừ toạ độ gốc?</h3>
+<p style="text-align: justify; margin-bottom: 1.5rem;">Cho $A(-3;2)$ và $B(4;5)$. Đi từ $A$ đến $B$ là đi ngang sang phải $4-(-3)=7$ đơn vị, rồi đi lên $5-2=3$ đơn vị. Cặp số $(7;3)$ chính là toạ độ của $\overrightarrow{AB}$. Hai đoạn đó còn là hai cạnh góc vuông của tam giác có cạnh huyền $AB$, nên độ dài $AB$ tính bằng định lí Pythagore.</p>
+<canvas id="coordCanvas" width="600" height="400"></canvas>
 
             <div id="appletResults" style="margin-top: 15px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
                 <div class="stat-value" style="background: #f0f4fd; color: #4b2b87; border: 1px solid #d2c2f0;" id="vecAB">
                     $$\overrightarrow{AB} = (7; 3)$$
                 </div>
                 <div class="stat-value" style="background: #edfcf8; color: #116b5f; border: 1px solid #71e4c7;" id="distAB">
-                    $$|\overrightarrow{AB}| \approx 7.62$$
+                    $$AB = \sqrt{7^2+3^2} = \sqrt{58} \approx 7{,}62$$
                 </div>
                 <div class="stat-value" style="background: #fef9ec; color: #af5e0e; border: 1px solid #f9c950;" id="midM">
-                    $$M(0.5; 3.5)$$
+                    $$M(0{,}5;\ 3{,}5)$$
                 </div>
             </div>
             <div class="note-box" style="text-align: left; margin-top: 15px;">
-                <strong><i class="fa-solid fa-key"></i> Công thức ẩn phía sau:</strong>
+                <strong><i class="fa-solid fa-key"></i> Công thức tổng quát:</strong>
                 <ul>
                     <li>$\overrightarrow{AB} = (x_B - x_A; y_B - y_A)$ <em>(Lấy ngọn trừ gốc)</em></li>
                     <li>Độ dài $AB = \sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$</li>
@@ -837,38 +817,6 @@ document.addEventListener("DOMContentLoaded", function() {
 // ==========================================
 // 2. APPLET CANVAS (Hệ toạ độ)
 // ==========================================
-function updateCoordinateApplet() {
-    const xa = parseInt(document.getElementById('sliderXA').value);
-    const ya = parseInt(document.getElementById('sliderYA').value);
-    const xb = parseInt(document.getElementById('sliderXB').value);
-    const yb = parseInt(document.getElementById('sliderYB').value);
-
-    document.getElementById('valXA').textContent = xa;
-    document.getElementById('valYA').textContent = ya;
-    document.getElementById('valXB').textContent = xb;
-    document.getElementById('valYB').textContent = yb;
-
-    const vecAB_x = xb - xa;
-    const vecAB_y = yb - ya;
-    const dist = Math.sqrt(vecAB_x*vecAB_x + vecAB_y*vecAB_y);
-    const mx = (xa + xb)/2;
-    const my = (ya + yb)/2;
-
-    const vecEl = document.getElementById('vecAB');
-    const distEl = document.getElementById('distAB');
-    const midEl = document.getElementById('midM');
-
-    vecEl.innerHTML = `$$\\overrightarrow{AB} = (${vecAB_x}; ${vecAB_y})$$`;
-    distEl.innerHTML = `$$|\\overrightarrow{AB}| \\approx ${dist.toFixed(2)}$$`;
-    midEl.innerHTML = `$$M(${mx}; ${my})$$`;
-    
-    if (window.MathJax && MathJax.typesetPromise) {
-        MathJax.typesetPromise([vecEl, distEl, midEl]).catch(e => console.log(e));
-    }
-
-    drawCoordinateCanvas(xa, ya, xb, yb);
-}
-
 function drawCoordinateCanvas(xa, ya, xb, yb) {
     const canvas = document.getElementById('coordCanvas');
     if(!canvas) return;
@@ -877,9 +825,9 @@ function drawCoordinateCanvas(xa, ya, xb, yb) {
     
     ctx.clearRect(0, 0, w, h);
 
-    const scale = 20; // 1 unit = 20px
+    const scale = 50;
     const originX = w / 2;
-    const originY = h / 2;
+    const originY = h - 60;
 
     // Draw Grid
     ctx.strokeStyle = '#dee6f4';
@@ -903,7 +851,7 @@ function drawCoordinateCanvas(xa, ya, xb, yb) {
     ctx.beginPath(); ctx.moveTo(originX, 0); ctx.lineTo(originX-5, 10); ctx.lineTo(originX+5, 10); ctx.fill();
 
     ctx.fillStyle = '#273c61';
-    ctx.font = '14px Arial';
+    ctx.font = '20px Arial';
     ctx.fillText('x', w - 15, originY + 20);
     ctx.fillText('y', originX + 10, 15);
     ctx.fillText('O', originX - 15, originY + 15);
@@ -914,6 +862,14 @@ function drawCoordinateCanvas(xa, ya, xb, yb) {
 
     const pxA = getPX(xa); const pyA = getPY(ya);
     const pxB = getPX(xb); const pyB = getPY(yb);
+
+    // Hai cạnh góc vuông: đi ngang rồi đi lên
+    ctx.strokeStyle = '#c4501a'; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]);
+    ctx.beginPath(); ctx.moveTo(pxA, pyA); ctx.lineTo(pxB, pyA); ctx.lineTo(pxB, pyB); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#a63f10'; ctx.font = 'bold 20px Arial';
+    ctx.fillText('sang phải 7', pxA + 200, pyA + 26);
+    ctx.fillText('lên 3', pxB + 10, (pyA + pyB) / 2 + 6);
 
     // Draw Vector AB
     ctx.strokeStyle = '#1442b5'; // Sky Blue
@@ -935,20 +891,20 @@ function drawCoordinateCanvas(xa, ya, xb, yb) {
     // Draw Points
     ctx.fillStyle = '#de3b1e'; // Red for A
     ctx.beginPath(); ctx.arc(pxA, pyA, 5, 0, 2*Math.PI); ctx.fill();
-    ctx.fillText(`A(${xa}, ${ya})`, pxA - 20, pyA - 10);
+    ctx.fillText(`A(${xa}; ${ya})`, pxA - 90, pyA - 10);
 
-    ctx.fillStyle = '#f6b30a'; // Amber for B
+    ctx.fillStyle = '#1442b5';
     ctx.beginPath(); ctx.arc(pxB, pyB, 5, 0, 2*Math.PI); ctx.fill();
-    ctx.fillText(`B(${xb}, ${yb})`, pxB + 10, pyB - 10);
+    ctx.fillText(`B(${xb}; ${yb})`, pxB - 20, pyB - 14);
 
     // Draw Midpoint M
     const pxM = getPX((xa+xb)/2); const pyM = getPY((ya+yb)/2);
     ctx.fillStyle = '#137d6f'; // Green for M
     ctx.beginPath(); ctx.arc(pxM, pyM, 4, 0, 2*Math.PI); ctx.fill();
-    ctx.fillText('M', pxM + 8, pyM + 15);
+    ctx.fillText('M', pxM - 12, pyM - 12);
 }
 
-window.addEventListener('load', () => updateCoordinateApplet());
+window.addEventListener('load', () => drawCoordinateCanvas(-3, 2, 4, 5));
 
 // ==========================================
 // 3. ACCORDION

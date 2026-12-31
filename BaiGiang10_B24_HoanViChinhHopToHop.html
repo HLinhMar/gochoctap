@@ -258,7 +258,7 @@ mjx-assistive-mml{position:absolute!important;left:auto!important;top:auto!impor
 <p>Số các tổ hợp chập $k$ của <span class="kn-nw">$n$,</span> kí hiệu là <span class="kn-nw">$C_n^k$,</span> được tính bằng công thức</p>
 <p>$$C_n^k=\frac{A_n^k}{k!}=\frac{n!}{(n-k)!\,k!}\quad (0\le k\le n).$$</p>
 <p>Ta luôn có <span class="kn-nw">$C_n^k=C_n^{n-k}$.</span></p></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Chọn 2 trong $n$ chữ cái. Đổi thứ tự thì $AB$ thành <span class="kn-nw">$BA$:</span> chỉnh hợp đếm cả hai, tổ hợp chỉ đếm một.</figcaption></figure>
+<figure class="kn-h" id="h1"><figcaption class="tex">Chọn 2 trong 4 bạn A, B, C, D. Có thứ tự: tính cả 12 ô, đó là <span class="kn-nw">$A_4^2$.</span> Không thứ tự: $BA$ trùng với $AB$ nên chỉ tính 6 ô vàng, đó là <span class="kn-nw">$C_4^2=12:2!$.</span></figcaption></figure>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Một hộp có 7 bi đỏ và 5 bi xanh khác nhau. Có bao nhiêu cách lấy 3 viên:</p>
 <p>a) tuỳ ý?</p>
 <p>b) gồm 2 đỏ và 1 xanh?</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) $C_{12}^3=\dfrac{12\cdot 11\cdot 10}{3!}=220$ cách.</p>
@@ -411,7 +411,7 @@ var K=(function(){
   return {dt:dt,kh:kh,bt:bt,so:so};
 })();
 
-K.dt('h1',{x:[0,10],y:[0,7],truc:0,cao:300,thanh:[['n','n',2,6,1,4]],ve:function(g,p){var n=p.n,c='ABCDEF',i,j,w=10/n,h=7/n,dem=0;for(i=0;i<n;i++)for(j=0;j<n;j++){var x=j*w,y=7-(i+1)*h;if(i===j){g.da([[x+.1,y+.08],[x+w-.1,y+.08],[x+w-.1,y+h-.08],[x+.1,y+h-.08]],'fm');continue}g.da([[x+.1,y+.08],[x+w-.1,y+.08],[x+w-.1,y+h-.08],[x+.1,y+h-.08]],i<j?'fv':'fc');g.chu(x+w/2,y+h/2,c.charAt(i)+c.charAt(j));dem++}return 'Chỉnh hợp: tất cả các ô có chữ, <b>'+n+' · '+(n-1)+' = '+dem+'</b>. Tổ hợp: chỉ tính các ô vàng, <b>'+dem+' : 2! = '+dem/2+'</b>'}});
+K.dt('h1',{x:[0,8],y:[0,4.6],truc:0,cao:250,ve:function(g){var c='ABCD',i,j;for(i=0;i<4;i++)for(j=0;j<4;j++){var x=j*2,y=3.45-i*1.15,o=[[x+.08,y+.06],[x+1.92,y+.06],[x+1.92,y+1.09],[x+.08,y+1.09]];if(i===j){g.da(o,'fm');continue}g.da(o,i<j?'fv':'fc');g.chu(x+1,y+.57,c.charAt(i)+c.charAt(j))}}});
 K.bt();
 </script>
 <script>
