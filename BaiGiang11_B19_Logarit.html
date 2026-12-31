@@ -357,21 +357,19 @@ html{scroll-padding-top:58px}
 <main class="container">
 <div class="section-card" id="mo-dau"><h2 class="section-title">Mở đầu</h2>
 <p>Bác An gửi 100 triệu đồng, lãi kép 6% một năm. Sau bao nhiêu năm thì số tiền tăng gấp đôi? Cần tìm $n$ để <span class="kn-nw">$1{,}06^n=2$.</span> Ta biết cơ số, biết kết quả, và phải tìm <strong>số mũ</strong>.</p>
-<p>Phép cộng có phép trừ đi ngược lại, phép nhân có phép chia. Phép đi ngược của luỹ thừa để tìm số mũ gọi là <strong>lôgarit</strong>.</p>
 </div>
 <div class="section-card" id="muc-1"><h2 class="section-title">1. Khái niệm lôgarit</h2>
 
-<div class="kn-k kn-hd"><span class="n">Hoạt động 1. Tìm số mũ</span><p>Tìm <span class="kn-nw">$x$:</span></p>
-<p>a) <span class="kn-nw">$2^x=8$.</span></p>
-<p>b) <span class="kn-nw">$2^x=\dfrac14$.</span></p>
-<p>c) <span class="kn-nw">$2^x=\sqrt2$.</span></p>
-<p>d) Có số $x$ nào để $2^x=-4$ không?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>a) <span class="kn-nw">$x=3$.</span></p>
-<p>b) <span class="kn-nw">$x=-2$.</span></p>
-<p>c) <span class="kn-nw">$x=\dfrac12$.</span></p>
-<p>d) Không, vì $2^x&gt;0$ với mọi <span class="kn-nw">$x$.</span></p></div></details></div>
+<div class="kn-k kn-hd"><span class="n">Hoạt động 1. Tìm số mũ</span><p>Tìm số $x$ thoả mãn:</p>
+<p>a) <span class="kn-nw">$2^x=4$.</span></p>
+<p>b) <span class="kn-nw">$2^x=8$.</span></p>
+<p>c) <span class="kn-nw">$2^x=5$.</span></p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>a) <span class="kn-nw">$x=2$.</span></p>
+<p>b) <span class="kn-nw">$x=3$.</span></p>
+<p>c) $x$ nằm giữa 2 và 3, vì <span class="kn-nw">$2^2&lt;5&lt;2^3$.</span> Bấm máy thử dần được <span class="kn-nw">$x\approx2{,}32$,</span> nhưng chưa có cách viết đúng số này.</p></div></details></div>
+<div class="kn-k kn-cy"><span class="n">Cần một cách viết mới</span><p>Lớp 9, số dương có bình phương bằng 2 được viết là <span class="kn-nw">$\sqrt2$.</span> Bây giờ, số $x$ mà $2^x=5$ được viết là <span class="kn-nw">$\log_25$,</span> đọc là <strong>lôgarit cơ số 2 của 5</strong>.</p></div>
 <div class="kn-k kn-kt"><span class="n">Định nghĩa lôgarit</span><p>Cho $a$ là một số thực dương khác 1 và $M$ là một số thực dương. Số thực $\alpha$ để $a^\alpha=M$ được gọi là <strong>lôgarit cơ số $a$ của $M$</strong>, kí hiệu <span class="kn-nw">$\log_aM$:</span></p>
 <p>$$\alpha=\log_aM\Leftrightarrow a^\alpha=M.$$</p>
-<p>Không có lôgarit của số âm và số 0. Cơ số của lôgarit phải dương và khác 1.</p></div>
+<p>Không có lôgarit của số âm và số 0, vì $a^\alpha$ luôn dương. Cơ số của lôgarit phải dương và khác 1.</p></div>
 <div class="kn-k kn-cy"><span class="n">Đọc thành câu hỏi</span><p>$\log_28$ là câu trả lời cho câu hỏi: "2 mũ mấy thì bằng 8?".</p></div>
 <div class="kn-k kn-kt"><span class="n">Tính chất suy ra ngay từ định nghĩa</span><p>Với <span class="kn-nw">$0&lt;a\ne1$,</span> $M&gt;0$ và $\alpha$ là số thực tuỳ ý:</p>
 <p>$$\log_a1=0;\quad \log_aa=1;\quad a^{\log_aM}=M;\quad \log_aa^\alpha=\alpha.$$</p></div>
