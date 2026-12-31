@@ -294,6 +294,8 @@ footer{margin-top:36px;font-size:13.5px}footer .khung{padding-top:16px;padding-b
           daoham taphop zeno hslg ptlg daugt thuytrieu tdvecto vecto
           ddm songsong giaotuyen ttam ptan qtdem hct newton kgm xs
           xucxac euler euler2 hinhchop onthi olympic
+          menhde bpt2an hebpt nuadtron htluong vtmo tichso tichvh saiso gocLG ctlg
+          dayso csc csn ghepnhom ttghep dtssmp haimpss pcss ghds ghhs lientuc
    anh  : ảnh đại diện (không bắt buộc), thay cho hình minh họa, hợp với trò chơi
    chuong, bai : số chương (số La Mã) và số bài trong sách, chỉ cần cho bài giảng
    mota : một câu giới thiệu ngắn, hiện trên thẻ ở vòng xoay
@@ -302,8 +304,8 @@ const TU_CHUYEN = 4;   // số giây dừng ở mỗi thẻ trên vòng xoay, gh
 
 // Tên các chương trong sách Kết nối tri thức, dùng làm tiêu đề ở mục Bài giảng
 const TEN_CHUONG = {
-  10: { IV: "Vectơ", V: "Các số đặc trưng của mẫu số liệu không ghép nhóm", VI: "Hàm số, đồ thị và ứng dụng", VII: "Phương pháp toạ độ trong mặt phẳng", VIII: "Đại số tổ hợp", IX: "Tính xác suất theo định nghĩa cổ điển" },
-  11: { I: "Hàm số lượng giác và phương trình lượng giác", IV: "Quan hệ song song trong không gian", VI: "Hàm số mũ và hàm số lôgarit", VII: "Quan hệ vuông góc trong không gian", VIII: "Các quy tắc tính xác suất", IX: "Đạo hàm" },
+  10: { I: "Mệnh đề và tập hợp", II: "Bất phương trình và hệ bất phương trình bậc nhất hai ẩn", III: "Hệ thức lượng trong tam giác", IV: "Vectơ", V: "Các số đặc trưng của mẫu số liệu không ghép nhóm", VI: "Hàm số, đồ thị và ứng dụng", VII: "Phương pháp toạ độ trong mặt phẳng", VIII: "Đại số tổ hợp", IX: "Tính xác suất theo định nghĩa cổ điển" },
+  11: { I: "Hàm số lượng giác và phương trình lượng giác", II: "Dãy số. Cấp số cộng và cấp số nhân", III: "Các số đặc trưng đo xu thế trung tâm của mẫu số liệu ghép nhóm", IV: "Quan hệ song song trong không gian", V: "Giới hạn. Hàm số liên tục", VI: "Hàm số mũ và hàm số lôgarit", VII: "Quan hệ vuông góc trong không gian", VIII: "Các quy tắc tính xác suất", IX: "Đạo hàm" },
 };
 
 const DANH_SACH_HOC_LIEU = [
@@ -346,11 +348,35 @@ const DANH_SACH_HOC_LIEU = [
   { loai: "bai-giang", lop: 11, chuong: "IX", bai: 33, mach: "ds", hinh: "dh2", title: "Đạo hàm cấp hai", url: "BaiGiang11_B33_DaoHamCapHai.html", mota: "Đạo hàm của đạo hàm, và gia tốc của chuyển động." },
 
   // BÀI GIẢNG LỚP 10, HỌC KÌ 1
+  { loai: "bai-giang", lop: 10, chuong: "I", bai: 1, mach: "ds", hinh: "menhde", title: "Mệnh đề", url: "BaiGiang10_B01_MenhDe.html", mota: "Câu nào chắc chắn đúng, câu nào chắc chắn sai?" },
+  { loai: "bai-giang", lop: 10, chuong: "I", bai: 2, mach: "ds", hinh: "taphop", title: "Tập hợp và các phép toán trên tập hợp", url: "BaiGiang10_B02_TapHop.html", mota: "Gom các đối tượng vào một nhóm, rồi ghép, lấy phần chung, bỏ bớt." },
+  { loai: "bai-giang", lop: 10, chuong: "II", bai: 3, mach: "ds", hinh: "bpt2an", title: "Bất phương trình bậc nhất hai ẩn", url: "BaiGiang10_B03_BPTBacNhatHaiAn.html", mota: "Một đường thẳng chia mặt phẳng làm hai nửa, ta chọn nửa nào?" },
+  { loai: "bai-giang", lop: 10, chuong: "II", bai: 4, mach: "ds", hinh: "hebpt", title: "Hệ bất phương trình bậc nhất hai ẩn", url: "BaiGiang10_B04_HeBPTBacNhatHaiAn.html", mota: "Nhiều điều kiện cùng lúc, và phương án tốt nhất nằm ở một đỉnh." },
+  { loai: "bai-giang", lop: 10, chuong: "III", bai: 5, mach: "lg", hinh: "nuadtron", title: "Giá trị lượng giác của một góc từ 0° đến 180°", url: "BaiGiang10_B05_GTLGGoc0Den180.html", mota: "Từ góc nhọn trong tam giác vuông đến góc tù trên nửa đường tròn." },
+  { loai: "bai-giang", lop: 10, chuong: "III", bai: 6, mach: "lg", hinh: "htluong", title: "Hệ thức lượng trong tam giác", url: "BaiGiang10_B06_HeThucLuongTamGiac.html", mota: "Biết ba yếu tố, tính được mọi cạnh và góc còn lại." },
+  { loai: "bai-giang", lop: 10, chuong: "IV", bai: 7, mach: "hh", hinh: "vtmo", title: "Các khái niệm mở đầu về vectơ", url: "BaiGiang10_B07_KhaiNiemVecto.html", mota: "Có những đại lượng mà chỉ nói độ lớn thì chưa đủ." },
+  { loai: "bai-giang", lop: 10, chuong: "IV", bai: 8, mach: "hh", hinh: "vecto", title: "Tổng và hiệu của hai vectơ", url: "BaiGiang10_B08_TongHieuVecto.html", mota: "Đi hai chặng liên tiếp cũng như đi thẳng một chặng." },
+  { loai: "bai-giang", lop: 10, chuong: "IV", bai: 9, mach: "hh", hinh: "tichso", title: "Tích của một vectơ với một số", url: "BaiGiang10_B09_TichVectoVoiSo.html", mota: "Kéo dài, thu ngắn hay đảo chiều một vectơ." },
+  { loai: "bai-giang", lop: 10, chuong: "IV", bai: 11, mach: "hh", hinh: "tichvh", title: "Tích vô hướng của hai vectơ", url: "BaiGiang10_B11_TichVoHuong.html", mota: "Nhân hai vectơ ra một con số, và con số đó cho biết góc." },
+  { loai: "bai-giang", lop: 10, chuong: "V", bai: 12, mach: "tk", hinh: "saiso", title: "Số gần đúng và sai số", url: "BaiGiang10_B12_SoGanDungSaiSo.html", mota: "Đo đạc nào cũng lệch một chút, quan trọng là biết lệch bao nhiêu." },
   { loai: "bai-giang", lop: 10, chuong: "IV", bai: 10, mach: "hh", hinh: "tdvecto", title: "Vectơ trong mặt phẳng toạ độ", url: "BaiGiangToadovecto.html", mota: "Mô tả hướng đi và độ dài bằng một cặp số." },
   { loai: "bai-giang", lop: 10, chuong: "V", bai: 13, mach: "tk", hinh: "ttam", title: "Các số đặc trưng đo xu thế trung tâm", url: "BaiGiangSoDacTrungTrungTam.html", mota: "Chọn con số đại diện cho cả một mẫu số liệu." },
   { loai: "bai-giang", lop: 10, chuong: "V", bai: 14, mach: "tk", hinh: "ptan", title: "Các số đặc trưng đo độ phân tán", url: "BaiGiangSoDacTrungPhanTan.html", mota: "Hai bạn cùng điểm trung bình, bạn nào học đều hơn?" },
 
   // BÀI GIẢNG LỚP 11, HỌC KÌ 1
+  { loai: "bai-giang", lop: 11, chuong: "I", bai: 1, mach: "lg", hinh: "gocLG", title: "Giá trị lượng giác của góc lượng giác", url: "BaiGiang11_B01_GTLGGocLuongGiac.html", mota: "Khi một góc có thể quay nhiều vòng và quay cả hai chiều." },
+  { loai: "bai-giang", lop: 11, chuong: "I", bai: 2, mach: "lg", hinh: "ctlg", title: "Công thức lượng giác", url: "BaiGiang11_B02_CongThucLuongGiac.html", mota: "Từ một công thức cộng, suy ra tất cả các công thức còn lại." },
+  { loai: "bai-giang", lop: 11, chuong: "II", bai: 5, mach: "ds", hinh: "dayso", title: "Dãy số", url: "BaiGiang11_B05_DaySo.html", mota: "Những con số xếp hàng, mỗi số có một vị trí." },
+  { loai: "bai-giang", lop: 11, chuong: "II", bai: 6, mach: "ds", hinh: "csc", title: "Cấp số cộng", url: "BaiGiang11_B06_CapSoCong.html", mota: "Mỗi bước cộng thêm đúng một lượng như nhau." },
+  { loai: "bai-giang", lop: 11, chuong: "II", bai: 7, mach: "ds", hinh: "csn", title: "Cấp số nhân", url: "BaiGiang11_B07_CapSoNhan.html", mota: "Mỗi bước nhân với cùng một số, và mọi thứ lớn lên rất nhanh." },
+  { loai: "bai-giang", lop: 11, chuong: "III", bai: 8, mach: "tk", hinh: "ghepnhom", title: "Mẫu số liệu ghép nhóm", url: "BaiGiang11_B08_MauSoLieuGhepNhom.html", mota: "Khi có quá nhiều con số, hãy gom chúng thành nhóm." },
+  { loai: "bai-giang", lop: 11, chuong: "III", bai: 9, mach: "tk", hinh: "ttghep", title: "Các số đặc trưng đo xu thế trung tâm", url: "BaiGiang11_B09_XuTheTrungTamGhepNhom.html", mota: "Không còn số liệu gốc, vẫn ước lượng được trung bình và trung vị." },
+  { loai: "bai-giang", lop: 11, chuong: "IV", bai: 12, mach: "hh", hinh: "dtssmp", title: "Đường thẳng và mặt phẳng song song", url: "BaiGiang11_B12_DuongThangSongSongMatPhang.html", mota: "Kéo dài mãi mà không bao giờ chạm vào mặt phẳng." },
+  { loai: "bai-giang", lop: 11, chuong: "IV", bai: 13, mach: "hh", hinh: "haimpss", title: "Hai mặt phẳng song song", url: "BaiGiang11_B13_HaiMatPhangSongSong.html", mota: "Sàn nhà, trần nhà và những tầng lầu không bao giờ gặp nhau." },
+  { loai: "bai-giang", lop: 11, chuong: "IV", bai: 14, mach: "hh", hinh: "pcss", title: "Phép chiếu song song", url: "BaiGiang11_B14_PhepChieuSongSong.html", mota: "Cái bóng dưới nắng và cách vẽ hình không gian lên trang giấy." },
+  { loai: "bai-giang", lop: 11, chuong: "V", bai: 15, mach: "ds", hinh: "ghds", title: "Giới hạn của dãy số", url: "BaiGiang11_B15_GioiHanDaySo.html", mota: "Đi mãi đi mãi, dãy số tiến về đâu?" },
+  { loai: "bai-giang", lop: 11, chuong: "V", bai: 16, mach: "ds", hinh: "ghhs", title: "Giới hạn của hàm số", url: "BaiGiang11_B16_GioiHanHamSo.html", mota: "Không đặt chân tới điểm đó, nhưng biết chắc mình đang tới gần gì." },
+  { loai: "bai-giang", lop: 11, chuong: "V", bai: 17, mach: "ds", hinh: "lientuc", title: "Hàm số liên tục", url: "BaiGiang11_B17_HamSoLienTuc.html", mota: "Vẽ đồ thị một mạch mà không nhấc bút." },
   { loai: "bai-giang", lop: 11, chuong: "I", bai: 3, mach: "lg", hinh: "hslg", title: "Hàm số lượng giác", url: "BaiGiangHSLG.html", mota: "Từ điểm chạy trên đường tròn lượng giác đến đồ thị hình sóng." },
   { loai: "bai-giang", lop: 11, chuong: "I", bai: 4, mach: "lg", hinh: "ptlg", title: "Phương trình lượng giác cơ bản", url: "BaiGiangPTLG.html", mota: "Đọc nghiệm của sin, cos, tan, cot trên đường tròn lượng giác." },
   { loai: "bai-giang", lop: 11, chuong: "IV", bai: 10, mach: "hh", hinh: "ddm", title: "Đường thẳng và mặt phẳng trong không gian", url: "BaiGiang_DiemDuongMat.html", mota: "Bài mở đầu của hình học không gian, có mô hình xoay được." },
@@ -449,6 +475,28 @@ var HINH=(function(){
   H.dhdn=p('M8 70H114M16 76V6','m')+p(P(function(x){return[x,68-Math.pow(x-14,2)/150]},14,108,60))+p('M40 76L112 16','v')+d(74,44)+p('M54 57.300L98 21','m');
   H.dhqt=p('M10 40H110','m')+p(P(function(x){return[x,40-20*Math.sin((x-10)/16)]},10,110,80))+p(P(function(x){return[x,40-20*Math.cos((x-10)/16)]},10,110,80),'v');
   H.dh2=p('M10 66H112','m')+p('M24 66V50M24 50h16v16M30 50V40h6v10')+p('M52 58H70','v')+p(mt(52,46,82,46),'v')+p(mt(52,30,106,30))+o(28,69,4)+o(38,69,4);
+  H.menhde='<path d="M60 6V74" class="m"/><path d="M14 42L27 56L48 24"/><path d="M74 26L102 54M102 26L74 54" class="v"/>';
+  H.bpt2an='<path d="M8 62H114M24 76V6" class="m"/><path class="to" style="opacity:.45" d="M24 18L92 62H24Z"/><path d="M12 10L108 72"/><circle class="d" cx="44" cy="50" r="3.2"/>';
+  H.hebpt='<path d="M8 66H114M22 76V6" class="m"/><path class="to" style="opacity:.45" d="M22 66V26L58 34L84 66Z"/><path d="M8 23L112 46M46 19L94 78"/><path d="M22 66V26L58 34L84 66Z" class="v"/><circle class="d" cx="58" cy="34" r="3.6"/>';
+  H.nuadtron='<path d="M8 64H112M60 72V6" class="m"/><path d="M16 64A44 44 0 0 1 104 64"/><path d="M60 64L31 31" class="v"/><path d="M31 31V64M31 31H60" class="m"/><circle class="d" cx="31" cy="31" r="3.4"/>';
+  H.htluong='<path d="M14 66L46 14L106 66Z"/><path d="M46 14V66" class="m"/><path d="M27 66A13 13 0 0 0 21 55" class="v"/><path d="M106 66L46 14" class="v"/><circle class="d" cx="14" cy="66" r="3.2"/><circle class="d" cx="46" cy="14" r="3.2"/><circle class="d" cx="106" cy="66" r="3.2"/>';
+  H.vtmo='<path d="M14 60L60 34M52.500 33.800L60 34L56 40.300"/><path d="M54 70L100 44M92.500 43.800L100 44L96 50.300" class="v"/><path d="M106 12L66 26M71.500 20L66 26L74 27.200" class="m"/><circle class="d" cx="14" cy="60" r="3.2"/><circle class="d" cx="54" cy="70" r="3.2"/>';
+  H.tichso='<path d="M14 66L44 54M37 53.600L44 54L39.200 59.100"/><path d="M14 40L104 4M97 3.600L104 4L99.200 9.100" class="v"/><path d="M106 40L46 64M53 64.400L46 64L50.800 58.900" class="m"/><circle class="d" cx="14" cy="66" r="3.2"/><circle class="d" cx="14" cy="40" r="3.2"/>';
+  H.tichvh='<path d="M16 62H106M99 58.500L106 62L99 65.500"/><path d="M16 62L70 14M62.400 16.100L70 14L67 21.300" class="v"/><path d="M70 14V62" class="m"/><path d="M63 62V55H70" class="m"/><path d="M36 62A20 20 0 0 0 31 48.700" class="v"/><circle class="d" cx="16" cy="62" r="3.2"/>';
+  H.saiso='<path d="M8 54H112M16 54V46M28 54V46M40 54V46M52 54V46M64 54V46M76 54V46M88 54V46M100 54V46"/><path d="M42 34H78M42 28V40M78 28V40" class="v"/><path d="M60 54V22" class="m"/><circle class="d" cx="60" cy="34" r="3.4"/>';
+  H.gocLG='<path d="M14 40H106M60 4V76" class="m"/><circle cx="60" cy="40" r="30"/><path d="M60 40L81 19" class="v"/><path d="M81 19V40" class="m"/><path d="M74 40A14 14 0 1 0 69.900 49.900M66 50.500L69.900 49.900L70.300 53.800" class="v"/><circle class="d" cx="81" cy="19" r="3.4"/>';
+  H.ctlg='<path d="M14 66H108M24 74V6" class="m"/><path d="M24 66L98 48L78 14Z"/><path d="M24 66L98 48" class="v"/><path d="M56 66A32 32 0 0 0 55 58.500M50 60A27 27 0 0 0 43 47" class="v"/><circle class="d" cx="98" cy="48" r="3.2"/><circle class="d" cx="78" cy="14" r="3.2"/>';
+  H.dayso='<path d="M8 68H114M16 76V6" class="m"/><path d="M28 68V60M44 68V50M60 68V38M76 68V24M92 68V10" class="v"/><circle class="d" cx="28" cy="60" r="3.4"/><circle class="d" cx="44" cy="50" r="3.4"/><circle class="d" cx="60" cy="38" r="3.4"/><circle class="d" cx="76" cy="24" r="3.4"/><circle class="d" cx="92" cy="10" r="3.4"/>';
+  H.csc='<path d="M8 70H112" class="m"/><path d="M14 70V60H32V50H50V40H68V30H86V20H104V70"/><path d="M32 60V50M50 50V40M68 40V30M86 30V20" class="v"/><circle class="d" cx="23" cy="60" r="3"/><circle class="d" cx="41" cy="50" r="3"/><circle class="d" cx="59" cy="40" r="3"/><circle class="d" cx="77" cy="30" r="3"/><circle class="d" cx="95" cy="20" r="3"/>';
+  H.csn='<path d="M8 70H112" class="m"/><path d="M16 70V66H30V70M36 70V62H50V70M56 70V54H70V70M76 70V38H90V70M96 70V8H110V70"/><path d="M23 62C34 54 40 54 43 58M43 58C54 46 60 46 63 50M63 50C72 34 80 30 83 34" class="v"/>';
+  H.ghepnhom='<path d="M8 68H112" class="m"/><path d="M16 68V54H34V68M34 54V36H52V68M52 36V14H70V68M70 30H88V68M88 50H106V68"/><path d="M52 14H70V68H52Z" class="to" style="opacity:.6"/>';
+  H.ttghep='<path d="M8 68H112" class="m"/><path d="M16 68V52H34V68M34 52V28H52V68M52 28V16H70V68M70 40H88V68M88 56H106V68"/><path d="M57 74V8" class="v"/><circle class="d" cx="57" cy="8" r="3.4"/>';
+  H.dtssmp='<path d="M8 70L34 46H112L86 70Z" class="m"/><path d="M22 28L100 16" class="v"/><path d="M26 64L98 53"/><path d="M34 26V62M88 18V54" class="m"/>';
+  H.haimpss='<path d="M10 72L34 52H110L86 72Z"/><path d="M10 34L34 14H110L86 34Z"/><path d="M38 24L30 62M80 24L72 62" class="v"/><circle class="d" cx="38" cy="24" r="3"/><circle class="d" cx="30" cy="62" r="3"/><circle class="d" cx="80" cy="24" r="3"/><circle class="d" cx="72" cy="62" r="3"/>';
+  H.pcss='<path d="M10 74L32 54H112L90 74Z" class="m"/><path d="M30 28L58 6L76 32Z"/><path d="M46 62L74 58L92 68Z" class="v"/><path d="M30 28L46 62M58 6L74 58M76 32L92 68" class="m"/><circle class="d" cx="46" cy="62" r="2.800"/><circle class="d" cx="74" cy="58" r="2.800"/><circle class="d" cx="92" cy="68" r="2.800"/>';
+  H.ghds='<path d="M8 70H114M14 76V6" class="m"/><path d="M8 24H114" class="v"/><circle class="d" cx="22" cy="62" r="3"/><circle class="d" cx="34" cy="43" r="3"/><circle class="d" cx="46" cy="34" r="3"/><circle class="d" cx="58" cy="29.500" r="3"/><circle class="d" cx="70" cy="27.300" r="3"/><circle class="d" cx="82" cy="26" r="3"/><circle class="d" cx="94" cy="25.200" r="3"/><circle class="d" cx="106" cy="24.700" r="3"/>';
+  H.ghhs='<path d="M8 66H114M20 76V6" class="m"/><path d="M14 72C36 66 52 52 61.500 33.500M66.500 26.500C78 12 96 10 112 14"/><path d="M64 66V34M20 30H60" class="v"/><circle cx="64" cy="30" r="4.200" class="v"/>';
+  H.lientuc='<path d="M8 44H114M18 76V6" class="m"/><path d="M12 68C30 72 40 60 50 44C60 26 74 10 90 14C100 17 106 24 112 32"/><path d="M34 44V64M78 44V16" class="v"/><circle class="d" cx="50" cy="44" r="3.600"/><circle class="d" cx="34" cy="64" r="3"/><circle class="d" cx="78" cy="16" r="3"/>';
   return H;
 })();
 
