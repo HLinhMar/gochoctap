@@ -57,19 +57,17 @@ main{max-width:1040px;margin:0 auto;padding:16px 20px 32px}
 .the{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:6px}.the button,.chia button{border:0;border-radius:6px;min-height:44px;font-weight:700;font-size:17px;line-height:1.2;padding:5px 0}.the small{display:block;font-size:12px;font-weight:600}
 .the .oa,.chia .oa{background:var(--an);color:var(--a)}.the .ob,.chia .ob{background:var(--bn);color:var(--b)}
 .can{display:flex;height:34px;border-radius:6px;overflow:hidden;font-weight:700;color:#fff;line-height:34px;position:relative}.can div{transition:width .3s;text-align:center;white-space:nowrap;overflow:hidden}.can .oa{background:var(--a)}.can .ob{background:var(--b)}.can i{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #fff}
-.ss{border-collapse:collapse;width:100%}.ss td,.ss th{padding:5px 6px;text-align:center;font-weight:600}.ss tr:first-child>*{border-bottom:1.5px solid #41557d}.ss th:first-child,.ss td:first-child{border-right:1.5px solid #41557d;text-align:left;font-weight:400}
-/* phần tự thử: hai màn, mỗi màn một việc */
-.cc{display:grid;grid-template-columns:1fr 1fr;grid-gap:36px}.cc section>*+*{margin-top:10px}
-.chon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden}.chon button{border:0;border-left:1px solid var(--vien);background:#fff;min-height:40px;padding:4px 2px}.chon button:first-child{border-left:0}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
-.chon.man{display:none}#dl button[aria-pressed=true]{background:var(--ct);color:var(--c)}#hd{min-height:42px}#hd.ngan{min-height:0}#hd.thu{color:var(--muc);background:#fff6dc;border-radius:6px;padding:6px 10px}
+.ss{border-collapse:collapse;width:100%}#ssT td,#ssT th{white-space:nowrap}.ss td,.ss th{padding:5px 6px;text-align:center;font-weight:600}.ss tr:first-child>*{border-bottom:1.5px solid #41557d}.ss th:first-child,.ss td:first-child{border-right:1.5px solid #41557d;text-align:left;font-weight:400}
+/* phần tự thử: màn 1 đặt quy tắc bằng một câu, màn 2 gieo kiểm tra */
+.cc{display:grid;grid-template-columns:1fr 1fr;grid-gap:36px}.cc section>*+*{margin-top:10px}.cc .qua{display:none}
+.chon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon button{border:0;border-left:1px solid var(--vien);background:#fff;min-height:40px;padding:4px 6px;white-space:nowrap}.chon button:first-child{border-left:0}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.cau{display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:8px 10px;align-items:center}
+.nac{display:flex;align-items:center}.nac button{width:42px;height:38px;border:1.5px solid var(--c);border-radius:6px;background:#fff;color:var(--c);font-size:20px;font-weight:700;line-height:1;padding:0}.nac button:disabled{opacity:.35;cursor:default}.nac b{min-width:42px;text-align:center;font-size:19px}.nac span{margin-left:10px}
 .nho{font-size:13.5px;color:var(--phu)}
-.bg6 th button{border:0;background:none;height:36px;cursor:pointer}.bg6 th button svg{width:32px;height:32px}.bg6 th .mo svg{outline:3px solid var(--c);outline-offset:1px;border-radius:6px}
-.so10{display:grid;grid-template-columns:repeat(10,1fr);grid-gap:4px}.so10 button{border:1.5px solid var(--vien);border-radius:5px;background:#fff;min-height:40px;font-weight:700;padding:0}
-.duoi{display:flex;justify-content:space-between;align-items:center}.chu{border:0;background:none;color:var(--c);font-weight:600;min-height:40px;padding:0;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){
  main{padding:12px 10px 14px}.thanh>div{padding:0 12px}h1{font-size:19px}h1{margin-bottom:8px}.che button{padding:4px 10px}
  .vo{padding:12px 14px 14px}.hai{grid-template-columns:minmax(0,1fr)}.buoc{margin-bottom:10px;grid-gap:4px}.buoc button{font-size:11.5px}h2{font-size:18px}.chan{margin-top:12px;padding-top:12px}.san{height:96px}.pt{min-width:128px}.san .nghieng{margin:0 14px}
- .cc{display:block}.cc section{display:none}.cc[data-m="0"] section:nth-child(1),.cc[data-m="1"] section:nth-child(2){display:block}.chon.man{display:grid;margin-bottom:10px}.cc h2{display:none}
+ .cc{display:block}.cc section{display:none}.cc[data-m="0"] section:nth-child(1),.cc[data-m="1"] section:nth-child(2){display:block}.cc .qua{display:block;width:100%}.cc section>*+*{margin-top:8px}.cc .bg6 th,.cc .bg6 td,.cc .bg6 td>span{height:29px}.cc .bg6 th svg{width:26px;height:26px}.cc .san{height:86px}#tu{padding:10px 14px}
  .buoc button{font-size:0;min-height:26px;padding:0}.buoc .dang{font-size:12px;white-space:nowrap}.buoc{margin-bottom:4px}#dem .o{width:42px}#dem .nut{padding:8px 11px}#kham .chan{position:-webkit-sticky;position:sticky;bottom:0;background:#fff;padding:8px 0;margin-bottom:-10px;z-index:2}.goc h1{display:none}#sai.roi button:not(.d){display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -110,20 +108,22 @@ main{max-width:1040px;margin:0 auto;padding:16px 20px 32px}
 
 <section data-b="4" hidden><h2 tabindex="-1">Em hãy sửa lại quy tắc</h2><div class="hai">
 <div><p>Vẫn gieo hai xúc xắc và lấy hiệu. Chạm vào một số để chuyển nó sang tổ kia, sao cho hai tổ có khả năng trực như nhau.</p><div class="the" id="the"></div><div class="can" id="can"></div><p class="bao" id="bao5" aria-live="polite"></p></div>
-<div><h3>Cách chia công bằng em đã tìm được</h3><ul id="cach" style="list-style:none"><li class="nho">Chưa có cách nào.</li></ul><div class="ket" id="ket5" hidden><p>Tiếp theo, em tự đặt quy tắc của mình: đổi số trên các mặt, thay hiệu bằng tổng hoặc tích, rồi gieo kiểm tra.</p><p style="margin-top:8px"><button class="nut" id="mo" type="button">Mở phần Tự thử</button></p></div></div>
+<div><h3>Cách chia công bằng em đã tìm được</h3><ul id="cach" style="list-style:none"><li class="nho">Chưa có cách nào.</li></ul><div class="ket" id="ket5" hidden><p>Tiếp theo, em tự đặt quy tắc của mình: thay hiệu bằng tổng hoặc tích, đổi điều kiện trực, rồi gieo kiểm tra.</p><p style="margin-top:8px"><button class="nut" id="mo" type="button">Mở phần Tự thử</button></p></div></div>
 </div></section>
 <div class="chan"><button class="nut nhe" id="lui" type="button">Quay lại</button><button class="nut" id="tiep" type="button">Tiếp tục</button></div>
 </div>
 
-<div class="vo" id="tu" hidden>
-<div class="chon man" id="man"><button type="button">1. Đặt quy tắc</button><button type="button">2. Gieo kiểm tra</button></div>
-<div class="cc" id="cc" data-m="0">
-<section><h2>1. Đặt quy tắc</h2><div class="chon" id="dl"><button type="button" value="hieu">Hiệu</button><button type="button" value="tong">Tổng</button><button type="button" value="tich">Tích</button></div>
-<p class="nho" id="hd"></p><div class="so10" id="so10" hidden></div>
-<table class="bg6" id="bangT"></table><div class="can" id="canT"></div>
-<div class="duoi"><button class="chu" id="ve" type="button">Đặt lại</button><button class="chu" id="tt" type="button">Cho em một thử thách</button></div></section>
-<section><h2>2. Gieo kiểm tra</h2><div class="san" id="sTu"></div><div class="hang" id="nT"><button class="nut" type="button" value="1">Gieo 1 lần</button><button class="nut nhe" type="button" value="100">100 lần</button><button class="nut nhe" type="button" value="1000">1000 lần</button></div>
-<table class="ss" id="ssT"></table><svg class="cot" id="cotT" role="img" aria-label="Biểu đồ tần suất từng giá trị, vạch đen là xác suất"></svg><p class="nho">Cột màu là tần suất, vạch đen là xác suất.</p></section>
+<div class="vo" id="tu" hidden><div class="cc" id="cc" data-m="0">
+<section><h2 tabindex="-1">Em thử đặt quy tắc khác</h2>
+<div class="cau"><span>Gieo rồi lấy</span><div class="chon" id="dl"><button type="button" value="hieu">hiệu</button><button type="button" value="tong">tổng</button><button type="button" value="tich">tích</button></div>
+<span><b class="ca">Tổ 1</b> trực nếu</span><div class="chon" id="kieu"><button type="button" value="nho">nhỏ</button><button type="button" value="chan">chẵn</button><button type="button" value="le">lẻ</button></div>
+<span class="nx">Nhỏ là từ</span><div class="nac nx"><button type="button" id="bot" aria-label="Giảm">−</button><b id="ng"></b><button type="button" id="them" aria-label="Tăng">+</button><span>trở xuống</span></div></div>
+<table class="bg6" id="bangT"></table><p class="nho" id="hd"></p>
+<div class="can" id="canT"></div><p class="bao" id="baoT" aria-live="polite"></p>
+<button class="nut qua" id="sang" type="button">Gieo thử quy tắc này</button></section>
+<section><h2 tabindex="-1">Gieo thử quy tắc này</h2><p class="ket" id="cauQt2"></p><div class="san" id="sTu"></div><div class="hang" id="nT"><button class="nut" type="button" value="1">Gieo 1 lần</button><button class="nut nhe" type="button" value="100">100 lần</button><button class="nut nhe" type="button" value="1000">1000 lần</button></div>
+<table class="ss" id="ssT"></table><h3 id="tenCot"></h3><svg class="cot" id="cotT" role="img" aria-label="Biểu đồ cột số lần gặp mỗi giá trị"></svg>
+<button class="nut nhe qua" id="ve" type="button">Đổi quy tắc</button></section>
 </div></div>
 </main>
 <script>
@@ -205,38 +205,34 @@ $('#the').innerHTML=SO_O.map((s,i)=>'<button type="button">'+i+'<small>'+s+' ô<
 $$('#the button').forEach((x,i)=>x.onclick=()=>{chiaK[i]=1-chiaK[i];dong=true;ve5()});ve5();
 
 /* ================= PHẦN 2: TỰ THỬ ================= */
-const NG={hieu:2,tong:6,tich:9},DIEM=()=>[CHUAN.slice(),CHUAN.slice()];
-const T={q:'hieu',D:DIEM(),doi:{},moi:null,ts:{},n:0,sua:null},sT=San('#sTu');
-const laA=v=>v in T.doi?T.doi[v]:v<=NG[T.q];
-function dem(){const o={};T.D[0].forEach(a=>T.D[1].forEach(b=>{const v=LAY[T.q](a,b);o[v]=(o[v]||0)+1}));return o}
-function xoaKq(){T.ts={};T.n=0;T.moi=null;sT.xoa()}
-function doiMat(){xoaKq();sT.mat(T.D);sT.hien(0,0,'',1);veT()}
-$$('#dl button').forEach(x=>x.onclick=()=>{T.q=x.value;T.doi={};T.sua=null;xoaKq();veT()});
-/* chạm ô: đổi bên cho mọi ô cùng giá trị; chạm xúc xắc: chọn số mới cho mặt đó */
-$('#bangT').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.k){const k=x.dataset.k+x.dataset.i;T.sua=T.sua===k?null:k}else{const v=+x.textContent;T.doi[v]=!laA(v);T.sua=null}veT()};
-$('#so10').innerHTML=[0,1,2,3,4,5,6,7,8,9].map(v=>'<button type="button">'+v+'</button>').join('');
-$$('#so10 button').forEach((x,v)=>x.onclick=()=>{T.D[+T.sua[0]][+T.sua[1]]=v;T.sua=null;doiMat()});
-$('#ve').onclick=()=>{T.q='hieu';T.doi={};T.sua=null;T.D=DIEM();doiMat()};
-const THU=['Chọn Tích, cho số chẵn về A, số lẻ về B. Vì sao hai bên lệch nhiều đến vậy?','Chọn Tổng. Chia thế nào để A và B có xác suất bằng nhau?','Chọn Hiệu, giữ quy tắc của An (0, 1, 2 và 3, 4, 5). Chỉ đổi số trên xúc xắc vàng, em làm cho hai bên bằng nhau được không?'];let thu=-1;
-$('#tt').onclick=()=>{thu=(thu+1)%THU.length;T.sua=null;$('#tt').textContent='Thử thách khác';veT()};
-$$('#nT button').forEach(x=>x.onclick=()=>{let i,j,v;for(let k=0;k<+x.value;k++){i=ngau();j=ngau();v=LAY[T.q](T.D[0][i],T.D[1][j]);T.ts[v]=(T.ts[v]||0)+1;T.n++}
-  T.moi=[i,j];sT.hien(i,j,pheptinh(T.q,T.D[0][i],T.D[1][j])+'<small class="'+(laA(v)?'ca">A':'cb">B')+' xảy ra</small>');const B=$$('#nT button');B.forEach(y=>y.disabled=true);setTimeout(()=>{B.forEach(y=>y.disabled=false);veT()},870)});
-function man(m){$('#cc').dataset.m=m;$$('#man button').forEach((x,i)=>x.setAttribute('aria-pressed',i===m));veT()}
-$$('#man button').forEach((x,i)=>x.onclick=()=>man(i));
-function veT(){const O=dem(),V=Object.keys(O).map(Number).sort((a,b)=>a-b),kA=V.reduce((s,v)=>s+(laA(v)?O[v]:0),0),tA=V.reduce((s,v)=>s+(laA(v)?T.ts[v]||0:0),0),n=T.n;
-  $$('#dl button').forEach(x=>x.setAttribute('aria-pressed',x.value===T.q));
-  const dau=(k,v,i)=>'<th><button type="button" data-k="'+k+'" data-i="'+i+'" class="'+(T.sua===''+k+i?'mo':'')+'" aria-label="Đổi số trên xúc xắc '+(k?'vàng':'trắng')+', mặt '+(i+1)+'">'+mat(v,k,chuan(T.D[k]))+'</button></th>';
-  $('#hd').innerHTML=T.sua?'Chọn số mới cho mặt <b>'+T.D[+T.sua[0]][+T.sua[1]]+'</b> của xúc xắc '+(T.sua[0]==='1'?'vàng':'trắng')+':':thu<0?'Chạm một số trong bảng để đổi bên. Chạm xúc xắc để đổi số trên mặt.':THU[thu];$('#hd').className=T.sua?'nho ngan':thu<0?'nho':'nho thu';$('#so10').hidden=!T.sua;
-  $('#bangT').innerHTML='<tr><th></th>'+T.D[1].map((v,i)=>dau(1,v,i)).join('')+'</tr>'+T.D[0].map((a,i)=>'<tr>'+dau(0,a,i)+T.D[1].map((b,j)=>{const v=LAY[T.q](a,b);return'<td><button type="button" class="'+(laA(v)?'oa':'ob')+(T.moi&&T.moi[0]===i&&T.moi[1]===j?' moi':'')+'">'+v+'</button></td>'}).join('')+'</tr>').join('');
-  $('#canT').innerHTML='<div class="oa" style="width:'+kA/.36+'%">'+(kA>6?'A: '+kA+' ô':'')+'</div><div class="ob" style="width:'+(36-kA)/.36+'%">'+(kA<30?'B: '+(36-kA)+' ô':'')+'</div><i></i>';
-  const P=k=>{const g=ucln(k,36);return(k&&k<36?ps(k/g,36/g)+(k%9?' ≈ ':' = '):'')+pt(k/36)};
-  $('#ssT').innerHTML='<tr><th>Đã gieo '+n+' lần</th><th class="ca">A</th><th class="cb">B</th></tr><tr><td>Tần suất</td><td>'+(n?pt(tA/n):'–')+'</td><td>'+(n?pt(1-tA/n):'–')+'</td></tr><tr><td>Xác suất</td><td>'+P(kA)+'</td><td>'+P(36-kA)+'</td></tr>';
-  cot($('#cotT'),V,V.map(v=>n?(T.ts[v]||0)/n:0),laA,i=>n?Math.round((T.ts[V[i]]||0)/n*100)+'%':'',V.map(v=>O[v]/36),innerWidth<800?130:170)}
+const TENQ={hieu:'hiệu',tong:'tổng',tich:'tích'},T={q:'hieu',kieu:'nho',ng:{hieu:2,tong:6,tich:9},ts:{},n:0},sT=San('#sTu'),O={};
+Object.keys(TENQ).forEach(q=>{O[q]={};CHUAN.forEach(a=>CHUAN.forEach(b=>{const v=LAY[q](a,b);O[q][v]=(O[q][v]||0)+1}))});
+const GT=()=>Object.keys(O[T.q]).map(Number).sort((a,b)=>a-b),la1=v=>T.kieu==='nho'?v<=T.ng[T.q]:v%2===(T.kieu==='le'?1:0);
+const doi=f=>()=>{f();T.ts={};T.n=0;sT.xoa();veT()};
+$$('#dl button').forEach(x=>x.onclick=doi(()=>{T.q=x.value}));$$('#kieu button').forEach(x=>x.onclick=doi(()=>{T.kieu=x.value}));
+const buoc=d=>doi(()=>{const V=GT();T.ng[T.q]=V[V.indexOf(T.ng[T.q])+d]});$('#bot').onclick=buoc(-1);$('#them').onclick=buoc(1);
+$$('#nT button').forEach(x=>x.onclick=()=>{let i,j,v;for(let k=0;k<+x.value;k++){i=ngau();j=ngau();v=LAY[T.q](i+1,j+1);T.ts[v]=(T.ts[v]||0)+1;T.n++}
+  sT.hien(i,j,pheptinh(T.q,i+1,j+1)+'<small class="'+(la1(v)?'ca">Tổ 1':'cb">Tổ 2')+' trực</small>');khoa(true);setTimeout(()=>{khoa(false);veT()},870)});
+/* đang gieo thì chưa cho đổi quy tắc, để kết quả không lẫn sang quy tắc khác */
+function khoa(k){$$('#nT button,#dl button,#kieu button,#ve').forEach(y=>y.disabled=k);if(k)$('#bot').disabled=$('#them').disabled=true}
+function man(m,cuon){$('#cc').dataset.m=m;veT();if(cuon){$$('#cc h2')[m].focus({preventScroll:true});window.scrollTo(0,0)}}
+$('#sang').onclick=()=>man(1,1);$('#ve').onclick=()=>man(0,1);
+function veT(){const V=GT(),o=O[T.q],t=TENQ[T.q],g=T.ng[T.q],n=T.n,k1=V.reduce((s,v)=>s+(la1(v)?o[v]:0),0),t1=V.reduce((s,v)=>s+(la1(v)?T.ts[v]||0:0),0);
+  $$('#dl button').forEach(x=>x.setAttribute('aria-pressed',x.value===T.q));$$('#kieu button').forEach(x=>x.setAttribute('aria-pressed',x.value===T.kieu));
+  $$('.nx').forEach(x=>x.hidden=T.kieu!=='nho');$('#ng').textContent=g;$('#bot').disabled=g===V[0];$('#them').disabled=g===V[V.length-2];
+  $('#cauQt2').innerHTML='<b class="ca">Tổ 1</b> trực nếu '+t+(T.kieu==='nho'?(g===V[0]?' bằng '+g:' từ '+g+' trở xuống'):' là số '+(T.kieu==='le'?'lẻ':'chẵn'))+'. Còn lại <b class="cb">tổ 2</b> trực.';
+  $('#bangT').innerHTML='<tr><th></th>'+CHUAN.map(v=>'<th>'+mat(v,1,1)+'</th>').join('')+'</tr>'+CHUAN.map(a=>'<tr><th>'+mat(a,0,1)+'</th>'+CHUAN.map(b=>{const v=LAY[T.q](a,b);return'<td><span class="'+(la1(v)?'oa':'ob')+'">'+v+'</span></td>'}).join('')+'</tr>').join('');
+  $('#hd').innerHTML='Ô ghi '+t+'. <b class="ca">Xanh: tổ 1 trực</b>, <b class="cb">cam: tổ 2 trực</b>.';
+  $('#canT').innerHTML='<div class="oa" style="width:'+k1/.36+'%">'+(k1>8?'Tổ 1: '+k1+' ô':'')+'</div><div class="ob" style="width:'+(36-k1)/.36+'%">'+(k1<28?'Tổ 2: '+(36-k1)+' ô':'')+'</div><i></i>';
+  bao('#baoT',k1===18?'Công bằng: mỗi tổ 18 trong 36 ô.':'Chưa công bằng: tổ '+(k1>18?1:2)+' dễ phải trực hơn.',k1===18?'d':'s');
+  const P=k=>{const u=ucln(k,36);return ps(k/u,36/u)+(k%9?' ≈ ':' = ')+pt(k/36)};
+  $('#ssT').innerHTML='<tr><th>Đã gieo '+n+' lần</th><th class="ca">Tổ 1</th><th class="cb">Tổ 2</th></tr><tr><td>Tần suất</td><td>'+(n?pt(t1/n):'–')+'</td><td>'+(n?pt(1-t1/n):'–')+'</td></tr><tr><td>Xác suất</td><td>'+P(k1)+'</td><td>'+P(36-k1)+'</td></tr>';
+  $('#tenCot').textContent='Số lần gặp mỗi '+t;cot($('#cotT'),V,V.map(v=>n?(T.ts[v]||0)/n:0),la1,i=>n?T.ts[V[i]]||0:'',null,innerWidth<800?104:170)}
 /* ---------- Chuyển giữa hai phần ---------- */
 function che(tu,cuon){$('#kham').hidden=tu;$('#tu').hidden=!tu;$('#c1').setAttribute('aria-pressed',!tu);$('#c2').setAttribute('aria-pressed',tu);document.body.className=tu?'goc':'';if(tu)man(+$('#cc').dataset.m);else den(K.b);if(cuon)window.scrollTo(0,0);try{history.replaceState(null,'',tu?'#tu-thu':location.pathname+location.search)}catch(e){}}
 $('#c1').onclick=()=>che(false,1);$('#c2').onclick=()=>che(true,1);$('#mo').onclick=()=>che(true,1);
 addEventListener('resize',()=>{if(!$('#tu').hidden)veT();else if(K.b===1)ve2()});
-sT.mat(T.D);sT.hien(0,0,'',1);che(location.hash==='#tu-thu');
+sT.mat([CHUAN,CHUAN]);sT.hien(0,0,'',1);che(location.hash==='#tu-thu');
 })();
 </script>
 </body>
