@@ -50,15 +50,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var
 .man .xong::after{content:"";position:absolute;right:5px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--vang)}
 .dem{font-weight:700;font-size:13.5px;white-space:nowrap;margin-left:8px;font-variant-numeric:tabular-nums}
 .duoi{display:flex;justify-content:center;margin-top:8px}.duoi .phu:first-child{margin-left:0}.duoi .phu[aria-pressed=true]{background:#fff;color:#12305c}
+
+/* thao tác chạm: trang không cuộn, không kéo để tải lại, không bôi đen chữ khi nhấn giữ */
+html,body{overscroll-behavior:none}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.dau,.be{touch-action:none}.dau button,.dau a,.be button{touch-action:manipulation}.to,#lt{overscroll-behavior:contain}
+/* ba pha: chỉ hiện sau khi chơi xong lượt đầu */
+.dau{flex-wrap:wrap}.pha{flex:0 0 100%;display:flex;justify-content:center;margin-top:8px}
+.pha button{border:0;background:var(--kinh);min-height:34px;padding:0 13px;font-size:13px;font-weight:600;border-right:1px solid rgba(255,255,255,.16)}
+.pha button:first-child{border-radius:10px 0 0 10px}.pha button:last-child{border-radius:0 10px 10px 0;border-right:0}
+.pha button:hover{background:var(--kinh2)}.pha button[aria-pressed=true]{background:#fff;color:#12305c}
+/* trang lí thuyết: vở ô li, màu của mạch logic và đồ thị */
+#lt{--c:#5f3aa6;--cd:#472a80;--ct:#f3effb;--cv:#cfc0ec;--le:#c8391f;--vien:#c9d8ef;position:fixed;left:0;right:0;top:0;bottom:0;z-index:1;overflow:auto;-webkit-overflow-scrolling:touch;color:#10254a;font-size:15.5px;line-height:1.6;background-color:#f3f7ff;background-image:linear-gradient(90deg,#d9e5f8 1px,transparent 1px),linear-gradient(#d9e5f8 1px,transparent 1px);background-size:32px 32px}
+body.doc .dau{background:#472a80;padding-bottom:8px}
+#lt>div{max-width:860px;margin:0 auto;padding:16px 16px 40px}
+#lt section{position:relative;background:#fff;border:1px solid var(--vien);border-radius:6px;padding:20px 26px 22px 54px;margin-bottom:16px}
+#lt section::before{content:"";position:absolute;top:0;bottom:0;left:34px;width:1px;background:rgba(226,83,66,.55)}
+#lt h2{font-size:21px;color:var(--c);margin-bottom:10px}#lt p+p,#lt ul{margin-top:8px}#lt ul{padding-left:20px}
+.canh2{display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-gap:22px;align-items:center}
+.dl{background:#f3effb;border-radius:6px;padding:12px 16px;margin-top:12px}
+svg.dt{display:block;width:100%;height:auto;max-height:230px}
+svg.dt text{font:700 14px var(--fb);text-anchor:middle;dominant-baseline:central}
+.chu-thich{font-size:13px;color:#4c6083}.cham{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px 0 0;vertical-align:-1px}
+.nam{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-gap:12px;margin:12px 0}.nam>div{font-size:13px;line-height:1.4;text-align:center}.nam b{display:block}
+#lt .mo{border:1px solid var(--cv);background:#fff;color:var(--cd);font-weight:600;border-radius:8px;min-height:40px;padding:0 15px;margin-top:10px}#lt .mo:hover{background:#f3effb}
+.bang{width:100%;border-collapse:collapse;margin-top:12px;font-size:14.5px}.bang td,.bang th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid #dfe6f2;vertical-align:top}
+.ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:20px;margin-top:10px}.ba .lc button{display:block;width:100%;text-align:left;border:1px solid var(--vien);background:#fff;border-radius:8px;min-height:38px;padding:5px 11px;margin-top:6px;font-size:13.5px;line-height:1.35}
+.ba .lc button:hover{background:#f3effb}.ba .lc .dung{border-color:#0e6f63;background:#e8f5f2;font-weight:600}.ba .lc .sai{border-color:#c8391f;background:#fdf0ec}.ba .gt{font-size:13.5px;line-height:1.45;margin-top:8px}
+.tiep{text-align:center}.tiep .nut{margin-top:4px;min-height:46px;padding:0 24px;background:#5f3aa6;color:#fff}
+@media(max-width:640px){#lt>div{padding:10px 8px 30px}#lt section{padding:15px 14px 17px 30px;margin-bottom:10px}#lt section::before{left:16px}#lt h2{font-size:19px}#lt{font-size:15px}.canh2{grid-template-columns:minmax(0,1fr);grid-gap:10px}.canh2 svg.dt{max-height:170px}.nam{grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:10px 8px}.ba{grid-template-columns:minmax(0,1fr)}.ba svg.dt{max-height:140px}.pha button{padding:0 11px}}
+@media(max-height:460px){.pha{margin-top:4px}.pha button{min-height:30px}}
+/* hộp giải thích sau mỗi màn ở lượt chơi lại */
+.to>div.rong{max-width:470px}.to h3{margin:12px 0 4px;font:800 15px/1.3 var(--fd);color:#472a80}.to svg.dt{max-height:170px;margin:8px 0}.rong .hai{position:sticky;bottom:-16px;background:#fff;margin:6px -20px -16px;padding:10px 20px 14px}
+.cap{width:100%;border-collapse:collapse}.to .cap td{padding:3px 6px 3px 0;font-size:13px}.cap i{font-style:normal;display:inline-block;background:#f3effb;border-radius:6px;padding:1px 7px;margin:1px 4px 1px 0;white-space:nowrap}.cap i.don{background:#ffe2a0;font-weight:700}
+.chot{background:#f3effb;border-radius:8px;padding:8px 12px;font-weight:600}
 </style>
 </head>
 <body>
 <canvas id="canh" tabindex="0" role="img" aria-label="Vịnh đêm 3D có các đảo nối với nhau bằng cầu"></canvas>
-<header class="dau"><a class="ve-nha" href="index.html" aria-label="Về trang Góc học tập Toán"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></a><div class="ten"><h1>Đường đi Euler</h1><p>Đi qua tất cả các cầu, mỗi cầu đúng một lần.</p></div><button class="phu" id="cach" type="button">Cách chơi</button></header>
+<header class="dau"><a class="ve-nha" href="index.html" aria-label="Về trang Góc học tập Toán"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5L8 12L15 19"/></svg></a><div class="ten"><h1 id="ten">Đi hết các cầu</h1><p id="phude">Đi qua tất cả các cầu, mỗi cầu đúng một lần.</p></div><button class="phu" id="cach" type="button">Cách chơi</button><nav class="pha" id="pha" aria-label="Các phần" hidden><button type="button" value="1">Chơi</button><button type="button" value="2">Lí thuyết</button><button type="button" value="3">Chơi lại</button></nav></header>
+<main id="lt" hidden><div></div></main>
 <div class="be">
   <p class="bao" id="bao" aria-live="polite"></p>
   <div class="khay"><div class="man" id="man" role="group" aria-label="Chọn màn"></div><span class="dem" id="dem"></span></div>
-  <div class="duoi"><button class="phu" id="lui" type="button">Lùi một cầu</button><button class="phu" id="lai" type="button">Đi lại từ đầu</button><button class="phu" id="bac" type="button" aria-pressed="false">Hiện bậc</button></div>
+  <div class="duoi"><button class="phu" id="lui" type="button">Lùi một cầu</button><button class="phu" id="lai" type="button">Đi lại từ đầu</button><button class="phu" id="bac" type="button" aria-pressed="false" hidden>Hiện bậc</button></div>
 </div>
 <div class="to" id="hop" role="dialog" aria-modal="true" hidden><div><h2></h2><div class="nd"></div><div class="hai"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -86,7 +119,7 @@ function Canh(o){
   /* lùi máy quay vừa đủ để mọi điểm cần thấy nằm gọn trong phần màn hình không bị nút che */
   T.canhKhung=()=>{
     W=el.clientWidth||innerWidth;H=el.clientHeight||innerHeight;r.setPixelRatio(net);r.setSize(W,H,false);may.aspect=W/H;may.clearViewOffset();
-    const le=xoayNgang()?leNgang:o.le(W,H),P=o.diem(W,H).map(p=>new THREE.Vector3().fromArray(p)),h=o.huongTheo?new THREE.Vector3().fromArray(o.huongTheo(W,H)).normalize():huong,rw=W-le.l-le.r,rh=H-le.t-le.b;let a=4,b=160,k;
+    const le=xoayNgang()?Object.assign({},leNgang,{t:$('.dau').offsetHeight+8}):o.le(W,H),P=o.diem(W,H).map(p=>new THREE.Vector3().fromArray(p)),h=o.huongTheo?new THREE.Vector3().fromArray(o.huongTheo(W,H)).normalize():huong,rw=W-le.l-le.r,rh=H-le.t-le.b;let a=4,b=160,k;
     const do1=d=>{may.position.copy(tam).addScaledVector(h,d);may.lookAt(tam);may.updateProjectionMatrix();may.updateMatrixWorld(true);let q=[1e9,-1e9,1e9,-1e9];P.forEach(p=>{const s=T.nho(p);q=[Math.min(q[0],s[0]),Math.max(q[1],s[0]),Math.min(q[2],s[1]),Math.max(q[3],s[1])]});return q};
     for(let i=0;i<26;i++){const m=(a+b)/2;k=do1(m);if(k[1]-k[0]>rw||k[3]-k[2]>rh)a=m;else b=m}
     k=do1(b);xa=b;may.setViewOffset(W,H,(k[0]+k[1])/2-(le.l+rw/2),(k[2]+k[3])/2-(le.t+rh/2),W,H);may.updateMatrixWorld(true);T.xa=xa;if(o.khiCanh)o.khiCanh(W,H)
@@ -99,7 +132,7 @@ function Canh(o){
   T.bo=v=>{viec=viec.filter(x=>x!==v)};
   T.den=(x,y,z,rong,mau,manh)=>{const d=new THREE.DirectionalLight(mau,manh),s=d.shadow;d.position.set(x,y,z);d.castShadow=true;s.mapSize.set(innerWidth<700?1024:2048,innerWidth<700?1024:2048);s.camera.left=s.camera.bottom=-rong;s.camera.right=s.camera.top=rong;s.camera.near=1;s.camera.far=70;s.bias=-.0006;s.normalBias=.03;s.radius=3;canh.add(d);return d};
   function vong(b){
-    requestAnimationFrame(vong);if(document.hidden){cu=0;return}const ms=cu?b-cu:16;cu=b;const dt=Math.min(.05,ms/1000);t+=dt;
+    requestAnimationFrame(vong);if(document.hidden||T.nghi){cu=0;return}const ms=cu?b-cu:16;cu=b;const dt=Math.min(.05,ms/1000);t+=dt;
     viec.slice().forEach(v=>{v.t+=dt;const k=Math.min(1,v.t/v.d);v.f(v.e(k),k);if(k===1){viec=viec.filter(x=>x!==v);if(v.xong)v.xong()}});
     o.ve(t,dt);r.render(canh,may);
     /* máy chạy chậm thì giảm độ nét, rồi tắt bóng đổ */
@@ -127,7 +160,7 @@ function keo(el,bat,di,tha){const v=e=>{const t=e.touches&&e.touches[0]||e.chang
   const b=e=>{if(e.touches){luc=Date.now();if(e.touches.length>1)return}else if(e.button||Date.now()-luc<900)return;if(e.cancelable)e.preventDefault();if(bat(v(e))===false)return;dang=true},d=e=>{if(!dang)return;di(v(e));if(e.cancelable)e.preventDefault()},t=e=>{if(!dang)return;dang=false;if(tha)tha(v(e))};
   el.addEventListener('mousedown',b);window.addEventListener('mousemove',d);window.addEventListener('mouseup',t);el.addEventListener('touchstart',b,{passive:false});el.addEventListener('touchmove',d,{passive:false});el.addEventListener('touchend',t);el.addEventListener('touchcancel',t)}
 /* hộp thông báo và hộp cách chơi */
-function hop(t,html,nut){const h=$('#hop');h.querySelector('h2').textContent=t;h.querySelector('.nd').innerHTML=html;const d=h.querySelector('.hai');d.innerHTML='';nut.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='nut'+(i?' nhe':'');b.textContent=n[0];b.onclick=()=>{h.hidden=true;if(n[1])n[1]()};d.appendChild(b)});h.hidden=false;d.firstChild.focus()}
+function hop(t,html,nut,rong){const h=$('#hop');h.firstChild.className=rong?'rong':'';h.querySelector('h2').textContent=t;h.querySelector('.nd').innerHTML=html;const d=h.querySelector('.hai');d.innerHTML='';nut.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='nut'+(i?' nhe':'');b.textContent=n[0];b.onclick=()=>{h.hidden=true;if(n[1])n[1]()};d.appendChild(b)});h.hidden=false;d.firstChild.focus({preventScroll:true});h.firstChild.scrollTop=0}
 /* chờ phông chữ (tối đa 1,5 giây) rồi mới dựng, để chữ trong cảnh đúng kiểu */
 function batDau(f){let r=false;const c=()=>{if(r)return;r=true;if(!window.THREE)return vo3d();try{f()}catch(e){if(/webgl/i.test(e.message||''))vo3d();else throw e}};setTimeout(c,1500);if(document.fonts&&document.fonts.load)Promise.all(['700 40px "Be Vietnam Pro"','800 40px "Bricolage Grotesque"'].map(x=>document.fonts.load(x))).then(c,c);else c()}
 
@@ -140,13 +173,62 @@ const M=[
  {n:[[.02,.5],[.27,.14],[.27,.86],[.5,.5],[.73,.14],[.73,.86],[.98,.5]],e:[[0,1],[1,3],[3,2],[2,0],[3,4],[4,6],[6,5],[5,3]]},
  {n:[[.5,.04],[.96,.38],[.8,.92],[.2,.92],[.04,.38]],e:[[0,1],[1,2],[2,3],[3,4],[4,0],[0,2],[2,4],[4,1],[1,3],[3,0]],h:{5:.3,6:.62,7:.98,8:.45,9:.8}}];
 const bac=(m,i)=>M[m].e.filter(e=>e.indexOf(i)>=0).length,le=m=>M[m].n.filter((x,i)=>bac(m,i)%2).length;
-let xong={};try{xong=JSON.parse(localStorage.getItem('euler3d')||'{}')||{}}catch(z){}
+const CH='ABCDEFG';
+/* S.di: đường đi của học sinh ở lượt đầu, S.lai: các màn đã chơi lại, S.pha: pha đang học */
+let S={di:{},lai:{},pha:1};try{S=Object.assign(S,JSON.parse(localStorage.getItem('euler-ba-pha')||'{}'))}catch(z){}
+const luu=()=>{try{localStorage.setItem('euler-ba-pha',JSON.stringify(S))}catch(z){}};
+const duXong=()=>M.every((x,i)=>S.di[i]);
+/* một cách đi đúng cho mỗi màn, dùng khi mở thẳng phần lí thuyết mà chưa chơi */
+const MAU=[[3,0,1,2,3,4,2],[2,0,1,2,3,4,2],[0,3,4,2,3,1,0,2,1],[3,1,0,2,3,4,6,5,3],[0,1,2,3,4,0,2,4,1,3,0]];
+const duong=i=>S.di[i]||MAU[i];
+
+/* ---- Hình đồ thị phẳng ---- */
+/* q: bac (ghi bậc), chu (ghi tên), so (đánh số cạnh theo đường đi), mau (màu từng cạnh), them (cạnh nét đứt), dau/cuoi */
+function dt(g,q){q=q||{};const rong=q.rong||200,cao=q.cao||160,lx=18,ly=q.ly||18,k0=i=>Math.min.apply(null,g.n.map(a=>a[i])),k1=i=>Math.max.apply(null,g.n.map(a=>a[i])),x0=k0(0),y0=k0(1),rx=k1(0)-x0,ry=k1(1)-y0,P=g.n.map(a=>[lx+(a[0]-x0)/rx*(rong-2*lx),ly+(a[1]-y0)/ry*(cao-2*ly)]),B=g.n.map((x,i)=>g.e.filter(e=>e[0]===i||e[1]===i).length);let h='';
+  const canh=(e,mau,net)=>{const a=P[e[0]],b=P[e[1]],k=e[2]||0,x=(a[0]+b[0])/2-(b[1]-a[1])*k,y=(a[1]+b[1])/2+(b[0]-a[0])*k;h+='<path d="M'+a+'Q'+[x,y]+' '+b+'" fill="none" stroke="'+mau+'" stroke-width="2.6"'+(net?' stroke-dasharray="6 5"':'')+'/>'};
+  g.e.forEach((e,k)=>canh(e,q.mau?q.mau[k]:'#8d9dbb'));if(q.them)canh(q.them,'#c8391f',1);
+  if(q.di)for(let i=1;i<q.di.length;i++){const a=P[q.di[i-1]],b=P[q.di[i]],t=q.lech||.5,lo=q.di[i-1]<q.di[i]?[a,b]:[b,a],x=lo[0][0]+(lo[1][0]-lo[0][0])*t,y=lo[0][1]+(lo[1][1]-lo[0][1])*t;h+='<circle cx="'+x+'" cy="'+y+'" r="9" fill="#fff" stroke="#8d9dbb"/><text x="'+x+'" y="'+y+'" fill="#10254a" style="font-size:12px">'+i+'</text>'}
+  P.forEach((p,i)=>{const l=B[i]%2&&q.bac;h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="14" fill="'+(l?'#c8391f':q.bac?'#5f3aa6':'#fff')+'" stroke="'+(l?'#c8391f':'#5f3aa6')+'" stroke-width="2"/><text x="'+p[0]+'" y="'+p[1]+'" fill="'+(q.bac?'#fff':'#472a80')+'">'+(q.bac&&!q.ten?B[i]:CH[i])+'</text>'});
+  return'<svg class="dt" viewBox="0 0 '+rong+' '+cao+'" role="img" aria-label="'+(q.ta||'Đồ thị')+'">'+h+'</svg>'}
+const KO={n:[[.28,0],[.28,.5],[.28,1],[1,.5]],e:[[0,1,.22],[0,1,-.22],[1,2,.22],[1,2,-.22],[0,3],[1,3],[2,3]]};
+/* ba đồ thị tự kiểm tra; d: đáp án 0 chu trình, 1 đường đi, 2 không có */
+const THU=[
+ {n:[[0,0],[1,0],[1,1],[0,1]],e:[[0,1],[1,2],[2,3],[3,0],[0,2]],d:1,gt:'A và C có bậc 3, B và D có bậc 2. Có đúng hai đỉnh bậc lẻ nên có đường đi Euler từ A đến C, chẳng hạn A B C A D C.'},
+ {n:[[0,0],[1,0],[1,1],[0,1]],e:[[0,1],[1,2],[2,3],[3,0],[0,2],[1,3]],d:2,gt:'Cả bốn đỉnh đều có bậc 3. Có bốn đỉnh bậc lẻ nên không có đường đi Euler.'},
+ {n:[[.5,0],[0,1],[1,1],[.25,.5],[.75,.5],[.5,1]],e:[[0,3],[3,1],[1,5],[5,2],[2,4],[4,0],[3,4],[4,5],[5,3]],d:0,gt:'A, B, C có bậc 2; D, E, F có bậc 4. Mọi đỉnh đều bậc chẵn nên có chu trình Euler.'}];
+
+function trangLT(){
+  const nam=M.map((g,i)=>{const d=duong(i),a=CH[d[0]],b=CH[d[d.length-1]];return'<div>'+dt(g,{bac:1,ta:'Đồ thị màn '+(i+1)+' ghi bậc các đỉnh'})+'<b>Màn '+(i+1)+'</b>từ bậc '+bac(i,d[0])+(a===b?', về chỗ cũ':' đến bậc '+bac(i,d[d.length-1]))+'</div>'}).join('');
+  return '<section><h2>Từ cầu và đảo đến đồ thị</h2><div class="canh2"><div><p>Coi mỗi đảo là một <b>đỉnh</b>, mỗi cầu là một <b>cạnh</b> nối hai đỉnh. Hình gồm các đỉnh và các cạnh như vậy gọi là một <b>đồ thị</b>.</p><p><b>Bậc</b> của một đỉnh là số cạnh nối với đỉnh đó. Ở màn 1, đỉnh A có bậc 2 (bậc chẵn), đỉnh C có bậc 3 (bậc lẻ).</p><p>Đồ thị <b>liên thông</b> nếu từ một đỉnh bất kì luôn có đường đi đến mọi đỉnh khác.</p></div><div>'+dt(M[0],{ta:'Đồ thị của màn 1'})+'<p class="chu-thich" style="text-align:center">Đồ thị của màn 1</p></div></div></section>'
+  +'<section><h2>Đường đi Euler và chu trình Euler</h2><p>Mỗi lần qua một màn, bạn đã tìm được một <b>đường đi Euler</b>: đường đi qua tất cả các cạnh của đồ thị, mỗi cạnh đúng một lần.</p><p>Đường đi Euler có đỉnh đầu và đỉnh cuối trùng nhau gọi là <b>chu trình Euler</b>.</p></section>'
+  +'<section><h2>Khi nào đi được?</h2><p>'+(duXong()?'Đây là năm màn bạn vừa chơi':'Đây là một cách đi cho mỗi màn')+', số trong mỗi đỉnh là bậc của đỉnh đó. <span class="chu-thich"><span class="cham" style="background:#5f3aa6"></span>bậc chẵn &nbsp;<span class="cham" style="background:#c8391f"></span>bậc lẻ</span></p><div class="nam">'+nam+'</div><p>Những màn phải kết thúc ở đảo khác có gì giống nhau? Những màn quay về chỗ cũ thì sao?</p><button class="mo" type="button">Xem câu trả lời</button><div hidden><p style="margin-top:10px">Màn 1 và màn 3 có đúng hai đỉnh bậc lẻ: đường đi bắt đầu ở một đỉnh bậc lẻ và kết thúc ở đỉnh bậc lẻ kia. Màn 2, 4, 5 không có đỉnh bậc lẻ nào: đường đi quay về đỉnh xuất phát.</p><div class="dl"><b>Định lí.</b> Với một đồ thị liên thông:<ul><li>Đồ thị có chu trình Euler khi và chỉ khi mọi đỉnh đều có bậc chẵn.</li><li>Đồ thị có đường đi Euler từ A đến B (A khác B) khi và chỉ khi A và B có bậc lẻ, mọi đỉnh còn lại có bậc chẵn.</li></ul></div>'
+  +'<table class="bang"><tr><th>Số đỉnh bậc lẻ</th><th>Kết luận</th><th>Xuất phát ở đâu</th></tr><tr><td>0</td><td>Có chu trình Euler</td><td>Đỉnh nào cũng được</td></tr><tr><td>2</td><td>Có đường đi Euler, không có chu trình Euler</td><td>Một trong hai đỉnh bậc lẻ</td></tr><tr><td>Từ 4 trở lên</td><td>Không có đường đi Euler</td><td></td></tr></table><p class="chu-thich" style="margin-top:8px">Số đỉnh bậc lẻ không thể là 1 hay 3. Mỗi cạnh được tính vào bậc của hai đỉnh nên tổng các bậc luôn chẵn, do đó số đỉnh bậc lẻ là số chẵn.</p></div></section>'
+  +'<section><h2>Bài toán bảy cây cầu</h2><div class="canh2"><div><p>Thành phố Königsberg ngày xưa có bốn vùng đất nối với nhau bằng bảy cây cầu. Người dân đố nhau đi dạo qua cả bảy cầu, mỗi cầu đúng một lần. Năm 1736, Euler trả lời được câu đố này.</p><p>Đếm bậc bốn đỉnh rồi cho biết có đi được không.</p><button class="mo" type="button">Xem câu trả lời</button><div hidden><p style="margin-top:10px">B có bậc 5; A, C, D có bậc 3. Có bốn đỉnh bậc lẻ nên không có cách đi nào như vậy.</p></div></div>'+dt(KO,{cao:190,ta:'Đồ thị bảy cây cầu: A và B nối bằng hai cạnh, B và C nối bằng hai cạnh, D nối với A, B, C'})+'</div></section>'
+  +'<section><h2>Thử nhanh</h2><p>Mỗi đồ thị sau thuộc loại nào?</p><div class="ba">'+THU.map((g,i)=>'<div>'+dt(g,{ta:'Đồ thị tự kiểm tra '+(i+1)})+'<div class="lc" data-i="'+i+'"><button type="button" value="0">Có chu trình Euler</button><button type="button" value="1">Có đường đi Euler, không có chu trình Euler</button><button type="button" value="2">Không có đường đi Euler</button></div><p class="gt" aria-live="polite"></p></div>').join('')+'</div></section>'
+  +'<section class="tiep"><p>Giờ quay lại năm màn cũ. Lần này, trước khi đi, bạn hãy đếm bậc để chọn đảo xuất phát. Sau mỗi màn, ta sẽ xem vì sao cách làm đó đúng.</p><p><button class="nut" id="sang3" type="button">Chơi lại năm màn</button></p></section>'}
+
+/* ---- Chơi lại: sau mỗi màn nêu cách giải, rồi cơ sở của cách giải ---- */
+/* bảng ghép cặp vào, ra lấy từ chính đường đi học sinh vừa đi */
+function ghepCap(g,d){const n=d.length-1,vong=d[0]===d[n];return'<table class="cap">'+g.n.map((x,v)=>{const c=[];d.forEach((u,i)=>{if(u!==v)return;if(i===0){if(!vong)c.push('<i class="don">ra 1</i>')}else if(i===n)c.push(vong?'<i>ra 1, về '+n+'</i>':'<i class="don">vào '+n+'</i>');else c.push('<i>vào '+i+', ra '+(i+1)+'</i>')});return'<tr><td><b>'+CH[v]+'</b></td><td>'+c.join('')+'</td></tr>'}).join('')+'</table>'}
+const V1='#5f3aa6',V2='#e08a00';
+const LY=[
+ {k:'Đếm bậc các đỉnh. Có hai đỉnh bậc lẻ là C và D, nên xuất phát ở một trong hai đỉnh đó.',h:'Vì sao không thể xuất phát ở đỉnh bậc chẵn?',
+  c:d=>'<p>Xem lại đường bạn vừa đi. Mỗi lần đi ngang qua một đỉnh, bạn dùng hai cầu: một cầu để vào, một cầu để ra.</p>'+dt(M[0],{di:d,rong:230,cao:150})+ghepCap(M[0],d)+'<p style="margin-top:8px">C và D có bậc lẻ nên luôn thừa một cầu không ghép được thành cặp vào, ra. Cầu thừa đó phải là cầu đầu tiên hoặc cầu cuối cùng của đường đi.</p><p>Nếu xuất phát ở A thì cả C và D đều phải là điểm kết thúc, điều này không thể xảy ra.</p><p class="chot">Đỉnh bậc lẻ phải là đỉnh đầu hoặc đỉnh cuối.</p>'},
+ {k:'Mọi đỉnh đều có bậc chẵn, nên xuất phát ở đỉnh nào cũng được và sẽ kết thúc ở chính đỉnh đó.',h:'Vì sao chắc chắn quay về đúng chỗ cũ?',
+  c:d=>'<p>Ở mỗi đỉnh, các cầu bạn đã đi ghép thành từng cặp. Riêng đỉnh xuất phát, cầu ra đầu tiên ghép với cầu về cuối cùng.</p>'+dt(M[1],{di:d,rong:230,cao:120})+ghepCap(M[1],d)+'<p style="margin-top:8px">Khi vừa vào một đỉnh khác đỉnh xuất phát, số cầu đã dùng ở đó là số lẻ. Bậc của đỉnh là số chẵn nên vẫn còn cầu để ra.</p><p class="chot">Khi mọi bậc đều chẵn, chỉ có thể hết đường ở đỉnh xuất phát.</p>'},
+ {k:'Có hai đỉnh bậc lẻ là A và B. Xuất phát ở một đỉnh và kết thúc ở đỉnh còn lại.',h:'Vì sao chỉ cần đúng hai đỉnh bậc lẻ là chắc chắn có đường đi?',
+  c:()=>'<p>Tưởng tượng ta xây thêm một cầu nối A với B (nét đứt).</p>'+dt(M[2],{them:[0,1,.2],ten:1,cao:180,ly:28})+'<p>Khi đó A và B có bậc 4, mọi đỉnh đều bậc chẵn. Ta trở về trường hợp của màn 2: có một chu trình Euler.</p><p>Bỏ cây cầu tưởng tượng ra khỏi chu trình, phần còn lại là một đường đi từ A đến B qua hết các cầu thật.</p><p class="chot">Thêm một cạnh nối hai đỉnh bậc lẻ để đưa về trường hợp mọi bậc đều chẵn.</p>'},
+ {k:'Nếu đã về chỗ cũ mà còn cầu chưa đi, hãy tìm đỉnh chung của hai vòng. Đến đỉnh đó thì rẽ sang vòng kia, đi hết rồi quay lại đi tiếp.',h:'Vì sao luôn ghép được các vòng với nhau?',
+  c:()=>'<p>Đồ thị này gồm hai vòng: A B D C A (tím) và D E G F D (cam), chung nhau đỉnh D.</p>'+dt(M[3],{mau:[V1,V1,V1,V1,V2,V2,V2,V2],cao:140})+'<p>Một vòng đi qua đỉnh nào thì lấy đi ở đỉnh đó một số chẵn cầu. Vì vậy các đỉnh ở phần còn lại vẫn có bậc chẵn, và ta lại đi được thành vòng.</p><p>Đồ thị liên thông nên phần còn lại luôn chạm vòng đã đi ở ít nhất một đỉnh. Ta ghép hai vòng tại đỉnh đó.</p><p class="chot">Bậc chẵn cho ta các vòng, tính liên thông cho phép ghép các vòng lại.</p>'},
+ {k:'Cả năm đỉnh đều có bậc 4 nên chắc chắn đi được, xuất phát ở đâu cũng được. Một cách đi dễ nhớ từ A: đi vòng ngoài A B C D E A, rồi đi ngôi sao A C E B D A.',h:'Hình nhiều cầu như vậy, vì sao chưa đi thử đã biết là được?',
+  c:()=>'<p>Cứ hai đảo có một cầu, nên mỗi đỉnh nối với 4 đỉnh còn lại và có bậc 4.</p>'+dt(M[4],{mau:[V1,V1,V1,V1,V1,V2,V2,V2,V2,V2],cao:180})+'<p>Đi xong vòng ngoài (tím), mỗi đỉnh còn bậc 2, vẫn là số chẵn. Năm cầu còn lại tạo thành vòng ngôi sao (cam). Ghép hai vòng ở A như màn 4.</p><p>Nếu chỉ có 4 đảo và cứ hai đảo có một cầu thì mỗi đỉnh có bậc 3. Có bốn đỉnh bậc lẻ nên không đi được.</p><p class="chot">Chỉ cần đếm bậc và kiểm tra liên thông là biết đi được hay không.</p>'}];
+
 
 batDau(function(){
   const R=9.2,YD=.5,toa=q=>new THREE.Vector3((q[0]-.5)*R,YD,(q[1]-.5)*R*.92);
   const C=Canh({fov:30,nen:[[0,'#120d33'],[.42,'#33236f'],[.72,'#6a4aa3'],[1,'#2a1c66']],tam:[0,0,0],huong:[0,.95,1],huongTheo:(W,H)=>W<H?[.06,1.5,1]:[.06,.86,1],
     diem:()=>{const r=.95,q=[];M[m].n.forEach(a=>{const p=toa(a);q.push([p.x-r,0,p.z+r],[p.x+r,0,p.z+r],[p.x-r,.2,p.z-r],[p.x+r,.2,p.z-r],[p.x,2,p.z])});return q},
-    le:(W,H)=>({t:W<700?62:54,b:$('.be').offsetHeight+6,l:8,r:8}),ve,khiCanh:()=>{canh.fog.near=C.xa+3;canh.fog.far=C.xa+24}});
+    le:(W,H)=>({t:$('.dau').offsetHeight+(W<700?10:6),b:$('.be').offsetHeight+6,l:8,r:8}),ve,khiCanh:()=>{canh.fog.near=C.xa+3;canh.fog.far=C.xa+24}});
   const {canh}=C;canh.fog=new THREE.Fog(0x120f38,20,46);
   canh.add(new THREE.HemisphereLight(0xc4c8ff,0x3a3470,.66));C.den(-7,12,-3,10,0xdfe6ff,.46);const trangDen=new THREE.PointLight(0xffb84a,.0,6.5,1.6);canh.add(trangDen);
 
@@ -156,7 +238,8 @@ batDau(function(){
   function gCanh(){if(gCanh.g)return gCanh.g;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([0,.02,0,.12,.05,.09,.3,.2,0, 0,.02,0,.3,.2,0,.12,.05,-.09],3));g.computeVertexNormals();return gCanh.g=g}
 
   /* ---- Đảo và cầu của từng màn ---- */
-  let m=0,di=[],canhDi=[],qua=[],hangDoi=[],dangDi=false,thang=false,hienBac=false,nhom=null,DAO=[],CAU=[];
+  const nhanDao=i=>CH[i]+(hienBac?': '+bac(m,i):'');
+  let pha=1,m=0,di=[],canhDi=[],qua=[],hangDoi=[],dangDi=false,thang=false,hienBac=false,nhom=null,DAO=[],CAU=[];
   const vGo=0xb9a48e,vSang=0xffb93c;
   function dungDao(i){const h=hat(31+i*17+m*5),g=new THREE.Group(),p=toa(M[m].n[i]);g.position.set(p.x,0,p.z);
     g.add(khoi(meo(new THREE.CylinderGeometry(.74,.94,.42,10,1),.12,h),0x6b6478,0,.02,0));g.add(khoi(meo(new THREE.CylinderGeometry(.7,.78,.26,10,1),.07,h),0x4f9c63,0,.33,0));
@@ -166,7 +249,7 @@ batDau(function(){
     const a1=trong[0][1],n=L(a1,.5),nha=new THREE.Group();nha.position.set(n[0],.46,n[1]);nha.rotation.y=-a1+Math.PI/2;nha.add(khoi(new THREE.BoxGeometry(.32,.24,.26),0xf4e6d0,0,.12,0));const mai=khoi(new THREE.ConeGeometry(.29,.2,4),0xb8432f,0,.34,0);mai.rotation.y=Math.PI/4;mai.scale.z=.86;nha.add(mai);const cs=new THREE.MeshBasicMaterial({color:0xffd774});[[0,.12,.132,.09,.1,.01],[0,.12,-.132,.09,.1,.01],[.162,.12,0,.01,.1,.09],[-.162,.12,0,.01,.1,.09]].forEach(c=>nha.add(khoi(new THREE.BoxGeometry(c[3],c[4],c[5]),cs,c[0],c[1],c[2],{kd:1})));g.add(nha);
     const c2=trong.filter(t=>Math.abs(Math.atan2(Math.sin(t[1]-a1),Math.cos(t[1]-a1)))>.75&&t[0]>.35)[0];if(c2){const q=L(c2[1],.53);g.add(khoi(new THREE.CylinderGeometry(.025,.035,.2,6),0x6b4a3a,q[0],.54,q[1]));g.add(khoi(meo(new THREE.ConeGeometry(.15,.3,7),.04,h),0x2f7d6b,q[0],.76,q[1]));g.add(khoi(meo(new THREE.ConeGeometry(.11,.24,7),.03,h),0x3f9a80,q[0],.93,q[1]))}
     const v=new THREE.Mesh(new THREE.RingGeometry(.43,.54,36).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffd257,transparent:true,opacity:0,depthWrite:false}));v.position.y=.53;g.add(v);g.vong=v;
-    const b=nhan(''+bac(m,i),.62,{mau:'#2a1c66',nen:'#fff',dam:800,phong:'"Bricolage Grotesque"',tren:1});b.position.set(0,1.35,0);b.renderOrder=9;b.visible=hienBac;g.add(b);g.bac=b;return g}
+    const b=nhan(nhanDao(i),.62,{mau:'#2a1c66',nen:'#fff',dam:800,phong:'"Bricolage Grotesque"',tren:1});b.position.set(0,1.35,0);b.renderOrder=9;b.visible=pha===3;g.add(b);g.bac=b;return g}
   function dungCau(k){const e=M[m].e[k],a=toa(M[m].n[e[0]]),b=toa(M[m].n[e[1]]),u=b.clone().sub(a),D=u.length();u.normalize();const p=a.clone().addScaledVector(u,.4),q=b.clone().addScaledVector(u,-.4),L=D-.8,cao=M[m].h&&M[m].h[k]!==undefined?M[m].h[k]:.42,n=Math.round(L/.2),g=new THREE.Group();
     const cho=t=>new THREE.Vector3().lerpVectors(p,q,t).setY(YD-.02+4*cao*t*(1-t));
     const vv=new THREE.MeshPhongMaterial({color:0xffffff,flatShading:true,shininess:10}),van=new THREE.InstancedMesh(new THREE.BoxGeometry(.4,.055,L/n*.82),vv,n),O=new THREE.Object3D();van.castShadow=van.receiveShadow=true;van.frustumCulled=false;
@@ -183,26 +266,44 @@ batDau(function(){
   const bao=s=>{$('#bao').textContent=s};
   $('#man').innerHTML=M.map((x,i)=>'<button type="button" value="'+i+'" aria-label="Màn '+(i+1)+'">'+(i+1)+'</button>').join('');
   $$('#man button').forEach(b=>b.onclick=()=>mo(+b.value));
-  function chu(){$('#dem').textContent=canhDi.length+'/'+M[m].e.length+' cầu';$('#lui').disabled=!di.length;$('#lai').disabled=!di.length;$$('#man button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===m);b.className=xong[i]?'xong':''})}
+  function chu(){$('#dem').textContent=canhDi.length+'/'+M[m].e.length+' cầu';$('#lui').disabled=!di.length;$('#lai').disabled=!di.length;$$('#man button').forEach((b,i)=>{b.setAttribute('aria-pressed',i===m);b.className=(pha===3?S.lai:S.di)[i]?'xong':''})}
   function mo(i){m=i;if(nhom){canh.remove(nhom);nhom.traverse(o=>{if(o.geometry&&o.geometry!==gBong)o.geometry.dispose()})}nhom=new THREE.Group();canh.add(nhom);DAO=M[m].n.map((x,k)=>{const g=dungDao(k);nhom.add(g);return g});CAU=M[m].e.map((x,k)=>{const g=dungCau(k);nhom.add(g);return g});
     DAO.forEach((g,k)=>{g.scale.setScalar(.01);setTimeout(()=>C.chay(.55,t=>g.scale.setScalar(Math.max(.01,t)),null,em.nay),k*55)});CAU.forEach((g,k)=>{g.visible=false;setTimeout(()=>{g.visible=true;C.chay(.4,t=>{g.position.y=-(1-t)*.9},null,em.ra)},330+k*40)});xoa();C.canhKhung()}
-  function xoa(){di=[];canhDi=[];hangDoi=[];qua=M[m].e.map(()=>false);thang=dangDi=false;luotDi++;long.visible=false;CAU.forEach(g=>g.toi(0));chu();bao('Chạm một đảo để đặt đèn lồng xuất phát.')}
+  function xoa(){di=[];canhDi=[];hangDoi=[];qua=M[m].e.map(()=>false);thang=dangDi=false;luotDi++;long.visible=false;CAU.forEach(g=>g.toi(0));chu();bao(pha===3?'Đếm bậc của các đảo, rồi chạm đảo bạn chọn để xuất phát.':'Chạm một đảo để đặt đèn lồng xuất phát.')}
   let luotDi=0;
   let dangToi=-1;const o=()=>hangDoi.length?hangDoi[hangDoi.length-1].den:dangDi?dangToi:di[di.length-1];
   function buoc(){if(dangDi||!hangDoi.length)return;const b=hangDoi.shift(),g=CAU[b.k],ng=g.e[0]!==b.tu,ma=luotDi;dangDi=true;dangToi=b.den;
     C.chay(GIAM?.05:.28+g.L*.07,t=>{if(ma!==luotDi)return;const s=ng?1-t:t;long.position.copy(g.cho(s));long.position.y+=.04;g.toi(t,ng)},()=>{if(ma!==luotDi)return;dangDi=false;di.push(b.den);canhDi.push(b.k);long.position.copy(toa(M[m].n[b.den]));chu();if(canhDi.length===M[m].e.length)return het();if(hangDoi.length)return buoc();xet()},em.deu)}
-  function xet(){const c=di[di.length-1],con=M[m].e.filter((e,k)=>!qua[k]&&e.indexOf(c)>=0).length,cl=qua.filter(x=>!x).length;bao(con?'Còn '+cl+' cầu. Chạm đảo tiếp theo.':'Hết đường: đảo này không còn cầu nào chưa đi, vẫn còn '+cl+' cầu. Lùi lại hoặc đi lại từ đầu.')}
-  function chamDao(i,keoQua){if(thang){if(keoQua)return;xoa()}if(!di.length){di=[i];long.visible=true;const p=toa(M[m].n[i]);C.chay(.35,t=>{long.position.copy(p);long.position.y=p.y+(1-t)*1.2},null,em.ra);chu();const e=M[m].e.filter(e=>e.indexOf(i)>=0).length;bao('Xuất phát ở đảo có '+e+' cầu. Chạm đảo bên cạnh để đi qua cầu.');return}
+  function xet(){const c=di[di.length-1],con=M[m].e.filter((e,k)=>!qua[k]&&e.indexOf(c)>=0).length,cl=qua.filter(x=>!x).length;bao(con?'Còn '+cl+' cầu. Chạm đảo tiếp theo.':'Hết đường: đảo này không còn cầu nào chưa đi, vẫn còn '+cl+' cầu. '+(pha===3?(le(m)&&bac(m,di[0])%2===0?'Đảo xuất phát '+CH[di[0]]+' có bậc chẵn hay bậc lẻ?':'Lùi lại và thử rẽ hướng khác ở đảo còn cầu.'):'Lùi lại hoặc đi lại từ đầu.'))}
+  function chamDao(i,keoQua){if(thang){if(keoQua)return;xoa()}if(!di.length){di=[i];long.visible=true;const p=toa(M[m].n[i]);C.chay(.35,t=>{long.position.copy(p);long.position.y=p.y+(1-t)*1.2},null,em.ra);chu();bao('Chạm đảo bên cạnh để đi qua cầu.');return}
     const c=o();if(i===c)return;const k=M[m].e.findIndex((e,j)=>!qua[j]&&(e[0]===c&&e[1]===i||e[1]===c&&e[0]===i));
     if(k<0){if(!keoQua)bao(M[m].e.some(e=>e.indexOf(c)>=0&&e.indexOf(i)>=0)?'Cầu này đã đi rồi, mỗi cầu chỉ đi một lần.':'Hai đảo này không có cầu nối trực tiếp.');return}qua[k]=true;hangDoi.push({k,tu:c,den:i});buoc()}
-  function het(){thang=true;xong[m]=1;try{localStorage.setItem('euler3d',JSON.stringify(xong))}catch(z){}chu();const vong=di[0]===di[di.length-1],l=le(m),ma=luotDi;bao(vong?'Đã qua hết các cầu và về đúng đảo xuất phát.':'Đã qua hết các cầu.');CAU.forEach((g,k)=>setTimeout(()=>C.chay(.45,t=>{g.position.y=Math.sin(Math.PI*t)*.16},null,em.deu),k*70));
-    setTimeout(()=>{if(ma!==luotDi)return;const N=[];if(m<M.length-1)N.push(['Màn tiếp theo',()=>mo(m+1)]);N.push([m<M.length-1?'Xem lại':'Chơi lại màn này',m<M.length-1?null:xoa]);
-      hop(vong?'Đây là một chu trình Euler':'Đây là một đường đi Euler','<p>'+(l?'Màn này có '+l+' đảo bậc lẻ. Đường đi phải bắt đầu ở một đảo bậc lẻ và kết thúc ở đảo bậc lẻ còn lại.':'Mọi đảo ở màn này đều có bậc chẵn, nên xuất phát từ đảo nào cũng đi hết được và quay về đúng chỗ cũ.')+'</p>'+(M.every((x,i)=>xong[i])?'<p><b>Bạn đã đi xong cả năm màn.</b></p>':''),N)},1500)}
+  function het(){thang=true;if(pha===3)S.lai[m]=1;else S.di[m]=di.slice();luu();chu();const vong=di[0]===di[di.length-1],ma=luotDi;bao(vong?'Đã qua hết các cầu và về đúng đảo xuất phát.':'Đã qua hết các cầu.');CAU.forEach((g,k)=>setTimeout(()=>C.chay(.45,t=>{g.position.y=Math.sin(Math.PI*t)*.16},null,em.deu),k*70));
+    setTimeout(()=>{if(ma!==luotDi)return;pha===3?lyDo():xongMan()},1300)}
+  const conLai=b=>{for(let j=1;j<=M.length;j++){const i=(m+j)%M.length;if(!b[i])return i}return -1};
+  /* lượt đầu: chỉ báo đã xong, không nói gì thêm */
+  function xongMan(){const c=conLai(S.di);if(c<0)hop('Xong cả năm màn','<p>Bạn đã đi hết các cầu ở cả năm màn. Giờ ta xem đằng sau trò chơi này có gì.</p>',[['Tiếp tục',()=>vaoPha(2)],['Chơi lại màn này',xoa]]);
+    else hop('Xong màn '+(m+1),'<p>Bạn đã đi qua cả '+M[m].e.length+' cầu, mỗi cầu đúng một lần.</p>',[[c===m+1?'Màn tiếp theo':'Sang màn '+(c+1),()=>mo(c)],['Chơi lại màn này',xoa]])}
+  /* lượt chơi lại: cách giải, câu hỏi, rồi cơ sở của cách giải */
+  function lyDo(){const L=LY[m],d=di.slice(),cg='<h3>Cách giải</h3><p>'+L.k+'</p><h3>'+L.h+'</h3>';
+    hop('Màn '+(m+1)+': '+CH[d[0]]+(d[0]===d[d.length-1]?' về '+CH[d[0]]:' đến '+CH[d[d.length-1]]),cg+'<p>Bạn thử tự trả lời trước khi xem.</p>',[['Xem lí do',()=>{const c=conLai(S.lai),N=c<0?[['Tổng kết',tongKet]]:[[c===m+1?'Màn tiếp theo':'Sang màn '+(c+1),()=>mo(c)]];N.push(['Chơi lại màn này',xoa]);hop(L.h,L.c(d),N,1)}],['Chơi lại màn này',xoa]],1)}
+  function tongKet(){hop('Cách giải chung','<ul><li><b>Kiểm tra liên thông và đếm bậc.</b> Có từ 4 đỉnh bậc lẻ trở lên thì không đi được.</li><li><b>Chọn đỉnh xuất phát.</b> Có hai đỉnh bậc lẻ thì bắt đầu ở một trong hai đỉnh đó. Không có đỉnh bậc lẻ thì bắt đầu ở đâu cũng được.</li><li><b>Đi và ghép vòng.</b> Hết đường mà còn cầu thì quay lại đỉnh còn cầu chưa đi, rẽ thêm một vòng rồi đi tiếp.</li></ul><p class="chot" style="margin-top:10px">Cơ sở chung: mỗi lần đi ngang qua một đỉnh luôn dùng hai cạnh, một cạnh vào và một cạnh ra.</p>',[['Xem lại lí thuyết',()=>vaoPha(2)],['Xoá kết quả, chơi từ đầu',()=>{S.di={};S.lai={};vaoPha(1)}]],1)}
+  /* giáo viên mở thẳng một phần bằng đuôi đường dẫn: #ly-thuyet hoặc #choi-lai */
+  function phaDau(){const h=location.hash;return h==='#ly-thuyet'?2:h==='#choi-lai'?3:duXong()?S.pha||1:1}
+  function vaoPha(p){pha=p;S.pha=p;luu();hienBac=false;const mo2=p>1||duXong();$('#pha').hidden=!mo2;$$('#pha button').forEach(b=>b.setAttribute('aria-pressed',+b.value===p));
+    $('#hop').hidden=true;document.title=(mo2?'Đường đi Euler':'Đi hết các cầu')+', Toán 11';$('#ten').textContent=mo2?'Đường đi Euler':'Đi hết các cầu';$('#phude').hidden=p===2;$('#cach').hidden=p===2;$('#phude').textContent=p===3?'Đếm bậc trước, chọn đảo xuất phát, rồi đi hết các cầu.':'Đi qua tất cả các cầu, mỗi cầu đúng một lần.';
+    $('#bac').hidden=p!==3;$('#bac').setAttribute('aria-pressed',false);$('.be').hidden=p===2;document.body.className=p===2?'doc':'';C.nghi=p===2;const L=$('#lt');L.hidden=p!==2;
+    if(p===2){L.firstChild.innerHTML=trangLT();L.style.top=$('.dau').offsetHeight+'px';L.scrollTop=0;
+      L.querySelectorAll('.mo').forEach(b=>b.onclick=()=>{b.nextElementSibling.hidden=false;b.remove()});$('#sang3').onclick=()=>vaoPha(3);
+      L.querySelectorAll('.lc button').forEach(b=>b.onclick=()=>{const k=b.parentNode,g=THU[k.dataset.i],dung=+b.value===g.d;Array.from(k.children).forEach(x=>x.classList.remove('sai'));b.classList.add(dung?'dung':'sai');k.nextElementSibling.textContent=dung?g.gt:'Chưa đúng. Bạn đếm lại xem có bao nhiêu đỉnh bậc lẻ.'})}
+    else{const b=p===3?S.lai:S.di,i=M.findIndex((x,j)=>!b[j]);mo(Math.max(0,i))}}
+  $$('#pha button').forEach(b=>b.onclick=()=>vaoPha(+b.value));
+
   $('#lui').onclick=()=>{if(!di.length)return;thang=false;if(dangDi||hangDoi.length){luotDi++;hangDoi=[];dangDi=false;qua=qua.map((x,k)=>canhDi.indexOf(k)>=0);CAU.forEach((g,k)=>{if(!qua[k])g.toi(0)});long.position.copy(toa(M[m].n[di[di.length-1]]));chu();xet();return}
     di.pop();const k=canhDi.pop();if(k===undefined){xoa();return}qua[k]=false;CAU[k].toi(0);long.position.copy(toa(M[m].n[di[di.length-1]]));chu();xet()};
   $('#lai').onclick=xoa;
-  $('#bac').onclick=()=>{hienBac=!hienBac;$('#bac').setAttribute('aria-pressed',hienBac);DAO.forEach(g=>g.bac.visible=hienBac);if(hienBac)bao('Bậc của đảo là số cầu nối với đảo đó. Nên xuất phát từ đảo bậc chẵn hay bậc lẻ?')};
-  $('#cach').onclick=()=>hop('Cách chơi','<ul><li>Mỗi đảo là một đỉnh, mỗi cầu là một cạnh của đồ thị.</li><li>Chạm một đảo để xuất phát, rồi chạm lần lượt các đảo kế bên. Bạn cũng có thể kéo tay một mạch qua các đảo.</li><li>Phải đi qua tất cả các cầu, mỗi cầu đúng một lần. Được phép qua lại một đảo nhiều lần.</li></ul>',[['Chơi tiếp']]);
+  $('#bac').onclick=()=>{hienBac=!hienBac;$('#bac').setAttribute('aria-pressed',hienBac);DAO.forEach((g,i)=>g.bac.dat(nhanDao(i)))};
+  $('#cach').onclick=()=>hop('Cách chơi','<ul><li>Chạm một đảo để xuất phát, rồi chạm lần lượt các đảo kế bên. Bạn cũng có thể kéo tay một mạch qua các đảo.</li><li>Phải đi qua tất cả các cầu, mỗi cầu đúng một lần. Được phép qua lại một đảo nhiều lần.</li></ul>',[['Chơi tiếp']]);
   /* đảo gần ngón tay nhất trên màn hình */
   function daoGan(p,he){let b=-1,d0=1e9;DAO.forEach((g,i)=>{const s=C.nho(toa(M[m].n[i])),d=Math.hypot(s[0]-p.x,s[1]-p.y);if(d<d0){d0=d;b=i}});const s0=C.nho(new THREE.Vector3(0,YD,0)),s1=C.nho(new THREE.Vector3(.95,YD,0));return d0<Math.max(24,(s1[0]-s0[0])*he)?b:-1}
   let cu=-1;keo(C.el,p=>{const i=daoGan(p,1.15);if(i<0)return false;cu=i;chamDao(i)},p=>{const i=daoGan(p,.7);if(i>=0&&i!==cu){cu=i;chamDao(i,true)}},()=>{cu=-1});
@@ -210,7 +311,7 @@ batDau(function(){
   function ve(t){nuoc.gio.value=GIAM?0:t*.7;hoa.forEach(g=>{g.position.y=-.02+Math.sin(t*1.1+g.ph)*.05;g.rotation.y=t*.12+g.ph});
     if(long.visible){long.rotation.z=Math.sin(t*2.3)*.09;trangDen.position.copy(long.position).add(new THREE.Vector3(0,.9,.2));trangDen.intensity=1.15+Math.sin(t*7)*.06}else trangDen.intensity=0;
     const c=di.length?o():-1;DAO.forEach((g,i)=>{const ke=c<0?true:!thang&&M[m].e.some((e,k)=>!qua[k]&&(e[0]===c&&e[1]===i||e[1]===c&&e[0]===i)),k=.5+.5*Math.sin(t*3.4);g.vong.material.opacity=i===c?1:ke?.25+.5*k:0;g.vong.scale.setScalar(i===c?1:.94+.1*k)})}
-  mo(0);C.moMay();window.TRO={C,M,mo,chamDao,toa,get tt(){return{m,di,canhDi,qua,thang,dangDi}}};
+  C.moMay();vaoPha(phaDau());addEventListener('hashchange',()=>vaoPha(phaDau()));window.TRO={C,M,S,mo,chamDao,toa,vaoPha,get tt(){return{pha,m,di,canhDi,qua,thang,dangDi}}};
 });
 </script>
 </body>
