@@ -330,13 +330,17 @@ batDau(function(){
 
   /* ===== Trạng thái ===== */
   let che='choi',mui0=0,buom=35,ben=1,v=0,pos=[0,DAUZ],duong=[],xong=false,daTien=false,hienV=false,dangNam=null,daLai=false,daBuom=false,botLuc=0,loiCu='',loiLuc=-9,buoc=0,chonDuoc=null,khoa=true,mo={},gocB=35,cangB=1,daHieu=false,chuyen=null;
-  const bao=s=>{$('#bao').innerHTML=s},theta=()=>Math.abs(mui0),F=()=>day(theta(),buom);
+  const bao=s=>{$('#bao').innerHTML=s},theta=()=>Math.abs(mui0),
+    /* lúc lái: dây buồm chỉ giữ cho buồm không mở quá góc buom. Dây còn chùng thì gió thổi buồm nằm xuôi theo gió và rũ xuống (trừ khi đang cầm tay giữ buồm) */
+    gocBuom=()=>che==='choi'&&dangNam!=='buom'?Math.min(buom,theta()):buom,
+    /* mũi thẳng vào gió thì gió đẩy vào thân thuyền làm thuyền lùi nhẹ */
+    F=()=>day(theta(),gocBuom())-(che==='choi'?.05*Math.pow(Math.max(0,Math.cos(theta()*RAD)),6):0);
   const loi=s=>{if(s===loiCu||C.t-loiLuc<1.6)return;loiCu=s;loiLuc=C.t;bao(s)};
   function datMui(a){a=((a+180)%360+360)%360-180;mui0=a;if(Math.abs(a)>1&&Math.abs(a)<179)ben=a>0?1:-1}
   function datLai(){pos=[0,DAUZ];v=0;duong=[[0,DAUZ]];daTien=false;while(vet.children.length)vet.remove(vet.children[0]);xong=false}
   function nutDuoi(){const gt=che==='vi';$('#chinh').textContent=gt?(buoc===6?'Xem quy tắc':buoc===1?'Lặn xuống':'Tiếp'):'Chạy lại';$('#vi').textContent=gt?'Về chỗ lái thuyền':'Vì sao tiến được?';$('#hienv').hidden=gt||!daHieu;$('#hienv').textContent=hienV?'Ẩn vectơ':'Hiện vectơ';$('#chinh').disabled=gt&&khoa;$('#chinh').style.visibility=gt&&((buoc>=0&&buoc<2.5)||buoc===6)&&khoa?'hidden':'';$('.khay').classList.toggle('gon',gt&&((buoc>=0&&buoc<2.5)||buoc===6));$('.khay').style.visibility=gt&&((buoc>=0&&buoc<2.5)||buoc===6)&&khoa?'hidden':''}
-  function choi(){che='choi';luot++;chuyen=null;lanDich=0;song.visible=true;zz.forEach(m=>m.visible=false);chonDuoc=null;mo={};datLai();datMui(0);buom=35;loiCu='';$('#phude').textContent='Gió thổi thẳng từ bến về phía bạn. Đưa thuyền về bến.';
-    bao('Kéo hai chấm vàng để lái mũi và xoay buồm.');loiLuc=C.t+2.5;cung.forEach(c=>c.visible=false);C.veGocDau();nutDuoi();C.canhKhung()}
+  function choi(){che='choi';luot++;chuyen=null;lanDich=0;song.visible=true;zz.forEach(m=>m.visible=false);chonDuoc=null;mo={};datLai();datMui(0);buom=80;daLai=daBuom=false;loiCu='';$('#phude').textContent='Gió thổi thẳng từ bến về phía bạn. Đưa thuyền về bến.';
+    bao('Kéo chấm vàng ở mũi để lái thuyền.');loiLuc=C.t+2.5;cung.forEach(c=>c.visible=false);C.veGocDau();nutDuoi();C.canhKhung()}
 
   /* ===== Phần "Vì sao": mỗi lúc chỉ hỏi một câu, trả lời bằng cách chạm vào mũi tên ===== */
   function viSao(){che='vi';hienV=true;datLai();pos=[0,.6];$('#phude').textContent='Gió thổi ngược mà thuyền vẫn tiến. Tìm xem phần nào của gió đẩy thuyền.';C.goc.ve=null;C.goc.daXoay=true;sangBuoc(-2)}
@@ -398,16 +402,16 @@ if(che!=='vi'||(buoc!==3&&buoc!==4)||chuyen)return;const t=theta()/2,d=buom-t;
   let sang=null,lech=0;
   const gocTay=(p,k)=>{const c=k==='lai'?thuyen.position:cot(),q=gocMH(p,k==='lai'?.3:.95);return q?Math.atan2(q.x-c.x,-(q.z-c.z))/RAD:null};
   cuChi(C.el,C,{an:(p,tay)=>{sang=p?timNam(p,tay):null;C.el.classList.toggle('cham',!!(sang||(p&&timMui(p,tay))))},
-    nam:(p,tay)=>{const m=timNam(p,tay);if(!m)return false;dangNam=m.k;sang=m;if(m.k==='thuyen'){const q=gocMH(p,.3),h=huongV(mui0);if(!q){dangNam=null;return false}keoV={q:[q.x,q.z],u:pos[0]*h[0]+(pos[1]-.6)*h[1],a:0,b:0};return true}const g=gocTay(p,m.k);lech=g===null?0:(m.k==='lai'?mui0:mui0+180-ben*buom)-g;if(m.k==='lai')daLai=true;else daBuom=true;return true},
+    nam:(p,tay)=>{const m=timNam(p,tay);if(!m)return false;dangNam=m.k;sang=m;if(m.k==='thuyen'){const q=gocMH(p,.3),h=huongV(mui0);if(!q){dangNam=null;return false}keoV={q:[q.x,q.z],u:pos[0]*h[0]+(pos[1]-.6)*h[1],a:0,b:0};return true}if(m.k==='buom'&&che==='choi')buom=Math.min(buom,theta());const g=gocTay(p,m.k);lech=g===null?0:(m.k==='lai'?mui0:mui0+180-ben*buom)-g;if(m.k==='lai')daLai=true;else daBuom=true;return true},
     keo:p=>{if(dangNam==='thuyen')return keoThuyen(p);const g=gocTay(p,dangNam);if(g===null||!duocNam(dangNam))return;if(dangNam==='lai')datMui(g+lech);else{let d=mui0+180-(g+lech);d=((d+180)%360+360)%360-180;buom=che==='vi'&&buoc<0?kep(ben*d,0,90):kep(ben*d,5,88);if(che==='vi'){cung.forEach(c=>c.visible=false)}}},
     tha:()=>{const k=dangNam;dangNam=null;sang=null;if(k==='buom')xetBuom();if(k==='thuyen')xongKeo()},
     cham:(p,tay)=>{const k=timMui(p,tay);if(k)traLoi(k)}});
-  C.el.addEventListener('keydown',e=>{const k=e.key,m={ArrowLeft:-4,ArrowRight:4}[k],b={ArrowUp:-3,ArrowDown:3}[k];if(m===undefined&&b===undefined)return;e.preventDefault();if(m&&duocNam('lai'))datMui(mui0+m);if(b&&duocNam('buom')){buom=che==='vi'&&buoc<0?kep(buom+b,0,90):kep(buom+b,5,88);xetBuom()}});
+  C.el.addEventListener('keydown',e=>{const k=e.key,m={ArrowLeft:-4,ArrowRight:4}[k],b={ArrowUp:-3,ArrowDown:3}[k];if(m===undefined&&b===undefined)return;e.preventDefault();if(m&&duocNam('lai'))datMui(mui0+m);if(m)daLai=true;if(b&&duocNam('buom')){daBuom=true;buom=gocBuom();buom=che==='vi'&&buoc<0?kep(buom+b,0,90):kep(buom+b,5,88);xetBuom()}});
   $('#thang').onclick=()=>{if(che==='vi')mayBuoc();else C.veGocDau()};
   $('#chinh').onclick=()=>{if(che==='choi')return choi();if(khoa||chuyen)return;if(buoc<6)sangBuoc(KE[KE.indexOf(buoc)+1]);else quyTac()};
   $('#vi').onclick=()=>{che==='vi'?choi():viSao()};
   $('#hienv').onclick=()=>{hienV=!hienV;nutDuoi()};
-  $('#cach').onclick=()=>hop('Cách lái','<ul><li>Kéo chấm vàng ở mũi để quay thuyền.</li><li>Kéo chấm vàng ở cánh buồm để xoay buồm.</li><li>Thanh màu xanh: thuyền tiến. Thanh màu đỏ: thuyền bị đẩy lùi.</li><li>Kéo chỗ khác trên biển để xoay bản đồ, chụm mở hai ngón để phóng to.</li></ul>',[['Lái tiếp']]);
+  $('#cach').onclick=()=>hop('Cách lái','<ul><li>Kéo chấm vàng ở mũi để quay thuyền.</li><li>Kéo chấm vàng ở cánh buồm để xoay buồm. Buồm rũ phần phật là gió chưa đẩy được.</li><li>Khi mũi quay qua hướng gió, gió tự đẩy buồm sang mạn bên kia.</li><li>Thanh màu xanh: thuyền tiến. Thanh màu đỏ: thuyền bị đẩy lùi.</li><li>Kéo chỗ khác trên biển để xoay bản đồ, chụm mở hai ngón để phóng to.</li></ul>',[['Lái tiếp']]);
 
   /* ---- Về bến: vẽ lại đường đi, các chặng nối tiếp có tổng là vectơ từ chỗ xuất phát tới bến ---- */
   function chang(){/* rút gọn đường đi thành các đoạn thẳng (Douglas–Peucker) */const r=(a,e)=>{if(a.length<3)return a;const p=a[0],q=a[a.length-1],L=Math.hypot(q[0]-p[0],q[1]-p[1])||1e-6;let m=0,i0=0;for(let i=1;i<a.length-1;i++){const d=Math.abs((q[0]-p[0])*(a[i][1]-p[1])-(q[1]-p[1])*(a[i][0]-p[0]))/L;if(d>m){m=d;i0=i}}return m<e?[p,q]:r(a.slice(0,i0+1),e).slice(0,-1).concat(r(a.slice(i0),e))};return r(duong,.55)}
@@ -427,19 +431,19 @@ if(che!=='vi'||(buoc!==3&&buoc!==4)||chuyen)return;const t=theta()/2,d=buom-t;
       if(Math.abs(x)>GIOI){x=Math.sign(x)*GIOI;cham=true}if(z>5.3){z=5.3;cham=true}if(z<-3.3&&Math.abs(x)>.8){z=-3.3;cham=true}if(z<-3.5)z=-3.5;if(cham)v*=.9;pos=[x,z];/* đoạn bị đẩy lùi lúc đầu không tính vào đường đi */if(!daTien){if(v>.08)daTien=true;else duong=[pos.slice()]}
       veVet();
       if(Math.hypot(x-DICH.x,z-DICH.z)<.85)veBen();
-      else if(t>loiLuc){if(!daLai&&!daBuom)loi(f<0&&t0<20?'Mũi thẳng vào bến thì gió đẩy thuyền lùi. Kéo chấm vàng ở mũi để lái chếch đi.':'Kéo hai chấm vàng để lái mũi và xoay buồm.');
+      else if(t>loiLuc){const ru=buom>=t0-3&&dangNam!=='buom';if(!daLai)loi('Mũi thẳng vào bến thì gió đẩy thuyền lùi. Kéo chấm vàng ở mũi để lái chếch đi.');
         else if(z<-3&&Math.abs(x)>.8)loi('Ngang bến rồi. Quay mũi về phía bến nhé.');
         else if(Math.abs(x)>GIOI-.9&&mui0*x>0)loi('Sắp chạm dải đá. Quay mũi sang bên kia.');
         else if(z>4.9&&t0>90)loi('Xa bến quá rồi. Quay mũi lên phía bến.');
-        else if(f<=.015)loi(t0<20?'Mũi gần như thẳng vào gió nên thuyền không tiến được. Lái chếch đi.':'Gió chưa đẩy được thuyền. Xoay buồm thử.');
+        else if(f<=.015)loi(t0<25?'Mũi gần như thẳng vào gió nên thuyền không tiến được. Lái chếch đi.':f<-.05?'Gió đập vào mặt trước của buồm nên đẩy thuyền lùi. Kéo buồm vào gần thân thuyền.':ru?'Buồm đang rũ phần phật, gió chỉ trượt qua. Kéo chấm vàng ở buồm vào gần thân thuyền.':'Gió chưa đẩy được thuyền. Xoay buồm thử.');
         else if(t0>=86)loi('Thuyền chạy, nhưng không lại gần bến. Lái mũi lên phía gió hơn.');
         else if(f<.55*day(t0,t0/2))loi('Thuyền tiến rồi. Xoay buồm để đi nhanh hơn.');else loi('Thuyền đang tiến ngược gió!')}
     }
     /* thân, buồm */
     thuyen.position.set(pos[0],0,pos[1]);if(che==='vi'&&buoc>=1&&buoc<=2)tamNhin.lerp(new THREE.Vector3(.25,0,.8),Math.min(1,dt*4));else if(che==='vi')tamNhin.lerp(thuyen.position,Math.min(1,dt*6));else tamNhin.copy(thuyen.position);gocR=(90-mui0)*RAD;thuyen.rotation.y=gocR;
-    gocB+=(ben*buom-gocB)*Math.min(1,dt*(dangNam==='buom'||chuyen?40:7));canhBuom.rotation.y=gocB*RAD;
-    const tt=kep((t0-buom)/14,-1,1)*ben;cangB+=(tt-cangB)*Math.min(1,dt*5);const rung=1-Math.min(1,Math.abs(tt)*1.3);vaiBuom.scale.z=(Math.abs(cangB)<.06?.06:cangB)+(GIAM?0:rung*.35*Math.sin(t*21));
-    than.position.y=.06+Math.sin(t*1.5)*.02;than.rotation.x=Math.sin(t*1.7)*.03+(che==='vi'?0:cangB*Math.abs(Math.sin((t0-buom)*RAD))*.2);than.rotation.z=Math.sin(t*1.3)*.025;
+    const gb=gocBuom();gocB+=(ben*gb-gocB)*Math.min(1,dt*(dangNam==='buom'||chuyen?40:7));canhBuom.rotation.y=gocB*RAD;
+    const tt=kep((t0-gb)/14,-1,1)*ben;cangB+=(tt-cangB)*Math.min(1,dt*5);const rung=1-Math.min(1,Math.abs(tt)*1.3);vaiBuom.scale.z=(Math.abs(cangB)<.06?.06:cangB)+(GIAM?0:rung*.35*Math.sin(t*21));
+    than.position.y=.06+Math.sin(t*1.5)*.02;than.rotation.x=Math.sin(t*1.7)*.03+(che==='vi'?0:cangB*Math.abs(Math.sin((t0-gb)*RAD))*.2);than.rotation.z=Math.sin(t*1.3)*.025;
     if(Math.abs(v)>.25&&(botLuc+=dt)>.07){botLuc=0;const b=bot.reduce((a,c)=>c.doi>a.doi?c:a),q=viTri(v>0?-.5:.5,rnd(-.1,.1),.165);b.doi=0;b.position.copy(q)}
     bot.forEach(b=>{b.doi+=dt;b.material.opacity=Math.max(0,.55-b.doi*.42);b.scale.setScalar(.7+b.doi*1.5)});
     /* lặn xuống nước: mặt biển và thành nước trong dần để thấy sống thuyền */
@@ -448,7 +452,7 @@ if(che!=='vi'||(buoc!==3&&buoc!==4)||chuyen)return;const t=theta()/2,d=buom-t;
     /* gió */
     vGio.forEach(m=>{m.position.z+=m.v*dt*(GIAM?.25:1);if(m.position.z>6.6){m.position.z=-6.6;m.position.x=rnd(-6.3,6.3)}m.material.opacity=(che==='vi'&&buoc!==6?(buoc<=0?0:.22):.6)*Math.min(1,(6.6-Math.abs(m.position.z))/1.5)});
     /* vectơ */
-    const s=luc(mui0,buom,ben),O=oV(),L=che==='vi'&&buoc!==6?(buoc===2?3.3:2.9):1.9,co=che==='vi'?mo:(hienV?{w:.8,p:1,f:1}:{}),N=v=>v.map(x=>x*L),dv=v=>O.clone().add(new THREE.Vector3(v[0]*L,0,v[1]*L));
+    const s=luc(mui0,gocBuom(),ben),O=oV(),L=che==='vi'&&buoc!==6?(buoc===2?3.3:2.9):1.9,co=che==='vi'?mo:(hienV?{w:.8,p:1,f:1}:{}),N=v=>v.map(x=>x*L),dv=v=>O.clone().add(new THREE.Vector3(v[0]*L,0,v[1]*L));
     'wpqfgn'.split('').forEach(k=>{const m=M[k],o=co[k]||0,T=TEN[k];if(!o||xong){m.visible=T.visible=false;return}let o1=o,OO=O;if(k==='q'&&truotQ){const u=GIAM?.25:((t-truotQ)/2.2)%1,g=Math.hypot(s.q[0],s.q[1])||1;OO=O.clone().add(new THREE.Vector3(s.q[0]/g*u*1.7,0,s.q[1]/g*u*1.7));o1=o*(1-u)*.95}
       m.dat(OO,N(s[k]));m.vl.opacity=o1*(chonDuoc&&chonDuoc.includes(k)&&!GIAM?.8+.2*Math.sin(t*5):1);T.visible=m.visible;if(m.visible){const d=Math.hypot(s[k][0],s[k][1]),e=.36/(d*L);T.position.copy(dv([s[k][0]*(1+e),s[k][1]*(1+e)]));if(OO!==O)T.position.add(OO).sub(O);T.material.opacity=o1}});
     /* hai mũi tên gần trùng hướng: tách hai chữ sang hai bên */
