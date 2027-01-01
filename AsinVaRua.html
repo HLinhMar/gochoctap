@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achilles và rùa, Toán 11</title>
-<meta name="description" content="Achilles đuổi theo rùa, mỗi bước khoảng cách còn một nửa. Liệu có đuổi kịp?">
+<meta name="description" content="Câu đố của Zeno: Achilles có đuổi kịp rùa không? Từ mâu thuẫn đến dãy số và giới hạn.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b4fd0'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -72,19 +72,41 @@ body{font-size:15px;line-height:1.5}h1{font-size:23px}h2{font-size:16px;margin:1
 .chon button{padding:7px 12px;min-height:40px;font-size:14.5px}.keo{min-height:40px}.tich{min-height:40px}.to{font-size:26px}td,th{padding:5px 6px;font-size:14px}
 .bao{margin-top:8px}
 @media(max-width:860px){.khung{height:auto}.ten{padding:10px 16px 9px}.ten p{font-size:13.5px;margin-top:2px}h1{font-size:20px}.bang{padding:9px 16px 22px}h2{margin:13px 0 5px}}
+.cham{display:flex;align-items:center;margin:10px 0 4px}.cham i{flex:1;height:5px;border-radius:3px;background:var(--vien);margin-right:4px}.cham i.q{background:var(--c)}.cham i.n{background:var(--vang)}.cham span{font-size:13px;color:var(--phu);margin-left:6px;white-space:nowrap}
+#noi h2{font-size:18px;margin:8px 0 5px}#noi p{margin:0 0 7px}#noi .hoi{font-weight:600;margin-top:12px}
+.che{margin-top:10px}.che button{padding:6px!important;min-height:38px!important}
+.chon{margin:4px 0}.chon button.d{background:#e2f5ec;color:var(--dung);font-weight:700}.chon button.s{background:#fff1ee;color:var(--sai)}.chon button:disabled{cursor:default}
+.nx{margin-top:5px;font-size:14.5px}.nx.d{color:var(--dung)}.nx.s{color:var(--sai)}
+.ghi-nho{background:var(--ct);border-radius:6px;padding:9px 13px;margin:10px 0}.ghi-nho b.t{display:block;font:800 16px/1.3 var(--fd);color:var(--c);margin-bottom:3px}.ghi-nho p:last-child{margin:0!important}
+.o{width:66px;height:42px;border:1.5px solid var(--vien);border-radius:6px;text-align:center;font-weight:700;background:#fff;padding:0 4px;font-size:16px}.o.d{border-color:var(--dung);background:#e2f5ec}.o.s{border-color:var(--sai);background:#fff1ee}.o:disabled{color:inherit;opacity:1;-webkit-text-fill-color:currentColor}
+.nhap{display:flex;flex-wrap:wrap;align-items:center;margin:4px 0}.nhap>*{margin:0 10px 6px 0}
+.chan-buoc{display:flex;justify-content:space-between;margin-top:16px}.chan-buoc .nut:last-child{margin-left:auto}
+.ps{font-size:.92em;margin:0 1px}.ps>:first-child,.ps>:last-child{padding-left:2px;padding-right:2px}.ps sup{font-size:.72em;line-height:0}
+/* Zeno nói trên hình */
+.zeno{position:absolute;left:14px;top:12px;right:14px;max-width:560px;display:flex;align-items:flex-start;pointer-events:none}.zeno svg{flex:none;width:74px;height:74px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 4px 14px rgba(16,37,74,.3)}
+.zeno p{position:relative;margin:5px 0 0 20px;background:#fff;border-radius:10px;padding:9px 14px;font-weight:600;font-size:16px;line-height:1.42;box-shadow:0 4px 16px rgba(16,37,74,.2)}.zeno p:before{content:"";position:absolute;left:-11px;top:20px;border:7px solid transparent;border-right-color:#fff;border-left:0;border-right-width:12px}
+.zeno b{display:block;font:800 13px/1.3 var(--fd);color:var(--tk,#98290f)}
+.zeno.moi p{animation:hien .35s ease-out}@keyframes hien{from{opacity:0;transform:translateY(6px)}}
+.hai-ben{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px;margin:8px 0}.hai-ben div{border-radius:6px;padding:9px 11px;background:#fdf3d7;font-size:14.5px;line-height:1.42}.hai-ben div+div{background:#fbe9e4}.hai-ben b{display:block;font:800 15px/1.3 var(--fd);margin-bottom:2px}
+.ky{width:100%;margin:6px 0}.ky th,.ky td{border:0;border-bottom:1px solid var(--vien);padding:6px 3px;font-size:14px;line-height:1.3;height:40px}.ky th{color:var(--phu);font-weight:600;font-size:13px}.ky .o{width:58px;height:38px}.ky tr.nay{background:#fff8e3}
+.so{display:flex;align-items:baseline;flex-wrap:wrap;margin:6px 0}.so>*{margin-right:16px}.so .to{white-space:nowrap}
+.hs{display:flex;align-items:center;margin:0 0 7px}.hs label{flex:1;line-height:1.3}.hs .nho{width:42px;height:42px;border:1.5px solid var(--vien);border-radius:6px;background:#fff;font-size:20px;font-weight:700;padding:0}.hs .nho:hover{background:var(--ct)}.hs .o{margin:0 6px}.hs span{width:34px;color:var(--phu);margin-left:7px}
+#cc details{border-top:1px solid var(--vien);border-bottom:1px solid var(--vien);margin-top:12px}#cc summary{cursor:pointer;color:var(--c);font-weight:600;padding:10px 0;min-height:42px}#cc p{margin:6px 0}
+.nv{display:flex;padding:7px 0;border-top:1px solid var(--ke2)}.nv i{flex:none;width:22px;height:22px;border:1.5px solid var(--vien);border-radius:50%;margin:0 10px 0 0;font-style:normal;text-align:center;line-height:19px;font-size:14px}.nv.x i{background:var(--dung);border-color:var(--dung);color:#fff}
+.lien{display:inline-block;color:var(--c);font-weight:600;padding:10px 0}
+.san canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(max-width:860px){.san,.san.sang{height:38vh;min-height:270px}.san.doi{height:50vh;min-height:350px}#noi h2{font-size:17px}.zeno{left:8px;right:8px;top:8px}.zeno svg{width:50px;height:50px}.zeno p{font-size:14px;padding:6px 11px;margin:0 0 0 17px;line-height:1.36}.zeno p:before{top:14px}}
 </style>
 </head>
 <body class="ds">
 <div class="gd-thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5C8 32 24 32 29 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="15" r="3.6" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 11</span></div></div>
 <main class="khung">
-<div class="ten"><h1>Achilles và rùa</h1><p>Achilles đuổi theo rùa, mỗi bước khoảng cách còn một nửa. Liệu có đuổi kịp?</p></div>
-<div class="san"><canvas id="cv"></canvas></div>
+<div class="ten"><h1>Achilles và rùa</h1><div class="chon ngang che"><button type="button" value="kp" aria-pressed="true">Khám phá</button><button type="button" value="cc" aria-pressed="false">Tự nghiên cứu</button></div></div>
+<div class="san sang"><canvas id="cv" role="img" aria-label="Achilles đuổi theo rùa trên đường chạy"></canvas>
+<div class="zeno" id="zeno" hidden><svg viewBox="0 0 80 80" aria-hidden="true"><defs><linearGradient id="zn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9a04e"/><stop offset="1" stop-color="#c8562b"/></linearGradient></defs><rect width="80" height="80" fill="url(#zn)"/><path d="M4 84C7 64 23 59 40 59S73 64 76 84Z" fill="#f6efdf"/><path d="M50 60C62 62 72 68 76 84H44Z" fill="#d9cbb0"/><path d="M33 50H47V64C43 68 37 68 33 64Z" fill="#c98d63"/><path d="M22 34C20 14 31 8 41 8S61 15 58 35L56 46H24Z" fill="#e7e4dc"/><path d="M26 31C26 20 32 17 40 17S54 20 54 31V41C54 52 47 58 40 58S26 52 26 41Z" fill="#e3ab80"/><path d="M40 17C48 17 54 20 54 31V41C54 52 47 58 40 58Z" fill="#d69a6d"/><path d="M25 38C25 60 32 73 40 73S55 60 55 38C52 46 47 46 44 46H36C33 46 28 46 25 38Z" fill="#f4f1ea"/><path d="M40 46H44C47 46 52 46 55 38C55 60 48 73 40 73Z" fill="#dcd8cd"/><path d="M35 50C38 52.500 42 52.500 45 50" stroke="#8d4a32" stroke-width="2.200" fill="none" stroke-linecap="round"/><path d="M29 29.500C31 27.500 34 27.500 36 29M44 29C46 27.500 49 27.500 51 29.500" stroke="#f4f1ea" stroke-width="2.800" fill="none" stroke-linecap="round"/><circle cx="33" cy="34" r="2" fill="#2b2233"/><circle cx="47" cy="34" r="2" fill="#2b2233"/><path d="M40 33L38 42H42" stroke="#b9774f" stroke-width="1.800" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p><b>Zeno</b><span id="loiZ"></span></p></div></div>
 <div class="bang">
-  <div class="ct"><span class="toan">u<sub>n</sub></span> = <span class="ps"><span>1</span><span>2<sup class="toan">n−1</sup></span></span> km</div>
-  <div class="keo"><label for="n">Bước <span class="toan">n</span></label><input type="range" id="n" min="1" max="10" step="1" value="1"><output id="nn">1</output></div>
-  <h2>Khoảng cách còn lại</h2><p class="to"><span id="kc"></span> km</p>
-  <h2>Quãng đường Achilles đã chạy</h2><p id="tong" class="toan"></p>
-  <div class="hang"><button class="nut" id="chay">Chạy</button><button class="nut phu" id="lai">Về bước 1</button></div>
+  <div id="kp"><div class="cham" id="cham"></div><div id="noi"></div></div>
+  <div id="cc" hidden></div>
 </div>
 </main>
 <script>
@@ -107,38 +129,274 @@ function muiTen(g,x1,y1,x2,y2,mau,day){var a=Math.atan2(y2-y1,x2-x1),q=day*3.2,L
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var e=document.createEvent('Event');e.initEvent('resize',false,false);window.dispatchEvent(e)});
 
 /* ===== Phần riêng của trang này ===== */
-let n=1,hien=1,dang=false,cho=0;
-const cv=$('#cv'),A=k=>2-Math.pow(2,2-k),R=k=>2-Math.pow(2,1-k),D=k=>Math.pow(.5,k-1);
-function chu(){$('#nn').textContent=n;$('#kc').textContent=so(D(n),6);
-  const h=[];for(let i=1;i<n&&i<=4;i++)h.push(i===1?'1':'1/'+Math.pow(2,i-1));
-  $('#tong').textContent=n===1?'S = 0 km':'S = '+h.join(' + ')+(n>5?' + … + 1/'+Math.pow(2,n-2):'')+' = '+gon(A(n),6)+' km'}
-function ve(){
-  const {g,W,H}=net(cv),y=H*.66,x0=W*.09,rong=W*.82,X=v=>x0+v/2.12*rong,k=Math.max(.8,Math.min(1.25,W/760));
-  // núi và nắng
-  g.fillStyle='#f8bd2f';g.beginPath();g.arc(W*.8,H*.2,26*k,0,7);g.fill();
-  [[.2,.3,.5,'#2f63d6'],[.62,.4,.62,'#3f73e2'],[.95,.26,.4,'#2f63d6']].forEach(m=>{g.fillStyle=m[3];g.beginPath();g.moveTo(W*(m[0]-m[2]/2),y);g.lineTo(W*m[0],y-H*m[1]);g.lineTo(W*(m[0]+m[2]/2),y);g.fill();g.fillStyle='#fff';g.beginPath();const h=H*m[1],w=W*m[2]/2;g.moveTo(W*m[0],y-h);g.lineTo(W*m[0]-w*.2,y-h*.8);g.lineTo(W*m[0]-w*.06,y-h*.84);g.lineTo(W*m[0]+w*.05,y-h*.76);g.lineTo(W*m[0]+w*.2,y-h*.8);g.fill()});
-  g.fillStyle='#0e6f63';g.fillRect(0,y,W,H-y);g.fillStyle='#f0d49a';g.fillRect(0,y+6,W,24*k);
-  // mốc
-  g.textAlign='center';g.font='600 '+(14*k)+'px "Be Vietnam Pro",sans-serif';
-  [0,1,1.5,1.75,2].forEach(m=>{if(W<520&&m===1.75)return;g.strokeStyle='#10254a';g.lineWidth=2;g.beginPath();g.moveTo(X(m),y+6);g.lineTo(X(m),y+6+24*k);g.stroke();g.fillStyle='#fff';g.fillText(String(m).replace('.',','),X(m),y+50*k)});
-  g.textAlign='right';g.fillText('km',W-8,y+50*k);g.textAlign='center';
-  const a=X(A(hien)),r=X(R(hien)),d=y+16*k;
-  // rùa
-  g.save();g.translate(r,d);g.scale(k,k);g.fillStyle='#7ed0a8';g.fillRect(-13,-4,6,8);g.fillRect(7,-4,6,8);g.beginPath();g.ellipse(22,-9,8,6,0,0,7);g.fill();g.fillStyle='#10254a';g.beginPath();g.arc(25,-11,1.6,0,7);g.fill();g.fillStyle='#0a5249';g.beginPath();g.arc(0,-3,18,Math.PI,0);g.fill();g.strokeStyle='#7ed0a8';g.lineWidth=2;g.beginPath();g.moveTo(-6,-4);g.lineTo(-3,-19);g.moveTo(6,-4);g.lineTo(3,-19);g.stroke();g.restore();
-  // Achilles
-  const nh=dang||Math.abs(hien-n)>.02?Math.sin(Date.now()/70)*9:5;
-  g.save();g.translate(a,d);g.scale(k,k);g.lineCap='round';g.strokeStyle='#e9b48c';g.lineWidth=6;g.beginPath();g.moveTo(0,-20);g.lineTo(nh,2);g.moveTo(0,-20);g.lineTo(-nh,2);g.stroke();g.fillStyle='#c8391f';g.beginPath();g.moveTo(-9,-46);g.lineTo(9,-46);g.lineTo(11,-18);g.lineTo(-11,-18);g.fill();g.fillStyle='#e9b48c';g.beginPath();g.arc(0,-55,8,0,7);g.fill();g.fillStyle='#f8bd2f';g.beginPath();g.arc(0,-57,9,Math.PI,0);g.fill();g.fillStyle='#c8391f';g.fillRect(-10,-70,20,5);g.fillStyle='#f8bd2f';g.beginPath();g.arc(8,-32,10,0,7);g.fill();g.fillStyle='#c8391f';g.beginPath();g.arc(8,-32,4,0,7);g.fill();g.restore();
-  g.fillStyle='#fff';g.font='700 '+(16*k)+'px "Be Vietnam Pro",sans-serif';g.fillText('Achilles',Math.max(a,40),d-84*k);if(r-a>54||hien<3)g.fillText('Rùa',r+4,d-30*k);
-  if(r-a>3){const h=y+78*k;g.strokeStyle='#f8bd2f';g.lineWidth=3;g.beginPath();g.moveTo(a,h);g.lineTo(r,h);g.moveTo(a,h-6);g.lineTo(a,h+6);g.moveTo(r,h-6);g.lineTo(r,h+6);g.stroke();g.fillStyle='#fff';g.fillText('d = '+so(D(hien),3)+' km',Math.min(W-70,Math.max(70,(a+r)/2)),h+26*k)}
+const cv=$('#cv'),noi=$('#noi'),san=$('.san'),giam=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const it=t=>'<span class="toan">'+t+'</span>',P=(a,b)=>'<span class="ps"><span>'+a+'</span><span>'+b+'</span></span>',kep=(x,a,b)=>Math.max(a,Math.min(b,x)),FT='"Be Vietnam Pro","Segoe UI",sans-serif';
+/* S: cuộc đuổi và những gì đang hiện. Chặng n: Achilles chạy từ chỗ mình tới chỗ cũ của rùa; p: phần đã chạy của chặng; z: phần đã phóng to sang chặng sau */
+const S={d:1,va:.25,vr:.125,dv:'km',dt:'phút',n:1,p:0,z:0,t:null,co:true,duoi:'',xm:2.5,tm:9,chia:0,moc:null,eps:.1,hien:0,chay:false,dongho:false,d12:12};
+const Q=()=>S.vr/S.va,U=n=>S.d*Math.pow(Q(),n-1),DT=n=>U(n)/S.va,T=n=>Math.abs(Q()-1)<1e-12?n*S.d/S.va:S.d/S.va*(1-Math.pow(Q(),n))/(1-Q()),GAP=()=>S.va>S.vr?S.d/(S.va-S.vr):Infinity;
+const gio=()=>S.t===null?T(S.n-1)+S.p*DT(S.n):S.t;
+function datT(t){S.t=t;if(t>=GAP()){S.n=61;S.p=1;return}let n=1;while(n<60&&T(n)<=t)n++;S.n=n;S.p=kep((t-T(n-1))/DT(n),0,1);S.z=0}
+/* viết số có ba chữ số đáng kể */
+function s3(x){if(!x)return'0';if(x>=100)return gon(x,1);const t=+x.toPrecision(3);return gon(t,Math.min(12,Math.max(0,2-Math.floor(Math.log10(x)))))}
+function dai(x){let u=S.dv,v=x;if(u==='km'&&v<.99){v*=1000;u='m'}if(u==='m'&&v<.99){v*=100;u='cm'}if(u==='cm'&&v<.99){v*=10;u='mm'}const a=s3(v),g=v>=100?Math.round(v*10)/10:+v.toPrecision(3);return(Math.abs(g-v)>v*1e-9?'≈ ':'')+a+' '+u}
+
+/* ---------- Phong cảnh, vẽ một lần rồi giữ lại ---------- */
+const kho={};
+function ngauN(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+function suon(g,W,y,bien,lech,tren,duoi,day){g.beginPath();g.moveTo(0,day);for(let x=0;x<=W+4;x+=4){const u=x/W*6.283;g.lineTo(x,y-bien*(.5+.28*Math.sin(u*1.1+lech)+.2*Math.sin(u*2.7+lech*2.3)+.1*Math.sin(u*6.1+lech*3.1)+.035*Math.sin(u*15+lech)))}g.lineTo(W,day);g.closePath();const m=g.createLinearGradient(0,y-bien,0,day);m.addColorStop(0,tren);m.addColorStop(1,duoi);g.fillStyle=m;g.fill()}
+function may(g,x,y,s,a){g.save();g.translate(x,y);g.scale(s,s);const m=g.createLinearGradient(0,-26,0,12);m.addColorStop(0,'rgba(255,255,255,'+a+')');m.addColorStop(1,'rgba(255,240,220,'+a*.25+')');g.fillStyle=m;g.beginPath();[[-46,2,20,9],[-24,-6,24,15],[4,-12,26,19],[30,-4,24,14],[54,3,20,8]].forEach(e=>{g.moveTo(e[0]+e[2],e[1]);g.ellipse(e[0],e[1],e[2],e[3],0,0,7)});g.fill();g.restore()}
+function denTho(g,x,y,s){g.save();g.translate(x,y);g.scale(s,s);const da=(l,r,a,b)=>{const m=g.createLinearGradient(l,0,r,0);m.addColorStop(0,a);m.addColorStop(1,b);return m};
+  g.fillStyle=da(-64,64,'#b79d86','#f7e6c6');g.fillRect(-62,-6,124,6);g.fillRect(-58,-11,116,5);g.fillStyle='#7d6a72';g.fillRect(-50,-52,100,41);
+  for(let i=0;i<7;i++){const c=-48+i*16;g.fillStyle=da(c-5,c+5,'#b9a08c','#fff3d8');g.beginPath();g.moveTo(c-5,-11);g.lineTo(c-4,-50);g.lineTo(c+4,-50);g.lineTo(c+5,-11);g.fill();g.fillRect(c-6.500,-53,13,3.500)}
+  g.fillStyle=da(-60,60,'#bfa78f','#fbeaca');g.fillRect(-57,-61,114,8);g.fillStyle='#a98e7c';for(let i=0;i<15;i++)g.fillRect(-55+i*7.700,-59.500,3,5);
+  g.beginPath();g.moveTo(-62,-61);g.lineTo(0,-84);g.lineTo(62,-61);g.fillStyle=da(-62,62,'#c9b098','#fff0d0');g.fill();g.beginPath();g.moveTo(-46,-63);g.lineTo(0,-79);g.lineTo(46,-63);g.fillStyle='#b48f76';g.fill();g.restore()}
+function bachDuong(g,x,y,s){const m=g.createLinearGradient(x-8*s,0,x+8*s,0);m.addColorStop(0,'#173f3a');m.addColorStop(1,'#4f8457');g.fillStyle='#5b4334';g.fillRect(x-1.500*s,y-8*s,3*s,9*s);g.fillStyle=m;g.beginPath();g.moveTo(x,y-66*s);g.bezierCurveTo(x+9*s,y-44*s,x+10*s,y-14*s,x+4*s,y-5*s);g.lineTo(x-4*s,y-5*s);g.bezierCurveTo(x-10*s,y-14*s,x-9*s,y-44*s,x,y-66*s);g.fill()}
+function oLiu(g,x,y,s,r){g.strokeStyle='#5d4a3a';g.lineWidth=5*s;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-5*s,y-12*s,x+1*s,y-24*s);g.moveTo(x-1*s,y-13*s);g.quadraticCurveTo(x+8*s,y-18*s,x+11*s,y-26*s);g.stroke();
+  [['#3d6650',0,3],['#5f8a62',-2,-1],['#8fb07a',-5,-5]].forEach((l,j)=>{g.fillStyle=l[0];g.beginPath();[[-17,-27,13],[0,-37,17],[18,-30,13],[4,-25,13]].forEach(c=>{const q=c[2]*(1-j*.2)*s,a=x+(c[0]-l[1])*s,b=y+(c[1]+l[2])*s;g.moveTo(a+q,b);g.ellipse(a,b,q,q*.8,0,0,7)});g.fill()})}
+function nen(W,h,dpr){const ma=Math.round(W)+'x'+Math.round(h)+'@'+dpr;if(kho.ma===ma)return kho.c;const c=document.createElement('canvas');c.width=Math.round(W*dpr);c.height=Math.round(h*dpr);const g=c.getContext('2d');g.scale(dpr,dpr);const k=kep(Math.min(h/330,W/620),.5,1.5),r=ngauN(77),ch=h*.52,dg=h*.7;
+  let m=g.createLinearGradient(0,0,0,ch);[[0,'#2f6fc4'],[.45,'#82b6e6'],[.8,'#f9dcb4'],[1,'#ffc98a']].forEach(a=>m.addColorStop(a[0],a[1]));g.fillStyle=m;g.fillRect(0,0,W,ch+2);
+  const sx=W*.76,sy=ch-Math.max(h*.2,46*k);m=g.createRadialGradient(sx,sy,0,sx,sy,190*k);m.addColorStop(0,'rgba(255,246,214,.95)');m.addColorStop(.16,'rgba(255,226,150,.65)');m.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=m;g.fillRect(0,0,W,ch);g.fillStyle='#fff6da';g.beginPath();g.arc(sx,sy,21*k,0,7);g.fill();
+  may(g,W*.3,h*.2,.95*k,.85);may(g,W*.9,h*.13,.75*k,.8);may(g,W*.58,h*.3,.55*k,.6);
+  suon(g,W,ch+4,h*.2,1.2,'#8da6d6','#f0c9b4',ch+4);suon(g,W,ch+4,h*.13,4.1,'#6785bd','#c5b4c4',ch+4);
+  /* biển */
+  const bd=ch+h*.075;m=g.createLinearGradient(0,ch,0,bd);m.addColorStop(0,'#f3cfa0');m.addColorStop(.25,'#6fb3cc');m.addColorStop(1,'#2377a6');g.fillStyle=m;g.fillRect(0,ch,W,bd-ch+h*.05);
+  for(let i=0;i<46;i++){const y=ch+2+r()*(bd-ch),x=i<24?sx+(r()-.5)*120*k:r()*W;g.fillStyle='rgba(255,244,214,'+(i<24?.75:.3)+')';g.fillRect(x,y,(4+r()*14)*k,1.3)}
+  /* thuyền buồm */
+  const tx=W*.57,ty=ch+h*.035;g.fillStyle='#6b3a2c';g.beginPath();g.moveTo(tx-14*k,ty-3*k);g.quadraticCurveTo(tx,ty+5*k,tx+15*k,ty-5*k);g.lineTo(tx+10*k,ty+2*k);g.lineTo(tx-10*k,ty+2*k);g.fill();g.fillStyle='#fff6e2';g.beginPath();g.moveTo(tx-8*k,ty-22*k);g.quadraticCurveTo(tx+13*k,ty-14*k,tx-7*k,ty-5*k);g.fill();g.strokeStyle='#6b3a2c';g.lineWidth=1.3*k;g.beginPath();g.moveTo(tx-8*k,ty-25*k);g.lineTo(tx-8*k,ty);g.stroke();
+  /* đồi có đền thờ */
+  const dx=W*.2,dy=ch-h*.07;g.beginPath();g.moveTo(0,dg);g.lineTo(0,ch-h*.01);g.bezierCurveTo(W*.07,dy,W*.1,dy,dx-60*k,dy);g.lineTo(dx+62*k,dy);g.bezierCurveTo(dx+120*k,dy+h*.02,W*.44,bd,W*.56,dg);g.fillStyle=(m=g.createLinearGradient(0,dy,0,dg),m.addColorStop(0,'#a5ad6c'),m.addColorStop(1,'#5c8a55'),m);g.fill();
+  denTho(g,dx,dy+2,.72*k);bachDuong(g,dx-62*k,dy+4*k,.75*k);bachDuong(g,dx-74*k,dy+7*k,.55*k);bachDuong(g,dx+62*k,dy+4*k,.68*k);
+  suon(g,W,dg,h*.13,2.4,'#8fb063','#4b7f4c',dg+h*.1);[[.47,.6],[.66,.75],[.9,.95],[.965,.6]].forEach(a=>oLiu(g,W*a[0],dg-h*.035,a[1]*k,r));bachDuong(g,W*.82,dg-h*.03,.8*k);bachDuong(g,W*.845,dg-h*.025,.6*k);
+  /* cỏ và đường chạy */
+  m=g.createLinearGradient(0,dg,0,h);m.addColorStop(0,'#7da353');m.addColorStop(.3,'#5f8d47');m.addColorStop(1,'#35663d');g.fillStyle=m;g.fillRect(0,dg-h*.02,W,h);
+  const y1=h*.755,y2=h*.885;m=g.createLinearGradient(0,y1,0,y2);m.addColorStop(0,'#f6dfae');m.addColorStop(.5,'#ecc98b');m.addColorStop(1,'#d3a465');g.fillStyle=m;g.beginPath();g.moveTo(0,y1);for(let x=0;x<=W+14;x+=14)g.lineTo(x,y1+Math.sin(x*.05)*1.2);g.lineTo(W+14,y2);for(let x=W+14;x>=-14;x-=14)g.lineTo(x,y2+Math.sin(x*.043+2)*1.500);g.fill();
+  g.fillStyle='rgba(120,74,32,.35)';g.fillRect(0,y2-1,W,3);for(let i=0;i<W/9;i++){g.fillStyle=r()<.5?'rgba(150,98,48,.28)':'rgba(255,250,225,.5)';g.beginPath();g.ellipse(r()*W,y1+4+r()*(y2-y1-8),1+r()*2.400,.8+r(),0,0,7);g.fill()}
+  for(let i=0;i<W/13;i++){const x=r()*W,y=r()<.45?y1+1:y2+4+r()*6,s=(4+r()*6)*k;g.strokeStyle=r()<.5?'#86ab55':'#2f6139';g.lineWidth=1.4;g.beginPath();[-.5,0,.5].forEach(a=>{g.moveTo(x,y);g.quadraticCurveTo(x+a*s*.4,y-s*.6,x+a*s,y-s)});g.stroke();if(r()<.16){g.fillStyle=['#fff3c4','#f4f0ff','#f2836b'][i%3];g.beginPath();g.arc(x,y-s,1.900*k,0,7);g.fill()}}
+  kho.ma=ma;kho.c=c;return c}
+
+/* ---------- Nhân vật ---------- */
+function chi(g,x,y,a1,l1,a2,l2,r,mau,toi){const x1=x+Math.sin(a1)*l1,y1=y+Math.cos(a1)*l1,x2=x1+Math.sin(a2)*l2,y2=y1+Math.cos(a2)*l2;g.lineCap=g.lineJoin='round';[[toi,0,1],[mau,-.9,.62]].forEach(q=>{g.strokeStyle=q[0];g.lineWidth=r*2*q[2];g.beginPath();g.moveTo(x+q[1],y);g.lineTo(x1+q[1],y1);g.stroke();g.lineWidth=r*1.55*q[2];g.beginPath();g.moveTo(x1+q[1],y1);g.lineTo(x2+q[1],y2);g.stroke()});return[x1,y1,x2,y2,a2]}
+function dep(g,c){g.save();g.translate(c[2],c[3]);g.rotate(-c[4]);g.fillStyle='#6e3a22';g.beginPath();g.moveTo(-3,-1);g.lineTo(8,1);g.quadraticCurveTo(10,4,7,4);g.lineTo(-3,4);g.fill();g.restore();/* giáp ống chân */g.strokeStyle='#d99a2b';g.lineWidth=5.500;g.beginPath();g.moveTo(c[0]+(c[2]-c[0])*.22,c[1]+(c[3]-c[1])*.22);g.lineTo(c[0]+(c[2]-c[0])*.78,c[1]+(c[3]-c[1])*.78);g.stroke();g.strokeStyle='#ffe09a';g.lineWidth=1.600;g.stroke()}
+function achilles(g,x,y,k,f,ch){/* f: pha bước chạy, ch: 0 đứng, 1 chạy */const tt=giam?0:Date.now()/1000;g.save();
+  g.fillStyle='rgba(60,32,10,.28)';g.beginPath();g.ellipse(x+2*k,y+2*k,24*k,4.500*k,0,0,7);g.fill();
+  if(ch>.5&&!giam)for(let i=0;i<5;i++){const u=(tt*2.2+i/5)%1;g.fillStyle='rgba(246,222,170,'+.6*(1-u)+')';g.beginPath();g.arc(x-(14+u*40+i*2)*k,y-(1+u*9)*k,(2.500+u*6)*k,0,7);g.fill()}
+  g.translate(x,y-(ch?Math.abs(Math.sin(f))*4*k:0));g.scale(k,k);
+  const chan=p=>{const s=Math.sin(p),c=Math.cos(p),a=ch?.18+.85*s:0,b=ch?a-(.25+1.15*Math.max(0,c+.15)):0;return[a,b]},c1=ch?chan(f):[.2,.06],c2=ch?chan(f+Math.PI):[-.16,-.2],ng=ch?.24:0;
+  const DA='#eeb483',DAT='#c27d4f',vx=Math.sin(ng)*27,vy=-41-Math.cos(ng)*27;
+  /* áo choàng */
+  g.beginPath();g.moveTo(vx+1,vy-1);const L=ch?46:16,s1=Math.sin(tt*9)*3.500*ch+Math.sin(tt*1.6)*1.500,s2=Math.sin(tt*9+1.7)*5*ch;if(ch){g.bezierCurveTo(vx-16,vy-5+s1,vx-30,vy+4-s1,vx-L,vy+4+s2);g.lineTo(vx-L-3,vy+18+s2);g.bezierCurveTo(vx-34,vy+27+s1,vx-22,vy+24-s2,vx-9,vy+28)}else{g.bezierCurveTo(-13,vy+4,-17+s1,vy+26,-19+s1,-18);g.lineTo(-3+s1,-16);g.lineTo(0,vy+20)}g.closePath();let m=g.createLinearGradient(vx-L,0,vx,0);m.addColorStop(0,'#8d1620');m.addColorStop(.45,'#e0402f');m.addColorStop(.7,'#a81d24');m.addColorStop(1,'#d4352c');g.fillStyle=m;g.fill();
+  /* tay sau, chân sau */
+  const ta=ch?-.95*Math.sin(f):.15;chi(g,vx+1,vy+4,ta,13,ta+(ch?1.45:.25),12,3.400,'#d79a6a','#a9683f');
+  dep(g,chi(g,-1,-40,c2[0],20,c2[1],20,5,'#d79a6a','#a9683f'));dep(g,chi(g,1,-40,c1[0],20,c1[1],20,5.400,DA,DAT));
+  /* váy da, giáp đồng */
+  g.save();g.translate(0,-41);g.rotate(ng);for(let i=-3;i<=3;i++){g.save();g.translate(i*2.900,-1);g.rotate(-i*.1-ng*.6+(ch?Math.sin(f*2+i)*.1:0));g.fillStyle=i%2?'#b3352b':'#8c2322';g.fillRect(-2,0,4,13);g.fillStyle='#f0bd4b';g.fillRect(-2,10.500,4,2.500);g.restore()}
+  m=g.createLinearGradient(-9,0,10,0);m.addColorStop(0,'#9a5d17');m.addColorStop(.45,'#e9ad3c');m.addColorStop(.72,'#ffe7a6');m.addColorStop(1,'#c98824');g.fillStyle=m;g.beginPath();g.moveTo(-8,1);g.bezierCurveTo(-9,-10,-11,-18,-9,-28);g.quadraticCurveTo(0,-32,9,-28);g.bezierCurveTo(12,-18,9,-10,8,1);g.fill();g.strokeStyle='rgba(110,62,12,.6)';g.lineWidth=1.100;g.beginPath();g.moveTo(-6,-17);g.quadraticCurveTo(1,-13,9,-18);g.moveTo(1,-14);g.lineTo(1,-3);g.moveTo(-5,-8);g.lineTo(7,-8);g.stroke();g.fillStyle='#7a2a1e';g.fillRect(-8.500,-2,17,3.500);g.restore();
+  /* đầu và mũ trụ */
+  g.save();g.translate(vx+1.500,vy-3);g.rotate(ng*.35);g.fillStyle=DAT;g.fillRect(-3,-5,6.500,8);g.fillStyle=DA;g.beginPath();g.ellipse(1.500,-11,7.200,8.500,0,0,7);g.fill();g.beginPath();g.moveTo(8,-12);g.lineTo(11,-8.500);g.lineTo(7.500,-8);g.fill();
+  /* chùm lông mũ */
+  g.beginPath();g.moveTo(8,-22);g.bezierCurveTo(5,-34,-12,-35,-16,-20);g.bezierCurveTo(-18,-12,-17+s1*.5,-4,-21+s1*.6,2);g.bezierCurveTo(-13,0,-9,-8,-9,-16);g.bezierCurveTo(-7,-24,2,-25,8,-22);m=g.createLinearGradient(0,-34,-8,0);m.addColorStop(0,'#f2583f');m.addColorStop(1,'#a01822');g.fillStyle=m;g.fill();g.strokeStyle='rgba(95,8,18,.5)';g.lineWidth=.9;for(let i=2;i<6;i++){const a=-.35-i*.47;g.beginPath();g.moveTo(Math.cos(a)*10-1,-14+Math.sin(a)*10);g.lineTo(Math.cos(a)*16-2,-14+Math.sin(a)*16.500);g.stroke()}
+  m=g.createLinearGradient(-9,0,10,0);m.addColorStop(0,'#98590f');m.addColorStop(.5,'#eeb443');m.addColorStop(.75,'#fff0ba');m.addColorStop(1,'#d2922c');g.fillStyle=m;g.beginPath();g.moveTo(9.500,-13.500);g.bezierCurveTo(10,-25,-9,-27,-9.500,-12);g.lineTo(-9,-3);g.quadraticCurveTo(-5,-1,-1,-3);g.lineTo(6,-2.500);g.lineTo(5,-8.500);g.lineTo(2,-10.500);g.lineTo(2.500,-13);g.lineTo(8,-13);g.lineTo(9.800,-7.500);g.fill();g.fillStyle='#2b1a14';g.beginPath();g.ellipse(6.300,-11.300,1.300,1.500,0,0,7);g.fill();g.restore();
+  /* tay trước và khiên */
+  const tb=ch?.95*Math.sin(f)-.1:-.1,t=chi(g,vx,vy+5,tb,13,tb+(ch?1.5:.9),12,3.600,DA,DAT),kx=(t[0]+t[2])/2+1,ky=(t[1]+t[3])/2;m=g.createRadialGradient(kx-4,ky-5,1,kx,ky,14);m.addColorStop(0,'#fff2c2');m.addColorStop(.5,'#eab040');m.addColorStop(1,'#a8690f');g.fillStyle=m;g.beginPath();g.ellipse(kx,ky,11.500,13,0,0,7);g.fill();g.strokeStyle='#7d4a0c';g.lineWidth=1;g.stroke();g.fillStyle='#1f3f86';g.beginPath();g.ellipse(kx,ky,8.300,9.700,0,0,7);g.fill();g.fillStyle='#ffd978';g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,q=i%2?2.800:7.200;g.lineTo(kx+Math.cos(a)*q,ky+Math.sin(a)*q*1.16)}g.fill();
+  g.restore()}
+function rua(g,x,y,k,f,ch){g.save();g.fillStyle='rgba(60,32,10,.28)';g.beginPath();g.ellipse(x+1*k,y+2*k,28*k,4.500*k,0,0,7);g.fill();g.translate(x,y);g.scale(k,k);
+  const chan=(u,p,m1,m2)=>{const a=ch?Math.sin(f+p)*.42:0,n=ch?Math.max(0,Math.cos(f+p))*2:0;g.save();g.translate(u,-9);g.rotate(-a);g.fillStyle=m1;g.beginPath();g.moveTo(-5,0);g.lineTo(5,0);g.lineTo(5.500,9-n);g.quadraticCurveTo(0,11.500-n,-5,9-n);g.fill();g.fillStyle=m2;[-3,0,3].forEach(i=>{g.beginPath();g.ellipse(i+.8,8.600-n,1.100,.9,0,0,7);g.fill()});g.restore()};
+  chan(-10,2,'#5f8f4b','#e9e2bd');chan(15,5,'#5f8f4b','#e9e2bd');
+  g.fillStyle='#79ab58';g.beginPath();g.moveTo(-20,-10);g.quadraticCurveTo(-30,-8,-32,-3);g.quadraticCurveTo(-26,-3,-19,-5);g.fill();
+  /* cổ và đầu */
+  const go=Math.sin(f*.5)*1.200*(ch?1:.3);g.save();g.translate(0,go);let m=g.createLinearGradient(20,-26,26,-4);m.addColorStop(0,'#a9cf75');m.addColorStop(1,'#6c9f4e');g.fillStyle=m;g.beginPath();g.moveTo(16,-6);g.bezierCurveTo(23,-8,24,-14,25,-20);g.bezierCurveTo(27,-29,42,-28,43,-19);g.bezierCurveTo(43,-13,36,-12,33,-12);g.bezierCurveTo(31,-5,26,-2,16,-2);g.fill();g.fillStyle='#fff';g.beginPath();g.ellipse(35.500,-20.500,3,3.400,0,0,7);g.fill();g.fillStyle='#1d2a20';g.beginPath();g.ellipse(36.500,-20.200,1.700,2.100,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(37,-21,.7,0,7);g.fill();g.strokeStyle='#3e6a33';g.lineWidth=1.200;g.lineCap='round';g.beginPath();g.moveTo(42,-16.500);g.quadraticCurveTo(38.500,-13.800,35,-15.500);g.moveTo(32.500,-25);g.quadraticCurveTo(35,-26.500,37.500,-25);g.stroke();g.restore();
+  /* mai */
+  const mai=new Path2D('M-25 -8C-25 -24 -14 -33 -1 -33C12 -33 22 -23 23 -8Z');m=g.createRadialGradient(4,-28,3,-2,-12,30);m.addColorStop(0,'#e5b25e');m.addColorStop(.5,'#a9722f');m.addColorStop(1,'#5e3a1b');g.fillStyle=m;g.fill(mai);g.save();g.clip(mai);g.strokeStyle='rgba(61,34,14,.75)';g.lineWidth=1.700;g.lineJoin='round';
+  [[-1,-22,8.500],[-16,-15,8],[14,-15,8]].forEach(o=>{g.beginPath();for(let i=0;i<7;i++){const a=i*Math.PI/3+Math.PI/6;g.lineTo(o[0]+Math.cos(a)*o[2],o[1]+Math.sin(a)*o[2])}g.fillStyle='rgba(255,214,130,.2)';g.fill();g.stroke()});g.beginPath();[[-1,-30.500,-1,-34],[-1,-13.500,-1,-7],[-8.500,-27,-14,-33],[6.500,-27,12,-33]].forEach(l=>{g.moveTo(l[0],l[1]);g.lineTo(l[2],l[3])});g.stroke();g.fillStyle='rgba(255,246,214,.34)';g.beginPath();g.ellipse(4,-29,10,2.600,.12,0,7);g.fill();g.restore();
+  m=g.createLinearGradient(0,-11,0,-4);m.addColorStop(0,'#f0cd86');m.addColorStop(1,'#a9773a');g.fillStyle=m;g.beginPath();g.moveTo(-27,-8);g.quadraticCurveTo(-1,-12,25,-8);g.quadraticCurveTo(25,-4,20,-4);g.quadraticCurveTo(-1,-6,-22,-4);g.quadraticCurveTo(-27,-4,-27,-8);g.fill();
+  chan(-16,0,'#86b963','#fff8d9');chan(10,3.100,'#86b963','#fff8d9');g.restore()}
+function co(g,x,y,k,so){g.strokeStyle='#5a3a1f';g.lineWidth=2*k;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x,y-40*k);g.stroke();const v=giam?0:Math.sin(Date.now()/260+x)*1.500*k;const m=g.createLinearGradient(x,0,x+22*k,0);m.addColorStop(0,'#1b4fd0');m.addColorStop(1,'#4d80f2');g.fillStyle=m;g.beginPath();g.moveTo(x,y-40*k);g.quadraticCurveTo(x+10*k,y-43*k+v,x+23*k,y-37*k+v);g.lineTo(x+18*k,y-31*k+v);g.lineTo(x+22*k,y-25*k+v);g.quadraticCurveTo(x+10*k,y-28*k+v,x,y-24*k);g.fill();if(so){g.fillStyle='#fff';g.font='700 '+11.500*k+'px '+FT;g.textAlign='center';g.fillText(so,x+9*k,y-28.500*k+v*.5)}}
+function nhan(g,t,x,y,c,W,to){g.font='700 '+c+'px '+FT;g.textAlign='center';const w=g.measureText(t).width+c*1.1,h=c*1.75;x=kep(x,w/2+4,W-w/2-4);g.fillStyle=to||'rgba(16,37,74,.88)';g.beginPath();const l=x-w/2,r=x+w/2,q=5;g.moveTo(l+q,y-h/2);g.arcTo(r,y-h/2,r,y+h/2,q);g.arcTo(r,y+h/2,l,y+h/2,q);g.arcTo(l,y+h/2,l,y-h/2,q);g.arcTo(l,y-h/2,r,y-h/2,q);g.fill();g.fillStyle=to?'#10254a':'#fff';g.fillText(t,x,y+c*.36);return[x-w/2,x+w/2]}
+function thuoc(g,a,b,y,t,c,W,mau){if(b-a>5){g.strokeStyle=mau;g.lineWidth=2.500;g.lineCap='butt';g.beginPath();g.moveTo(a,y);g.lineTo(b,y);g.moveTo(a,y-6);g.lineTo(a,y+6);g.moveTo(b,y-6);g.lineTo(b,y+6);g.stroke()}nhan(g,t,(a+b)/2,y+c*1.35,c,W,'#ffd25e')}
+function buocTron(m){const e=Math.pow(10,Math.floor(Math.log10(m))),q=m/e;return(q>5?10:q>2?5:q>1?2:1)*e}
+
+/* ---------- Vẽ cả khung ---------- */
+let chu0=0;
+function ve(){const {g,W,H}=net(cv),dpr=window.devicePixelRatio||1,hai=!!S.duoi,h=hai?Math.round(H*(W<560?.5:.52)):H,k=kep(Math.min(h/330,W/700),W<560?.66:.72,1.35),c=W<560?12.5:15;
+  g.drawImage(nen(W,h,dpr),0,0,W,h);
+  const t=gio(),A=S.va*t,R=S.d+S.vr*t,x0=Math.max(30*k,W*.07),X=v=>x0+v/S.xm*(W-x0-Math.max(W*.07,44*k)),yA=h*.805,yR=h*.862,yt=h*.885;
+  /* mây trôi, lấp lánh */
+  /* cọc mốc */
+  const b=buocTron(S.xm/(W<560?6:11));g.textAlign='center';for(let i=0;i*b<=S.xm*1.001;i++){const v=i*b,x=X(v);g.fillStyle='rgba(50,24,8,.35)';g.fillRect(x-6*k,yt+13*k,14*k,3*k);const m=g.createLinearGradient(x-6*k,0,x+6*k,0);m.addColorStop(0,'#cfc4b2');m.addColorStop(.6,'#fffaf0');m.addColorStop(1,'#b7ab98');g.fillStyle=m;g.beginPath();g.moveTo(x-5*k,yt+15*k);g.lineTo(x-5*k,yt+4*k);g.arc(x,yt+4*k,5*k,Math.PI,0);g.lineTo(x+5*k,yt+15*k);g.fill();g.fillStyle='#fff';g.font='700 '+(W<560?11.5:14)+'px '+FT;g.fillText(gon(v,3)+(i===0||(i+1)*b>S.xm*1.001?' '+S.dv:''),kep(x,20,W-24),Math.min(h-3,yt+(W<560?27:31)*Math.max(k,.85)))}
+  /* cờ ở những chỗ cũ của rùa */
+  if(S.co){let cu=1e9;const n=Math.min(S.n,40);for(let i=n;i>=1;i--){const q=S.va*T(i);if(S.co==='cu'&&i===S.n&&S.p===0)continue;const x=X(q),rong=cu-x>20*k;co(g,x,yA-3*k,k*.8,rong||i<4&&cu-x>11*k?i:'');cu=x}}
+  const f=A/S.xm*W/13/k,fr=R/S.xm*W/7/k;
+  rua(g,X(R),yR,k*.9,fr,S.chay);achilles(g,X(A),yA,k*1.08,f,S.chay?1:0);
+  if(S.ten!==false){const cao=c*.86;if(X(R)-X(A)>90*k||!hai&&X(R)-X(A)>62*k||A>R&&X(A)-X(R)>70*k){nhan(g,'Achilles',X(A),yA-124*k,cao,W);nhan(g,'Rùa',X(R)+36*k,yR-50*k,cao,W)}}
+  if(S.gap&&R>A)thuoc(g,X(A),X(R),yA-h*.33,dai(R-A),c,W,'#fff');
+  if(S.dongho)W<560?dongHo(g,X(A)>W*.5?h*.15+12:W-h*.15-12,h*.21,h*.15,t,c):dongHo(g,W-46*Math.max(k,.8),48*Math.max(k,.8)+6,36*Math.max(k,.8),t,c);
+  if(hai){g.save();g.translate(0,h);duoi(g,W,H-h,k,c,X,t);g.restore()}
 }
-function vong(){
-  if(Math.abs(n-hien)>.005)hien+=(n-hien)*.06;else{hien=n;if(dang&&!cho){if(n<10)cho=setTimeout(()=>{cho=0;if(dang){n++;$('#n').value=n;chu()}},700);else dung(false)}}
-  ve();requestAnimationFrame(vong)}
-function dung(b){dang=b;$('#chay').textContent=b?'Tạm dừng':'Chạy'}
-$('#n').oninput=function(){dung(false);n=+this.value;chu()};
-$('#chay').onclick=()=>{if(!dang&&n>=10){n=hien=1;$('#n').value=1;chu()}dung(!dang)};
-$('#lai').onclick=()=>{dung(false);n=hien=1;$('#n').value=1;chu()};
-chu();vong();
+function dongHo(g,x,y,r,t,c){g.fillStyle='rgba(16,37,74,.25)';g.beginPath();g.arc(x+1,y+3,r+4,0,7);g.fill();let m=g.createLinearGradient(x-r,y-r,x+r,y+r);m.addColorStop(0,'#ffe9a8');m.addColorStop(1,'#b87a17');g.fillStyle=m;g.beginPath();g.arc(x,y,r+4,0,7);g.fill();g.fillStyle='#fffdf6';g.beginPath();g.arc(x,y,r,0,7);g.fill();
+  /* mỗi vòng kim là 12 đơn vị */g.fillStyle='rgba(27,79,208,.2)';const a=-Math.PI/2+(t%12)/12*2*Math.PI;g.beginPath();g.moveTo(x,y);g.arc(x,y,r*.86,-Math.PI/2,a);g.fill();g.strokeStyle='#10254a';for(let i=0;i<12;i++){const u=i*Math.PI/6;g.lineWidth=i%3?1.2:2.400;g.beginPath();g.moveTo(x+Math.cos(u)*r*.82,y+Math.sin(u)*r*.82);g.lineTo(x+Math.cos(u)*r*.93,y+Math.sin(u)*r*.93);g.stroke()}g.strokeStyle='#c8391f';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x+Math.cos(a)*r*.72,y+Math.sin(a)*r*.72);g.stroke();g.fillStyle='#c8391f';g.beginPath();g.arc(x,y,3.500,0,7);g.fill();const gh=GAP(),lam=gon(t,1);nhan(g,(t<gh&&lam===gon(gh,1)?'< ':'')+lam+' '+S.dt,x,y+r+c*1.25,c*.9,9999)}
+function duoi(g,W,H,k,c,X,t){
+  g.fillStyle='#f3f7ff';g.fillRect(0,0,W,H);g.strokeStyle='#dde8f9';g.lineWidth=1;g.beginPath();for(let x=.5;x<W;x+=32){g.moveTo(x,0);g.lineTo(x,H)}for(let y=.5;y<H;y+=32){g.moveTo(0,y);g.lineTo(W,y)}g.stroke();
+  ({kinh:veKinh,gio:veGio,do:veDo})[S.duoi](g,W,H,k,c,X,t)}
+/* kính phóng to: hình luôn tính theo khoảng cách của chặng, nên chặng nào cũng rõ */
+function veKinh(g,W,H,k,c,X,t){const le=W<560?8:22,tr=W<560?15:24,l=le,w=W-2*le,hh=H-tr-le;
+  if(S.n>60){g.fillStyle='#10254a';g.font='600 '+c*1.05+'px '+FT;g.textAlign='center';g.fillText('Achilles đã vượt rùa, không còn chặng nào nữa.',W/2,H/2);return}
+  const q=Q(),w0=1.5+q*.75,L0=-.3,w1=w0*q,L1=1+L0*q,wz=w0*Math.pow(q,S.z),Lz=Math.abs(w1-w0)<1e-9?L0+(L1-L0)*S.z:L0+(L1-L0)*(wz-w0)/(w1-w0),u=U(S.n),goc=S.va*T(S.n-1);
+  /* chùm sáng nối từ đường chạy xuống kính */
+  const xa=X(goc+Lz*u),xb=Math.max(xa+3,X(goc+(Lz+wz)*u));let m=g.createLinearGradient(0,-30,0,tr);m.addColorStop(0,'rgba(248,189,47,.85)');m.addColorStop(1,'rgba(248,189,47,.25)');g.fillStyle=m;g.beginPath();g.moveTo(kep(xa,2,W-5),-2);g.lineTo(kep(xb,5,W-2),-2);g.lineTo(l+w-10,tr+2);g.lineTo(l+10,tr+2);g.fill();
+  const ro=(d)=>{g.beginPath();const a=l-d,b=l+w+d,e=tr-d,f=tr+hh+d,r=14+d;g.moveTo(a+r,e);g.arcTo(b,e,b,f,r);g.arcTo(b,f,a,f,r);g.arcTo(a,f,a,e,r);g.arcTo(a,e,b,e,r);g.closePath()};
+  m=g.createLinearGradient(0,tr,0,tr+hh);m.addColorStop(0,'#ffe5a0');m.addColorStop(.5,'#c98a22');m.addColorStop(1,'#8f5a0c');g.fillStyle=m;ro(4);g.fill();g.save();ro(0);g.clip();
+  const nho=hh<175,yd=tr+hh*(nho?.66:.7);m=g.createLinearGradient(0,tr,0,yd);m.addColorStop(0,'#9ccaf0');m.addColorStop(1,'#fdeccb');g.fillStyle=m;g.fillRect(l,tr,w,hh);m=g.createLinearGradient(0,yd-hh*.09,0,tr+hh);m.addColorStop(0,'#f6dfae');m.addColorStop(1,'#cf9f5f');g.fillStyle=m;g.fillRect(l,yd-hh*.09,w,hh);g.fillStyle='#6f9a4e';g.fillRect(l,yd-hh*.115,w,hh*.03);
+  const Z=v=>l+(v-Lz)/wz*w;/* hạt cát phóng theo để thấy đang phóng to */
+  for(let j=-2;j<6;j++){const sc=Math.pow(q,S.z-j)*(1);for(let i=0;i<9;i++){const v=1/(1-Math.min(q,.98))+((i*.37+j*.13)%1*2-1.2)*w0*Math.pow(q,j),x=Z(v),r=1.6*Math.min(6,Math.max(.5,Math.sqrt(sc)))*Math.min(1,sc);if(x>l&&x<l+w&&r>.3){g.fillStyle='rgba(140,90,40,.4)';g.beginPath();g.ellipse(x,yd+hh*(.02+.05*((i*7+j*3+60)%5)),r*1.5,r,0,0,7);g.fill()}}}
+  const kk=kep(hh/(nho?205:165),.5,1.4),A=S.p,R=1+q*S.p,xA=Z(A),xR=Z(R);
+  co(g,Z(1),yd-2,kk*.95,S.n);if(S.z>0)co(g,Z(1+q),yd-2,kk*.95*S.z,S.n+1);
+  rua(g,xR,yd+hh*.05,kk*.85,S.chay?R*40:0,S.chay);achilles(g,xA,yd,kk*.98,S.chay?A*24:0,S.chay?1:0);
+  thuoc(g,Z(A),Z(R),tr+hh*(nho?.79:.855),dai(u*(R-A)),c*1.1,W,'#10254a');g.restore();
+  nhan(g,'Kính phóng to. Chặng '+S.n,l+(W<560?78:104),tr+2,c*.92,W)}
+/* thanh thời gian (hoặc quãng đường) chia theo chặng */
+const MAU=['#1b4fd0','#0e6f63','#c8391f','#5f3aa6'];
+function veGio(g,W,H,k,c,X,t){const km=S.chia,he=km?S.va:1,ten=km?S.dv:S.dt,l=W<560?16:40,w=W-2*l,M=S.tm*he,Y=v=>l+v/M*w,y=H*.4,b=kep(H*.24,34,64),gh=GAP()*he,tt=t*he;
+  g.textAlign='left';g.font='700 '+c*1.05+'px '+FT;g.fillStyle='#10254a';g.fillText(km?'Quãng đường Achilles đã chạy':'Thời gian đã trôi qua',l,y-b*.5-c*1.6);
+  g.fillStyle='#fff';g.fillRect(l,y-b/2,w,b);if(isFinite(gh)&&S.hien&&gh<M){g.fillStyle='rgba(248,189,47,.3)';g.fillRect(l,y-b/2,Y(gh)-l,b)}
+  for(let n=1;n<=60;n++){const a=T(n-1)*he,e=Math.min(T(n)*he,tt);if(a>=tt-1e-12||n>S.n)break;const x=Y(a),z=Y(e);g.fillStyle=MAU[(n-1)%4];g.fillRect(x,y-b/2,Math.max(.6,z-x-(z-x>6?1.5:0)),b);if(e>=T(n)*he-1e-9&&n<=(S.an0||99)){const r=z-x,v=DT(n)*he;if(r>26){g.fillStyle='#fff';g.textAlign='center';g.font='700 '+c*(r>40?1.1:.9)+'px '+FT;g.fillText(r>c*4.6&&n===1?s3(v)+' '+ten:s3(v),x+r/2,y+c*.4)}}}
+  if(tt>gh){g.fillStyle='#8fa3c4';g.fillRect(Y(gh),y-b/2,Y(Math.min(tt,M))-Y(gh),b)}
+  g.strokeStyle='#8da3c6';g.lineWidth=1.5;g.strokeRect(l,y-b/2,w,b);
+  const bw=buocTron(M/(W<560?6:10));g.fillStyle='#4c6083';g.font='600 '+c*.92+'px '+FT;g.textAlign='center';for(let i=0;i*bw<=M*1.001;i++){const v=i*bw,x=Y(v);g.strokeStyle='#8da3c6';g.beginPath();g.moveTo(x,y+b/2);g.lineTo(x,y+b/2+6);g.stroke();if(!(S.hien&&Math.abs(x-Y(gh))<c*2))g.fillText(gon(v,3),x,y+b/2+6+c*1.1)}
+  if(isFinite(gh)&&S.hien){const x=Y(gh);g.strokeStyle='#c8391f';g.lineWidth=3;g.beginPath();g.moveTo(x,y-b/2-8);g.lineTo(x,y+b/2+9);g.stroke();nhan(g,gon(gh,2)+' '+ten,x,y+b/2+9+c,c*1.05,W,'#ffd25e')}}
+/* đồ thị điểm (n; uₙ) và dải quanh 0 */
+function veDo(g,W,H,k,c){const N=S.d12,l=W<560?50:76,p=W<560?14:36,tr=26,da=H-(W<560?30:38),ym=Math.min(S.d*1.12,S.eps*6),X=n=>l+(n-.3)/(N+.2)*(W-l-p),Y=v=>da-v/ym*(da-tr);
+  g.fillStyle='rgba(15,115,80,.17)';g.fillRect(l,Y(S.eps),W-l-p,da-Y(S.eps));g.strokeStyle='#0f7350';g.lineWidth=2;g.setLineDash([7,5]);g.beginPath();g.moveTo(l,Y(S.eps));g.lineTo(W-p,Y(S.eps));g.stroke();g.setLineDash([]);
+  muiTen(g,l-6,da,W-p+10,da,'#10254a',2);muiTen(g,l,da+6,l,8,'#10254a',2);g.fillStyle='#10254a';g.font='600 '+c*.9+'px '+FT;g.textAlign='center';for(let n=1;n<=N;n++)g.fillText(n,X(n),da+c*1.3);g.textAlign='right';g.fillText('0',l-9,da+4);g.fillStyle='#0f7350';g.font='700 '+c*.95+'px '+FT;g.fillText(S.keoE?gon(S.eps,Math.max(1,Math.ceil(-Math.log10(S.eps)))):gon(S.eps,6),l-8,Y(S.eps)+4);
+  g.fillStyle='#10254a';g.font='italic '+c*1.3+'px "Times New Roman",serif';g.textAlign='left';g.fillText('u',l+10,18);g.font='italic '+c*.95+'px "Times New Roman",serif';g.fillText('n',l+10+c*.66,22);g.font='italic '+c*1.3+'px "Times New Roman",serif';g.fillText('n',W-p-2,da-9);
+  for(let n=1;n<=N;n++){const u=U(n),v=u<S.eps,mau=v?'#0f7350':'#c8391f',x=X(n);if(u>ym){muiTen(g,x,tr+20,x,tr+2,mau,2.600);continue}g.strokeStyle=mau;g.globalAlpha=.4;g.lineWidth=2;g.beginPath();g.moveTo(x,da);g.lineTo(x,Y(u));g.stroke();g.globalAlpha=1;const m=g.createRadialGradient(x-2,Y(u)-2,.5,x,Y(u),7);m.addColorStop(0,'#fff');m.addColorStop(.35,mau);m.addColorStop(1,mau);g.fillStyle=m;g.beginPath();g.arc(x,Y(u),W<560?5:6.500,0,7);g.fill()}}
+
+/* chuyển động: lượt sau huỷ lượt trước */
+let luot=0;function chay(ms,ham,het,deu){const n=++luot,t0=performance.now();if(giam)ms=0;(function b(t){if(n!==luot)return;const k=ms?kep((t-t0)/ms,0,1):1;ham(deu?k:k<.5?2*k*k:1-2*(1-k)*(1-k));ve();if(k<1)requestAnimationFrame(b);else if(het)het()})(t0)}
+/* chạy hết một chặng, phóng kính, sang chặng sau */
+function motChang(ms,het){S.t=null;S.chay=true;chay(ms,p=>{S.p=p},()=>{S.chay=false;const sang=()=>{S.n++;S.p=0;S.z=0;ve();het&&het()};if(S.duoi==='kinh')chay(ms*.7,z=>{S.z=z},sang);else sang()},true)}
+/* cờ, áo choàng vẫn bay nhẹ khi đứng yên */
+if(!giam)setInterval(()=>{if(!S.chay&&!document.hidden&&san.getBoundingClientRect().bottom>0)ve()},70);
+
+/* ---------- Mảnh ghép cho các bước ---------- */
+let dangChay=false,buoc=0,toi=0;
+function zeno(t){const z=$('#zeno');z.hidden=!t;if(t){$('#loiZ').innerHTML=t;z.classList.remove('moi');void z.offsetWidth;z.classList.add('moi')}}
+function keoToi(d){if(!dangChay)return;if(innerWidth>860)$('.chan-buoc').scrollIntoView({block:'nearest'});else{const r=d.getBoundingClientRect(),sh=san.offsetHeight;if(r.bottom>innerHeight)scrollBy({top:Math.min(r.bottom-innerHeight+78,Math.max(0,r.top-sh-12)),behavior:giam?'auto':'smooth'})}}
+function them(h,l){const d=document.createElement('div');if(l)d.className=l;d.innerHTML=h;noi.insertBefore(d,$('.chan-buoc'));keoToi(d);return d}
+function nx(d,ok,t){let p=d.querySelector('.nx');if(!p){p=document.createElement('p');p.setAttribute('role','status');d.appendChild(p)}p.className='nx '+(ok===null?'':ok?'d':'s');p.innerHTML=t;keoToi(d)}
+const nutChon=(q,ds,doc)=>'<p class="hoi">'+q+'</p><div class="chon'+(doc?'':' ngang')+'">'+ds.map(t=>'<button type="button">'+t+'</button>').join('')+'</div>',tatCa=(d,s)=>[].slice.call(d.querySelectorAll(s));
+/* chọn một ý; sai thì gợi ý và chọn lại */
+function hoi(q,ds,dung,ok,sai,roi,doc){const d=them(nutChon(q,ds,doc)),B=tatCa(d,'button');B.forEach((b,i)=>b.onclick=()=>{const g=i===dung;b.className=g?'d':'s';if(ok||!g)nx(d,g,g?ok:sai);else{const p=d.querySelector('.nx');if(p)p.remove()}if(g){B.forEach(x=>x.disabled=true);roi&&roi()}else b.disabled=true});return d}
+/* dự đoán: chưa chấm đúng sai */
+function doan(q,ds,roi,doc){const d=them(nutChon(q,ds,doc)),B=tatCa(d,'button');B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.disabled=true);b.setAttribute('aria-pressed','true');roi(i,d)})}
+const docSo=s=>{s=String(s).replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');const m=s.match(/^(-?\d*\.?\d+)(?:\/(\d*\.?\d+))?$/);return!m||(m[2]!==undefined&&!+m[2])?NaN:m[2]?m[1]/m[2]:+m[1]};
+/* ô nhập: dap là danh sách đáp số theo đúng thứ tự ô */
+function gan(d,dap,ok,sai,roi){const I=tatCa(d,'input');d.querySelector('form').onsubmit=e=>{e.preventDefault();const v=I.map(i=>docSo(i.value));if(v.some(isNaN))return nx(d,false,'Em điền số vào '+(I.length>1?'đủ các ô':'ô')+' nhé. Có thể viết 1/2 hoặc 0,5.');let het=true;v.forEach((x,i)=>{const t=Math.abs(x-dap[i])<1e-6;I[i].className='o '+(t?'d':'s');if(!t)het=false});nx(d,het,het?ok:sai);if(het){I.forEach(i=>{i.disabled=true;i.blur()});d.querySelector('form .nut').remove();roi&&roi()}}}
+const O=(nh,dv,n)=>'<label>'+nh+' <input class="o" autocomplete="off" aria-label="Ô '+(n||1)+'">'+(dv?' '+dv:'')+'</label>';
+function nhap(q,o,dap,ok,sai,roi){const d=them('<p class="hoi">'+q+'</p><form class="nhap">'+o.map((a,i)=>O(a[0],a[1],i+1)).join('')+'<button class="nut">Kiểm tra</button></form>');gan(d,dap,ok,sai,roi);return d}
+function nutLam(t,ham,phu){const d=them('<button type="button" class="nut'+(phu?' phu':'')+'">'+t+'</button>'),b=d.firstChild;b.onclick=()=>ham(b,d);return d}
+const GOC={d:1,va:.25,vr:.125,dv:'km',dt:'phút',n:1,p:0,z:0,t:null,co:false,duoi:'',xm:2.3,tm:9,chia:0,eps:.1,hien:0,chay:false,dongho:false,gap:false,ten:true,d12:12};
+function dat(o){luot++;zeno('');Object.assign(S,GOC,o);san.classList.toggle('doi',!!S.duoi);ve()}
+const LUU='asin-rua';try{toi=Math.min(10,+localStorage.getItem(LUU)||0)}catch(e){}let ngo=-1;try{ngo=+(localStorage.getItem(LUU+'-ngo')||-1)}catch(e){}
+function xong(){if(buoc>=toi){toi=buoc+1;try{localStorage.setItem(LUU,toi)}catch(e){}}$('#tiep').disabled=false}
+const un=it('u<sub>n</sub>'),Tn=it('T<sub>n</sub>'),uk=i=>it('u')+'<sub>'+i+'</sub>',CTU=P('1','2<sup>'+it('n')+'−1</sup>'),lim='lim',UN='<span style="white-space:nowrap">'+un+' = '+CTU+'</span>',NP=[1,2,4,8,16,32].map(m=>m===1?'1':P(1,m));
+const CAU=['Khi Achilles tới chỗ cũ của rùa, rùa đã ở phía trước.','Việc đó lặp lại mãi, không có chặng cuối cùng.','Vì thế Achilles không bao giờ đuổi kịp rùa.'];
+
+/* ---------- Kịch bản ---------- */
+const PHA=['Câu đố','Câu đố','Mâu thuẫn','Lập dãy số','Thao tác','Giải thích','Giải thích','Giới hạn','Giới hạn','Vận dụng'];
+const BUOC=[
+function(){dat({});
+  them('<h2>Cuộc đua lạ</h2><p>Achilles là người chạy nhanh nhất trong truyện cổ Hi Lạp. Anh chạy nhanh gấp đôi con rùa này, nên cho rùa đứng trước 1 km.</p><p>Cả hai cùng xuất phát.</p>');
+  doan('Achilles có đuổi kịp rùa không?',['Có','Không'],(i,d)=>{nx(d,null,i?'Zeno cũng nói như em. Nghe thử ông giải thích.':'Ai cũng nghĩ như em. Nhưng có một người không đồng ý.');zeno(i?'Đúng vậy. Ta sẽ chứng minh: Achilles <u>không bao giờ</u> đuổi kịp rùa!':'Em chắc chứ? Ta sẽ chứng minh: Achilles <u>không bao giờ</u> đuổi kịp rùa!');
+    them('<p>Zeno là nhà triết học Hi Lạp, sống ở thế kỉ V trước Công nguyên. Ông nổi tiếng vì những câu đố như thế này.</p>');xong()})},
+function(){dat({});zeno('Muốn bắt được rùa, trước hết Achilles phải chạy tới chỗ rùa đang đứng. Đúng không?');
+  them('<h2>Nghe Zeno lập luận</h2><p>Trả lời từng câu Zeno hỏi.</p>');
+  hoi('Achilles phải qua chỗ rùa đang đứng?',['Đúng','Không đúng'],0,'','Rùa ở phía trước, trên cùng một đường. Achilles có đi vòng được không?',()=>{S.co=true;ve();zeno('Ta cắm cờ số 1 ở đó. Trong lúc Achilles chạy tới cờ, rùa có đứng yên không?');
+  hoi('Rùa có đứng yên không?',['Có','Không, rùa vẫn bò'],1,'','Rùa cũng đang đua mà.',()=>motChang(2200,()=>{zeno('Thấy chưa? Achilles tới cờ 1 thì rùa đã ở phía trước. Anh lại phải chạy tới chỗ mới của rùa, cờ số 2.');
+  nutLam('Cho Achilles chạy tới cờ 2',(b,d)=>{d.remove();motChang(1800,()=>{zeno('Achilles đã bắt được rùa chưa?');
+  hoi('Achilles bắt được rùa chưa?',['Rồi','Chưa'],1,'','Nhìn hình: rùa đang ở trước hay sau Achilles?',()=>{zeno('Chưa. Lại chạy tới cờ 3, rồi cờ 4…');S.p=0;motChang(1400,()=>motChang(1100,()=>{zeno('Mỗi lần Achilles tới nơi, rùa lại nhích thêm một đoạn. Có lúc nào hết cờ không?');
+  hoi('Có lúc nào hết cờ không?',['Có','Không, lúc nào cũng còn cờ sau'],1,'','Rùa không dừng. Achilles vừa tới cờ thì rùa đã đi thêm, phải cắm cờ mới.',()=>{zeno('Phải chạy qua vô số lá cờ. Vậy Achilles <u>không bao giờ</u> đuổi kịp rùa!');xong()})}))})})})}))})},
+function(){dat({co:true,n:5});
+  them('<h2>Ai đúng?</h2><div class="hai-ben"><div><b>Mắt ta thấy</b>Người chạy nhanh hơn thì sớm muộn cũng vượt được rùa.</div><div><b>Zeno nói</b>Achilles phải qua vô số lá cờ nên không bao giờ đuổi kịp.</div></div><p>Hai điều này không thể cùng đúng. Vậy trong lập luận của Zeno phải có một chỗ sai.</p>');
+  doan('Em nghi ngờ câu nào nhất?',CAU.concat('Em chưa tìm ra chỗ sai.'),(i,d)=>{ngo=i;try{localStorage.setItem(LUU+'-ngo',i)}catch(e){}nx(d,null,'Ghi lại rồi. Lát nữa ta quay lại xem em đoán trúng không.');them('<p>Cãi bằng lời thì khó phân thắng bại. Ta đổi lời của Zeno thành <b>những con số</b> để kiểm tra.</p>');xong()},true)},
+function(){dat({co:true,gap:true});
+  them('<h2>Đổi lời Zeno thành số</h2><p>Đoạn chạy từ lá cờ này tới lá cờ sau gọi là một <b>chặng</b>.</p><div class="ghi-nho">Trong cùng một thời gian, rùa chỉ bò được <b>một nửa</b> đoạn đường Achilles chạy.</div>');
+  nhap('Chặng 1: Achilles chạy 1 km tới cờ 1. Lúc đó rùa bò thêm được bao nhiêu?',[['','km']],[.5],'Vậy khoảng cách mới là '+P(1,2)+' km.','Rùa bò được một nửa của 1 km.',()=>motChang(1500,()=>
+  nhap('Chặng 2: Achilles phải chạy bao nhiêu? Rùa bò thêm bao nhiêu?',[['Achilles','km'],['Rùa','km']],[.5,.25],'Khoảng cách mới là '+P(1,4)+' km.','Achilles phải chạy hết khoảng cách đang có (xem số trên hình). Rùa bò một nửa đoạn đó.',()=>motChang(1300,()=>
+  nhap('Chặng 3 cũng thế.',[['Achilles','km'],['Rùa','km']],[.25,.125],'Khoảng cách mới là '+P(1,8)+' km.','Achilles chạy hết khoảng cách đang có. Rùa bò một nửa đoạn đó.',()=>motChang(1100,()=>{
+  them('<p>Gọi '+un+' là khoảng cách (km) khi bắt đầu chặng '+it('n')+':</p><div class="ct">'+[1,2,3,4].map(i=>uk(i)+' = '+NP[i-1]).join('; ')+'; …</div>');
+  nhap('Muốn có số sau, lấy số trước nhân với mấy?',[['','']],[.5],'Đúng. Achilles chạy hết khoảng cách cũ, rùa tạo ra khoảng cách mới bằng một nửa. Chặng nào cũng vậy, nên cứ nhân '+P(1,2)+'.','Lấy '+uk(2)+' chia cho '+uk(1)+'.',()=>
+  hoi('Vậy '+un+' bằng',[P(1,'2'+it('n')),CTU,P(1,'2<sup>'+it('n')+'</sup>')],1,'Đúng. Đây là cấp số nhân có '+uk(1)+' = 1, công bội '+it('q')+' = '+P(1,2)+'.','Thử '+it('n')+' = 1 phải ra 1, và '+it('n')+' = 3 phải ra '+P(1,4)+'.',()=>{them('<div class="ghi-nho">Lời đố của Zeno giờ là một dãy số: '+UN+'.</div>');xong()}))}))))))},
+function(){dat({co:true});
+  them('<h2>Chạy tiếp để kiểm tra Zeno</h2><div class="ct">'+UN+'</div>');
+  doan('Em đoán xem, có chặng nào khoảng cách bằng đúng 0 không?',['Có','Không'],()=>{san.classList.add('doi');S.duoi='kinh';ve();
+    const d=them('<p>Càng về sau càng khó nhìn, nên ta soi bằng kính phóng to. Bấm để chạy từng chặng và đọc khoảng cách.</p><div class="so"><span>Chặng <b id="sn">1</b></span><span class="to" id="su"></span></div><button type="button" class="nut" id="them">Chạy thêm một chặng</button>'),b=d.querySelector('#them');
+    const hien=()=>{d.querySelector('#sn').textContent=S.n;d.querySelector('#su').textContent=dai(U(S.n))};hien();let ban=false,bat=false,pha=0,dich=0;
+    const buocMot=(ms,roi)=>{ban=true;b.disabled=true;motChang(ms,()=>{ban=false;b.disabled=false;hien();roi&&roi()})};
+    b.onclick=()=>{if(ban)return;buocMot(S.n<4?1000:650,()=>{if(S.n===4&&!bat){bat=true;
+      hoi('So hình trong kính ở các chặng. Em thấy gì?',['Mỗi chặng một khác','Chặng nào cũng giống nhau, chỉ nhỏ đi một nửa'],1,'Đúng. Vì thế không có chặng nào đặc biệt để khoảng cách bỗng thành 0.','Chạy thêm một chặng rồi nhìn lại: cờ, Achilles và rùa đứng thế nào?',()=>{
+        const ds=[['1 m',.001,11],['1 cm',1e-5,18],['1 mm',1e-6,21],['một phần nghìn mm',1e-9,31]];
+        them('<p class="hoi">Chưa bằng 0, nhưng nhỏ đến đâu? Chọn một độ dài rồi tìm chặng đầu tiên có khoảng cách nhỏ hơn nó.</p>');const e=them('<div class="chon">'+ds.map(x=>'<button type="button">Nhỏ hơn '+x[0]+'</button>').join('')+'</div>'),B=tatCa(e,'button');let dem=0;
+        B.forEach((c,i)=>c.onclick=()=>{if(ban)return;B.forEach(x=>x.setAttribute('aria-pressed',x===c));if(S.n>=ds[i][2]){S.n=1;S.p=S.z=0;hien()}B.forEach(x=>x.disabled=true);
+          const di=()=>{if(S.n<ds[i][2])buocMot(Math.max(90,330-S.n*12),di);else{B.forEach(x=>x.disabled=false);c.className='d';c.textContent='Nhỏ hơn '+ds[i][0]+': từ chặng '+ds[i][2];c.setAttribute('aria-pressed','false');nx(e,true,'Chặng '+ds[i][2]+': còn '+dai(U(ds[i][2]))+'.');if(++dem===2)ket()}};di()})},true)}})};
+    const ket=()=>hoi('Vậy '+UN+' có khi nào bằng đúng 0?',['Có','Không bao giờ'],1,'Đúng. Tử là 1 thì phân số không thể bằng 0.','Một phân số bằng 0 khi tử bằng 0. Ở đây tử là mấy?',()=>{them('<div class="ghi-nho">Khoảng cách không bao giờ bằng 0, nhưng <b>nhỏ hơn bất kì độ dài nào em chọn</b>, miễn là chạy đủ số chặng.</div><p>Hai câu đầu của Zeno đều đúng: rùa luôn ở phía trước, và luôn còn chặng sau. Vậy chỗ sai nằm ở đâu?</p>');xong()})})},
+function(){dat({co:true,duoi:'gio',dongho:true});
+  them('<h2>Nhìn vào đồng hồ</h2><p>Zeno chỉ đếm số chặng. Ông không nói mỗi chặng mất <b>bao lâu</b>.</p><p>Achilles chạy 1 km hết 4 phút, nên chặng 1 dài 4 phút.</p>');
+  motChang(1400,()=>nhap('Chặng sau dài bằng một nửa chặng trước. Ba chặng tiếp theo mất bao nhiêu phút?',[['Chặng 2:','phút'],['Chặng 3:','phút'],['Chặng 4:','phút']],[2,1,.5],'Chặng sau ngắn hơn nên mất ít thời gian hơn.','Lấy thời gian của chặng trước chia 2, bắt đầu từ 4.',()=>motChang(800,()=>motChang(600,()=>motChang(500,()=>
+  nhap('Sau 4 chặng, tổng cộng hết bao nhiêu phút?',[['','phút']],[7.5],'4 + 2 + 1 + 0,5 = 7,5 phút. Còn thiếu 0,5 phút nữa là tròn 8.','Cộng bốn số: 4 + 2 + 1 + 0,5.',()=>
+  hoi('Chặng 5 dài 0,25 phút. Chạy xong chặng 5 thì đã tới phút thứ 8 chưa?',['Chưa tới','Vừa đúng 8','Đã quá 8'],0,'7,5 + 0,25 = 7,75. Chặng 5 chỉ lấp được một nửa chỗ còn thiếu.','Tính 7,5 + 0,25.',()=>{S.hien=1;ve();
+  nutLam('Chạy thêm 20 chặng',(b,d)=>{d.remove();let i=0;const di=()=>{if(i++<20)motChang(Math.max(50,500-i*60),di);else{
+  them('<p>Đã chạy xong 24 chặng. Chặng nào cũng chỉ lấp được một nửa chỗ còn thiếu, nên không bao giờ tràn qua vạch 8.</p>');
+  hoi('Vậy tất cả vô số chặng ấy mất bao nhiêu thời gian?',['Vô hạn','Không quá 8 phút'],1,'Đúng. Vô số chặng, nhưng gói gọn trong 8 phút.','Nhìn thanh thời gian: các chặng có vượt qua vạch 8 không?',xong)}};di()})})))))))},
+function(){dat({co:false,duoi:'gio',dongho:true,hien:1});
+  them('<h2>Điều Zeno không kể</h2><p>Cứ 4 phút, Achilles chạy được 1 km còn rùa bò được '+P(1,2)+' km. Rùa xuất phát ở mốc 1 km.</p>');
+  nhap('Lúc 8 phút, mỗi bên ở mốc bao nhiêu?',[['Achilles:','km'],['Rùa:','km']],[2,2],'Cả hai cùng ở mốc 2 km. Achilles <b>đuổi kịp</b> rùa đúng phút thứ 8.','8 phút là hai lần 4 phút. Với rùa, nhớ cộng 1 km đi trước.',()=>{
+  nutLam('Xem cuộc đua theo đồng hồ',b=>{b.disabled=true;S.co=true;S.chay=true;chay(9000,k=>datT(9*k),()=>{S.chay=false;ve();b.disabled=false;b.textContent='Xem lại';if(!b.ok){b.ok=1;
+    them('<p>Các lá cờ dồn lại trước mốc 2 km. Tới phút thứ 8 thì Achilles qua hết cờ, rồi vượt rùa.</p><div class="ghi-nho"><b class="t">Zeno sai ở đâu?</b><p>“Vô số chặng” không có nghĩa là “không bao giờ”.</p><p>Mọi chặng Zeno kể đều nằm <b>trước phút thứ 8</b>. Ông chia nhỏ 8 phút ấy thành vô số phần, rồi dừng câu chuyện ở đó.</p></div>');
+    them('<p>'+(ngo===2?'Lúc đầu em nghi câu “'+CAU[2]+'” Em đoán <b>trúng</b>.':(ngo>=0&&ngo<2?'Lúc đầu em nghi câu “'+CAU[ngo]+'” Câu đó đúng. ':'')+'Câu sai là: “'+CAU[2]+'” Hai câu trước đúng, nhưng không suy ra được câu này.')+'</p>');xong()}},true)})})},
+function(){dat({co:true,duoi:'do',n:12,eps:.1,ten:true});
+  them('<h2>Đặt tên cho điều vừa thấy</h2><p>Mỗi chấm trên hình là một số hạng của dãy '+UN+'. Dải xanh là vùng nhỏ hơn 0,1.</p>');
+  nhap('Từ số hạng thứ mấy trở đi, mọi chấm đều nằm trong dải xanh?',[[it('n')+' =','']],[5],uk(5)+' = '+P(1,16)+' &lt; 0,1, và các số sau còn nhỏ hơn.','Chấm đỏ là ở ngoài, chấm xanh là ở trong. Chấm xanh đầu tiên ứng với '+it('n')+' bằng mấy?',()=>{
+  const d=them('<p class="hoi">Thu hẹp dải xem sao.</p><div class="chon ngang"><button type="button">0,1</button><button type="button">0,01</button><button type="button">0,001</button></div><p class="nx" role="status"></p>'),B=tatCa(d,'button'),da={};
+  B.forEach((b,i)=>b.onclick=()=>{B.forEach(x=>x.setAttribute('aria-pressed',x===b));S.keoE=1;const e0=S.eps,e1=[.1,.01,.001][i];chay(700,k=>{S.eps=e0*Math.pow(e1/e0,k)},()=>{S.keoE=0;S.eps=e1;ve()});d.querySelector('.nx').innerHTML=un+' &lt; '+gon(e1,3)+' kể từ '+it('n')+' = '+[5,8,11][i]+'.';da[i]=1;
+    if(da[1]&&da[2]&&!da.x){da.x=1;them('<div class="ghi-nho"><b class="t">Dãy số có giới hạn 0</b><p>'+un+' có thể nhỏ hơn một số dương bé tuỳ ý, kể từ một số hạng nào đó trở đi. Ta nói dãy ('+un+') có <b>giới hạn 0</b> và viết</p><p>'+lim+' '+CTU+' = 0.</p></div><p>Chú ý: không số hạng nào bằng 0, mà giới hạn vẫn bằng 0.</p>');
+      them('<p>Còn tổng thời gian '+Tn+' sau '+it('n')+' chặng:</p><div class="ct">4; 6; 7; 7,5; …</div>');
+      nhap('Mỗi số này còn thiếu bao nhiêu thì tới 8?',[['','' ],['',''],['',''],['','']],[4,2,1,.5],'Phần thiếu 4; 2; 1; 0,5; … cũng có giới hạn 0.','Lấy 8 trừ từng số: 8 − 4, 8 − 6, 8 − 7, 8 − 7,5.',()=>{them('<div class="ghi-nho"><b class="t">Dãy số có giới hạn '+it('a')+'</b><p>Nếu '+un+' − '+it('a')+' có giới hạn 0 thì dãy ('+un+') có giới hạn '+it('a')+'.</p><p>Ở đây '+Tn+' − 8 có giới hạn 0 nên '+lim+' '+Tn+' = 8.</p></div><p>Zeno thấy '+Tn+' không bao giờ tới 8. Ta nói gọn: '+Tn+' có giới hạn 8, đúng lúc Achilles đuổi kịp.</p>');xong()})}})})},
+function(){dat({co:true,duoi:'gio',chia:1,n:25,hien:0,tm:9,xm:2.3});
+  them('<h2>Cộng vô số số hạng</h2><p>Qua mọi chặng, Achilles chạy được số kilômét là</p><div class="ct">'+it('S')+' = 1 + '+P(1,2)+' + '+P(1,4)+' + '+P(1,8)+' + …</div>');
+  nhap('Dựa vào chỗ Achilles đuổi kịp rùa, tổng này bằng bao nhiêu?',[[it('S')+' =','']],[2],'Đúng, vì hai bên gặp nhau ở mốc 2 km. Cộng vô số số mà kết quả vẫn hữu hạn.','Achilles xuất phát ở mốc 0 và đuổi kịp rùa ở mốc mấy?',()=>{S.hien=1;ve();
+  them('<p>Cách tính nhanh, không cần vẽ cuộc đua:</p><div class="ghi-nho"><b class="t">Tổng của cấp số nhân lùi vô hạn</b><p>Khi |'+it('q')+'| &lt; 1: &nbsp;'+it('S')+' = '+P(uk(1),'1 − '+it('q'))+'</p></div><p>Thử lại: '+uk(1)+' = 1, '+it('q')+' = '+P(1,2)+', '+it('S')+' = '+P(1,'1 − 1/2')+' = 2. Khớp với hình.</p>');
+  nhap('Tính tổng thời gian 4 + 2 + 1 + '+P(1,2)+' + … bằng công thức.',[[it('u')+'<sub>1</sub> =',''],[it('q')+' =',''],[it('S')+' =','']],[4,.5,8],'Ra đúng 8 phút.',it('u')+'<sub>1</sub> là số đầu tiên. '+it('q')+' là số thứ hai chia số thứ nhất. Rồi thay vào công thức.',()=>{S.chia=0;S.dongho=false;ve();xong()})})},
+function(){dat({d:90,va:10,vr:1,dv:'m',dt:'giây',co:true,gap:true,xm:115,tm:11});
+  them('<h2>Em tự giải câu đố</h2><p>Lần này rùa đứng trước 90 m. Achilles chạy 10 m/s, rùa bò 1 m/s.</p>');
+  nhap('Chặng 1: Achilles chạy 90 m hết mấy giây? Lúc đó rùa bò thêm mấy mét?',[['','giây'],['','m']],[9,9],'Khoảng cách mới là 9 m.','Thời gian bằng quãng đường chia vận tốc. Rùa đi 1 m mỗi giây.',()=>motChang(1500,()=>
+  nhap('Chặng 2: Achilles chạy 9 m hết mấy giây?',[['','giây']],[.9],'Các chặng mất 9; 0,9; 0,09; … giây.','Lấy 9 chia 10.',()=>motChang(700,()=>
+  nhap('Tính tổng 9 + 0,9 + 0,09 + …',[[it('q')+' =',''],[it('S')+' =','']],[.1,10],it('S')+' = '+P(9,'1 − 0,1')+' = 10. Achilles đuổi kịp rùa sau đúng <b>10 giây</b>.',it('q')+' = 0,9 : 9. Rồi '+it('S')+' = 9 : (1 − '+it('q')+').',()=>{S.gap=false;S.duoi='gio';S.dongho=true;S.hien=1;san.classList.add('doi');S.chay=true;const t0=gio();chay(2600,k=>datT(t0+(11-t0)*k),()=>{S.chay=false;ve()},true);
+    them('<p>Kiểm tra: sau 10 giây, Achilles ở mốc 10 · 10 = 100 m, rùa ở mốc 90 + 10 · 1 = 100 m.</p><p>Để ý: 9 + 0,9 + 0,09 + … = 9,999… Vậy 9,999… chính là 10.</p><div class="ghi-nho">Em đã trả lời được câu đố của Zeno. Học tiếp cách tính giới hạn trong <a class="lien" style="padding:0" href="BaiGiang11_B15_GioiHanDaySo.html">Bài 15. Giới hạn của dãy số</a>.</div>');xong()})))))}];
+const CUOI=BUOC.length-1;
+function toiBuoc(n){buoc=n;luot++;dangChay=false;noi.innerHTML='<div class="chan-buoc">'+(n?'<button type="button" class="nut phu" id="lui">Quay lại</button>':'')+'<button type="button" class="nut" id="tiep" disabled>'+(n<CUOI?'Tiếp tục':'Tự nghiên cứu')+'</button></div>';
+  $('#cham').innerHTML=BUOC.map((_,i)=>'<i class="'+(i===n?'n':i<Math.max(toi,n)?'q':'')+'"></i>').join('')+'<span>'+PHA[n]+'</span>';
+  BUOC[n]();if(toi>n)$('#tiep').disabled=false;if(n)$('#lui').onclick=()=>toiBuoc(n-1);$('#tiep').onclick=()=>n<CUOI?toiBuoc(n+1):doiChe('cc');dangChay=true;$('.bang').scrollTop=0;if(innerWidth<861)scrollTo(0,0)}
+
+/* ---------- Tự nghiên cứu: nhập số liệu tuỳ ý ---------- */
+const H={d:100,va:10,vr:5},xemK=['kinh','gio','do'];let xem='gio',dangDua=false;
+const NV=[['Cho rùa đi trước 60 m. Chọn hai vận tốc để Achilles đuổi kịp sau đúng 20 giây.',()=>H.d===60&&Math.abs(GAP()-20)<1e-9],['Chọn vận tốc để sau mỗi chặng, khoảng cách chỉ còn '+P(1,10)+'.',()=>Math.abs(Q()-.1)<1e-9],['Chọn vận tốc để Achilles thật sự không bao giờ đuổi kịp rùa.',()=>Q()>=1]],nvX=[0,0,0];
+function dungCC(){$('#cc').innerHTML=[['d','Rùa đi trước','m',10],['va','Vận tốc Achilles','m/s',1],['vr','Vận tốc rùa','m/s',1]].map(a=>'<div class="hs"><label for="n'+a[0]+'">'+a[1]+'</label><button type="button" class="nho" data-k="'+a[0]+'" data-v="-'+a[3]+'" aria-label="Giảm">−</button><input class="o" id="n'+a[0]+'" autocomplete="off" inputmode="decimal"><button type="button" class="nho" data-k="'+a[0]+'" data-v="'+a[3]+'" aria-label="Tăng">+</button><span>'+a[2]+'</span></div>').join('')+'<p class="nx s" id="loi" role="status"></p><div class="hang"><button type="button" class="nut" id="dua">Bắt đầu đua</button><button type="button" class="nut phu" id="mot">Chạy một chặng</button></div><div class="chon ngang" id="xem" style="margin-top:10px"><button type="button" value="kinh">Kính phóng to</button><button type="button" value="gio">Thời gian</button><button type="button" value="do">Đồ thị '+un+'</button></div><div id="bangso"></div><details><summary>Thử sức với ba yêu cầu</summary>'+NV.map(n=>'<div class="nv"><i></i><span>'+n[0]+'</span></div>').join('')+'</details>';
+  ['d','va','vr'].forEach(k=>{const o=$('#n'+k);o.oninput=()=>{const v=docSo(o.value),t=v>=.01&&v<=10000;o.className='o'+(t?'':' s');$('#loi').textContent=t?'':'Nhập một số dương, từ 0,01 đến 10 000.';if(t){H[k]=v;cap(k)}};o.onfocus=()=>o.select();o.onblur=()=>{o.className='o';$('#loi').textContent='';cap()}});
+  $$('.hs .nho').forEach(b=>b.onclick=()=>{const v=+(H[b.dataset.k]+ +b.dataset.v).toFixed(4);if(v>=.01&&v<=10000){H[b.dataset.k]=v;cap()}});
+  nhom('#xem',v=>{xem=v;S.duoi=v;ve()});
+  $('#dua').onclick=()=>{if(dangDua)return dung();if(gio()>=S.tm*.999)datT(0);const t0=gio(),con=S.tm-t0;dangDua=true;S.chay=true;$('#dua').textContent='Tạm dừng';chay(Math.max(700,9000*con/S.tm),k=>{datT(t0+con*k);to()},()=>dung(),true)};
+  $('#mot').onclick=()=>{if(dangDua)dung();if(S.ban)return;if(S.n>=40||gio()>=GAP()*(1-1e-13)||T(S.n)>S.tm*1.001){datT(0);S.t=null;S.n=1;S.p=0;$('#dua').textContent='Bắt đầu đua';ve();to();return}S.t=null;S.ban=true;S.chay=true;const p0=S.p;chay(900*(1-p0)+80,p=>{S.p=p0+(1-p0)*p},()=>{const sang=()=>{S.n++;S.p=S.z=0;S.chay=S.ban=false;$('#dua').textContent='Chạy tiếp';ve();to()};S.chay=false;if(S.duoi==='kinh')chay(600,z=>{S.z=z},sang);else sang()},true)}}
+function dung(){luot++;dangDua=false;S.ban=false;S.chay=false;S.z=0;$('#dua').textContent=gio()>=S.tm*.999?'Đua lại':gio()>0?'Chạy tiếp':'Bắt đầu đua';ve();to()}
+function to(){tatCa($('#bangso'),'tr[data-n]').forEach(r=>r.className=+r.dataset.n===S.n?'nay':'')}
+function cap(bo){dangDua=false;luot++;['d','va','vr'].forEach(k=>{if(k!==bo)$('#n'+k).value=gon(H[k],4)});const g=H.va>H.vr?H.d/(H.va-H.vr):0;
+  Object.assign(S,GOC,H,{dv:'m',dt:'giây',co:true,dongho:true,hien:1,duoi:xem,tm:g?g*1.15:H.d/H.va*6});S.ban=false;S.xm=g?H.va*S.tm:H.d+H.vr*S.tm*1.04;S.eps=H.d/10;$('#dua').textContent='Bắt đầu đua';
+  const q=Q(),h=[];for(let n=1;n<=6;n++)h.push('<tr data-n="'+n+'"><td>'+n+'</td><td>'+s3(U(n))+'</td><td>'+s3(DT(n))+'</td><td>'+gon(+T(n).toPrecision(4),T(n)<1?4:3)+'</td></tr>');
+  $('#bangso').innerHTML='<table class="ky"><tr><th>Chặng '+it('n')+'</th><th>Khoảng cách '+un+' (m)</th><th>Thời gian (giây)</th><th>Cộng dồn '+Tn+'</th></tr>'+h.join('')+'</table><p>Công bội '+it('q')+' = '+s3(H.vr)+' : '+s3(H.va)+(Math.abs(+s3(q).replace(',','.')-q)<1e-12?' = ':' ≈ ')+s3(q)+'.</p>'+(g?'<div class="ghi-nho">'+it('q')+' &lt; 1 nên '+lim+' '+un+' = 0. Achilles đuổi kịp rùa sau '+s3(g)+' giây, tại mốc '+s3(H.va*g)+' m.</div>':'<div class="ghi-nho">'+it('q')+(q===1?' = 1: khoảng cách giữ nguyên':' &gt; 1: khoảng cách ngày càng lớn')+', tổng thời gian tăng vô hạn. Lần này Achilles không bao giờ đuổi kịp.</div>');
+  NV.forEach((n,i)=>{if(n[1]()&&!nvX[i]){nvX[i]=1;const d=$$('.nv')[i];d.className='nv x';d.firstChild.textContent='✓'}});$$('#xem button').forEach(b=>b.setAttribute('aria-pressed',b.value===xem));san.classList.add('doi');ve();to()}
+function doiChe(v){const c=v==='cc';$$('.che button').forEach(b=>b.setAttribute('aria-pressed',b.value===v));$('#kp').hidden=c;$('#cc').hidden=!c;zeno('');if(c)cap();else{dangDua=false;toiBuoc(buoc)}try{history.replaceState(null,'',c?'#tu-nghien-cuu':location.pathname+location.search)}catch(e){}$('.bang').scrollTop=0;if(innerWidth<861)scrollTo(0,0)}
+$$('.che button').forEach(b=>b.onclick=()=>doiChe(b.value));
+addEventListener('resize',ve);dungCC();
+if(toi>CUOI||location.hash==='#tu-nghien-cuu')doiChe('cc');else toiBuoc(Math.min(toi,CUOI));
 </script>
 </body>
 </html>
