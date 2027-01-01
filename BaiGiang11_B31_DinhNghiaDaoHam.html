@@ -185,12 +185,12 @@ mjx-container.gd-rong{display:inline-block!important;overflow-x:auto;overflow-y:
 .kn-doc{background:var(--ct);border-radius:6px;padding:12px 18px;margin-top:8px;font-size:16px;line-height:1.7;min-height:52px}
 .kn-doc b{color:var(--cd)}
 .kn-h text{font-family:var(--fb);font-weight:600;stroke:#fff;stroke-width:4px;paint-order:stroke;stroke-linejoin:round;fill:var(--muc)}
-.kn-h .so{font-weight:400;font-size:12.5px;fill:#5b6d8d}
+.kn-h .so{font-weight:500;font-size:16px;fill:#41557d}
 .kn-h .l{stroke:#e6edf9;stroke-width:1;fill:none}.kn-h .t{stroke:#41557d;stroke-width:1.4;fill:none}.kn-h .tf{fill:#41557d}
 .kn-h .c{stroke:var(--c);stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .kn-h .v{stroke:#d98200;stroke-width:2.6;fill:none;stroke-linecap:round}.kn-h .d{stroke:#c8391f;stroke-width:2.6;fill:none;stroke-linecap:round}
 .kn-h .m{stroke:#7d8fb0;stroke-width:1.6;fill:none}.kn-h .k{stroke:var(--muc);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
+.kn-h .dam{stroke-width:6;stroke-opacity:.8}.kn-h .x{stroke-dasharray:6 6;stroke-linecap:butt}
 .kn-h .fc{fill:var(--c);fill-opacity:.13;stroke:none}.kn-h .fv{fill:#f8bd2f;fill-opacity:.38;stroke:none}.kn-h .fd{fill:#c8391f;fill-opacity:.16;stroke:none}.kn-h .fm{fill:#7d8fb0;fill-opacity:.12;stroke:none}
 .kn-h .pc{fill:var(--c);stroke:#fff;stroke-width:1.5}.kn-h .pv{fill:#d98200;stroke:#fff;stroke-width:1.5}.kn-h .pd{fill:#c8391f;stroke:#fff;stroke-width:1.5}.kn-h .pk{fill:var(--muc);stroke:#fff;stroke-width:1.5}.kn-h .pr{fill:#fff;stroke:var(--c);stroke-width:2}
 /* bài tập */
@@ -323,6 +323,31 @@ html{scroll-padding-top:58px}
  .bg .btn{width:auto;margin:8px 8px 0 0}
  .gd-mat{min-height:80px;max-height:96px;padding:8px}
 }
+/* mục kĩ thuật: so sánh hai cột, bảng dạng, đề luyện, luyện lặp lại */
+.kt-doi,.kt-de{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:10px;margin:8px 0}.kt-de{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kt-doi>div{border:1.5px solid var(--cv);border-radius:6px;padding:10px 14px}.kt-doi>.am{border-color:#c8391f}.kt-doi>.am b{color:#b3301a}
+.kt-doi p,.kt-de p{margin:6px 0 0}.kt-de p{margin-top:9px}.kn-kt .kt-bang{width:100%}.kt-bang td{vertical-align:middle}
+.kt-muc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.kt-muc button{background:#fff;border:1.5px solid var(--vien);border-radius:6px;min-height:40px;padding:0 13px;font:600 14.5px/1.2 var(--fb);color:var(--muc);cursor:pointer}
+.kt-muc button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.kt-khung{border:1.5px solid var(--cv);border-radius:6px;padding:14px 16px}
+.kt-khung .de{font-size:17px;font-weight:600;margin:0 0 8px}.kt-khung .hoi{margin:10px 0 6px;font-weight:600}
+.kt-chon{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:7px}.kt-chon.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.kt-khung .kn-o:disabled{cursor:default;opacity:1;-webkit-text-fill-color:currentColor}
+.kt-cuoi{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}.kt-cuoi b{font-weight:600}
+.kt-cuoi button{background:var(--c);color:#fff;border:0;border-radius:6px;font:600 15px/1 var(--fb);min-height:42px;padding:0 18px;cursor:pointer}
+.kt-khung.canh::after{content:"";display:block;clear:both}.kt-khung.canh>.de{float:left;width:360px;margin:0 20px 0 0}.kt-khung.canh>*:not(.de):not(.kt-cuoi){display:flow-root}.kt-khung .de .kn-h{margin:0}.kt-khung.canh .kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kt-h3 .kn-h{margin:6px 0 0}
+.kt-canh{display:grid;grid-template-columns:minmax(0,1fr) 360px;grid-gap:24px;align-items:center}.kt-canh .n{font:800 16px/1.3 var(--fd);display:block;margin-bottom:4px}.kt-canh .kn-h,.kt-mau .kn-h{margin:0}
+.kt-mau{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0 20px}.kt-mau .kn-giai{margin-top:8px}
+.kt-hai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:20px;align-items:start}.kt-hai .n{font:800 16px/1.3 var(--fd);color:var(--c);display:block;margin-bottom:4px}.kt-hai table{width:100%;margin:0}
+.co-hinh::after{content:"";display:block;clear:both}.co-hinh .kn-h{float:left;width:360px;margin:0 20px 0 0}.co-hinh>.kn-os.xep{overflow:hidden;grid-template-columns:minmax(0,1fr)!important}.kt-mau>.kn-k{margin:10px 0}.co-hinh>.kn-y{overflow:hidden}.co-hinh>.kn-g{display:flow-root}
+@media(max-width:860px){.kt-khung.canh>.de{float:none;width:auto;margin:0 0 8px}.kt-de.kt-h3,.kt-canh,.kt-mau,.kt-hai{grid-template-columns:minmax(0,1fr)}.kt-canh,.kt-hai{grid-gap:10px}.co-hinh .kn-h{float:none;width:auto;margin:0 0 8px}}
+@media(max-width:640px){.kt-de:not(.kt-h3){grid-template-columns:repeat(2,minmax(0,1fr))}.kt-doi>div{padding:9px 10px}.kt-khung{padding:11px 11px}.kt-chon.b4{grid-template-columns:repeat(2,minmax(0,1fr))}.kn-kt .kt-bang td,.kn-kt .kt-bang th{padding:7px 6px}}
+.kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
+.kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
+.kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body class="bg ds">
@@ -350,6 +375,17 @@ html{scroll-padding-top:58px}
 <p>$$f'(2)=\lim\limits_{x\to2}\frac{(x-1)(x-2)}{x-2}=\lim\limits_{x\to2}(x-1)=1.$$</p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Tính đạo hàm của $f(x)=-x^2+2x+1$ tại $x_0=-1$ bằng định nghĩa.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$f(x)-f(-1)=-x^2+2x+3=-(x+1)(x-3)$.</span> <span class="kn-nw">$f'(-1)=\lim\limits_{x\to-1}(3-x)=4$.</span></p></div></details></div>
 </div>
+<div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Tính đạo hàm bằng định nghĩa</h2>
+<div class="kn-k kn-cy"><p><strong>Nhớ lại.</strong> <span class="kn-nw">$x^2-x_0^2=(x-x_0)(x+x_0)$.</span></p></div>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Bốn bước làm bài</span><ol><li>Tính <span class="kn-nw">$f(x_0)$.</span></li><li>Lập <span class="kn-nw">$\dfrac{f(x)-f(x_0)}{x-x_0}$.</span></li><li>Phân tích tử thành nhân tử có <span class="kn-nw">$(x-x_0)$,</span> rồi rút gọn.</li><li>Cho <span class="kn-nw">$x\to x_0$:</span> thay $x=x_0$ vào phần còn lại.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>$f(x)=x^2+1$ tại <span class="kn-nw">$x_0=3$.</span></p><div class="kn-giai"><p><span class="kn-nw">$f(3)=10$.</span></p><p><span class="kn-nw">$\dfrac{x^2+1-10}{x-3}=\dfrac{(x-3)(x+3)}{x-3}=x+3$.</span></p><p>Cho <span class="kn-nw">$x\to3$:</span> <span class="kn-nw">$f'(3)=6$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $f(x)=x^2$ tại $x_0=2$</p><p>2) $f(x)=3x-1$ tại $x_0=5$</p><p>3) $f(x)=x^2+x$ tại $x_0=1$</p><p>4) $f(x)=2x^2$ tại $x_0=-1$</p><p>5) $f(x)=x^2-4x$ tại $x_0=2$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $\lim(x+2)=4$</span> <span>2) $\lim3=3$</span> <span>3) $\lim(x+2)=3$</span> <span>4) $\lim2(x-1)=-4$</span> <span>5) $\lim(x-2)=0$</span></p></div></details></div>
+</div>
 <div class="section-card" id="muc-3"><h2 class="section-title">3. Đạo hàm của hàm số trên một khoảng</h2>
 
 <div class="kn-k kn-kt"><span class="n">Đạo hàm trên một khoảng</span><p>Hàm số $y=f(x)$ được gọi là có đạo hàm trên khoảng $(a;b)$ nếu nó có đạo hàm $f'(x)$ tại mọi điểm $x$ thuộc khoảng đó, kí hiệu <span class="kn-nw">$y'=f'(x)$.</span></p></div>
@@ -363,8 +399,7 @@ html{scroll-padding-top:58px}
 </div>
 <div class="section-card" id="muc-4"><h2 class="section-title">4. Ý nghĩa hình học của đạo hàm</h2>
 
-<div class="kn-k kn-hd"><span class="n">Hoạt động 2. Cát tuyến quay dần</span><p>Trên đồ thị $y=f(x)$ lấy điểm $P(x_0;f(x_0))$ cố định và điểm $Q$ di động. Kéo $h$ về gần 0 để $Q$ chạy tới <span class="kn-nw">$P$.</span> Đường thẳng $PQ$ thay đổi thế nào? Hệ số góc của nó tiến tới số nào?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Đường $PQ$ quay dần tới một vị trí giới hạn. Hệ số góc của $PQ$ là <span class="kn-nw">$\dfrac{f(x_0+h)-f(x_0)}h$,</span> tiến tới <span class="kn-nw">$f'(x_0)$.</span></p></div></details></div>
-<figure class="kn-h" id="h1"><figcaption class="tex">Đồ thị $y=\dfrac14x^2$ và điểm <span class="kn-nw">$P(2;1)$.</span> Cho $h$ tiến về 0, cát tuyến $PQ$ (vàng) tiến tới tiếp tuyến (đỏ), hệ số góc tiến tới <span class="kn-nw">$f'(2)=1$.</span></figcaption></figure>
+<div class="kn-k kn-hd kt-canh"><div><span class="n">Hoạt động 2. Cát tuyến quay dần</span><p>Trên đồ thị $y=f(x)$ lấy điểm $P(x_0;f(x_0))$ cố định và điểm $Q$ di động. Kéo $h$ về gần 0 để $Q$ chạy tới <span class="kn-nw">$P$.</span> Đường thẳng $PQ$ thay đổi thế nào? Hệ số góc của nó tiến tới số nào?</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Đường $PQ$ quay dần tới một vị trí giới hạn. Hệ số góc của $PQ$ là <span class="kn-nw">$\dfrac{f(x_0+h)-f(x_0)}h$,</span> tiến tới <span class="kn-nw">$f'(x_0)$.</span></p></div></details></div><figure class="kn-h" id="h1"><figcaption class="tex">$h$ tiến về 0: cát tuyến (vàng) tiến tới tiếp tuyến (đỏ).</figcaption></figure></div>
 <div class="kn-k kn-kt"><span class="n">Tiếp tuyến của đồ thị</span><p><strong>Tiếp tuyến</strong> của đồ thị hàm số $y=f(x)$ tại điểm $P(x_0;f(x_0))$ là đường thẳng đi qua $P$ với <strong>hệ số góc</strong> <span class="kn-nw">$k=f'(x_0)$.</span> Điểm $P$ gọi là <strong>tiếp điểm</strong>.</p>
 <p>Phương trình tiếp tuyến tại $P(x_0;y_0)$ là</p>
 <p>$$y-y_0=f'(x_0)(x-x_0),\quad y_0=f(x_0).$$</p></div>
@@ -375,12 +410,16 @@ html{scroll-padding-top:58px}
 <p>b) $2x_0=-4$ nên <span class="kn-nw">$x_0=-2$,</span> <span class="kn-nw">$y_0=4$.</span> Tiếp tuyến <span class="kn-nw">$y-4=-4(x+2)$,</span> hay <span class="kn-nw">$y=-4x-4$.</span></p></div></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>Viết phương trình tiếp tuyến của đồ thị $y=x^3$ tại điểm có hoành độ bằng <span class="kn-nw">$-1$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$y_0=-1$,</span> <span class="kn-nw">$f'(-1)=3$.</span> Tiếp tuyến <span class="kn-nw">$y+1=3(x+1)$,</span> hay <span class="kn-nw">$y=3x+2$.</span></p></div></details></div>
 </div>
-<div class="section-card" id="van-dung"><h2 class="section-title">Vận dụng</h2>
-
-<div class="kn-k kn-vdg"><span class="n">Vận dụng. Đồng hồ tốc độ</span><p>Một ô tô chạy thử trên đường thẳng với $s(t)=t^2+4t$ (m), $t$ tính bằng giây.</p>
-<p>a) Tính vận tốc trung bình trong 5 giây đầu.</p>
-<p>b) Tính số chỉ trên đồng hồ tốc độ lúc <span class="kn-nw">$t=5$,</span> đổi ra km/h.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>a) $\dfrac{s(5)-s(0)}5=\dfrac{45}5=9$ m/s.</p>
-<p>b) $v(5)=\lim\limits_{t\to5}\dfrac{t^2+4t-45}{t-5}=\lim\limits_{t\to5}(t+9)=14$ m/s $=50{,}4$ km/h.</p></div></details></div>
+<div class="section-card" id="ki-thuat-2"><h2 class="section-title">Kĩ thuật. Viết phương trình tiếp tuyến tại một điểm</h2>
+<div class="kn-k kn-cy"><p><strong>Nhớ lại.</strong> <span class="kn-nw">$\left(x^2\right)'=2x$,</span> <span class="kn-nw">$\left(x^3\right)'=3x^2$.</span></p></div>
+<div class="kt-mau">
+<div class="kn-k kn-kt"><span class="n">Ba bước làm bài</span><ol><li>Tính <span class="kn-nw">$y_0=f(x_0)$.</span></li><li>Tính hệ số góc <span class="kn-nw">$k=f'(x_0)$.</span></li><li>Thay vào <span class="kn-nw">$y=k(x-x_0)+y_0$,</span> thu gọn.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>$y=x^2$ tại <span class="kn-nw">$x_0=1$.</span></p><div class="kn-giai"><p><span class="kn-nw">$y_0=1$,</span> <span class="kn-nw">$k=2\cdot1=2$.</span></p><p><span class="kn-nw">$y=2(x-1)+1=2x-1$.</span></p></div></div>
+</div>
+<div class="kn-k kt-luyen" id="luyen-2"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
+<div class="kt-de c3"><p>1) $y=x^2$ tại $x_0=2$</p><p>2) $y=x^2$ tại $x_0=-1$</p><p>3) $y=x^2$ tại $x_0=0$</p><p>4) $y=x^3$ tại $x_0=1$</p><p>5) $y=x^3$ tại $x_0=2$</p><p>6) <span class="kn-nw">$y=x^2$,</span> hệ số góc $6$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><p class="kt-ds"><span>1) $y=4x-4$</span> <span>2) $y=-2x-1$</span> <span>3) $y=0$</span> <span>4) $y=3x-2$</span> <span>5) $y=12x-16$</span> <span>6) <span class="kn-nw">$x_0=3$:</span> $y=6x-9$</span></p></div></details></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
 <p class="kn-pt">Phần I. Chọn một phương án đúng</p>
@@ -397,6 +436,14 @@ html{scroll-padding-top:58px}
 <div class="kn-cau" data-d="3"><div class="h"><b>Câu 2.</b> Tiếp tuyến của đồ thị $y=x^2$ tại điểm có hoành độ $a$ song song với đường thẳng <span class="kn-nw">$y=6x+1$.</span> Tìm <span class="kn-nw">$a$.</span></div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 2"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$2a=6$.</span></p></div></div>
 <div class="kn-cau" data-d="-2"><div class="h"><b>Câu 3.</b> Tiếp tuyến của đồ thị $y=x^3$ tại điểm có hoành độ 1 cắt trục tung tại điểm có tung độ bằng bao nhiêu?</div><div class="kn-tl"><input type="text" inputmode="text" autocomplete="off" aria-label="Đáp số câu 3"><button type="button">Chấm</button><output></output></div><div class="kn-g" hidden><p><span class="kn-nw">$y=3x-2$.</span></p></div></div>
 <div class="kn-diem"><b aria-live="polite"></b><button type="button" class="kn-lai">Làm lại</button></div>
+</div>
+<div class="section-card" id="nang-cao"><h2 class="section-title">Vận dụng</h2>
+<p>Làm phần này sau khi đã chắc các bài ở trên.</p>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng. Đồng hồ tốc độ</span><p>Một ô tô chạy thử trên đường thẳng với $s(t)=t^2+4t$ (m), $t$ tính bằng giây.</p>
+<p>a) Tính vận tốc trung bình trong 5 giây đầu.</p>
+<p>b) Tính số chỉ trên đồng hồ tốc độ lúc <span class="kn-nw">$t=5$,</span> đổi ra km/h.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>a) $\dfrac{s(5)-s(0)}5=\dfrac{45}5=9$ m/s.</p>
+<p>b) $v(5)=\lim\limits_{t\to5}\dfrac{t^2+4t-45}{t-5}=\lim\limits_{t\to5}(t+9)=14$ m/s $=50{,}4$ km/h.</p></div></details></div>
+
 </div>
 </main></div>
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài trước<a href="BaiGiang11_B30_CongThucNhanXacSuat.html">Bài 30. Công thức nhân xác suất cho hai biến cố độc lập</a></p><p>Bài tiếp theo<a href="BaiGiang11_B32_QuyTacTinhDaoHam.html">Bài 32. Các quy tắc tính đạo hàm</a></p></div></div></footer>
@@ -415,16 +462,17 @@ var K=(function(){
         var n=l.firstChild,i=l.lastChild,ghi=function(){n.innerHTML=t[1]+(t[6]===''?'':' = '+so(p[t[0]],t[4]<.1?2:t[4]<1?(t[4]*10%1?2:1):0)+(t[6]||''))};
         i.addEventListener('input',function(){p[t[0]]=+i.value;ghi();ve2()});i.addEventListener('change',function(){p[t[0]]=+i.value;ghi();ve2()});ghi();dk.appendChild(l);t.o=i;t.g=ghi})}
     if(c.doc!==0){doc=document.createElement('div');doc.className='kn-doc';doc.hidden=true;F.insertBefore(doc,cap)}
-    function ve2(){var W=Math.max(260,s.clientWidth||600),r=ve(W,p),t=r[2];s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
+    function ve2(){var W=Math.max(260,F.clientWidth||600),r=ve(W,p),t=r[2];if(r[3])W=Math.round(r[3]);s.style.width=r[3]?W+'px':'';s.setAttribute('viewBox','0 0 '+W+' '+Math.round(r[1]));s.style.height=Math.round(r[1])+'px';s.innerHTML=r[0];if(doc){doc.hidden=!t;if(t)doc.innerHTML=t}}
     ve2();addEventListener('resize',ve2);addEventListener('load',ve2);
     return {s:s,p:p,ve:ve2,dat:function(k,v){p[k]=v;c.thanh.forEach(function(t){if(t[0]===k){t.o.value=v;t.g()}});ve2()}};
   }
   /* Hình phẳng: c.x, c.y là khoảng nhìn, c.deu = 1 thì hai trục cùng tỉ lệ, c.truc = 0 thì bỏ trục */
   function dt(id,c){return khung(id,c,function(W,p){
     var x0=c.x[0],x1=c.x[1],y0=c.y[0],y1=c.y[1],u=W/(x1-x0),H=c.deu?(y1-y0)*u:Math.min(c.cao||380,Math.max(230,W*.68));
-    var tran=c.cao||460;if(c.truc!==0&&tran>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
-    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
-    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),i,b;
+    var tran=c.cao||360,W0=0;if(c.truc!==0&&c.cao>300)tran=Math.max(300,tran*.86);if(!c.deu&&W>640)H=Math.min(H,320);
+    /* hai trục cùng tỉ lệ: khung hẹp lại vừa hình, không kéo dài trục để lấp chỗ trống */
+    if(c.deu&&H>tran){H=tran;u=H/(y1-y0);W0=W=Math.max(260,u*(x1-x0));var th=W/u-(x1-x0);x0-=th/2;x1+=th/2}
+    var v=c.deu?u:H/(y1-y0),X=function(x){return (x-x0)*u},Y=function(y){return (y1-y)*v},o='',ma='kc'+(++dem),nh='',i,b;
     o+='<defs><clipPath id="'+ma+'"><rect x="0" y="0" width="'+W+'" height="'+H+'"/></clipPath></defs>';
     function buoc(k,q){b=q||1;while(b*k<(k===u?30:24))b*=(String(b).charAt(0)==='2'?2.5:2);return b}
     if(c.truc!==0){
@@ -433,10 +481,10 @@ var K=(function(){
       for(i=Math.ceil(y0/by);i*by<=y1;i++)o+='<path class="l" d="M0 '+f1(Y(i*by))+'H'+W+'"/>';
       var ax=Math.min(Math.max(y0,0),y1),ay=Math.min(Math.max(x0,0),x1);
       o+='<path class="t" d="M0 '+f1(Y(ax))+'H'+(W-2)+'M'+f1(X(ay))+' '+H+'V2"/><path class="tf" d="M'+W+' '+f1(Y(ax))+'l-9 -4v8zM'+f1(X(ay))+' 0l-4 9h8z"/>';
-      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)o+='<text class="so" text-anchor="middle" x="'+f1(X(n))+'" y="'+f1(Math.min(H-4,Y(ax)+15))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
-      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)o+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-6))+'" y="'+f1(Y(n)+4)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
-      if(x0<=0&&y0<=0)o+='<text class="so" text-anchor="end" x="'+f1(X(0)-5)+'" y="'+f1(Y(0)+15)+'">O</text>';
-      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+9)+'" y="13">'+(c.ty||'y')+'</text>';
+      for(i=Math.ceil(x0/bx);i*bx<=x1;i++){n=i*bx;if(n!==0&&X(n)>12&&X(n)<W-24)nh+='<text class="so" text-anchor="middle" x="'+f1(X(n)-(n<0?4:0))+'" y="'+f1(Math.min(H-4,Y(ax)+19))+'">'+(c.nx?c.nx(n):so(n))+'</text>'}
+      for(i=Math.ceil(y0/by);i*by<=y1;i++){n=i*by;if(n!==0&&Y(n)>14&&Y(n)<H-8)nh+='<text class="so" text-anchor="end" x="'+f1(Math.max(26,X(ay)-8))+'" y="'+f1(Y(n)+5)+'">'+(c.ny?c.ny(n):so(n))+'</text>'}
+      if(x0<=0&&y0<=0)nh+='<text class="so" text-anchor="end" x="'+f1(X(0)-7)+'" y="'+f1(Y(0)+19)+'">O</text>';
+      o+='<text class="so" font-style="italic" text-anchor="end" x="'+(W-4)+'" y="'+f1(Y(ax)-9)+'">'+(c.tx||'x')+'</text><text class="so" font-style="italic" x="'+f1(X(ay)+11)+'" y="16">'+(c.ty||'y')+'</text>';
     }
     var d='',chu='';
     function duong(ds,k){d+='<path class="'+(k||'c')+'" d="'+ds+'"/>'}
@@ -452,10 +500,10 @@ var K=(function(){
       da:function(ds,k){d+='<path class="'+(k||'fc')+'" d="M'+ds.map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L')+'Z"/>'},
       mien:function(f,a,b2,k,day){var t='',j,x;day=day||0;for(j=0;j<=80;j++){x=a+(b2-a)*j/80;t+='L'+f1(X(x))+' '+f1(Y(f(x)))}d+='<path class="'+(k||'fc')+'" d="M'+f1(X(a))+' '+f1(Y(day))+t+'L'+f1(X(b2))+' '+f1(Y(day))+'Z"/>'},
       diem:function(a,b2,t,k,dx,dy){chu+='<circle class="'+(k||'pk')+'" cx="'+f1(X(a))+'" cy="'+f1(Y(b2))+'" r="5"/>';if(t)g.chu(a,b2,t,dx===undefined?9:dx,dy===undefined?-9:dy)},
-      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="15" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
+      chu:function(a,b2,t,dx,dy,neo){chu+='<text font-size="19" text-anchor="'+(neo||((dx||0)<-3?'end':(dx||0)>3?'start':'middle'))+'" x="'+f1(X(a)+(dx||0))+'" y="'+f1(Y(b2)+(dy||0)+4)+'">'+t+'</text>'},
       vuong:function(a,b2,e,f,k,l){/* góc vuông tại (a,b), hướng (e,f) */l=l||12/u;var n=Math.sqrt(e*e+f*f),ex=e/n*l,ey=f/n*l;duong('M'+[[a+ex,b2+ey],[a+ex-ey,b2+ey+ex],[a-ey,b2+ex]].map(function(q){return f1(X(q[0]))+' '+f1(Y(q[1]))}).join('L'),k||'m')}
     };
-    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+chu,H,t];
+    var t=c.ve(g,p);return [o+'<g clip-path="url(#'+ma+')">'+d+'</g>'+nh+chu,H,t,W0];
   })}
   /* Khối đa diện: c.d đỉnh, c.m mặt, c.th đoạn thêm, c.vg góc vuông, c.gc góc, c.to mặt tô. Cạnh khuất tự thành nét đứt */
   function kh(id,c){
@@ -516,6 +564,48 @@ var K=(function(){
 
 K.dt('h1',{x:[-3,6],y:[-2,6],deu:1,cao:420,thanh:[['h','h',0.02,2.5,0.02,2.5]],ve:function(g,p){var f=function(x){return x*x/4},h=p.h,k=(f(2+h)-1)/h;g.ham(f);g.doan(-4,-5,7,6,'d x');g.doan(-4,1-6*k,7,1+5*k,'v');g.diem(2+h,f(2+h),h>.35?'Q':'','pv',-10,-9);g.diem(2,1,'P','pd',10,14);return 'Hệ số góc của PQ: <b>'+g.so(k,3)+'</b>'}});
 K.bt();
+/* ===== Luyện lặp lại. bo = [{ten, tao}], tao() trả về {de, ve (hàm vẽ hình trong de, nếu có), buoc:[{hoi, chon:[đúng, sai, sai...], xep}], giai}. Phương án đúng luôn viết đầu, máy tự trộn, trừ khi có xep là thứ tự cố định ===== */
+function luyen(id,bo){
+  var g=document.getElementById(id),muc=document.createElement('div'),kh=document.createElement('div'),m=0,lien=0,lam=0,cho=Promise.resolve();
+  muc.className='kt-muc';kh.className='kt-khung';g.appendChild(muc);g.appendChild(kh);
+  bo.forEach(function(b,i){var n=document.createElement('button');n.type='button';n.textContent=b.ten;n.addEventListener('click',function(){m=i;lien=0;lam=0;moi()});muc.appendChild(n)});
+  function ve(x){if(window.MathJax&&MathJax.typesetPromise)cho=cho.then(function(){return MathJax.typesetPromise([x])}).catch(function(){})}
+  function the(l,h){var d=document.createElement('div');d.className=l;d.innerHTML=h;kh.appendChild(d);return d}
+  function moi(){
+    var c=bo[m].tao(),sai=0;if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([kh]);kh.innerHTML='';
+    [].forEach.call(muc.children,function(n,i){n.setAttribute('aria-pressed',i===m)});
+    kh.classList.toggle('canh',!!c.ve);the('de',c.de);if(c.ve)c.ve();buoc(0);
+    function buoc(k){
+      if(k===c.buoc.length){xong();return}
+      var b=c.buoc[k],h=the('','<p class="hoi">'+b.hoi+'</p><div class="kt-chon'+(b.chon.length===4?(b.dai?' b2':' b4'):'')+'"></div>'),o=h.lastChild,ds=b.chon.map(function(t,i){return [t,i===0]});
+      if(b.xep)ds.sort(function(p,q){return b.xep.indexOf(p[0])-b.xep.indexOf(q[0])});else for(var i=ds.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ds[i];ds[i]=ds[j];ds[j]=t}
+      ds.forEach(function(d){var n=document.createElement('button');n.type='button';n.className='kn-o';n.innerHTML='<span>'+d[0]+'</span>';if(d[1])n.setAttribute('data-dung','');
+        n.addEventListener('click',function(){[].forEach.call(o.children,function(x){x.disabled=true;if(x.hasAttribute('data-dung'))x.classList.add('dung')});if(!d[1]){n.classList.add('sai');sai=1}buoc(k+1)});o.appendChild(n)});
+      ve(h)}
+    function xong(){lam++;lien=sai?0:lien+1;
+      ve(the('kn-g',c.giai));var qua=lien>=5&&m<bo.length-1,
+      d=the('kt-cuoi','<b role="status">'+(sai?'Xem lại lời giải rồi làm câu khác.':'Đúng '+lien+' câu liên tiếp'+(qua?', bạn đã vững mức này.':'.'))+' Đã làm '+lam+' câu.</b><button type="button">'+(qua?'Sang mức sau':'Câu mới')+'</button>');
+      d.lastChild.addEventListener('click',function(){if(qua){m++;lien=0;lam=0}moi()});if(d.lastChild.focus)d.lastChild.focus({preventScroll:true})}
+    ve(kh.firstChild)}
+  moi();
+}
+/* Các câu luyện của bài này, số liệu ngẫu nhiên */
+(function(){
+  function nn(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+  function k0(a,b){var x;do{x=nn(a,b)}while(!x);return x}
+  function M(s){return '$'+s+'$'}
+  function sg(b){return b>0?'+'+b:b<0?''+b:''}
+  function dth(h,x){x=x||'x';var s='',n=h.length-1;h.forEach(function(a,i){if(!a)return;var m=n-i,c=Math.abs(a);s+=(a<0?'-':s?'+':'')+(c===1&&m?'':c)+(m>1?x+'^{'+m+'}':m?x:'')});return s||'0'}
+  function C(d,s){var r=[d];s.forEach(function(x){if(r.indexOf(x)<0&&r.length<4)r.push(x)});return r}
+  function CM(d,s){return C(M(d),s.map(M))}
+  /* dấu < trong công thức phải viết thành &lt; vì câu được chèn dưới dạng HTML; phương án dài thì xếp hai cột */
+  function an(s){return s.replace(/\$[^$]*\$/g,function(m){return m.replace(/</g,'&lt;')})}
+  function dai(s){return s.replace(/\\(left|right|overrightarrow|overline|vec|text)/g,'').replace(/\\d?frac\{([^{}]*)\}\{([^{}]*)\}/g,function(m,a,b){return a.length>b.length?a:b}).replace(/\\[a-zA-Z]+/g,'x').replace(/[{}$\\^_]/g,'').length>13}
+  function ba(id,ds){luyen(id,ds.map(function(d){return {ten:d[0],tao:function(){var c=d[1]();c.de=an(c.de);c.giai=an(c.giai);c.buoc.forEach(function(b){b.dai=b.chon.some(dai);b.hoi=an(b.hoi);b.chon=b.chon.map(an);if(b.xep)b.xep=b.xep.map(an)});return c}}}));
+    if(ds.length<2)document.querySelector('#'+id+' .kt-muc').style.display='none'}
+  ba('luyen-1',[['Tính bằng định nghĩa',function(){var b=nn(-5,5),c=nn(-5,5),x=k0(-4,4),k=x+b,r=2*x+b;return {de:'Cho '+M('f(x)='+dth([1,b,c]))+', tính '+M('f\'('+x+')'),buoc:[{hoi:'Rút gọn '+M('\\dfrac{f(x)-f('+x+')}{x'+sg(-x)+'}')+' được',chon:CM(dth([1,k]),[dth([1,k+1]),dth([1,k-2]),dth([1,-k||3])])},{hoi:'Cho '+M('x\\to'+x)+', kết quả là',chon:CM(''+r,[''+k,''+(r+1),''+(-r||2),''+(r-2)])}],giai:'<p>Còn lại '+M(dth([1,k]))+'. Thay '+M('x='+x)+' được '+M(r)+'.</p>'}}]]);
+  ba('luyen-2',[['Tiếp tuyến',function(){var o=nn(0,1),x=k0(-4,4);if(o&&Math.abs(x)>2)x=x>0?2:-2;var y=o?x*x*x:x*x,k=o?3*x*x:2*x,b=y-k*x;return {de:'Viết tiếp tuyến của '+M(o?'y=x^3':'y=x^2')+' tại '+M('x_0='+x),buoc:[{hoi:'Hệ số góc '+M('f\'('+x+')')+' bằng',chon:CM(''+k,[''+y,''+(-k),''+(k+1),''+(k+2)])},{hoi:'Phương trình tiếp tuyến là',chon:CM('y='+dth([k,b]),['y='+dth([k,-b]),'y='+dth([k,y]),'y='+dth([-k,b]),'y='+dth([k,b+1])])}],giai:'<p>'+M('y_0='+y)+'. '+M('y='+k+'(x'+sg(-x)+')'+sg(y)+'='+dth([k,b]))+'.</p>'}}]]);
+})();
 </script>
 <script>
 
