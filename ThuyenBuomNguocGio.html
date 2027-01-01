@@ -99,7 +99,7 @@ function hat(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 const xoayNgang=()=>innerHeight<=460&&innerWidth>innerHeight,leNgang={t:46,b:10,l:10,r:310};
 function Canh(o){
   const el=$('#canh'),r=new THREE.WebGLRenderer({canvas:el,antialias:true,powerPreference:'high-performance'});
-  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;
   const canh=new THREE.Scene(),may=new THREE.PerspectiveCamera(o.fov||32,1,.5,200),tam=new THREE.Vector3().fromArray(o.tam||[0,0,0]);
   canh.background=tranh(4,512,g=>{const d=g.createLinearGradient(0,0,0,512);o.nen.forEach(n=>d.addColorStop(n[0],n[1]));g.fillStyle=d;g.fillRect(0,0,4,512)});
   let W=1,H=1,net=1,netMin=1,nong=0,viec=[],cu=0,t=0,cham=0,dem=0;
@@ -133,13 +133,19 @@ function Canh(o){
   T.chay=(d,f,xong,e)=>{const v={d,f,xong,e:e||em.vr,t:0};f(0);viec.push(v);return v};
   T.bo=v=>{viec=viec.filter(x=>x!==v)};
   T.den=(x,y,z,rong,mau,manh)=>{const d=new THREE.DirectionalLight(mau,manh),s=d.shadow;d.position.set(x,y,z);d.castShadow=true;s.mapSize.setScalar(Math.min(innerWidth,innerHeight)<700?2048:4096);s.camera.left=s.camera.bottom=-rong;s.camera.right=s.camera.top=rong;s.camera.near=1;s.camera.far=70;s.bias=-.0005;s.normalBias=.025;s.radius=2.2;canh.add(d);return d};
+  /* giữ máy mát: có chuyển động thì vẽ 60 hình/giây; đang chờ người chơi thì vẽ thưa dần 30, 20, 12; hộp thoại đang mở thì 10.
+     Bóng đổ vẽ lại mỗi hình khi vật đang chạy, còn lúc chờ chỉ khoảng 7 lần/giây vì tàu chỉ nhấp nhô nhẹ */
+  let luDong=0,luBong=-1e9;const thuc=()=>{luDong=performance.now()};['pointerdown','keydown','wheel','resize'].forEach(k=>addEventListener(k,thuc,{capture:true,passive:true}));T.veBong=()=>{luBong=-1e9};
   function vong(b){
-    requestAnimationFrame(vong);if(document.hidden){cu=0;return}const ms=cu?b-cu:16;cu=b;const dt=Math.min(.05,ms/1000);t+=dt;
+    requestAnimationFrame(vong);if(document.hidden){cu=0;return}
+    const vat=viec.length>0||o.dong(),dong=vat||chamTay||Math.abs(goc.vx)+Math.abs(goc.vy)>4||!!goc.ve;if(dong)luDong=b;
+    const yen=b-luDong,nhanh=yen<600;if(cu&&b-cu<(nhanh?16:!$('#hop').hidden?100:yen<10000?33:yen<30000?50:84)-4)return;
+    const ms=cu?b-cu:16;cu=b;const dt=Math.min(nhanh?.05:.1,ms/1000);t+=dt;
     viec.slice().forEach(v=>{v.t+=dt;const k=Math.min(1,v.t/v.d);v.f(v.e(k),k);if(k===1){viec=viec.filter(x=>x!==v);if(v.xong)v.xong()}});
-    quay(dt);o.ve(t,dt);r.render(canh,may);
+    quay(dt);o.ve(t,dt);if(vat||b-luBong>140){luBong=b;r.shadowMap.needsUpdate=true}r.render(canh,may);
     /* chỉ hạ độ nét khi máy thật sự đuối (dưới khoảng 22 hình/giây kéo dài), và không bao giờ thấp hơn độ nét gốc của máy.
        iPhone bật tiết kiệm pin chạy 30 hình/giây là bình thường, không hạ */
-    if(ms<250&&++dem>20){cham+=ms;if(dem===80){const tb=cham/60;nong=tb>45?nong+1:0;if(nong>1){nong=0;if(net>netMin){net=Math.max(netMin,net-.5);T.canhKhung()}else if(r.shadowMap.enabled){r.shadowMap.enabled=false;canh.traverse(m=>{if(m.material)[].concat(m.material).forEach(q=>q.needsUpdate=true)})}else if(tb>60&&net>1.5){net=1.5;T.canhKhung()}}dem=0;cham=0}}
+    if(nhanh&&ms<250&&++dem>20){cham+=ms;if(dem===80){const tb=cham/60;nong=tb>45?nong+1:0;if(nong>1){nong=0;if(net>netMin){net=Math.max(netMin,net-.5);T.canhKhung()}else if(r.shadowMap.enabled){r.shadowMap.enabled=false;canh.traverse(m=>{if(m.material)[].concat(m.material).forEach(q=>q.needsUpdate=true)})}else if(tb>60&&net>1.5){net=1.5;T.canhKhung()}}dem=0;cham=0}}
   }
   T.moMay=()=>{T.canhKhung();addEventListener('resize',T.canhKhung);requestAnimationFrame(vong)};
   return T;
@@ -237,11 +243,11 @@ function luc(mui,buom,ben){const W=[0,1],h=huongV(mui),b=huongV(mui+180-ben*buom
 const GIOI=4.7,DAUZ=3.9;
 
 batDau(function(){
-  const C=Canh({fov:30,cao:(W,H)=>Math.atan(W<H?2:1.05),tamPhong:()=>thuyen.position,nen:[[0,'#0b4458'],[.38,'#2b8491'],[.7,'#93c3ab'],[1,'#f6c98a']],tam:[0,0,0],
+  const C=Canh({dong:()=>!!dangNam||phao.length>0||$('#hop').hidden&&(che==='choi'?!xong&&Math.abs(v)>.25:Math.abs(lanDich-lanNuoc)>0)||Math.abs(ben*gocBuom()-gocB)>.5,fov:30,cao:(W,H)=>Math.atan(W<H?2:1.05),tamPhong:()=>tamNhin,nen:[[0,'#0b4458'],[.38,'#2b8491'],[.7,'#93c3ab'],[1,'#f6c98a']],tam:[0,0,0],
     diem:()=>[[-6.9,0,-6.9],[6.9,0,-6.9],[-6.9,-.9,6.9],[6.9,-.9,6.9],[0,2.6,-5.4]],le:(W,H)=>({t:W<700?62:52,b:$('.be').offsetHeight+(W<700?6:4),l:W<700?4:20,r:W<700?4:20}),ve});
   const {canh}=C;canh.fog=new THREE.Fog(0x8fc0a8,60,150);
   canh.add(new THREE.HemisphereLight(0xe6f6ff,0x5b7f86,.68));C.den(-8,13,5,10.5,0xffe6c0,.62);const phu=new THREE.DirectionalLight(0x7fd4ff,.18);phu.position.set(6,5,-8);canh.add(phu);
-  let catDay;const DICH=new THREE.Vector3(0,.16,-3.35);
+  const tamNhin=new THREE.Vector3();let catDay;const DICH=new THREE.Vector3(0,.16,-3.35);
   /* ---- Khối nước: mặt sóng, thành nước, đáy cát ---- */
   const S=13.8,mat=matNuoc(S,110,Array.from({length:13},(_,i)=>new THREE.Vector3(99,99,i)));canh.add(mat);
   const vT=new THREE.MeshPhongMaterial({color:0xffffff,transparent:true,opacity:.93,shininess:80,map:tranh(8,256,g=>{const d=g.createLinearGradient(0,0,0,256);d.addColorStop(0,'#8fe6e2');d.addColorStop(.05,'#25a3ac');d.addColorStop(.5,'#0f7186');d.addColorStop(1,'#0a5063');g.fillStyle=d;g.fillRect(0,0,8,256)})}),vA=new THREE.MeshBasicMaterial({visible:false}),thanh=new THREE.Mesh(new THREE.BoxGeometry(S,.95,S),[vT,vT,vA,vA,vT,vT]);thanh.position.y=-.475;canh.add(thanh);
@@ -304,7 +310,7 @@ batDau(function(){
   function bayHat(dt,s){const O=viTri(.16,0,1),a=canhBuom.rotation.y,E=viTri(.16-.82*Math.cos(a),.82*Math.sin(a),1),bx=E.x-O.x,bz=E.z-O.z,L=Math.hypot(bx,bz),ux=bx/L,uz=bz/L;
     hGio.forEach((m,i)=>{if(m.d>1){if(!coHat){m.material.opacity=0;m.loe.material.opacity=0;return}m.d=0;m.cham=0;m.tuoi=-Math.random()*1.3;m.position.set(O.x+bx*.5+rnd(-1.5,1.5),rnd(.95,1.75),O.z-3.1);m.vx=0;m.vz=2.9;m.rotation.y=0}
       m.tuoi+=dt;if(m.tuoi<0)return;const px=m.position.x-O.x,pz=m.position.z-O.z,truoc=px*uz-pz*ux;m.position.x+=m.vx*dt;m.position.z+=m.vz*dt;const qx=m.position.x-O.x,qz=m.position.z-O.z,sau=qx*uz-qz*ux,k=qx*ux+qz*uz;
-      if(!m.cham&&truoc*sau<=0&&k>0&&k<L*(1.25-.4*(m.position.y-.95))){m.cham=1;const d=m.vx*ux+m.vz*uz;m.vx=ux*d;m.vz=uz*d;const e=.05*Math.sign(truoc||1);m.position.x=O.x+ux*k+uz*e;m.position.z=O.z+uz*k-ux*e;m.rotation.y=Math.atan2(m.vx,m.vz);m.loe.position.copy(m.position);m.nhay=1}
+      if(!m.cham&&truoc*sau<=0&&k>0&&k<L*(1.25-.4*(m.position.y-.95))){m.cham=1;const d=m.vx*ux+m.vz*uz;m.vx=ux*d;m.vz=uz*d;const e=.05*Math.sign(truoc||1);m.position.x=O.x+ux*k+uz*e;m.position.z=O.z+uz*k-ux*e;m.rotation.y=Math.atan2(m.vx,m.vz);m.loe.position.copy(m.position);m.nhay=1;if(Math.abs(d)<.5)m.tuoi=Math.max(m.tuoi,1.75)}
       m.nhay=Math.max(0,(m.nhay||0)-dt*3.2);m.loe.material.opacity=m.nhay*.8*coHat;m.loe.scale.setScalar(.25+.5*(1-m.nhay));
       m.d=m.tuoi/2.1;m.material.opacity=coHat*.9*Math.min(1,m.tuoi*4)*Math.min(1,(1-m.d)*4)})}
   /* mũi tên vẽ đè lên thuyền để luôn thấy */
@@ -319,9 +325,10 @@ batDau(function(){
   const net=[0,1,2,3].map(i=>{const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:i<2?0xffe7a8:0xc9ffd8,transparent:true,depthTest:false,depthWrite:false});for(let k=0;k<12;k++){const x=new THREE.Mesh(new THREE.BoxGeometry(.035,.035,1),m);x.renderOrder=19;g.add(x)}g.visible=false;canh.add(g);g.dat=(a,b)=>{const L=a.distanceTo(b),n=kep(Math.round(L/.24),1,12);g.visible=L>.08;g.children.forEach((c,k)=>{c.visible=k<n;c.position.lerpVectors(a,b,(k+.5)/n);c.lookAt(b);c.scale.z=L/n*.55})};return g});
   const cung=[0,1].map(i=>{const m=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:i?0xffd257:0x8fd8ff,transparent:true,opacity:.5,depthTest:false,depthWrite:false,side:THREE.DoubleSide}));m.renderOrder=18;m.visible=false;canh.add(m);m.dat=(o,a,b,r)=>{const v=[],n=30;for(let k=0;k<n;k++){const p=huongV(a+(b-a)*k/n),q=huongV(a+(b-a)*(k+1)/n);v.push(0,0,0,p[0]*r,0,p[1]*r,q[0]*r,0,q[1]*r)}m.geometry.dispose();m.geometry=new THREE.BufferGeometry();m.geometry.setAttribute('position',new THREE.Float32BufferAttribute(v,3));m.position.copy(o);m.visible=true};return m});
 
+  const nua=[0x3fe07a,0xff3418].map(c=>{const m=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:c===0xff3418?.5:.34,depthTest:false,depthWrite:false,side:THREE.DoubleSide}));m.renderOrder=17;m.visible=false;canh.add(m);m.dat=(o,a,b,r)=>{const v=[],n=48;for(let k=0;k<n;k++){const p=huongV(a+(b-a)*k/n),q=huongV(a+(b-a)*(k+1)/n);v.push(0,0,0,p[0]*r,0,p[1]*r,q[0]*r,0,q[1]*r)}m.geometry.dispose();m.geometry=new THREE.BufferGeometry();m.geometry.setAttribute('position',new THREE.Float32BufferAttribute(v,3));m.position.copy(o);m.visible=true;m.mui=a};return m});
   /* ---- Hai tay nắm: chấm vàng ở mũi để lái, chấm vàng ở đuôi cánh buồm để xoay buồm ---- */
   const vC=new THREE.SpriteMaterial({map:tranh(256,256,g=>{g.scale(4,4);g.beginPath();g.arc(32,32,25,0,7);g.fillStyle='#ffd75e';g.fill();g.lineWidth=7;g.strokeStyle='rgba(70,42,0,.75)';g.stroke()}),transparent:true,depthTest:false,depthWrite:false,fog:false});
-  const nam=['lai','buom'].map(k=>{const m=new THREE.Sprite(vC);m.renderOrder=40;m.k=k;m.to=1;canh.add(m);const t=nhan(k==='lai'?'Lái':'Buồm',.5,{mau:'#3a2700',nen:'#ffe39a',tren:1});t.renderOrder=39;canh.add(t);m.chu=t;return m});
+  const nam=['lai','buom','thuyen'].map(k=>{const m=new THREE.Sprite(vC);m.renderOrder=40;m.k=k;m.to=1;canh.add(m);const t=nhan(k==='lai'?'Lái':k==='buom'?'Buồm':'Kéo',.5,{mau:'#3a2700',nen:'#ffe39a',tren:1});t.renderOrder=39;canh.add(t);m.chu=t;return m});
 
   /* ---- Vệt đường đi ---- */
   const gV=new THREE.CircleGeometry(.075,20).rotateX(-Math.PI/2),vV=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.75,depthWrite:false}),vet=new THREE.Group();canh.add(vet);
@@ -329,26 +336,35 @@ batDau(function(){
 
   /* ===== Trạng thái ===== */
   let che='choi',mui0=0,buom=35,ben=1,v=0,pos=[0,DAUZ],duong=[],xong=false,daTien=false,hienV=false,dangNam=null,daLai=false,daBuom=false,botLuc=0,loiCu='',loiLuc=-9,buoc=0,chonDuoc=null,khoa=true,mo={},gocB=35,cangB=1,daHieu=false,chuyen=null;
-  const bao=s=>{$('#bao').innerHTML=s},theta=()=>Math.abs(mui0),F=()=>day(theta(),buom);
+  const bao=s=>{$('#bao').innerHTML=s},theta=()=>Math.abs(mui0),
+    /* lúc lái: dây buồm chỉ giữ cho buồm không mở quá góc buom. Dây còn chùng thì gió thổi buồm nằm xuôi theo gió và rũ xuống (trừ khi đang cầm tay giữ buồm) */
+    gocBuom=()=>che==='choi'&&dangNam!=='buom'?Math.min(buom,theta()):buom,
+    /* mũi thẳng vào gió thì gió đẩy vào thân thuyền làm thuyền lùi nhẹ */
+    F=()=>day(theta(),gocBuom())-(che==='choi'?.05*Math.pow(Math.max(0,Math.cos(theta()*RAD)),6):0);
   const loi=s=>{if(s===loiCu||C.t-loiLuc<1.6)return;loiCu=s;loiLuc=C.t;bao(s)};
   function datMui(a){a=((a+180)%360+360)%360-180;mui0=a;if(Math.abs(a)>1&&Math.abs(a)<179)ben=a>0?1:-1}
   function datLai(){pos=[0,DAUZ];v=0;duong=[[0,DAUZ]];daTien=false;while(vet.children.length)vet.remove(vet.children[0]);xong=false}
-  function nutDuoi(){const gt=che==='vi';$('#chinh').textContent=gt?(buoc===6?'Xem quy tắc':buoc===1?'Lặn xuống':'Tiếp'):'Chạy lại';$('#vi').textContent=gt?'Về chỗ lái thuyền':'Vì sao tiến được?';$('#hienv').hidden=gt||!daHieu;$('#hienv').textContent=hienV?'Ẩn vectơ':'Hiện vectơ';$('#chinh').disabled=gt&&khoa;$('#chinh').style.visibility=gt&&(buoc<3||buoc===6)&&khoa?'hidden':'';$('.khay').classList.toggle('gon',gt&&(buoc<3||buoc===6));$('.khay').style.visibility=gt&&(buoc<3||buoc===6)&&khoa?'hidden':''}
-  function choi(){che='choi';luot++;chuyen=null;lanDich=0;song.visible=true;zz.forEach(m=>m.visible=false);chonDuoc=null;mo={};datLai();datMui(0);buom=35;loiCu='';$('#phude').textContent='Gió thổi thẳng từ bến về phía bạn. Đưa thuyền về bến.';
-    bao('Kéo hai chấm vàng để lái mũi và xoay buồm.');loiLuc=C.t+2.5;cung.forEach(c=>c.visible=false);C.veGocDau();nutDuoi();C.canhKhung()}
+  function nutDuoi(){const gt=che==='vi';$('#chinh').textContent=gt?(buoc===6?'Xem quy tắc':buoc===1?'Lặn xuống':'Tiếp'):'Chạy lại';$('#vi').textContent=gt?'Về chỗ lái thuyền':'Vì sao tiến được?';$('#hienv').hidden=gt||!daHieu;$('#hienv').textContent=hienV?'Ẩn vectơ':'Hiện vectơ';$('#chinh').disabled=gt&&khoa;$('#chinh').style.visibility=gt&&((buoc>=0&&buoc<2.5)||buoc===6)&&khoa?'hidden':'';$('.khay').classList.toggle('gon',gt&&((buoc>=0&&buoc<2.5)||buoc===6));$('.khay').style.visibility=gt&&((buoc>=0&&buoc<2.5)||buoc===6)&&khoa?'hidden':''}
+  function choi(){che='choi';luot++;chuyen=null;lanDich=0;song.visible=true;zz.forEach(m=>m.visible=false);chonDuoc=null;mo={};datLai();datMui(0);buom=80;daLai=daBuom=false;loiCu='';$('#phude').textContent='Gió thổi thẳng từ bến về phía bạn. Đưa thuyền về bến.';
+    bao('Kéo chấm vàng ở mũi để lái thuyền.');loiLuc=C.t+2.5;cung.forEach(c=>c.visible=false);C.veGocDau();nutDuoi();C.canhKhung()}
 
   /* ===== Phần "Vì sao": mỗi lúc chỉ hỏi một câu, trả lời bằng cách chạm vào mũi tên ===== */
-  function viSao(){che='vi';hienV=true;datLai();pos=[0,.6];$('#phude').textContent='Gió thổi ngược mà thuyền vẫn tiến. Tìm xem phần nào của gió đẩy thuyền.';C.goc.ve=null;C.goc.daXoay=true;sangBuoc(0)}
+  function viSao(){che='vi';hienV=true;datLai();pos=[0,.6];$('#phude').textContent='Gió thổi ngược mà thuyền vẫn tiến. Tìm xem phần nào của gió đẩy thuyền.';C.goc.ve=null;C.goc.daXoay=true;sangBuoc(-2)}
   /* cho thuyền xoay tới tư thế mới trước, rồi mới hỏi */
   function dua(m,b,xongF){const m1=mui0,b1=buom,l=luot;let d=m-m1;khoa=true;chuyen=true;C.chay(1,k=>{if(l!==luot)return;datMui(m1+d*k);buom=b1+(b-b1)*k},()=>{if(l!==luot)return;chuyen=null;xongF()})}
   function mayToi(az1,cao1,ph){const a=[C.goc.az,C.goc.cao,C.goc.phong],z=ph||(C.W<C.H?2.15:1.9);let d=(az1||0)-a[0];d=Math.atan2(Math.sin(d),Math.cos(d));C.goc.ve=null;C.chay(1.3,k=>{C.goc.az=a[0]+d*k;C.goc.cao=a[1]+((cao1||1.28)-a[1])*k;C.goc.phong=a[2]+(z-a[2])*k;C.goc.vx=C.goc.vy=0})}
-  const mayBuoc=()=>buoc===0&&!mo.w?mayToi(.82,.5,C.W<C.H?2.6:2.3):buoc===2?mayToi(-.12,.62,C.W<C.H?2.5:2.3):buoc===6?mayToi(0,C.W<C.H?1.1:.95,1):mayToi();
-  let lanNuoc=0,lanDich=0,luot=0;/* lượt: mỗi lần đổi bước thì hoạt cảnh cũ tự dừng */
+  const mayBuoc=()=>buoc<0?mayToi(.3,.9,C.W<C.H?2.4:2.1):buoc===0&&!mo.w?mayToi(.82,.5,C.W<C.H?2.6:2.3):buoc===1.5?mayToi(-.12,.8,C.W<C.H?2.2:2):buoc===2?mayToi(-.12,.62,C.W<C.H?2.5:2.3):buoc===6?mayToi(0,C.W<C.H?1.1:.95,1):mayToi();
+  const KE=[-2,-1,0,1,1.5,2,2.5,3,4,5,6];let keoV=null,daDoc=false,daNgang=false,daLui=false,truotQ=0,lanNuoc=0,lanDich=0,luot=0;/* lượt: mỗi lần đổi bước thì hoạt cảnh cũ tự dừng */
   const cho=(d,f)=>{const l=luot;C.chay(d,()=>{},()=>{if(l===luot&&che==='vi')f()})};
-  function sangBuoc(n){buoc=n;luot++;chuyen=null;khoa=true;chonDuoc=null;cung.forEach(c=>c.visible=false);lanDich=n===2?1:0;if(n===0)mo={};zz.forEach(m=>m.visible=false);song.visible=true;if(n!==6&&n!==1)pos=[0,.6];while(vet.children.length)vet.remove(vet.children[0]);const l=luot,con=()=>l===luot&&che==='vi';mayBuoc();
-    if(n===0){mo={};bao('Gió thổi vào cánh buồm. Nhìn kĩ: gió chạm mặt buồm rồi đi tiếp về đâu?');dua(60,30,()=>cho(3.4,()=>{mo={w:1,p:1,q:1};mayBuoc();chonDuoc=['p','q'];bao('Tách '+K('w')+' = '+K('p')+' + '+K('q')+'. Phần nào đẩy được buồm? Chạm vào mũi tên đó.')}))}
+  function sangBuoc(n){buoc=n;luot++;chuyen=null;truotQ=0;khoa=true;chonDuoc=null;cung.forEach(c=>c.visible=false);lanDich=n===1.5||n===2?1:0;keoV=null;nua.forEach(m=>m.visible=false);$('#phude').textContent='Gió thổi ngược mà thuyền vẫn tiến, vì sao? Bước '+(KE.indexOf(n)+1)+'/'+KE.length+'.';if(n===0)mo={};zz.forEach(m=>m.visible=false);song.visible=true;if(n!==6){const a=pos.slice(),l0=luot;if(Math.hypot(a[0],a[1]-.6)>.05)C.chay(.7,k=>{if(l0===luot)pos=[a[0]*(1-k),a[1]+(.6-a[1])*k]})}while(vet.children.length)vet.remove(vet.children[0]);const l=luot,con=()=>l===luot&&che==='vi';mayBuoc();
+    /* trước khi tách lực: tự tay xoay buồm để thấy gió trượt dọc thì buồm rũ, gió đập thẳng thì buồm căng */
+    if(n===-2){mo={};bao('Gió thổi vào cánh buồm.');dua(90,40,()=>bao('Kéo chấm vàng để xoay buồm. Tìm lúc gió không đẩy được buồm nữa.'))}
+    if(n===-1){mo={};bao('Giờ làm ngược lại: kéo buồm tới lúc gió đẩy mạnh nhất.')}
+    if(n===0){mo={};bao('Buồm nằm chéo thì sao? Nhìn các vệt gió: vừa đập vào vải, vừa trượt đi dọc mặt buồm.');dua(60,30,()=>cho(3.4,()=>{mo={w:1,p:1,q:1};mayBuoc();chonDuoc=['p','q'];bao('Tách '+K('w')+' = '+K('p')+' + '+K('q')+'. Phần nào đẩy được buồm? Chạm vào mũi tên đó.')}))}
     if(n===1){mo={p:1};song.visible=false;const a=luc(60,30,1).p;bao('Nếu đáy thuyền trơn nhẵn, '+K('p')+' sẽ đẩy thuyền đi đâu?');dua(60,30,()=>cho(.9,()=>{const d=2.1/Math.hypot(a[0],a[1]);C.chay(2.4,k=>{if(con())pos=[a[0]*d*k,.6+a[1]*d*k]},()=>{if(!con())return;khoa=false;nutDuoi();bao('Thuyền trôi ngang, càng lúc càng xa bến. Vậy thuyền thật có gì khác? Lặn xuống xem.')},em.vr)}))}
-    if(n===2){mo={};bao('Dưới đáy có một tấm lớn gọi là sống thuyền (màu cam). Thuyền chỉ trượt dễ theo chiều dọc.');dua(60,30,()=>cho(2.4,()=>{mo={p:1,f:1,g:1};chonDuoc=['f','g'];bao('Tách '+K('p')+' = '+K('f')+' + '+K('g')+'. Phần nào bị sống thuyền chặn lại? Chạm vào mũi tên đó.')}))}
+    if(n===1.5){mo={};daDoc=daNgang=false;bao('Dưới đáy có một tấm lớn gọi là sống thuyền (màu cam).');dua(60,30,()=>cho(1.6,()=>{chuyen=null;bao('Kéo thuyền thử theo nhiều hướng: dọc thân rồi ngang thân. Hướng nào thuyền chịu đi?')}))}
+    if(n===2){mo={p:1};bao('Giờ gió kéo thuyền theo '+K('p')+', một hướng chéo so với thân.');dua(60,30,()=>cho(2.6,()=>{mo={p:1,f:1,g:1};chonDuoc=['f','g'];bao('Tách '+K('p')+' = '+K('f')+' + '+K('g')+': dọc thân và ngang thân. Phần nào bị sống thuyền chặn lại? Chạm vào mũi tên đó.')}))}
+    if(n===2.5){mo={w:.45,p:1,f:1};daLui=false;bao('Vì sao '+K('f')+' hướng về mũi mà không về đuôi?');dua(60,30,()=>cho(2,()=>{bao('Vì '+K('p')+' ngả về nửa xanh, phía mũi. Kéo buồm đi quá hướng gió, xem '+K('p')+' ngả về đâu.')}))}
     if(n===3){mo={w:1,p:1,f:1};dua(60,12,()=>{bao('Giữ nguyên hướng mũi. Kéo chấm vàng ở buồm để '+K('f')+' dài nhất.')})}
     if(n===4){mo={w:1,p:1,f:1};bao('Thuyền đổi hướng…');dua(100,16,()=>{bao('Mũi thuyền đã đổi hướng. Giờ đặt buồm ở đâu để '+K('f')+' dài nhất?')})}
     if(n===5){mo={w:1,p:1,f:1};bao('Giờ quay mũi thẳng vào gió…');dua(0,20,()=>{khoa=false;nutDuoi();bao('Mũi thẳng vào gió thì '+K('f')+' chỉ về phía sau: thuyền bị đẩy lùi. Kéo buồm thử xem có cứu được không.')})}
@@ -359,36 +375,49 @@ batDau(function(){
   function dua2(m,f){const m1=mui0,l=luot;C.chay(.8,k=>{if(l===luot)datMui(m1+(m-m1)*k)},()=>{if(l===luot)f()})}
   function veVet(){const c=duong[duong.length-1];if(Math.hypot(pos[0]-c[0],pos[1]-c[1])<.24)return;duong.push(pos.slice());const m=new THREE.Mesh(gV,vV);m.position.set(pos[0],.17,pos[1]);vet.add(m);if(vet.children.length>900)vet.remove(vet.children[0])}
   function traLoi(k){if(!chonDuoc)return;
-    if(buoc===0){if(k==='q')return bao(K('q')+' chỉ lướt dọc mặt buồm, như các vệt gió đang trượt đi, nên không đẩy được. Chọn lại nhé.');chonDuoc=null;mo={w:.25,p:1,q:.15};khoa=false;bao('Đúng. Chỉ '+K('p')+', phần vuông góc với buồm, mới đẩy được buồm.')}
-    else if(buoc===2){if(k==='f')return bao(K('f')+' dọc theo sống thuyền, nước lướt qua hai bên nên không bị chặn. Chọn lại nhé.');chonDuoc=null;mo={p:.3,f:1,g:1,n:1};khoa=false;bao('Đúng. Nước đẩy lại bằng '+K('n')+', đối với '+K('g')+', nên chỉ còn '+K('f')+'. Gió thổi ngược mà '+K('f')+' hướng về phía mũi!')}
+    if(buoc===0){if(k==='q')return bao(K('q')+' nằm dọc mặt buồm, giống hệt lúc buồm rũ: gió chỉ trượt qua, không đẩy. Chọn lại nhé.');chonDuoc=null;mo={w:.25,p:1,q:1};truotQ=C.t;khoa=false;bao('Đúng. '+K('p')+' vuông góc với buồm nên đập thẳng vào vải. Còn '+K('q')+' nằm dọc mặt buồm: vải trơn, '+K('q')+' trượt đi mất nên không đẩy được gì.')}
+    else if(buoc===2){if(k==='f')return bao(K('f')+' dọc theo sống thuyền, nước lướt qua hai bên nên không bị chặn. Chọn lại nhé.');chonDuoc=null;mo={p:.3,f:1,g:1,n:1};bao('Đúng. Nước đẩy lại bằng '+K('n')+', đối với '+K('g')+', nên '+K('g')+' + '+K('n')+' = '+K('0')+'.');
+      cho(2.8,()=>{mo={p:.2,f:1};const h=huongV(60),p0=pos.slice(),l=luot;bao('Chỉ còn '+K('f')+', nên thuyền tiến. Giống bóp hạt dưa hấu: ngón tay ép hai bên, hạt vọt tới trước.');C.chay(2.6,k=>{if(l===luot)pos=[p0[0]+h[0]*1.5*k,p0[1]+h[1]*1.5*k]},()=>{if(l!==luot||che!=='vi')return;khoa=false;nutDuoi()})})}
     nutDuoi()}
-  function xetBuom(){if(che!=='vi'||(buoc!==3&&buoc!==4)||chuyen)return;const t=theta()/2,d=buom-t;
+  /* kéo thuyền bằng tay: dọc thân thì trượt, ngang thân bị sống thuyền giữ lại */
+  function keoThuyen(p){const q=gocMH(p,.3);if(!q||!keoV)return;const h=huongV(mui0),n=[-h[1],h[0]],x=q.x-keoV.q[0],z=q.z-keoV.q[1],a=x*h[0]+z*h[1],b=x*n[0]+z*n[1];
+    keoV.a=a;keoV.b=b;const u=kep(keoV.u+a,-1.7,1.7),e=Math.sign(b)*.12*(1-Math.exp(-Math.abs(b)));pos=[h[0]*u+n[0]*e,.6+h[1]*u+n[1]*e];if(Math.abs(a)>.9)daDoc=true;if(Math.abs(b)>.8&&Math.abs(b)>Math.abs(a))daNgang=true}
+  function xongKeo(){const h=huongV(mui0),n=[-h[1],h[0]],e=pos[0]*n[0]+(pos[1]-.6)*n[1];pos=[pos[0]-n[0]*e,pos[1]-n[1]*e];keoV=null;
+    if(daDoc&&daNgang){khoa=false;bao('Kéo dọc thì trượt êm. Kéo ngang thì sống thuyền chắn cả một mảng nước nên gần như đứng yên. Kéo hướng nào, thuyền cũng chỉ đi dọc theo thân.')}
+    else bao(daDoc?'Dọc thân thì trượt êm. Giờ kéo ngang thân thử.':daNgang?'Ngang thân thì gần như đứng yên. Giờ kéo dọc thân thử.':'Kéo xa thêm một chút.');nutDuoi()}
+  function xetBuom(){
+    if(che==='vi'&&buoc===2.5&&!chuyen){if(buom>=70){daLui=true;khoa=true;bao('Gió đập vào mặt bên kia của buồm, '+K('p')+' ngả về nửa đỏ, phía đuôi: '+K('f')+' đẩy thuyền lùi. Kéo buồm trở lại cho thuyền tiến.')}
+      else if(daLui&&buom<=52){khoa=false;bao('Vậy chỉ cần buồm nằm giữa hướng gió và thân thuyền thì '+K('p')+' luôn ngả về phía mũi, và '+K('f')+' luôn đẩy thuyền tiến.')}
+      else if(khoa)bao(daLui?'Kéo thêm về phía thân thuyền.':'Kéo thêm nữa, cho buồm vượt qua hướng mũi tên '+K('w')+'.');nutDuoi();return}
+    if(che==='vi'&&buoc<0&&!chuyen){if(buoc===-2){if(buom>=82){buom=90;khoa=false;bao('Buồm nằm dọc theo hướng gió thì rũ xuống. Gió chỉ trượt qua hai bên mặt vải, không có gì để đẩy vào.')}else{khoa=true;bao('Buồm vẫn còn căng, tức là gió vẫn đẩy. Kéo tiếp tới khi thanh đo về 0.')}}
+      else if(buom<=8){buom=0;khoa=false;bao('Buồm chắn ngang hướng gió thì căng nhất. Gió đập thẳng vào mặt vải nên đẩy hết sức.')}else{khoa=true;bao('Chưa mạnh nhất. Kéo tiếp và nhìn thanh đo.')}nutDuoi();return}
+if(che!=='vi'||(buoc!==3&&buoc!==4)||chuyen)return;const t=theta()/2,d=buom-t;
     if(Math.abs(d)<=3){buom=t;khoa=false;const o=oV();cung[0].dat(o,0,mui0-ben*buom,1.15);cung[1].dat(o,mui0-ben*buom,mui0,1.15);bao(buoc===3?K('f')+' dài nhất! Nhìn hai góc tô màu: buồm nằm chính giữa hướng gió và thân thuyền.':'Lại đúng chính giữa! Hướng mũi nào cũng vậy: buồm chia đôi góc giữa hướng gió và thân thuyền.')}
     else{cung.forEach(c=>c.visible=false);if(khoa)bao(Math.abs(d)<9?'Gần lắm rồi, nhích thêm chút nữa.':'Chưa dài nhất. Kéo buồm thử cả hai phía rồi so độ dài '+K('f')+'.')}
     nutDuoi()}
-  function quyTac(){daHieu=true;hop('Quy tắc đi ngược gió','<ul class="qt"><li><b>1</b>Không hướng mũi thẳng vào gió. Lái chếch sang một bên.</li><li><b>2</b>Đặt buồm chính giữa hướng gió và thân thuyền để '+K('f')+' dài nhất.</li><li><b>3</b>Đi một đoạn thì quay mũi sang bên kia. Các đoạn nối tiếp nhau thành đường zigzag về bến.</li></ul><p class="nho">Đây là mô hình đơn giản như trong sách: chỉ xét gió đẩy vào mặt buồm. Thuyền thật còn nhờ lực nâng của gió lướt qua buồm.</p>',[['Áp dụng thử',()=>{hienV=true;choi()}]])}
+  function quyTac(){daHieu=true;hop('Quy tắc đi ngược gió','<ul class="qt"><li><b>1</b>Không hướng mũi thẳng vào gió. Lái chếch sang một bên.</li><li><b>2</b>Đặt buồm chính giữa hướng gió và thân thuyền để '+K('f')+' dài nhất.</li><li><b>3</b>Đi một đoạn thì quay mũi sang bên kia. Các đoạn nối tiếp nhau thành đường zigzag về bến.</li></ul><p class="nho">Đây là mô hình đơn giản như trong sách: coi mặt vải trơn và chỉ xét gió đẩy vào mặt buồm. Thuyền thật còn nhờ lực nâng của gió lướt qua buồm.</p>',[['Áp dụng thử',()=>{hienV=true;choi()}]])}
 
   /* ---- Tay nắm và cử chỉ ---- */
   const viTri=(x,z,y)=>{const a=thuyen.rotation.y,c=Math.cos(a),s=Math.sin(a),k=1.95;return new THREE.Vector3(thuyen.position.x+k*(x*c+z*s),y,thuyen.position.z+k*(-x*s+z*c))};
   const cot=()=>viTri(.16,0,1);
   const oV=()=>viTri(.16,0,1.15-1.45*lanNuoc);
   function gocMH(p,y){const t=new THREE.Raycaster();t.setFromCamera({x:p.x/C.W*2-1,y:1-p.y/C.H*2},C.may);const q=new THREE.Vector3();return t.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-y),q)?q:null}
-  const duocNam=k=>!xong&&!chuyen&&(che==='choi'||(k==='buom'&&buoc>=3&&buoc<6));
+  const duocNam=k=>!xong&&!chuyen&&(k==='thuyen'?che==='vi'&&buoc===1.5:che==='choi'||(k==='buom'&&(buoc<0||(buoc>=2.5&&buoc<6))));
   function timNam(p,tay){let g=null,n=tay?34:20;nam.forEach(m=>{if(!m.visible)return;const s=C.nho(m.position),d=Math.hypot(s[0]-p.x,s[1]-p.y);if(d<n){n=d;g=m}});return g}
   function timMui(p,tay){if(!chonDuoc)return null;let g=null,n=tay?26:16;chonDuoc.forEach(k=>{const m=M[k];if(!m.visible)return;const a=C.nho(m.goc),b=C.nho(m.ngon),l=(b[0]-a[0])**2+(b[1]-a[1])**2,t=kep(((p.x-a[0])*(b[0]-a[0])+(p.y-a[1])*(b[1]-a[1]))/l,.25,1.08),d=Math.hypot(p.x-a[0]-t*(b[0]-a[0]),p.y-a[1]-t*(b[1]-a[1])),s=C.nho(TEN[k].position),e=Math.hypot(s[0]-p.x,s[1]-p.y)-4,x=Math.min(d,e);if(x<n){n=x;g=k}});return g}
   let sang=null,lech=0;
   const gocTay=(p,k)=>{const c=k==='lai'?thuyen.position:cot(),q=gocMH(p,k==='lai'?.3:.95);return q?Math.atan2(q.x-c.x,-(q.z-c.z))/RAD:null};
   cuChi(C.el,C,{an:(p,tay)=>{sang=p?timNam(p,tay):null;C.el.classList.toggle('cham',!!(sang||(p&&timMui(p,tay))))},
-    nam:(p,tay)=>{const m=timNam(p,tay);if(!m)return false;dangNam=m.k;sang=m;const g=gocTay(p,m.k);lech=g===null?0:(m.k==='lai'?mui0:mui0+180-ben*buom)-g;if(m.k==='lai')daLai=true;else daBuom=true;return true},
-    keo:p=>{const g=gocTay(p,dangNam);if(g===null||!duocNam(dangNam))return;if(dangNam==='lai')datMui(g+lech);else{let d=mui0+180-(g+lech);d=((d+180)%360+360)%360-180;buom=kep(ben*d,5,88);if(che==='vi'){cung.forEach(c=>c.visible=false)}}},
-    tha:()=>{const k=dangNam;dangNam=null;sang=null;if(k==='buom')xetBuom()},
+    nam:(p,tay)=>{const m=timNam(p,tay);if(!m)return false;dangNam=m.k;sang=m;if(m.k==='thuyen'){const q=gocMH(p,.3),h=huongV(mui0);if(!q){dangNam=null;return false}keoV={q:[q.x,q.z],u:pos[0]*h[0]+(pos[1]-.6)*h[1],a:0,b:0};return true}if(m.k==='buom'&&che==='choi')buom=Math.min(buom,theta());const g=gocTay(p,m.k);lech=g===null?0:(m.k==='lai'?mui0:mui0+180-ben*buom)-g;if(m.k==='lai')daLai=true;else daBuom=true;return true},
+    keo:p=>{if(dangNam==='thuyen')return keoThuyen(p);const g=gocTay(p,dangNam);if(g===null||!duocNam(dangNam))return;if(dangNam==='lai')datMui(g+lech);else{let d=mui0+180-(g+lech);d=((d+180)%360+360)%360-180;buom=che==='vi'&&buoc<0?kep(ben*d,0,90):kep(ben*d,5,88);if(che==='vi'){cung.forEach(c=>c.visible=false)}}},
+    tha:()=>{const k=dangNam;dangNam=null;sang=null;if(k==='buom')xetBuom();if(k==='thuyen')xongKeo()},
     cham:(p,tay)=>{const k=timMui(p,tay);if(k)traLoi(k)}});
-  C.el.addEventListener('keydown',e=>{const k=e.key,m={ArrowLeft:-4,ArrowRight:4}[k],b={ArrowUp:-3,ArrowDown:3}[k];if(m===undefined&&b===undefined)return;e.preventDefault();if(m&&duocNam('lai'))datMui(mui0+m);if(b&&duocNam('buom')){buom=kep(buom+b,5,88);xetBuom()}});
+  C.el.addEventListener('keydown',e=>{const k=e.key,m={ArrowLeft:-4,ArrowRight:4}[k],b={ArrowUp:-3,ArrowDown:3}[k];if(m===undefined&&b===undefined)return;e.preventDefault();if(m&&duocNam('lai'))datMui(mui0+m);if(m)daLai=true;if(b&&duocNam('buom')){daBuom=true;buom=gocBuom();buom=che==='vi'&&buoc<0?kep(buom+b,0,90):kep(buom+b,5,88);xetBuom()}});
   $('#thang').onclick=()=>{if(che==='vi')mayBuoc();else C.veGocDau()};
-  $('#chinh').onclick=()=>{if(che==='choi')return choi();if(khoa||chuyen)return;if(buoc<6)sangBuoc(buoc+1);else quyTac()};
+  $('#chinh').onclick=()=>{if(che==='choi')return choi();if(khoa||chuyen)return;if(buoc<6)sangBuoc(KE[KE.indexOf(buoc)+1]);else quyTac()};
   $('#vi').onclick=()=>{che==='vi'?choi():viSao()};
   $('#hienv').onclick=()=>{hienV=!hienV;nutDuoi()};
-  $('#cach').onclick=()=>hop('Cách lái','<ul><li>Kéo chấm vàng ở mũi để quay thuyền.</li><li>Kéo chấm vàng ở cánh buồm để xoay buồm.</li><li>Thanh màu xanh: thuyền tiến. Thanh màu đỏ: thuyền bị đẩy lùi.</li><li>Kéo chỗ khác trên biển để xoay bản đồ, chụm mở hai ngón để phóng to.</li></ul>',[['Lái tiếp']]);
+  $('#cach').onclick=()=>hop('Cách lái','<ul><li>Kéo chấm vàng ở mũi để quay thuyền.</li><li>Kéo chấm vàng ở cánh buồm để xoay buồm. Buồm rũ phần phật là gió chưa đẩy được.</li><li>Khi mũi quay qua hướng gió, gió tự đẩy buồm sang mạn bên kia.</li><li>Thanh màu xanh: thuyền tiến. Thanh màu đỏ: thuyền bị đẩy lùi.</li><li>Kéo chỗ khác trên biển để xoay bản đồ, chụm mở hai ngón để phóng to.</li></ul>',[['Lái tiếp']]);
 
   /* ---- Về bến: vẽ lại đường đi, các chặng nối tiếp có tổng là vectơ từ chỗ xuất phát tới bến ---- */
   function chang(){/* rút gọn đường đi thành các đoạn thẳng (Douglas–Peucker) */const r=(a,e)=>{if(a.length<3)return a;const p=a[0],q=a[a.length-1],L=Math.hypot(q[0]-p[0],q[1]-p[1])||1e-6;let m=0,i0=0;for(let i=1;i<a.length-1;i++){const d=Math.abs((q[0]-p[0])*(a[i][1]-p[1])-(q[1]-p[1])*(a[i][0]-p[0]))/L;if(d>m){m=d;i0=i}}return m<e?[p,q]:r(a.slice(0,i0+1),e).slice(0,-1).concat(r(a.slice(i0),e))};return r(duong,.55)}
@@ -408,43 +437,49 @@ batDau(function(){
       if(Math.abs(x)>GIOI){x=Math.sign(x)*GIOI;cham=true}if(z>5.3){z=5.3;cham=true}if(z<-3.3&&Math.abs(x)>.8){z=-3.3;cham=true}if(z<-3.5)z=-3.5;if(cham)v*=.9;pos=[x,z];/* đoạn bị đẩy lùi lúc đầu không tính vào đường đi */if(!daTien){if(v>.08)daTien=true;else duong=[pos.slice()]}
       veVet();
       if(Math.hypot(x-DICH.x,z-DICH.z)<.85)veBen();
-      else if(t>loiLuc){if(!daLai&&!daBuom)loi(f<0&&t0<20?'Mũi thẳng vào bến thì gió đẩy thuyền lùi. Kéo chấm vàng ở mũi để lái chếch đi.':'Kéo hai chấm vàng để lái mũi và xoay buồm.');
+      else if(t>loiLuc){const ru=buom>=t0-3&&dangNam!=='buom';if(!daLai)loi('Mũi thẳng vào bến thì gió đẩy thuyền lùi. Kéo chấm vàng ở mũi để lái chếch đi.');
         else if(z<-3&&Math.abs(x)>.8)loi('Ngang bến rồi. Quay mũi về phía bến nhé.');
         else if(Math.abs(x)>GIOI-.9&&mui0*x>0)loi('Sắp chạm dải đá. Quay mũi sang bên kia.');
         else if(z>4.9&&t0>90)loi('Xa bến quá rồi. Quay mũi lên phía bến.');
-        else if(f<=.015)loi(t0<20?'Mũi gần như thẳng vào gió nên thuyền không tiến được. Lái chếch đi.':'Gió chưa đẩy được thuyền. Xoay buồm thử.');
+        else if(f<=.015)loi(t0<25?'Mũi gần như thẳng vào gió nên thuyền không tiến được. Lái chếch đi.':f<-.05?'Gió đập vào mặt trước của buồm nên đẩy thuyền lùi. Kéo buồm vào gần thân thuyền.':ru?'Buồm đang rũ phần phật, gió chỉ trượt qua. Kéo chấm vàng ở buồm vào gần thân thuyền.':'Gió chưa đẩy được thuyền. Xoay buồm thử.');
         else if(t0>=86)loi('Thuyền chạy, nhưng không lại gần bến. Lái mũi lên phía gió hơn.');
         else if(f<.55*day(t0,t0/2))loi('Thuyền tiến rồi. Xoay buồm để đi nhanh hơn.');else loi('Thuyền đang tiến ngược gió!')}
     }
     /* thân, buồm */
-    thuyen.position.set(pos[0],0,pos[1]);gocR=(90-mui0)*RAD;thuyen.rotation.y=gocR;
-    gocB+=(ben*buom-gocB)*Math.min(1,dt*(dangNam==='buom'||chuyen?40:7));canhBuom.rotation.y=gocB*RAD;
-    const tt=kep((t0-buom)/14,-1,1)*ben;cangB+=(tt-cangB)*Math.min(1,dt*5);const rung=1-Math.min(1,Math.abs(tt)*1.3);vaiBuom.scale.z=(Math.abs(cangB)<.06?.06:cangB)+(GIAM?0:rung*.35*Math.sin(t*21));
-    than.position.y=.06+Math.sin(t*1.5)*.02;than.rotation.x=Math.sin(t*1.7)*.03+(che==='vi'?0:cangB*Math.abs(Math.sin((t0-buom)*RAD))*.2);than.rotation.z=Math.sin(t*1.3)*.025;
+    thuyen.position.set(pos[0],0,pos[1]);if(che==='vi'&&buoc>=1&&buoc<=2)tamNhin.lerp(new THREE.Vector3(.25,0,.8),Math.min(1,dt*4));else if(che==='vi')tamNhin.lerp(thuyen.position,Math.min(1,dt*6));else tamNhin.copy(thuyen.position);gocR=(90-mui0)*RAD;thuyen.rotation.y=gocR;
+    const gb=gocBuom();gocB+=(ben*gb-gocB)*Math.min(1,dt*(dangNam==='buom'||chuyen?40:7));canhBuom.rotation.y=gocB*RAD;
+    const tt=kep((t0-gb)/14,-1,1)*ben;cangB+=(tt-cangB)*Math.min(1,dt*5);const rung=1-Math.min(1,Math.abs(tt)*1.3);vaiBuom.scale.z=(Math.abs(cangB)<.06?.06:cangB)+(GIAM?0:rung*.35*Math.sin(t*21));
+    than.position.y=.06+Math.sin(t*1.5)*.02;than.rotation.x=Math.sin(t*1.7)*.03+(che==='vi'?0:cangB*Math.abs(Math.sin((t0-gb)*RAD))*.2);than.rotation.z=Math.sin(t*1.3)*.025;
     if(Math.abs(v)>.25&&(botLuc+=dt)>.07){botLuc=0;const b=bot.reduce((a,c)=>c.doi>a.doi?c:a),q=viTri(v>0?-.5:.5,rnd(-.1,.1),.165);b.doi=0;b.position.copy(q)}
-    bot.forEach(b=>{b.doi+=dt;b.material.opacity=Math.max(0,.55-b.doi*.42);b.scale.setScalar(.7+b.doi*1.5)});
+    bot.forEach(b=>{b.doi+=dt;b.material.opacity=Math.max(0,.55-b.doi*.42);b.visible=b.material.opacity>0;b.scale.setScalar(.7+b.doi*1.5)});
     /* lặn xuống nước: mặt biển và thành nước trong dần để thấy sống thuyền */
     lanNuoc+=(lanDich-lanNuoc)*Math.min(1,dt*3);if(Math.abs(lanDich-lanNuoc)<.004)lanNuoc=lanDich;mat.duc.value=1-lanNuoc*.93;catDay.material.color.setRGB(tron(.90,.16,lanNuoc),tron(.76,.48,lanNuoc),tron(.51,.55,lanNuoc));mGio.concat(tenGio,tenBen).forEach(m=>m.visible=che==='choi'||buoc===6);mat.material.depthWrite=lanNuoc<.02;vT.opacity=.93-.83*lanNuoc;vT.depthWrite=lanNuoc<.02;
-    {const d=che==='vi'&&buoc===0?1:0;coHat+=(d-coHat)*Math.min(1,dt*3);if(coHat<.01)coHat=0;if(coHat||hGio[0].d<=1)bayHat(Math.min(dt,.05))}
+    {const d=che==='vi'&&buoc<=0?1:0;coHat+=(d-coHat)*Math.min(1,dt*3);if(coHat<.01)coHat=0;if(coHat||hGio[0].d<=1)bayHat(Math.min(dt,.05))}
     /* gió */
-    vGio.forEach(m=>{m.position.z+=m.v*dt*(GIAM?.25:1);if(m.position.z>6.6){m.position.z=-6.6;m.position.x=rnd(-6.3,6.3)}m.material.opacity=(che==='vi'&&buoc!==6?(buoc===0?0:.22):.6)*Math.min(1,(6.6-Math.abs(m.position.z))/1.5)});
+    vGio.forEach(m=>{m.position.z+=m.v*dt*(GIAM?.25:1);if(m.position.z>6.6){m.position.z=-6.6;m.position.x=rnd(-6.3,6.3)}m.material.opacity=(che==='vi'&&buoc!==6?(buoc<=0?0:.22):.6)*Math.min(1,(6.6-Math.abs(m.position.z))/1.5)});
     /* vectơ */
-    const s=luc(mui0,buom,ben),O=oV(),L=che==='vi'&&buoc!==6?(buoc===2?3.3:2.9):1.9,co=che==='vi'?mo:(hienV?{w:.8,p:1,f:1}:{}),N=v=>v.map(x=>x*L),dv=v=>O.clone().add(new THREE.Vector3(v[0]*L,0,v[1]*L));
-    'wpqfgn'.split('').forEach(k=>{const m=M[k],o=co[k]||0,T=TEN[k];if(!o||xong){m.visible=T.visible=false;return}m.dat(O,N(s[k]));m.vl.opacity=o*(chonDuoc&&chonDuoc.includes(k)&&!GIAM?.8+.2*Math.sin(t*5):1);T.visible=m.visible;if(m.visible){const d=Math.hypot(s[k][0],s[k][1]),e=.36/(d*L);T.position.copy(dv([s[k][0]*(1+e),s[k][1]*(1+e)]));T.material.opacity=o;T.scale.multiplyScalar(1)}});
-    const ch=che==='vi';net.forEach(n=>n.visible=false);if(ch&&buoc===0&&mo.q){net[0].dat(dv(s.p),dv(s.w));net[1].dat(dv(s.q),dv(s.w))}if(ch&&buoc===2&&mo.g){net[2].dat(dv(s.f),dv(s.p));net[3].dat(dv(s.g),dv(s.p))}else if(M.f.visible){net[2].dat(dv(s.p),dv(s.f))}if(M.p.visible&&buoc!==0&&M.w.visible)net[0].dat(dv(s.w),dv(s.p));
+    const s=luc(mui0,gocBuom(),ben),O=oV(),L=che==='vi'&&buoc!==6?(buoc===2?3.3:2.9):1.9,co=che==='vi'?mo:(hienV?{w:.8,p:1,f:1}:{}),N=v=>v.map(x=>x*L),dv=v=>O.clone().add(new THREE.Vector3(v[0]*L,0,v[1]*L));
+    'wpqfgn'.split('').forEach(k=>{const m=M[k],o=co[k]||0,T=TEN[k];if(!o||xong){m.visible=T.visible=false;return}let o1=o,OO=O;if(k==='q'&&truotQ){const u=GIAM?.25:((t-truotQ)/2.2)%1,g=Math.hypot(s.q[0],s.q[1])||1;OO=O.clone().add(new THREE.Vector3(s.q[0]/g*u*1.7,0,s.q[1]/g*u*1.7));o1=o*(1-u)*.95}
+      m.dat(OO,N(s[k]));m.vl.opacity=o1*(chonDuoc&&chonDuoc.includes(k)&&!GIAM?.8+.2*Math.sin(t*5):1);T.visible=m.visible;if(m.visible){const d=Math.hypot(s[k][0],s[k][1]),e=.36/(d*L);T.position.copy(dv([s[k][0]*(1+e),s[k][1]*(1+e)]));if(OO!==O)T.position.add(OO).sub(O);T.material.opacity=o1}});
+    /* hai mũi tên gần trùng hướng: tách hai chữ sang hai bên */
+    {const A=TEN.p,B=TEN.f;if(A.visible&&B.visible){const d=A.position.distanceTo(B.position);if(d<.75){const u=(.75-d)/2+.05,x=-s.f[1],z=s.f[0],l=Math.hypot(x,z)||1,k=(s.p[0]*x+s.p[1]*z)>=0?1:-1;A.position.x+=k*x/l*u;A.position.z+=k*z/l*u;B.position.x-=k*x/l*u;B.position.z-=k*z/l*u}}}
+    if(che==='vi'&&buoc===2.5&&!chuyen){if(!nua[0].visible){nua[0].dat(O,mui0-90,mui0+90,2);nua[1].dat(O,mui0+90,mui0+270,2)}nua.forEach(m=>m.position.copy(O))}else nua.forEach(m=>m.visible=false);
+    /* lúc tự tay kéo thuyền: mũi tên vàng là hướng kéo, mũi tên xanh là nước cản lại */
+    if(keoV){const h=huongV(mui0),n=[-h[1],h[0]],a=kep(keoV.a,-1.8,1.8),b=kep(keoV.b,-1.8,1.8);M.p.dat(O,[h[0]*a+n[0]*b,h[1]*a+n[1]*b]);M.p.vl.opacity=1;M.n.dat(O,[-n[0]*b,-n[1]*b]);M.n.vl.opacity=1}
+    const ch=che==='vi';net.forEach(n=>n.visible=false);if(ch&&buoc===0&&mo.q&&!truotQ){net[0].dat(dv(s.p),dv(s.w));net[1].dat(dv(s.q),dv(s.w))}if(ch&&buoc===2&&mo.g){net[2].dat(dv(s.f),dv(s.p));net[3].dat(dv(s.g),dv(s.p))}else if(M.f.visible){net[2].dat(dv(s.p),dv(s.f))}if(M.p.visible&&buoc!==0&&M.w.visible)net[0].dat(dv(s.w),dv(s.p));
     /* tay nắm */
-    nam[0].position.copy(viTri(1.02,0,.35));{const a=canhBuom.rotation.y,r=-.98;nam[1].position.copy(viTri(.16+r*Math.cos(a),-r*Math.sin(a),.95))}
-    const tl=Math.tan(Math.PI/12)*2/C.H;nam.forEach((m,i)=>{m.visible=duocNam(m.k);m.to+=((m===sang||m.k===dangNam?1.35:1+(GIAM||(i?daBuom:daLai)?0:.16*Math.sin(t*5)))-m.to)*Math.min(1,dt*16);const z=-m.position.clone().applyMatrix4(C.may.matrixWorldInverse).z;m.scale.setScalar((C.W<700?23:25)*tl*z*m.to);
-      m.chu.visible=m.visible&&!(i?daBuom:daLai);if(m.chu.visible){const c=thuyen.position,d=m.position.clone().sub(c).setY(0).normalize();m.chu.position.copy(m.position).addScaledVector(d,.62)}});
+    nam[2].position.copy(viTri(-.3,0,.75));nam[0].position.copy(viTri(1.02,0,.35));{const a=canhBuom.rotation.y,r=-.98;nam[1].position.copy(viTri(.16+r*Math.cos(a),-r*Math.sin(a),.95))}
+    const tl=Math.tan(Math.PI/12)*2/C.H;nam.forEach((m,i)=>{m.visible=duocNam(m.k);m.to+=((m===sang||m.k===dangNam?1.35:1+(GIAM||(i===2?daDoc||daNgang:i?daBuom:daLai)?0:.16*Math.sin(t*5)))-m.to)*Math.min(1,dt*16);const z=-m.position.clone().applyMatrix4(C.may.matrixWorldInverse).z;m.scale.setScalar((C.W<700?23:25)*tl*z*m.to);
+      m.chu.visible=m.visible&&!(i===2?daDoc||daNgang:i?daBuom:daLai);if(m.chu.visible){const c=thuyen.position,d=m.position.clone().sub(c).setY(0).normalize();m.chu.position.copy(m.position).addScaledVector(d,.62)}});
     /* thanh đo: 0 ở vạch giữa */
-    {const gm=che==='vi'?0:35,x=che==='vi'?kep(f/Math.max(.001,day(t0,t0/2)),0,1):kep(f*4/1.7,-.6,1),m=$('#muc');if(che==='vi'&&t0<5){m.style.width='0'}else{const w=Math.abs(x)*(x<0?35/.6:100-gm);m.style.left=(x<0?gm-w:gm)+'%';m.style.width=w+'%'}m.className=x<0?'lui':'';$('.thanh').style.setProperty('--giua',gm+'%');const s=che==='vi'?'Độ dài của '+K('f'):f<-.01?'Đang bị đẩy lùi':f<.015?'Đứng yên':'Đang tiến';if($('#tendo').s!==s)$('#tendo').innerHTML=$('#tendo').s=s}
+    {const viDo=che==='vi'&&buoc!==2.5,gm=viDo?0:35,x=viDo&&buoc<0?Math.sin(Math.max(0,t0-buom)*RAD):viDo?kep(f/Math.max(.001,day(t0,t0/2)),0,1):kep(f*4/1.7,-.6,1),m=$('#muc');if(viDo&&buoc>=0&&t0<5){m.style.width='0'}else{const w=Math.abs(x)*(x<0?35/.6:100-gm);m.style.left=(x<0?gm-w:gm)+'%';m.style.width=w+'%'}m.className=x<0?'lui':'';$('.thanh').style.setProperty('--giua',gm+'%');const s=viDo&&buoc<0?'Gió đẩy vào buồm':viDo?'Độ dài của '+K('f'):f<-.01?'Đang bị đẩy lùi':f<.015?'Đứng yên':'Đang tiến';if($('#tendo').s!==s)$('#tendo').innerHTML=$('#tendo').s=s}
     tiaDen.rotation.y=t*.55;loe.material.opacity=.75+Math.sin(t*3)*.1;
     [dich,dich2].forEach((m,i)=>{const k=(t*.55+i*.5)%1;m.scale.setScalar(.8+k*1.5);m.material.opacity=(1-k)*.95});
     $('#thang').disabled=che==='choi'&&!C.goc.daXoay&&C.goc.phong<1.01;
     for(let i=phao.length-1;i>=0;i--){const p=phao[i];p.doi+=dt;p.v.y-=dt*1.3;p.v.multiplyScalar(1-dt*.9);p.position.addScaledVector(p.v,dt);p.material.opacity=Math.max(0,1-p.doi/1.5);if(p.doi>1.5){canh.remove(p);p.material.map.dispose();p.material.dispose();phao.splice(i,1)}}
   }
   C.moMay();choi();if(location.hash==='#vi-sao')viSao();
-  window.TRO={C,nam,M,TEN,luc,day,ve,dat:(m,b)=>{datMui(m);buom=b;daLai=daBuom=true},chay:n=>{for(let i=0;i<n;i++)ve(C.t,.033)},viSao,choi,sangBuoc,xetBuom,traLoi,chang,viTri,get tt(){return{che,mui0,buom,ben,v,pos,xong,buoc,khoa,chuyen,f:F(),chonDuoc,n:duong.length,P:chang()}}};
+  window.TRO={C,nam,M,TEN,luc,day,ve,dat:(m,b)=>{datMui(m);buom=b;daLai=daBuom=true},chay:n=>{for(let i=0;i<n;i++)ve(C.t,.033)},viSao,choi,sangBuoc,xetBuom,traLoi,chang,viTri,keo:(a,b)=>{const c=C.nho(nam[2].position);return c},get tt(){return{che,mui0,buom,ben,v,pos,xong,buoc,khoa,chuyen,f:F(),chonDuoc,n:duong.length,P:chang()}}};
 });
 </script>
 </body>
