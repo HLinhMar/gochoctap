@@ -222,14 +222,21 @@ function cachDi(x,p){const u=[HUONG[x[2]],HUONG[x[3]]],ds=[];
   ds.push({chon:[2,3],tong:true,v:cg(u[0],u[1])});
   ds.forEach(c=>{c.den=cg(p,c.v);c.duoc=trong(c.den);c.yen=!c.v[0]&&!c.v[1]});return ds}
 const tung4=()=>[0,0,0,0].map(()=>Math.floor(Math.random()*6));
-function oTrong(S){const d=O.filter(o=>!S.ngoc.has(ten(o))&&!bang(o,S.p[0])&&!bang(o,S.p[1]));return d[Math.floor(Math.random()*d.length)]}
-function vanMoi(){const S={p:[[0,BK],[0,-BK]],d:[0,0],ngoc:new Set()};while(S.ngoc.size<SONGOC)S.ngoc.add(ten(oTrong(S)));return S}
+const xa=(p,q)=>Math.max(Math.abs(p[0]-q[0]),Math.abs(p[1]-q[1]),Math.abs(p[0]+p[1]-q[0]-q[1]));
+/* ô này gần ếch nào hơn: 1 là ếch 0, -1 là ếch 1, 0 là cách đều */
+const ganAi=(S,o)=>Math.sign(xa(o,S.p[1])-xa(o,S.p[0]));
+const lech=S=>{let n=0;S.ngoc.forEach(t=>n+=ganAi(S,t.split(',').map(Number)));return n};
+/* ngọc mới mọc về phía ếch đang có ít ngọc ở gần hơn; đang bằng nhau thì mọc ở ô cách đều. Không mọc sát cạnh ếch nào */
+function oMoc(S){const d=O.filter(o=>!S.ngoc.has(ten(o))&&!bang(o,S.p[0])&&!bang(o,S.p[1])),l=-Math.sign(lech(S)),x=d.filter(o=>xa(o,S.p[0])>1&&xa(o,S.p[1])>1),dung=k=>k.filter(o=>ganAi(S,o)===l);
+  const c=[dung(x),dung(d),x,d].filter(k=>k.length)[0];return c[Math.floor(Math.random()*c.length)]}
+/* mở ván: sáu viên đối xứng nhau qua tâm hồ và một viên ở chính giữa, nên hai bên như nhau */
+function vanMoi(){const S={p:[[0,BK],[0,-BK]],d:[0,0],ngoc:new Set(['0,0'])},d=O.filter(o=>xa(o,S.p[0])>1&&xa(o,S.p[1])>1);while(S.ngoc.size<SONGOC){const o=d[Math.floor(Math.random()*d.length)];S.ngoc.add(ten(o));S.ngoc.add(ten([-o[0]||0,-o[1]||0]))}return S}
 /* lợi của một nước: ăn ngọc được 1, cướp được 2 (mình thêm 1, đối thủ bớt 1) */
 const loi=(S,a,c)=>c.yen||!c.duoc?0:bang(c.den,S.p[1-a])?(S.d[1-a]?2:0):S.ngoc.has(ten(c.den))?1:0;
 /* đi một nước, trả về chuyện đã xảy ra */
 function diNuoc(S,a,c){const b=1-a,kq={an:false,hat:null,cuop:false,moc:null};if(c.yen)return kq;const tu=S.p[a];S.p[a]=c.den;
   if(bang(S.p[a],S.p[b])){if(S.d[b]){S.d[b]--;S.d[a]++;kq.cuop=true}kq.hat=tu;S.p[b]=tu}  /* đổi chỗ: bạn kia bị hất theo vectơ đối, về đúng ô mình vừa rời, ô này chắc chắn trống */
-  else if(S.ngoc.has(ten(c.den))){S.d[a]++;S.ngoc.delete(ten(c.den));kq.an=true;kq.moc=oTrong(S);S.ngoc.add(ten(kq.moc))}
+  else if(S.ngoc.has(ten(c.den))){S.d[a]++;S.ngoc.delete(ten(c.den));kq.an=true;kq.moc=oMoc(S);S.ngoc.add(ten(kq.moc))}
   return kq}
 /* xác suất để lượt tung sau có nước dừng được ở một ô thoả tot() khi đang đứng ở p */
 function xacSuat(p,tot){const M=HUONG.map(h=>{let m=0;MATSO.forEach((k,i)=>{const q=cg(p,nhanV(k,h));if(trong(q)&&tot(q))m|=1<<i});return m}),dem=m=>{let n=0;for(;m;m>>=1)n+=m&1;return n};let hong=0;
@@ -447,7 +454,7 @@ void main(){vec2 P=vW.xz;float d=length(P),e=.05,h=song(P);vec3 n=normalize(vec3
     +dong([-2,-1,0,1,2].map(k=>'<path d="M'+(31+k*12)+' 15l6 4v8l-6 4l-6-4v-8z" fill="#7cc98a"/>').join('')+MT(7,23,31,23,'#14233f',3.4)+MT(7,20,19,20,'#e09a00',2.6),'<b>Một số và một vectơ:</b> ếch nhảy theo phép nhân, như 2'+VA+' hay −3'+VB+'.')
     +dong(H6(-.5,.75,1)+H6(-.5,-.25,1)+H6(.5,-.75,1)+H6(.5,.25,1)+MT(24.2,31,24.2,15.6,'#e09a00',2.8)+MT(24.2,15.6,37.6,7.8,'#1e8fd0',2.8)+MT(24.2,31,37.6,7.8,'#14233f',2.2),'<b>Hai vectơ:</b> ếch nhảy theo phép cộng '+VA+' + '+VB+'.')
     +dong(H6(0,0,1.9)+'<g transform="translate(21 7) scale(1)"><path class="d1" d="M10 1L19 10L10 25L1 10Z"/><path class="d2" d="M10 1L13.5 10H6.5L1 10Z"/><path class="d3" d="M13.5 10H19L10 25Z"/></g>','<b>Dừng đúng ô</b> có ngọc thì được ngọc. Dừng đúng ô của đối thủ thì cướp một viên, rồi hai ếch đổi chỗ cho nhau.')
-    +'</ul><p style="margin-top:10px">Ai đủ <b>'+DICH+' viên</b> trước thì thắng.</p>';
+    +'</ul><p style="margin-top:10px">Ngọc mới luôn mọc về phía ếch đang có ít ngọc ở gần hơn. Ai đủ <b>'+DICH+' viên</b> trước thì thắng.</p>';
   function moDau(){hop('Ếch săn ngọc',LUAT+'<div class="muc"><span>Sức của máy</span><div>'+['Dễ','Vừa','Khó'].map((t,i)=>'<button type="button" data-m="'+i+'" aria-pressed="'+(i===muc)+'">'+t+'</button>').join('')+'</div></div>',[['Đấu với máy',()=>{may2=true;Am.mo();batVan(0)}],['Hai người chơi',()=>{may2=false;Am.mo();batVan(0)}]]);
     $$('.muc button').forEach(b=>b.onclick=()=>{muc=+b.dataset.m;luu('muc',muc);$$('.muc button').forEach(k=>k.setAttribute('aria-pressed',k===b))})}
   nut.onclick=()=>{Am.mo();if(nut.disabled)return;if(tt==='tung')tung();else if(tt==='chon'){const c=cach.filter(c=>c.chon[0]===chon[0]&&c.chon[1]===chon[1])[0];if(c&&c.duoc)nhay(c)}};
