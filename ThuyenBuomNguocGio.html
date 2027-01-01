@@ -99,7 +99,7 @@ function hat(s){return()=>{s=(s*16807)%2147483647;return(s-1)/2147483646}}
 const xoayNgang=()=>innerHeight<=460&&innerWidth>innerHeight,leNgang={t:46,b:10,l:10,r:310};
 function Canh(o){
   const el=$('#canh'),r=new THREE.WebGLRenderer({canvas:el,antialias:true,powerPreference:'high-performance'});
-  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+  r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;
   const canh=new THREE.Scene(),may=new THREE.PerspectiveCamera(o.fov||32,1,.5,200),tam=new THREE.Vector3().fromArray(o.tam||[0,0,0]);
   canh.background=tranh(4,512,g=>{const d=g.createLinearGradient(0,0,0,512);o.nen.forEach(n=>d.addColorStop(n[0],n[1]));g.fillStyle=d;g.fillRect(0,0,4,512)});
   let W=1,H=1,net=1,netMin=1,nong=0,viec=[],cu=0,t=0,cham=0,dem=0;
@@ -133,13 +133,19 @@ function Canh(o){
   T.chay=(d,f,xong,e)=>{const v={d,f,xong,e:e||em.vr,t:0};f(0);viec.push(v);return v};
   T.bo=v=>{viec=viec.filter(x=>x!==v)};
   T.den=(x,y,z,rong,mau,manh)=>{const d=new THREE.DirectionalLight(mau,manh),s=d.shadow;d.position.set(x,y,z);d.castShadow=true;s.mapSize.setScalar(Math.min(innerWidth,innerHeight)<700?2048:4096);s.camera.left=s.camera.bottom=-rong;s.camera.right=s.camera.top=rong;s.camera.near=1;s.camera.far=70;s.bias=-.0005;s.normalBias=.025;s.radius=2.2;canh.add(d);return d};
+  /* giữ máy mát: có chuyển động thì vẽ 60 hình/giây; đang chờ người chơi thì vẽ thưa dần 30, 20, 12; hộp thoại đang mở thì 10.
+     Bóng đổ vẽ lại mỗi hình khi vật đang chạy, còn lúc chờ chỉ khoảng 7 lần/giây vì tàu chỉ nhấp nhô nhẹ */
+  let luDong=0,luBong=-1e9;const thuc=()=>{luDong=performance.now()};['pointerdown','keydown','wheel','resize'].forEach(k=>addEventListener(k,thuc,{capture:true,passive:true}));T.veBong=()=>{luBong=-1e9};
   function vong(b){
-    requestAnimationFrame(vong);if(document.hidden){cu=0;return}const ms=cu?b-cu:16;cu=b;const dt=Math.min(.05,ms/1000);t+=dt;
+    requestAnimationFrame(vong);if(document.hidden){cu=0;return}
+    const vat=viec.length>0||o.dong(),dong=vat||chamTay||Math.abs(goc.vx)+Math.abs(goc.vy)>4||!!goc.ve;if(dong)luDong=b;
+    const yen=b-luDong,nhanh=yen<600;if(cu&&b-cu<(nhanh?16:!$('#hop').hidden?100:yen<10000?33:yen<30000?50:84)-4)return;
+    const ms=cu?b-cu:16;cu=b;const dt=Math.min(nhanh?.05:.1,ms/1000);t+=dt;
     viec.slice().forEach(v=>{v.t+=dt;const k=Math.min(1,v.t/v.d);v.f(v.e(k),k);if(k===1){viec=viec.filter(x=>x!==v);if(v.xong)v.xong()}});
-    quay(dt);o.ve(t,dt);r.render(canh,may);
+    quay(dt);o.ve(t,dt);if(vat||b-luBong>140){luBong=b;r.shadowMap.needsUpdate=true}r.render(canh,may);
     /* chỉ hạ độ nét khi máy thật sự đuối (dưới khoảng 22 hình/giây kéo dài), và không bao giờ thấp hơn độ nét gốc của máy.
        iPhone bật tiết kiệm pin chạy 30 hình/giây là bình thường, không hạ */
-    if(ms<250&&++dem>20){cham+=ms;if(dem===80){const tb=cham/60;nong=tb>45?nong+1:0;if(nong>1){nong=0;if(net>netMin){net=Math.max(netMin,net-.5);T.canhKhung()}else if(r.shadowMap.enabled){r.shadowMap.enabled=false;canh.traverse(m=>{if(m.material)[].concat(m.material).forEach(q=>q.needsUpdate=true)})}else if(tb>60&&net>1.5){net=1.5;T.canhKhung()}}dem=0;cham=0}}
+    if(nhanh&&ms<250&&++dem>20){cham+=ms;if(dem===80){const tb=cham/60;nong=tb>45?nong+1:0;if(nong>1){nong=0;if(net>netMin){net=Math.max(netMin,net-.5);T.canhKhung()}else if(r.shadowMap.enabled){r.shadowMap.enabled=false;canh.traverse(m=>{if(m.material)[].concat(m.material).forEach(q=>q.needsUpdate=true)})}else if(tb>60&&net>1.5){net=1.5;T.canhKhung()}}dem=0;cham=0}}
   }
   T.moMay=()=>{T.canhKhung();addEventListener('resize',T.canhKhung);requestAnimationFrame(vong)};
   return T;
@@ -237,7 +243,7 @@ function luc(mui,buom,ben){const W=[0,1],h=huongV(mui),b=huongV(mui+180-ben*buom
 const GIOI=4.7,DAUZ=3.9;
 
 batDau(function(){
-  const C=Canh({fov:30,cao:(W,H)=>Math.atan(W<H?2:1.05),tamPhong:()=>tamNhin,nen:[[0,'#0b4458'],[.38,'#2b8491'],[.7,'#93c3ab'],[1,'#f6c98a']],tam:[0,0,0],
+  const C=Canh({dong:()=>!!dangNam||phao.length>0||$('#hop').hidden&&(che==='choi'?!xong&&Math.abs(v)>.25:Math.abs(lanDich-lanNuoc)>0)||Math.abs(ben*gocBuom()-gocB)>.5,fov:30,cao:(W,H)=>Math.atan(W<H?2:1.05),tamPhong:()=>tamNhin,nen:[[0,'#0b4458'],[.38,'#2b8491'],[.7,'#93c3ab'],[1,'#f6c98a']],tam:[0,0,0],
     diem:()=>[[-6.9,0,-6.9],[6.9,0,-6.9],[-6.9,-.9,6.9],[6.9,-.9,6.9],[0,2.6,-5.4]],le:(W,H)=>({t:W<700?62:52,b:$('.be').offsetHeight+(W<700?6:4),l:W<700?4:20,r:W<700?4:20}),ve});
   const {canh}=C;canh.fog=new THREE.Fog(0x8fc0a8,60,150);
   canh.add(new THREE.HemisphereLight(0xe6f6ff,0x5b7f86,.68));C.den(-8,13,5,10.5,0xffe6c0,.62);const phu=new THREE.DirectionalLight(0x7fd4ff,.18);phu.position.set(6,5,-8);canh.add(phu);
@@ -445,7 +451,7 @@ if(che!=='vi'||(buoc!==3&&buoc!==4)||chuyen)return;const t=theta()/2,d=buom-t;
     const tt=kep((t0-gb)/14,-1,1)*ben;cangB+=(tt-cangB)*Math.min(1,dt*5);const rung=1-Math.min(1,Math.abs(tt)*1.3);vaiBuom.scale.z=(Math.abs(cangB)<.06?.06:cangB)+(GIAM?0:rung*.35*Math.sin(t*21));
     than.position.y=.06+Math.sin(t*1.5)*.02;than.rotation.x=Math.sin(t*1.7)*.03+(che==='vi'?0:cangB*Math.abs(Math.sin((t0-gb)*RAD))*.2);than.rotation.z=Math.sin(t*1.3)*.025;
     if(Math.abs(v)>.25&&(botLuc+=dt)>.07){botLuc=0;const b=bot.reduce((a,c)=>c.doi>a.doi?c:a),q=viTri(v>0?-.5:.5,rnd(-.1,.1),.165);b.doi=0;b.position.copy(q)}
-    bot.forEach(b=>{b.doi+=dt;b.material.opacity=Math.max(0,.55-b.doi*.42);b.scale.setScalar(.7+b.doi*1.5)});
+    bot.forEach(b=>{b.doi+=dt;b.material.opacity=Math.max(0,.55-b.doi*.42);b.visible=b.material.opacity>0;b.scale.setScalar(.7+b.doi*1.5)});
     /* lặn xuống nước: mặt biển và thành nước trong dần để thấy sống thuyền */
     lanNuoc+=(lanDich-lanNuoc)*Math.min(1,dt*3);if(Math.abs(lanDich-lanNuoc)<.004)lanNuoc=lanDich;mat.duc.value=1-lanNuoc*.93;catDay.material.color.setRGB(tron(.90,.16,lanNuoc),tron(.76,.48,lanNuoc),tron(.51,.55,lanNuoc));mGio.concat(tenGio,tenBen).forEach(m=>m.visible=che==='choi'||buoc===6);mat.material.depthWrite=lanNuoc<.02;vT.opacity=.93-.83*lanNuoc;vT.depthWrite=lanNuoc<.02;
     {const d=che==='vi'&&buoc<=0?1:0;coHat+=(d-coHat)*Math.min(1,dt*3);if(coHat<.01)coHat=0;if(coHat||hGio[0].d<=1)bayHat(Math.min(dt,.05))}
