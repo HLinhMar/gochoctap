@@ -356,7 +356,7 @@ html{scroll-padding-top:58px}
 <div class="gd-than"><nav class="gd-muc" aria-label="Mục lục bài học"></nav>
 <main class="container">
 <div class="section-card" id="mo-dau"><h2 class="section-title">Mở đầu</h2>
-<p>Gieo hai con xúc xắc, An đặt cược tổng bằng 7, Bình đặt cược tổng bằng 11. Ai có lợi hơn? Nhiều người nghĩ hai bên như nhau vì cũng chỉ là một con số. Đến cuối bài, bạn sẽ tính được cơ hội của An gấp ba lần của Bình.</p>
+<p>Đầu giờ, thầy gieo hai con xúc xắc để chọn người lên bảng: tổng bằng 7 thì gọi An, tổng bằng 11 thì gọi Bình. Ai dễ bị gọi hơn? Nhiều người nghĩ hai bạn như nhau vì mỗi bạn giữ một con số. Đến cuối bài, bạn sẽ tính được xác suất An bị gọi gấp ba lần Bình.</p>
 </div>
 <div class="section-card" id="muc-1"><h2 class="section-title">1. Biến cố</h2>
 
@@ -386,7 +386,7 @@ html{scroll-padding-top:58px}
 <p>a) <span class="kn-nw">$E=\{(1;6);(2;5);(3;4);(4;3);(5;2);(6;1)\}$,</span> <span class="kn-nw">$P(E)=\dfrac{6}{36}=\dfrac16$.</span></p>
 <p>b) <span class="kn-nw">$F=\{(5;6);(6;5)\}$,</span> <span class="kn-nw">$P(F)=\dfrac{2}{36}=\dfrac1{18}$.</span></p>
 <p>c) $G$ có 6 kết quả $(1;1),\ldots,(6;6)$ nên <span class="kn-nw">$P(G)=\dfrac16$.</span></p>
-<p>Cơ hội của An (tổng 7) gấp 3 lần của Bình (tổng 11).</p></div></div><figure class="kn-h" id="h1"><figcaption class="tex">Số trong ô là tổng số chấm.</figcaption></figure></div>
+<p>Vậy xác suất An bị gọi (tổng 7) gấp 3 lần Bình (tổng 11).</p></div></div><figure class="kn-h" id="h1"><figcaption class="tex">Số trong ô là tổng số chấm.</figcaption></figure></div>
 <div class="kn-k kn-cy"><span class="n">Cẩn thận chữ "đồng khả năng"</span><p>Nếu lấy không gian mẫu là các tổng $\{2;3;\ldots;12\}$ thì có 11 kết quả, nhưng chúng <strong>không</strong> đồng khả năng. Vì thế không được nói xác suất ra tổng 7 là <span class="kn-nw">$\dfrac1{11}$.</span></p></div>
 <div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Gieo một đồng xu cân đối ba lần. Tính xác suất có đúng hai lần sấp.</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$n(\Omega)=8$.</span> Các kết quả thuận lợi: SSN, SNS, NSS. Xác suất <span class="kn-nw">$\dfrac38$.</span></p></div></details></div>
 </div>
@@ -414,7 +414,7 @@ html{scroll-padding-top:58px}
 
 <div class="kn-k kn-kt"><span class="n">Nguyên lí xác suất bé</span><p>Nếu một biến cố có xác suất rất bé thì trong một phép thử, biến cố đó sẽ <strong>không xảy ra</strong>.</p>
 <p>Đây là nguyên lí rút ra từ thực tiễn, không phải một định lí. Xác suất thế nào là "rất bé" thì tuỳ từng việc.</p></div>
-<div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Xác suất trúng giải độc đắc của một loại vé số là một phần triệu. Vì sao một người mua một vé thì thực tế coi như không trúng, nhưng kì nào cũng có thể có người trúng?</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Với một người mua một vé, xác suất $0{,}000001$ rất bé nên theo nguyên lí trên coi như không xảy ra. Nhưng hàng trăm nghìn vé được bán ra là hàng trăm nghìn cơ hội, nên khả năng <strong>có ai đó</strong> trúng không còn bé nữa.</p></div></div>
+<div class="kn-k kn-vd"><span class="n">Ví dụ 3</span><p>Xác suất để một bóng đèn của một nhà máy bị lỗi là một phần triệu. Vì sao người mua một bóng thì thực tế coi như không gặp bóng lỗi, nhưng nhà máy làm ra hàng triệu bóng mỗi năm vẫn phải kiểm tra?</p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Với người mua một bóng, xác suất $0{,}000001$ rất bé nên theo nguyên lí trên coi như không xảy ra. Nhưng nhà máy làm ra hàng triệu bóng, tức là phép thử lặp lại hàng triệu lần, nên khả năng <strong>có ít nhất một bóng</strong> bị lỗi không còn bé nữa.</p></div></div>
 <div class="kn-k kn-cy"><span class="n">Chú ý</span><p>Xác suất một chiếc dù không mở là 0,01 thì không thể coi là bé, dù con số đó nhỏ. Việc càng nghiêm trọng, ngưỡng "rất bé" càng phải khắt khe.</p></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
