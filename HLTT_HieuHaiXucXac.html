@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chia trực nhật bằng hai xúc xắc, Toán 10</title>
+<meta name="description" content="Một quy tắc chia trực nhật trông có vẻ công bằng. Gieo thử, đếm kết quả đồng khả năng rồi sửa lại quy tắc.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c8391f'/%3E%3Cpath d='M5 9C9 31 23 31 27 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='17' r='2.8' fill='%23f8bd2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--c:#c8391f;--cd:#98290f;--ct:#fdf0ec;--ke:#d9e5f8;--ke2:#eaf1fc;--muc:#10254a;--phu:#4c6083;--vien:#c9d8ef;--vang:#f8bd2f;--dung:#0f7350;--sai:#bd3220;--a:#0e7c6e;--an:#d8f0eb;--b:#b65a00;--bn:#ffe6c7;--fd:"Bricolage Grotesque","Be Vietnam Pro","Segoe UI",system-ui,sans-serif;--fb:"Be Vietnam Pro","Segoe UI",system-ui,Roboto,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.55 var(--fb);color:var(--muc);min-height:100vh;background-color:#f3f7ff;background-image:linear-gradient(90deg,var(--ke) 1px,transparent 1px),linear-gradient(var(--ke) 1px,transparent 1px),linear-gradient(var(--ke2) 1px,transparent 1px);background-size:32px 32px,32px 32px,32px 8px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2{font-family:var(--fd);font-weight:800;line-height:1.18;letter-spacing:-.01em}
+h1{font-size:24px;color:var(--c)}h2{font-size:20px;color:var(--c)}h3{font-size:14.5px;font-weight:700}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+a:focus-visible,button:focus-visible,input:focus-visible,h2:focus-visible{outline:3px solid var(--vang);outline-offset:2px}h2:focus{outline:0}
+.thanh{background:var(--cd);color:#fff}.thanh>div{max-width:1040px;margin:0 auto;padding:0 20px;height:46px;display:flex;align-items:center;justify-content:space-between}
+.thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 16px/1 var(--fd)}.thanh a:hover{text-decoration:underline;text-underline-offset:5px}.thanh svg{width:22px;height:22px;margin-right:8px}.thanh span{font-size:13.5px;opacity:.92}
+main{max-width:1040px;margin:0 auto;padding:16px 20px 32px}
+.thanh .che{display:flex;border:1.5px solid rgba(255,255,255,.7);border-radius:6px;overflow:hidden;flex:none}.che button{border:0;background:none;padding:4px 13px;min-height:34px;font-size:14px;font-weight:600;color:#fff}.che button[aria-pressed=true]{background:#fff;color:var(--cd)}h1{margin-bottom:12px}
+.vo{background:#fff;border:1px solid var(--vien);border-radius:6px;padding:18px 24px 20px}
+.buoc{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:6px;margin:0 0 16px;list-style:none}
+.buoc button{width:100%;border:0;border-top:4px solid var(--vien);background:none;padding:5px 0 0;text-align:left;font-size:13px;line-height:1.3;color:var(--phu);min-height:36px}.buoc button:disabled{cursor:default;opacity:.75}
+.buoc .qua{border-color:#e7a597}.buoc .dang{border-color:var(--c);color:var(--c);font-weight:700}
+.hai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:12px 32px;align-items:start;margin-top:10px}
+.hai>div>*+*{margin-top:10px}
+.to{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px}.to>div{border-radius:6px;padding:9px 12px}.to b{display:block;font-size:15px}
+.xa{background:var(--an)}.xa b,.ca{color:var(--a)}.xb{background:var(--bn)}.xb b,.cb{color:var(--b)}
+.so{display:flex;margin-top:4px}.so i{font:700 16px/30px var(--fb);width:30px;height:30px;text-align:center;border-radius:5px;background:#fff;margin-right:5px}
+.noi{border:1.5px solid var(--vien);border-radius:12px 12px 12px 2px;padding:8px 13px;display:inline-block}
+.hoi{font-weight:700}
+.lua{display:grid;grid-gap:7px}.lua button{border:1.5px solid var(--vien);border-radius:6px;background:#fff;padding:8px 13px;min-height:42px;text-align:left}.lua button:hover{border-color:var(--c);background:var(--ct)}.lua button[aria-pressed=true]{border-color:var(--c);background:var(--ct);font-weight:600}
+.lua button.d{border-color:var(--dung);background:#e2f5ec}.lua button.s{border-color:var(--sai);background:#fff1ee}
+.nut{border:0;border-radius:6px;background:var(--c);color:#fff;font-weight:600;padding:8px 16px;min-height:44px;line-height:1.3}.nut:hover{background:var(--cd)}.nut:disabled{opacity:.42;cursor:default;background:var(--c)}
+.nut.nhe{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}.nut.nhe:hover{background:var(--ct)}
+.hang{display:flex;flex-wrap:wrap;margin:-4px!important;margin-top:6px!important;align-items:center}.hang>*{margin:4px}
+.chan{display:flex;justify-content:space-between;margin-top:16px;padding-top:14px;border-top:1px solid var(--vien)}
+.bao{min-height:23px}.bao.d{color:var(--dung);font-weight:600}.bao.s{color:var(--sai);font-weight:600}
+.ket{background:var(--ct);border-radius:6px;padding:10px 14px}
+.ps{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;margin:0 3px}.ps>:first-child{border-bottom:1.5px solid;padding:0 4px}.ps>:last-child{padding:0 4px}
+/* xúc xắc dựng bằng CSS, không cần thư viện */
+.san{display:flex;justify-content:center;align-items:center;height:112px;background:#f3f7ff;border-radius:6px}
+.san .nghieng{flex:none;transform-style:preserve-3d;transform:rotateX(-20deg) rotateY(-24deg);width:56px;height:56px;margin:0 20px}
+.cub{position:relative;width:56px;height:56px;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.2,.75,.3,1)}
+.cub>svg{position:absolute;left:0;top:0;width:56px;height:56px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.pt{font:700 19px/1.25 var(--fb);min-width:150px;padding-left:6px}.pt small{display:block;font-size:14px}
+.cot{display:block;width:100%}
+.bg6{width:100%;max-width:400px;margin-left:auto;margin-right:auto;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+.bg6 th{padding:0;height:36px}.bg6 th svg{width:30px;height:30px;display:block;margin:auto}.bg6 td{padding:0;height:36px;text-align:center}
+.bg6 button,.bg6 td>span{display:flex;align-items:center;justify-content:center;width:100%;height:36px;border:1.5px solid var(--vien);border-radius:5px;background:#fff;font-weight:700;padding:0}
+.bg6 button:hover{border-color:var(--c)}.bg6 .oa{background:var(--an);border-color:var(--an);color:var(--a)}.bg6 .ob{background:var(--bn);border-color:var(--bn);color:var(--b)}.bg6 .moi{border-color:var(--muc);box-shadow:0 0 0 1.5px var(--muc)}
+.o{width:58px;height:42px;text-align:center;border:1.5px solid var(--vien);border-radius:6px;font-weight:700;background:#fff}
+.the{display:grid;grid-template-columns:repeat(6,1fr);grid-gap:6px}.the button,.chia button{border:0;border-radius:6px;min-height:44px;font-weight:700;font-size:17px;line-height:1.2;padding:5px 0}.the small{display:block;font-size:12px;font-weight:600}
+.the .oa,.chia .oa{background:var(--an);color:var(--a)}.the .ob,.chia .ob{background:var(--bn);color:var(--b)}
+.can{display:flex;height:34px;border-radius:6px;overflow:hidden;font-weight:700;color:#fff;line-height:34px;position:relative}.can div{transition:width .3s;text-align:center;white-space:nowrap;overflow:hidden}.can .oa{background:var(--a)}.can .ob{background:var(--b)}.can i{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #fff}
+.ss{border-collapse:collapse;width:100%}#ssT td,#ssT th{white-space:nowrap}.ss td,.ss th{padding:5px 6px;text-align:center;font-weight:600}.ss tr:first-child>*{border-bottom:1.5px solid #41557d}.ss th:first-child,.ss td:first-child{border-right:1.5px solid #41557d;text-align:left;font-weight:400}
+/* phần tự thử: màn 1 đặt quy tắc bằng một câu, màn 2 gieo kiểm tra */
+.cc{display:grid;grid-template-columns:1fr 1fr;grid-gap:36px}.cc section>*+*{margin-top:10px}.cc .qua{display:none}
+.chon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden;background:#fff}.chon button{border:0;border-left:1px solid var(--vien);background:#fff;min-height:40px;padding:4px 6px;white-space:nowrap}.chon button:first-child{border-left:0}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
+.cau{display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:8px 10px;align-items:center}
+.nac{display:flex;align-items:center}.nac button{width:42px;height:38px;border:1.5px solid var(--c);border-radius:6px;background:#fff;color:var(--c);font-size:20px;font-weight:700;line-height:1;padding:0}.nac button:disabled{opacity:.35;cursor:default}.nac b{min-width:42px;text-align:center;font-size:19px}.nac span{margin-left:10px}
+.nho{font-size:13.5px;color:var(--phu)}
+@media(max-width:800px){
+ main{padding:12px 10px 14px}.thanh>div{padding:0 12px}h1{font-size:19px}h1{margin-bottom:8px}.che button{padding:4px 10px}
+ .vo{padding:12px 14px 14px}.hai{grid-template-columns:minmax(0,1fr)}.buoc{margin-bottom:10px;grid-gap:4px}.buoc button{font-size:11.5px}h2{font-size:18px}.chan{margin-top:12px;padding-top:12px}.san{height:96px}.pt{min-width:128px}.san .nghieng{margin:0 14px}
+ .cc{display:block}.cc section{display:none}.cc[data-m="0"] section:nth-child(1),.cc[data-m="1"] section:nth-child(2){display:block}.cc .qua{display:block;width:100%}.cc section>*+*{margin-top:8px}.cc .bg6 th,.cc .bg6 td,.cc .bg6 td>span{height:29px}.cc .bg6 th svg{width:26px;height:26px}.cc .san{height:86px}#tu{padding:10px 14px}
+ .buoc button{font-size:0;min-height:26px;padding:0}.buoc .dang{font-size:12px;white-space:nowrap}.buoc{margin-bottom:4px}#dem .o{width:42px}#dem .nut{padding:8px 11px}#kham .chan{position:-webkit-sticky;position:sticky;bottom:0;background:#fff;padding:8px 0;margin-bottom:-10px;z-index:2}.goc h1{display:none}#sai.roi button:not(.d){display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9C9 31 23 31 27 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="17" r="2.8" fill="#f8bd2f"/></svg>Góc học tập Toán</a><div class="che"><button type="button" id="c1" aria-pressed="true">Khám phá</button><button type="button" id="c2" aria-pressed="false">Tự thử</button></div></div></div>
+<main>
+<h1 id="h1">Chia trực nhật bằng hai xúc xắc</h1>
+
+<div class="vo" id="kham">
+<ol class="buoc" id="buoc"></ol>
+
+<section data-b="0"><h2 tabindex="-1">Quy tắc của An có công bằng không?</h2><div class="hai">
+<div><p>Cuối mỗi buổi học, một trong hai tổ ở lại trực nhật. An đề nghị để hai xúc xắc quyết định: gieo cả hai, lấy số chấm lớn trừ số chấm bé.</p>
+<div class="to"><div class="xa"><b>Tổ 1 trực</b>nếu hiệu là<div class="so"><i>0</i><i>1</i><i>2</i></div></div><div class="xb"><b>Tổ 2 trực</b>nếu hiệu là<div class="so"><i>3</i><i>4</i><i>5</i></div></div></div>
+<p class="noi">An: “Mỗi tổ giữ ba số, thế là công bằng!”</p></div>
+<div><p>Ví dụ một buổi gieo được:</p><div class="san" id="sVd"></div>
+<p class="hoi">Dùng quy tắc này cả năm học, em đoán điều gì xảy ra?</p><div class="lua" id="doan"><button type="button">Hai tổ trực số buổi gần bằng nhau</button><button type="button">Tổ 1 trực nhiều hơn hẳn</button><button type="button">Tổ 2 trực nhiều hơn hẳn</button></div></div>
+</div></section>
+
+<section data-b="1" hidden><h2 tabindex="-1">Gieo thử xem sao</h2><div class="hai">
+<div><p id="nhac2"></p><div class="san" id="sGieo"></div><div class="hang" id="nGieo"><button class="nut" type="button" value="1">Gieo 1 lần</button><button class="nut nhe" type="button" value="10" hidden>10 lần</button><button class="nut nhe" type="button" value="100" hidden>100 lần</button></div></div>
+<div><h3>Số lần gặp mỗi hiệu</h3><svg class="cot" id="cot2" role="img" aria-label="Biểu đồ cột số lần gặp mỗi hiệu"></svg><div class="to"><div class="xa"><b>Tổ 1 trực</b><span id="t1"></span></div><div class="xb"><b>Tổ 2 trực</b><span id="t2"></span></div></div></div>
+</div><p class="ket" id="ket2" style="margin-top:12px" hidden></p></section>
+
+<section data-b="2" hidden><h2 tabindex="-1">Vì sao lại lệch?</h2><div class="hai">
+<div><p>Mỗi ô là một kết quả: xúc xắc trắng ở đầu hàng, xúc xắc vàng ở đầu cột. Hai xúc xắc cân đối nên 36 ô có khả năng như nhau.</p><p class="hoi" id="viec"></p><p class="bao" id="bao3" aria-live="polite"></p>
+<div id="dem" hidden><div class="hang"><label><b class="ca">Tổ 1</b> có <input class="o" id="d1" type="text" inputmode="numeric" autocomplete="off" maxlength="2"> ô,</label><label><b class="cb">tổ 2</b> có <input class="o" id="d2" type="text" inputmode="numeric" autocomplete="off" maxlength="2"> ô</label><button class="nut" id="kt3" type="button">Kiểm tra</button></div></div></div>
+<div><table class="bg6" id="bang3"></table></div>
+</div></section>
+
+<section data-b="3" hidden><h2 tabindex="-1">An nhầm ở đâu?</h2><div class="hai">
+<div><p>Tổ 1 có 24 ô, tổ 2 chỉ có 12 ô, dù mỗi tổ đều giữ ba số.</p><p class="hoi">Lí lẽ “mỗi tổ ba số nên công bằng” sai vì</p><div class="lua" id="sai"><button type="button">hai xúc xắc không cân đối</button><button type="button">sáu giá trị của hiệu không có khả năng như nhau</button><button type="button">ta gieo chưa đủ nhiều lần</button></div><p class="bao" id="bao4" aria-live="polite"></p></div>
+<div id="ket4" hidden><div class="ket"><p>Gọi A là biến cố “Tổ 1 trực nhật”, B là biến cố “Tổ 2 trực nhật”. Muốn tính xác suất, ta đếm các <b>kết quả đồng khả năng</b>, không đếm các giá trị của hiệu:</p><p style="margin-top:8px"><b class="ca" style="white-space:nowrap">P(A) = <span class="ps"><span>n(A)</span><span>n(Ω)</span></span> = <span class="ps"><span>24</span><span>36</span></span> = <span class="ps"><span>2</span><span>3</span></span></b> &emsp;<b class="cb" style="white-space:nowrap">P(B) = <span class="ps"><span>12</span><span>36</span></span> = <span class="ps"><span>1</span><span>3</span></span></b></p></div>
+<table class="ss" id="ss"></table><p id="nx4"></p></div>
+</div></section>
+
+<section data-b="4" hidden><h2 tabindex="-1">Em hãy sửa lại quy tắc</h2><div class="hai">
+<div><p>Vẫn gieo hai xúc xắc và lấy hiệu. Chạm vào một số để chuyển nó sang tổ kia, sao cho hai tổ có khả năng trực như nhau.</p><div class="the" id="the"></div><div class="can" id="can"></div><p class="bao" id="bao5" aria-live="polite"></p></div>
+<div><h3>Cách chia công bằng em đã tìm được</h3><ul id="cach" style="list-style:none"><li class="nho">Chưa có cách nào.</li></ul><div class="ket" id="ket5" hidden><p>Tiếp theo, em tự đặt quy tắc của mình: thay hiệu bằng tổng hoặc tích, đổi điều kiện trực, rồi gieo kiểm tra.</p><p style="margin-top:8px"><button class="nut" id="mo" type="button">Mở phần Tự thử</button></p></div></div>
+</div></section>
+<div class="chan"><button class="nut nhe" id="lui" type="button">Quay lại</button><button class="nut" id="tiep" type="button">Tiếp tục</button></div>
+</div>
+
+<div class="vo" id="tu" hidden><div class="cc" id="cc" data-m="0">
+<section><h2 tabindex="-1">Em thử đặt quy tắc khác</h2>
+<div class="cau"><span>Gieo rồi lấy</span><div class="chon" id="dl"><button type="button" value="hieu">hiệu</button><button type="button" value="tong">tổng</button><button type="button" value="tich">tích</button></div>
+<span><b class="ca">Tổ 1</b> trực nếu</span><div class="chon" id="kieu"><button type="button" value="nho">nhỏ</button><button type="button" value="chan">chẵn</button><button type="button" value="le">lẻ</button></div>
+<span class="nx">Nhỏ là từ</span><div class="nac nx"><button type="button" id="bot" aria-label="Giảm">−</button><b id="ng"></b><button type="button" id="them" aria-label="Tăng">+</button><span>trở xuống</span></div></div>
+<table class="bg6" id="bangT"></table><p class="nho" id="hd"></p>
+<div class="can" id="canT"></div><p class="bao" id="baoT" aria-live="polite"></p>
+<button class="nut qua" id="sang" type="button">Gieo thử quy tắc này</button></section>
+<section><h2 tabindex="-1">Gieo thử quy tắc này</h2><p class="ket" id="cauQt2"></p><div class="san" id="sTu"></div><div class="hang" id="nT"><button class="nut" type="button" value="1">Gieo 1 lần</button><button class="nut nhe" type="button" value="100">100 lần</button><button class="nut nhe" type="button" value="1000">1000 lần</button></div>
+<table class="ss" id="ssT"></table><h3 id="tenCot"></h3><svg class="cot" id="cotT" role="img" aria-label="Biểu đồ cột số lần gặp mỗi giá trị"></svg>
+<button class="nut nhe qua" id="ve" type="button">Đổi quy tắc</button></section>
+</div></div>
+</main>
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>Array.prototype.slice.call(document.querySelectorAll(s)),CHUAN=[1,2,3,4,5,6];
+const pt=x=>(x*100).toFixed(1).replace('.',',')+'%',ngau=()=>Math.floor(Math.random()*6);
+const LAY={hieu:(a,b)=>Math.abs(a-b),tong:(a,b)=>a+b,tich:(a,b)=>a*b},KH={tong:'+',tich:'×'};
+const ucln=(a,b)=>b?ucln(b,a%b):a,ps=(a,b)=>'<span class="ps"><span>'+a+'</span><span>'+b+'</span></span>';
+/* ---------- Xúc xắc ---------- */
+const CH={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
+function mat(v,vang,cham){const n=vang?'#ffd667':'#fff';let t='<rect x="1.5" y="1.5" width="53" height="53" rx="9" fill="'+n+'" stroke="#41557d" stroke-width="2"/>';
+  t+=cham&&CH[v]?CH[v].map(i=>'<circle cx="'+(28+((i-1)%3-1)*14)+'" cy="'+(28+(Math.floor((i-1)/3)-1)*14)+'" r="5" fill="#10254a"/>').join(''):'<text x="28" y="39" text-anchor="middle" font-size="31" font-weight="700" fill="#10254a" font-family="Be Vietnam Pro,Segoe UI,sans-serif">'+v+'</text>';
+  return '<svg viewBox="0 0 56 56" role="img" aria-label="'+(vang?'vàng ':'trắng ')+v+'">'+t+'</svg>'}
+const chuan=d=>d.every((x,i)=>x===i+1);
+const DAT=['','rotateY(90deg)','rotateX(90deg)','rotateX(-90deg)','rotateY(-90deg)','rotateY(180deg)'],XEM=[[0,0],[0,-90],[-90,0],[90,0],[0,90],[0,180]];
+function San(h){h=$(h);h.innerHTML='<div class="nghieng"><div class="cub"></div></div><div class="nghieng"><div class="cub"></div></div><div class="pt"></div>';const cu=h.querySelectorAll('.cub'),p=h.querySelector('.pt');let v=0,hen;
+  return{mat(D){[0,1].forEach(k=>{cu[k].innerHTML=D[k].map((x,i)=>mat(x,k,chuan(D[k])).replace('<svg','<svg style="transform:'+DAT[i]+' translateZ(27.5px)"')).join('')})},
+    hien(i,j,chu,ngay){if(!ngay)v++;[i,j].forEach((f,k)=>{cu[k].style.transform='rotateX('+(XEM[f][0]+v*720)+'deg) rotateY('+(XEM[f][1]+v*360*(k?-1:1))+'deg)'});clearTimeout(hen);if(ngay)p.innerHTML=chu;else{p.innerHTML='';hen=setTimeout(()=>{p.innerHTML=chu},850)}},
+    xoa(){clearTimeout(hen);p.innerHTML=''}}}
+function pheptinh(q,a,b){const v=LAY[q](a,b);return q==='hieu'?Math.max(a,b)+' − '+Math.min(a,b)+' = '+v:a+' '+KH[q]+' '+b+' = '+v}
+/* ---------- Biểu đồ cột: n = 0 thì để trống; lt là xác suất (vạch đậm) ---------- */
+function cot(el,V,F,nhom,nhan,lt,H){const W=el.clientWidth||320,d=18,tr=18,w=(W-4)/V.length,M=Math.max.apply(null,F.concat(lt||[],[.0001]))*1.02;let t='';el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';
+  V.forEach((v,i)=>{const x=2+i*w,r=Math.min(w*.72,54),cx=x+w/2,h=F[i]/M*(H-d-tr),m=nhom(v)?'#0e7c6e':'#dd7a12';t+='<rect x="'+(cx-r/2)+'" y="'+(H-d-h)+'" width="'+r+'" height="'+h+'" rx="2" fill="'+m+'"/>';
+    if(lt){const y=H-d-lt[i]/M*(H-d-tr);t+='<path d="M'+(cx-Math.min(w*.48,32))+' '+y+'H'+(cx+Math.min(w*.48,32))+'" stroke="#10254a" stroke-width="2.5"/>'}
+    if(nhan&&w>30&&nhan(i)!=='')t+='<text x="'+cx+'" y="'+(Math.min(H-d-h,lt?H-d-lt[i]/M*(H-d-tr):1e9)-5)+'" text-anchor="middle" font-size="12.5" font-weight="700" fill="#10254a">'+nhan(i)+'</text>';
+    t+='<text x="'+cx+'" y="'+(H-3)+'" text-anchor="middle" font-size="'+(w<15?9.5:w<22?11.5:14)+'" font-weight="700" fill="'+(nhom(v)?'#0e7c6e':'#b65a00')+'">'+v+'</text>'});
+  el.innerHTML=t+'<path d="M0 '+(H-d)+'H'+W+'" stroke="#41557d" stroke-width="1.5"/>'}
+
+/* ================= PHẦN 1: KHÁM PHÁ ================= */
+const TEN=['Tình huống','Gieo thử','Tìm lí do','Kết luận','Sửa lại'],SO_O=[6,10,8,6,4,2];
+const K={b:0,toi:0,doan:-1,ts:[0,0,0,0,0,0],n:0,xong:[0,0,0,0,0]};
+const sVd=San('#sVd'),sG=San('#sGieo');[sVd,sG].forEach(s=>s.mat([CHUAN,CHUAN]));
+sVd.hien(4,1,'5 − 2 = 3<small class="cb">Tổ 2 trực</small>',1);sG.hien(0,5,'',1);
+$('#buoc').innerHTML=TEN.map((t,i)=>'<li><button type="button" value="'+i+'">'+(i+1)+'. '+t+'</button></li>').join('');
+function den(b,cuon){K.b=b;document.body.className=b?'goc':'';K.toi=Math.max(K.toi,b);$$('#kham section').forEach((s,i)=>s.hidden=i!==b);if(b===1)ve2();if(b===3)ve4();nutBuoc();if(cuon){$$('#kham section')[b].querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0)}}
+function nutBuoc(){$$('#buoc button').forEach((x,i)=>{x.disabled=i>K.toi;x.className=i===K.b?'dang':i<K.toi||K.xong[i]?'qua':'';if(i===K.b)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});$('#lui').style.visibility=K.b?'visible':'hidden';$('#tiep').hidden=K.b===4;$('#tiep').disabled=!K.xong[K.b]}
+$$('#buoc button').forEach(x=>x.onclick=()=>den(+x.value,1));$('#lui').onclick=()=>den(K.b-1,1);$('#tiep').onclick=()=>den(K.b+1,1);
+/* bước 1 */
+$$('#doan button').forEach((x,i,l)=>x.onclick=()=>{K.doan=i;l.forEach((y,j)=>y.setAttribute('aria-pressed',j===i));K.xong[0]=1;nutBuoc()});
+/* bước 2 */
+const nA=()=>K.ts[0]+K.ts[1]+K.ts[2];
+function ve2(){const a=nA(),n=K.n;cot($('#cot2'),[0,1,2,3,4,5],K.ts.map(x=>n?x/n:0),v=>v<3,i=>n?K.ts[i]:'',null,innerWidth<800?120:150);
+  $('#t1').textContent=a+' lần'+(n?' ('+pt(a/n)+')':'');$('#t2').textContent=(n-a)+' lần'+(n?' ('+pt((n-a)/n)+')':'');
+  $('#nhac2').textContent=n<5?'Mỗi lần gieo ứng với một buổi học. Em gieo từng lần, đủ 5 lần ('+n+'/5).':n<200?'Mới gieo '+n+' lần, còn ít quá để kết luận. Em gieo tiếp cho đủ 200 lần.':'Đã gieo '+n+' lần, đủ để so sánh hai tổ.';
+  $$('#nGieo .nhe').forEach(x=>x.hidden=n<5);
+  if(n>=200){K.xong[1]=1;const f=a/n;$('#ket2').hidden=false;$('#ket2').innerHTML=f>.55?'Tổ 1 phải trực '+pt(f)+' số buổi, lệch hẳn so với tổ 2. Mỗi tổ đều giữ ba số, vậy sự chênh lệch này từ đâu ra?':'Lần này hai tổ chưa lệch rõ, chuyện đó hiếm khi xảy ra. Em gieo thêm vài trăm lần nữa rồi xem lại.'}nutBuoc()}
+$$('#nGieo button').forEach(x=>x.onclick=()=>{let i,j;for(let k=0;k<+x.value;k++){i=ngau();j=ngau();K.ts[Math.abs(i-j)]++;K.n++}
+  const h=Math.abs(i-j),B=$$('#nGieo button');sG.hien(i,j,pheptinh('hieu',i+1,j+1)+'<small class="'+(h<3?'ca">Tổ 1':'cb">Tổ 2')+' trực</small>');B.forEach(y=>y.disabled=true);setTimeout(()=>{B.forEach(y=>y.disabled=false);ve2()},870)});
+/* bước 3: tìm các ô hiệu 5, hiệu 0, rồi điền hết bảng và đếm */
+let pha=0;const VIEC=['Hiệu bằng 5 có được từ những ô nào? Chạm vào tất cả các ô đó.','Còn hiệu bằng 0? Chạm vào tất cả các ô đó.','Mỗi tổ có bao nhiêu ô?'],CAN=[5,0],DU=[2,6];let tim=0;
+$('#bang3').innerHTML='<tr><th></th>'+CHUAN.map(v=>'<th>'+mat(v,1,1)+'</th>').join('')+'</tr>'+CHUAN.map(a=>'<tr><th>'+mat(a,0,1)+'</th>'+CHUAN.map(b=>'<td><button type="button" data-a="'+a+'" data-b2="'+b+'" aria-label="Trắng '+a+', vàng '+b+'"></button></td>').join('')+'</tr>').join('');
+const bao=(s,t,l)=>{const e=$(s);e.textContent=t;e.className='bao '+(l||'')};
+const dien=x=>{const h=Math.abs(x.dataset.a-x.dataset.b2);x.textContent=h;x.className=h<3?'oa':'ob';x.disabled=true;return h};
+$('#viec').textContent=VIEC[0];
+$('#bang3').onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled||pha>1)return;const a=+x.dataset.a,b=+x.dataset.b2,h=Math.abs(a-b);
+  if(h!==CAN[pha])return bao('#bao3','Ô này là '+pheptinh('hieu',a,b)+'. Em tìm ô khác nhé.','s');
+  dien(x);tim++;if(tim<DU[pha])return bao('#bao3','Đúng, '+pheptinh('hieu',a,b)+'. Còn ô khác nữa.','d');
+  tim=0;pha++;$('#viec').textContent=VIEC[pha];
+  if(pha===1)bao('#bao3','Chỉ có 2 ô. Trắng 1, vàng 6 và trắng 6, vàng 1 là hai kết quả khác nhau.','d');
+  else{$$('#bang3 button').forEach(y=>{if(!y.disabled)dien(y)});bao('#bao3','Hiệu 0 có tới 6 ô, gấp ba lần hiệu 5. Các ô còn lại đã được điền giúp em.','d');$('#dem').hidden=false}};
+$('#kt3').onclick=()=>{const a=$('#d1').value.trim(),b=$('#d2').value.trim();if(!a||!b)return bao('#bao3','Em điền cả hai ô trống nhé.','s');
+  if(+a===24&&+b===12){bao('#bao3','Đúng rồi: 24 ô và 12 ô, tổ 1 gấp đôi tổ 2.','d');K.xong[2]=1;nutBuoc()}
+  else if(+a+ +b!==36)bao('#bao3','Cả bảng có 36 ô, nên hai số phải có tổng bằng 36.','s');else bao('#bao3','Chưa đúng. Em đếm các ô màu cam trước, theo từng hiệu 3, 4, 5.','s')};
+$$('#dem input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')$('#kt3').click()});
+/* bước 4 */
+const LOI=['Ta coi hai xúc xắc là cân đối, nên 36 ô có khả năng như nhau. Lí do nằm ở chỗ khác.','Đúng. Hiệu 1 có 10 ô mà hiệu 5 chỉ có 2 ô.','Gieo nhiều chỉ làm sự chênh lệch hiện ra rõ hơn. Lí do nằm ở chỗ khác.'];
+$$('#sai button').forEach((x,i,l)=>x.onclick=()=>{l.forEach(y=>y.className='');x.className=i===1?'d':'s';bao('#bao4',LOI[i],i===1?'d':'s');if(i===1){K.xong[3]=1;$('#ket4').hidden=false;$('#sai').className='lua roi';l.forEach(y=>y.disabled=true);nutBuoc()}});
+function ve4(){const a=nA()/K.n;$('#ss').innerHTML='<tr><th></th><th class="ca">Tổ 1 trực</th><th class="cb">Tổ 2 trực</th></tr><tr><td>Em gieo '+K.n+' lần</td><td>'+pt(a)+'</td><td>'+pt(1-a)+'</td></tr><tr><td>Xác suất</td><td>66,7%</td><td>33,3%</td></tr>';
+  $('#nx4').textContent=['Lúc đầu em đoán hai tổ trực gần bằng nhau, giống như An. Đếm số ô cho thấy không phải vậy.','Dự đoán lúc đầu của em đúng: tổ 1 trực nhiều hơn hẳn.','Lúc đầu em đoán tổ 2 trực nhiều hơn. Đếm số ô cho thấy không phải vậy.'][K.doan]}
+/* bước 5 */
+let chiaK=[1,1,1,0,0,0],thay=[],dong=false;
+function ve5(){const a=chiaK.reduce((s,x,i)=>s+(x?SO_O[i]:0),0);$$('#the button').forEach((x,i)=>{x.className=chiaK[i]?'oa':'ob';x.setAttribute('aria-label','Hiệu '+i+', '+SO_O[i]+' ô, thuộc tổ '+(chiaK[i]?1:2))});
+  $('#can').innerHTML='<div class="oa" style="width:'+a/.36+'%">'+(a>5?'Tổ 1: '+a+' ô':'')+'</div><div class="ob" style="width:'+(36-a)/.36+'%">'+(a<31?'Tổ 2: '+(36-a)+' ô':'')+'</div><i></i>';
+  if(a!==18)return bao('#bao5',dong?'Tổ '+(a>18?1:2)+' đang có khả năng trực cao hơn.':'');
+  const k=[chiaK,chiaK.map(x=>1-x)].map(c=>c.join('')).sort()[1];if(thay.indexOf(k)<0)thay.push(k);
+  bao('#bao5','Công bằng! Mỗi tổ 18 ô, xác suất đều bằng 1/2.'+(thay.length<3?' Vẫn còn cách chia khác.':' Em đã tìm đủ cả 3 cách.'),'d');
+  $('#cach').innerHTML=thay.map(c=>{const l=v=>c.split('').map((x,i)=>x===v?i:'').filter(x=>x!=='').join(', ');return'<li>Một tổ giữ <b>'+l('1')+'</b>, tổ kia giữ <b>'+l('0')+'</b>'+(c==='101010'||c==='010101'?' (chẵn và lẻ)':'')+'</li>'}).join('');$('#ket5').hidden=false;K.xong[4]=1;nutBuoc()}
+$('#the').innerHTML=SO_O.map((s,i)=>'<button type="button">'+i+'<small>'+s+' ô</small></button>').join('');
+$$('#the button').forEach((x,i)=>x.onclick=()=>{chiaK[i]=1-chiaK[i];dong=true;ve5()});ve5();
+
+/* ================= PHẦN 2: TỰ THỬ ================= */
+const TENQ={hieu:'hiệu',tong:'tổng',tich:'tích'},T={q:'hieu',kieu:'nho',ng:{hieu:2,tong:6,tich:9},ts:{},n:0},sT=San('#sTu'),O={};
+Object.keys(TENQ).forEach(q=>{O[q]={};CHUAN.forEach(a=>CHUAN.forEach(b=>{const v=LAY[q](a,b);O[q][v]=(O[q][v]||0)+1}))});
+const GT=()=>Object.keys(O[T.q]).map(Number).sort((a,b)=>a-b),la1=v=>T.kieu==='nho'?v<=T.ng[T.q]:v%2===(T.kieu==='le'?1:0);
+const doi=f=>()=>{f();T.ts={};T.n=0;sT.xoa();veT()};
+$$('#dl button').forEach(x=>x.onclick=doi(()=>{T.q=x.value}));$$('#kieu button').forEach(x=>x.onclick=doi(()=>{T.kieu=x.value}));
+const buoc=d=>doi(()=>{const V=GT();T.ng[T.q]=V[V.indexOf(T.ng[T.q])+d]});$('#bot').onclick=buoc(-1);$('#them').onclick=buoc(1);
+$$('#nT button').forEach(x=>x.onclick=()=>{let i,j,v;for(let k=0;k<+x.value;k++){i=ngau();j=ngau();v=LAY[T.q](i+1,j+1);T.ts[v]=(T.ts[v]||0)+1;T.n++}
+  sT.hien(i,j,pheptinh(T.q,i+1,j+1)+'<small class="'+(la1(v)?'ca">Tổ 1':'cb">Tổ 2')+' trực</small>');khoa(true);setTimeout(()=>{khoa(false);veT()},870)});
+/* đang gieo thì chưa cho đổi quy tắc, để kết quả không lẫn sang quy tắc khác */
+function khoa(k){$$('#nT button,#dl button,#kieu button,#ve').forEach(y=>y.disabled=k);if(k)$('#bot').disabled=$('#them').disabled=true}
+function man(m,cuon){$('#cc').dataset.m=m;veT();if(cuon){$$('#cc h2')[m].focus({preventScroll:true});window.scrollTo(0,0)}}
+$('#sang').onclick=()=>man(1,1);$('#ve').onclick=()=>man(0,1);
+function veT(){const V=GT(),o=O[T.q],t=TENQ[T.q],g=T.ng[T.q],n=T.n,k1=V.reduce((s,v)=>s+(la1(v)?o[v]:0),0),t1=V.reduce((s,v)=>s+(la1(v)?T.ts[v]||0:0),0);
+  $$('#dl button').forEach(x=>x.setAttribute('aria-pressed',x.value===T.q));$$('#kieu button').forEach(x=>x.setAttribute('aria-pressed',x.value===T.kieu));
+  $$('.nx').forEach(x=>x.hidden=T.kieu!=='nho');$('#ng').textContent=g;$('#bot').disabled=g===V[0];$('#them').disabled=g===V[V.length-2];
+  $('#cauQt2').innerHTML='<b class="ca">Tổ 1</b> trực nếu '+t+(T.kieu==='nho'?(g===V[0]?' bằng '+g:' từ '+g+' trở xuống'):' là số '+(T.kieu==='le'?'lẻ':'chẵn'))+'. Còn lại <b class="cb">tổ 2</b> trực.';
+  $('#bangT').innerHTML='<tr><th></th>'+CHUAN.map(v=>'<th>'+mat(v,1,1)+'</th>').join('')+'</tr>'+CHUAN.map(a=>'<tr><th>'+mat(a,0,1)+'</th>'+CHUAN.map(b=>{const v=LAY[T.q](a,b);return'<td><span class="'+(la1(v)?'oa':'ob')+'">'+v+'</span></td>'}).join('')+'</tr>').join('');
+  $('#hd').innerHTML='Ô ghi '+t+'. <b class="ca">Xanh: tổ 1 trực</b>, <b class="cb">cam: tổ 2 trực</b>.';
+  $('#canT').innerHTML='<div class="oa" style="width:'+k1/.36+'%">'+(k1>8?'Tổ 1: '+k1+' ô':'')+'</div><div class="ob" style="width:'+(36-k1)/.36+'%">'+(k1<28?'Tổ 2: '+(36-k1)+' ô':'')+'</div><i></i>';
+  bao('#baoT',k1===18?'Công bằng: mỗi tổ 18 trong 36 ô.':'Chưa công bằng: tổ '+(k1>18?1:2)+' dễ phải trực hơn.',k1===18?'d':'s');
+  const P=k=>{const u=ucln(k,36);return ps(k/u,36/u)+(k%9?' ≈ ':' = ')+pt(k/36)};
+  $('#ssT').innerHTML='<tr><th>Đã gieo '+n+' lần</th><th class="ca">Tổ 1</th><th class="cb">Tổ 2</th></tr><tr><td>Tần suất</td><td>'+(n?pt(t1/n):'–')+'</td><td>'+(n?pt(1-t1/n):'–')+'</td></tr><tr><td>Xác suất</td><td>'+P(k1)+'</td><td>'+P(36-k1)+'</td></tr>';
+  $('#tenCot').textContent='Số lần gặp mỗi '+t;cot($('#cotT'),V,V.map(v=>n?(T.ts[v]||0)/n:0),la1,i=>n?T.ts[V[i]]||0:'',null,innerWidth<800?104:170)}
+/* ---------- Chuyển giữa hai phần ---------- */
+function che(tu,cuon){$('#kham').hidden=tu;$('#tu').hidden=!tu;$('#c1').setAttribute('aria-pressed',!tu);$('#c2').setAttribute('aria-pressed',tu);document.body.className=tu?'goc':'';if(tu)man(+$('#cc').dataset.m);else den(K.b);if(cuon)window.scrollTo(0,0);try{history.replaceState(null,'',tu?'#tu-thu':location.pathname+location.search)}catch(e){}}
+$('#c1').onclick=()=>che(false,1);$('#c2').onclick=()=>che(true,1);$('#mo').onclick=()=>che(true,1);
+addEventListener('resize',()=>{if(!$('#tu').hidden)veT();else if(K.b===1)ve2()});
+sT.mat([CHUAN,CHUAN]);sT.hien(0,0,'',1);che(location.hash==='#tu-thu');
+})();
+</script>
+</body>
+</html>
