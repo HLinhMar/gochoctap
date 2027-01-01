@@ -347,6 +347,10 @@ html{scroll-padding-top:58px}
 .kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
 .kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
 .kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kn-k table.kt-xd,.kt-luyen table.kt-xd{display:table;table-layout:fixed;border-collapse:collapse;width:100%;max-width:420px;border:1.5px solid #41557d;background:#fff;margin:8px 0}
+.kt-luyen .kt-xd td,.kt-luyen .kt-xd th,.kn-k .kt-xd td,.kn-k .kt-xd th{border:0;padding:6px 3px;text-align:center;background:none;font-weight:400;vertical-align:middle}.kn-k .kt-xd th{width:20%;white-space:nowrap;border-right:1.5px solid #41557d}.kn-k .kt-xd tr:first-child>*{border-bottom:1.5px solid #41557d}
+.kn-k .kt-xd .c,.kn-k .kt-xd .a{font-size:21px;line-height:1;font-weight:700;color:#1d4fd8}.kn-k .kt-xd .a{color:#c8391f}.kt-dsb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:14px 24px}.kt-dsb p{margin:0}
+@media(max-width:640px){.kt-dsb{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -422,7 +426,9 @@ html{scroll-padding-top:58px}
 <p>c) <span class="kn-nw">$3^x&lt;5$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) <span class="kn-nw">$2^{x-1}\ge2^3$,</span> cơ số $2&gt;1$ nên <span class="kn-nw">$x-1\ge3$,</span> <span class="kn-nw">$x\ge4$.</span></p>
 <p>b) <span class="kn-nw">$\left(\dfrac15\right)^{2x+1}&gt;\left(\dfrac15\right)^3$,</span> cơ số $\dfrac15&lt;1$ nên <span class="kn-nw">$2x+1&lt;3$,</span> <span class="kn-nw">$x&lt;1$.</span></p>
 <p>c) <span class="kn-nw">$x&lt;\log_35$.</span></p></div></div>
-<div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>Giải bất phương trình <span class="kn-nw">$(0{,}5)^{x^2-4}\le 1$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$(0{,}5)^{x^2-4}\le(0{,}5)^0$,</span> đổi chiều: <span class="kn-nw">$x^2-4\ge0$,</span> tức $x\le-2$ hoặc <span class="kn-nw">$x\ge2$.</span></p></div></details></div>
+<div class="kn-k kn-lt"><span class="n">Luyện tập 3</span><p>Giải bất phương trình <span class="kn-nw">$(0{,}5)^{x^2-4}\le 1$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$(0{,}5)^{x^2-4}\le(0{,}5)^0$,</span> đổi chiều: <span class="kn-nw">$x^2-4\ge0$.</span> Nghiệm $-2$ và <span class="kn-nw">$2$,</span> <span class="kn-nw">$a=1&gt;0$.</span></p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-2$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$x^2-4$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Cần dấu cộng, có dấu bằng nên $x\le-2$ hoặc <span class="kn-nw">$x\ge2$.</span></p></div></details></div>
 </div>
 <div class="section-card" id="muc-4"><h2 class="section-title">4. Bất phương trình lôgarit</h2>
 
