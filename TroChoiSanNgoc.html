@@ -227,8 +227,8 @@ function vanMoi(){const S={p:[[0,BK],[0,-BK]],d:[0,0],ngoc:new Set()};while(S.ng
 /* lợi của một nước: ăn ngọc được 1, cướp được 2 (mình thêm 1, đối thủ bớt 1) */
 const loi=(S,a,c)=>c.yen||!c.duoc?0:bang(c.den,S.p[1-a])?(S.d[1-a]?2:0):S.ngoc.has(ten(c.den))?1:0;
 /* đi một nước, trả về chuyện đã xảy ra */
-function diNuoc(S,a,c){const b=1-a,kq={an:false,hat:null,cuop:false,moc:null};if(c.yen)return kq;S.p[a]=c.den;
-  if(bang(S.p[a],S.p[b])){if(S.d[b]){S.d[b]--;S.d[a]++;kq.cuop=true}kq.hat=oTrong(S);S.p[b]=kq.hat}
+function diNuoc(S,a,c){const b=1-a,kq={an:false,hat:null,cuop:false,moc:null};if(c.yen)return kq;const tu=S.p[a];S.p[a]=c.den;
+  if(bang(S.p[a],S.p[b])){if(S.d[b]){S.d[b]--;S.d[a]++;kq.cuop=true}kq.hat=tu;S.p[b]=tu}  /* đổi chỗ: bạn kia bị hất theo vectơ đối, về đúng ô mình vừa rời, ô này chắc chắn trống */
   else if(S.ngoc.has(ten(c.den))){S.d[a]++;S.ngoc.delete(ten(c.den));kq.an=true;kq.moc=oTrong(S);S.ngoc.add(ten(kq.moc))}
   return kq}
 /* xác suất để lượt tung sau có nước dừng được ở một ô thoả tot() khi đang đứng ở p */
@@ -238,10 +238,10 @@ function xacSuat(p,tot){const M=HUONG.map(h=>{let m=0;MATSO.forEach((k,i)=>{cons
 /* máy chọn nước. muc 0: hay bỏ lỡ; 1: thấy lợi thì lấy; 2: tính thêm lượt sau của cả hai bên */
 function mayChon(S,a,x,muc){const ds=cachDi(x,S.p[a]).filter(c=>c.duoc);if(!ds.length)return null;if(muc===0&&Math.random()<.5)return ds[Math.floor(Math.random()*ds.length)];
   let hay=null,max=-9;ds.forEach(c=>{let g=loi(S,a,c)*1.5+Math.random()*.01;if(c.yen)g-=.05;
-    if(muc===2){const l=loi(S,a,c),den=c.yen?S.p[a]:c.den,ng=new Set(S.ngoc);ng.delete(ten(den));const b=1-a,pb=S.p[b],da=S.d[a]+(l?1:0);
+    if(muc===2){const l=loi(S,a,c),den=c.yen?S.p[a]:c.den,ng=new Set(S.ngoc);ng.delete(ten(den));const b=1-a,pb=bang(den,S.p[b])?S.p[a]:S.p[b],da=S.d[a]+(l?1:0);
       if(da>=DICH)g+=50;
       g+=.7*xacSuat(den,q=>ng.has(ten(q))||bang(q,pb)&&S.d[b]>0);
-      if(!bang(den,pb))g-=.9*xacSuat(pb,q=>ng.has(ten(q)))+1.1*(da?xacSuat(pb,q=>bang(q,den)):0)}
+      g-=.9*xacSuat(pb,q=>ng.has(ten(q)))+1.1*(da?xacSuat(pb,q=>bang(q,den)):0)}
     if(g>max){max=g;hay=c}});return hay}
 
 /* ===== Hình vẽ và diễn biến ===== */
@@ -420,7 +420,7 @@ void main(){vec2 P=vW.xz;float d=length(P),e=.05,h=song(P);vec3 n=normalize(vec3
         await lam(.3+(c.tong?.12:0),(k,t)=>{e.position.lerpVectors(A,B,t);e.position.y=4*cao*t*(1-t);const s=Math.sin(Math.PI*t);e.t.scale.set(1-s*.14,1+s*.24,1-s*.14)},em.deu);if(v!==van)return;
         la[ten(cg(tu,nhanV(i+1,buoc)))].lun=.2;songTron(B,.9);ban(B.clone().setY(-.1),5);Am.dap();rung(10)}
       e.bay=false;const kq=diNuoc(S,a,c);anMui();
-      if(kq.cuop||kq.hat){const n2=ech[b],p=X(c.den);tke[a].cuop+=kq.cuop?1:0;bao(kq.cuop?(may2?(a?'Máy cướp mất một viên của em!':'Em cướp được một viên của máy!'):TEN()[a]+' cướp một viên của '+TEN()[b].toLowerCase()+'!'):TEN()[b]+' bị hất sang ô khác!');
+      if(kq.cuop||kq.hat){const n2=ech[b],p=X(c.den);tke[a].cuop+=kq.cuop?1:0;bao(kq.cuop?(may2?(a?'Máy cướp mất một viên của em!':'Em cướp được một viên của máy!'):TEN()[a]+' cướp một viên của '+TEN()[b].toLowerCase()+'!')+' Hai ếch đổi chỗ.':'Trúng ô của '+(may2?(a?'em':'máy'):TEN()[b].toLowerCase())+': hai ếch đổi chỗ.');
         kq.cuop?Am.cuop():Am.op(150);rung([40,40,60]);ban(p.clone().setY(.4),16,kq.cuop?cH:null,1.3);n2.bay=true;const B=X(kq.hat);
         const viec=[lam(.85,(k,t)=>{n2.position.lerpVectors(p,B,k);n2.position.y=9*k*(1-k)*1.35;n2.t.rotation.x=-k*Math.PI*4},em.deu).then(()=>{n2.t.rotation.x=0;n2.bay=false;la[ten(kq.hat)].lun=.24;songTron(B,1.3);ban(B.clone().setY(-.1),8);Am.dap()})];
         if(kq.cuop)viec.push(bayNgoc(giua(oNgoc(b,S.d[b])),oNgoc(a,S.d[a]-1)));oNgoc(b,S.d[b]).classList.remove('co');await Promise.all(viec)}
@@ -446,7 +446,7 @@ void main(){vec2 P=vW.xz;float d=length(P),e=.05,h=song(P);vec3 n=normalize(vec3
   const LUAT='<p>Tung bốn xúc xắc được hai số và hai vectơ. Mỗi lượt chọn một trong hai cách:</p><ul class="luat">'
     +dong([-2,-1,0,1,2].map(k=>'<path d="M'+(31+k*12)+' 15l6 4v8l-6 4l-6-4v-8z" fill="#7cc98a"/>').join('')+MT(7,23,31,23,'#14233f',3.4)+MT(7,20,19,20,'#e09a00',2.6),'<b>Một số và một vectơ:</b> ếch nhảy theo phép nhân, như 2'+VA+' hay −3'+VB+'.')
     +dong(H6(-.5,.75,1)+H6(-.5,-.25,1)+H6(.5,-.75,1)+H6(.5,.25,1)+MT(24.2,31,24.2,15.6,'#e09a00',2.8)+MT(24.2,15.6,37.6,7.8,'#1e8fd0',2.8)+MT(24.2,31,37.6,7.8,'#14233f',2.2),'<b>Hai vectơ:</b> ếch nhảy theo phép cộng '+VA+' + '+VB+'.')
-    +dong(H6(0,0,1.9)+'<g transform="translate(21 7) scale(1)"><path class="d1" d="M10 1L19 10L10 25L1 10Z"/><path class="d2" d="M10 1L13.5 10H6.5L1 10Z"/><path class="d3" d="M13.5 10H19L10 25Z"/></g>','<b>Dừng đúng ô</b> có ngọc thì được ngọc. Dừng đúng ô của đối thủ thì cướp một viên và hất bạn ấy sang ô khác.')
+    +dong(H6(0,0,1.9)+'<g transform="translate(21 7) scale(1)"><path class="d1" d="M10 1L19 10L10 25L1 10Z"/><path class="d2" d="M10 1L13.5 10H6.5L1 10Z"/><path class="d3" d="M13.5 10H19L10 25Z"/></g>','<b>Dừng đúng ô</b> có ngọc thì được ngọc. Dừng đúng ô của đối thủ thì cướp một viên, rồi hai ếch đổi chỗ cho nhau.')
     +'</ul><p style="margin-top:10px">Ai đủ <b>'+DICH+' viên</b> trước thì thắng.</p>';
   function moDau(){hop('Ếch săn ngọc',LUAT+'<div class="muc"><span>Sức của máy</span><div>'+['Dễ','Vừa','Khó'].map((t,i)=>'<button type="button" data-m="'+i+'" aria-pressed="'+(i===muc)+'">'+t+'</button>').join('')+'</div></div>',[['Đấu với máy',()=>{may2=true;Am.mo();batVan(0)}],['Hai người chơi',()=>{may2=false;Am.mo();batVan(0)}]]);
     $$('.muc button').forEach(b=>b.onclick=()=>{muc=+b.dataset.m;luu('muc',muc);$$('.muc button').forEach(k=>k.setAttribute('aria-pressed',k===b))})}
