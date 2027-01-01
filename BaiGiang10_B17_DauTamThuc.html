@@ -347,8 +347,8 @@ html{scroll-padding-top:58px}
 .kt-de.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-de.c1{grid-template-columns:minmax(0,1fr)}.kt-de.c2,.kt-de.c1{grid-gap:2px 22px}.kt-de.c3{grid-gap:2px 14px}.kt-de.c1 p,.kt-de.c2 p,.kt-de.c3 p{margin:5px 0 0}
 .kt-chon.b2{grid-template-columns:repeat(2,minmax(0,1fr))}.kt-ds{display:flex;flex-wrap:wrap}.kt-ds>span{margin:0 22px 7px 0}.kn-kt .kt-bang{margin:8px 0}.kt-mau>.kn-kt{align-self:start}.kn-kt ol+p{margin-top:4px}
 .kn-k>.kt-ngang>table,.kn-k>.kt-bang:only-child{width:100%}.kt-ngang{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.kn-k table.kt-xd,.kt-luyen table.kt-xd{display:table;table-layout:fixed;border-collapse:collapse;width:100%;max-width:420px;border:1.5px solid #41557d;background:#fff;margin:8px 0}
-.kt-luyen .kt-xd td,.kt-luyen .kt-xd th,.kn-k .kt-xd td,.kn-k .kt-xd th{border:0;padding:6px 3px;text-align:center;background:none;font-weight:400;vertical-align:middle}.kn-k .kt-xd th{width:20%;white-space:nowrap;border-right:1.5px solid #41557d}.kn-k .kt-xd tr:first-child>*{border-bottom:1.5px solid #41557d}
+.kn-k table.kt-xd,.kt-luyen table.kt-xd{display:table;table-layout:fixed;border-collapse:collapse;width:100%;max-width:420px;border:0;background:none;margin:6px 0 10px}
+.kt-luyen .kt-xd td,.kt-luyen .kt-xd th,.kn-k .kt-xd td,.kn-k .kt-xd th{border:0;padding:6px 3px;text-align:center;background:none;font-weight:400;vertical-align:middle}.kt-luyen .kt-xd th,.kn-k .kt-xd th{width:20%;white-space:nowrap;border-right:1.5px solid #41557d}.kt-luyen .kt-xd tr:first-child>*,.kn-k .kt-xd tr:first-child>*{border-bottom:1.5px solid #41557d}
 .kn-k .kt-xd .c,.kn-k .kt-xd .a{font-size:21px;line-height:1;font-weight:700;color:#1d4fd8}.kn-k .kt-xd .a{color:#c8391f}.kt-dsb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:14px 24px}.kt-dsb p{margin:0}
 @media(max-width:640px){.kt-dsb{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.kt-ngang .kt-bang{font-size:14px}.kt-ngang .kt-bang td,.kt-ngang .kt-bang th{padding:6px 5px}.kt-de.c2,.kt-chon.b2{grid-template-columns:minmax(0,1fr)}}
@@ -381,65 +381,200 @@ html{scroll-padding-top:58px}
 <div class="kn-k kn-vd"><span class="n">Ví dụ 1</span><p>Xét dấu các tam thức:</p>
 <p>a) <span class="kn-nw">$f(x)=x^2-x-6$.</span></p>
 <p>b) <span class="kn-nw">$g(x)=-x^2+4x-4$.</span></p>
-<p>c) <span class="kn-nw">$h(x)=2x^2+x+1$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>a) <span class="kn-nw">$\Delta=1+24=25&gt;0$,</span> hai nghiệm <span class="kn-nw">$x_1=-2$,</span> <span class="kn-nw">$x_2=3$,</span> và <span class="kn-nw">$a=1&gt;0$.</span> Ta có bảng xét dấu:</p>
+<p>c) <span class="kn-nw">$h(x)=2x^2+x+1$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><strong>a)</strong> Đặt <span class="kn-nw">$f(x)=x^2-x-6$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-1$</span>, <span class="kn-nw">$c=-6$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-1)^2-4\cdot1\cdot(-6)=25$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=-2$</span>, <span class="kn-nw">$x_2=3$</span>.</p>
+<p>Bảng xét dấu:</p>
 <table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-2$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
-<p>Vậy $f(x)&gt;0$ khi $x&lt;-2$ hoặc <span class="kn-nw">$x&gt;3$,</span> và $f(x)&lt;0$ khi <span class="kn-nw">$-2&lt;x&lt;3$.</span></p>
-<p>b) <span class="kn-nw">$\Delta=16-16=0$,</span> nghiệm kép <span class="kn-nw">$x=2$,</span> <span class="kn-nw">$a=-1&lt;0$.</span></p>
+<p>Vậy <span class="kn-nw">$f(x)&gt;0$</span> trên <span class="kn-nw">$(-\infty;-2)$</span> và <span class="kn-nw">$(3;+\infty)$</span>.</p>
+<p>Vậy <span class="kn-nw">$f(x)&lt;0$</span> trên <span class="kn-nw">$(-2;3)$</span>.</p>
+<p><strong>b)</strong> Đặt <span class="kn-nw">$g(x)=-x^2+4x-4$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-1$</span>, <span class="kn-nw">$b=4$</span>, <span class="kn-nw">$c=-4$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=4^2-4\cdot(-1)\cdot(-4)=0$</span>.</p>
+<p><span class="kn-nw">$\Delta=0$</span> nên $g(x)$ có nghiệm kép <span class="kn-nw">$x=2$</span>.</p>
+<p>Bảng xét dấu:</p>
 <table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$g(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
-<p>Vậy $g(x)&lt;0$ với mọi <span class="kn-nw">$x\ne 2$.</span></p>
-<p>c) $\Delta=1-8=-7&lt;0$ và <span class="kn-nw">$a=2&gt;0$.</span> Tam thức vô nghiệm.</p>
+<p>Vậy <span class="kn-nw">$g(x)&lt;0$</span> trên <span class="kn-nw">$(-\infty;2)$</span> và <span class="kn-nw">$(2;+\infty)$</span>.</p>
+<p><strong>c)</strong> Đặt <span class="kn-nw">$h(x)=2x^2+x+1$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=2$</span>, <span class="kn-nw">$b=1$</span>, <span class="kn-nw">$c=1$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=1^2-4\cdot2\cdot1=-7$</span>.</p>
+<p><span class="kn-nw">$\Delta&lt;0$</span> nên $h(x)$ vô nghiệm.</p>
+<p>Bảng xét dấu:</p>
 <table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$+\infty$</td></tr><tr><th>$h(x)$</th><td></td><td class="c">+</td><td></td></tr></table>
-<p>Vậy $h(x)&gt;0$ với mọi <span class="kn-nw">$x$.</span></p></div></div>
-<div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Xét dấu tam thức <span class="kn-nw">$f(x)=-3x^2+2x+1$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p><span class="kn-nw">$\Delta=4+12=16$,</span> hai nghiệm $-\dfrac13$ và <span class="kn-nw">$1$,</span> <span class="kn-nw">$a=-3&lt;0$.</span></p>
-<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-\dfrac13$</td><td></td><td>$1$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
-<p>"Trong trái": $f(x)&gt;0$ khi <span class="kn-nw">$-\dfrac13&lt;x&lt;1$.</span> "Ngoài cùng": $f(x)&lt;0$ khi $x&lt;-\dfrac13$ hoặc <span class="kn-nw">$x&gt;1$.</span></p></div></details></div>
+<p>Vậy <span class="kn-nw">$h(x)&gt;0$</span> trên <span class="kn-nw">$\mathbb R$</span>.</p></div></div>
+<div class="kn-k kn-lt"><span class="n">Luyện tập 1</span><p>Xét dấu tam thức <span class="kn-nw">$f(x)=-3x^2+2x+1$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Đặt <span class="kn-nw">$f(x)=-3x^2+2x+1$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-3$</span>, <span class="kn-nw">$b=2$</span>, <span class="kn-nw">$c=1$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=2^2-4\cdot(-3)\cdot1=16$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=-\dfrac{1}{3}$</span>, <span class="kn-nw">$x_2=1$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-\dfrac{1}{3}$</td><td></td><td>$1$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
+<p>Vậy <span class="kn-nw">$f(x)&gt;0$</span> trên <span class="kn-nw">$\left(-\dfrac{1}{3};1\right)$</span>.</p>
+<p>Vậy <span class="kn-nw">$f(x)&lt;0$</span> trên <span class="kn-nw">$\left(-\infty;-\dfrac{1}{3}\right)$</span> và <span class="kn-nw">$\left(1;+\infty\right)$</span>.</p></div></details></div>
 </div>
 <div class="section-card" id="ki-thuat-1"><h2 class="section-title">Kĩ thuật. Xét dấu tam thức bậc hai</h2>
-<div class="kn-k kn-cy"><p><strong>Nhớ lại.</strong> Tìm nghiệm: tính <span class="kn-nw">$\Delta=b^2-4ac$,</span> hoặc bấm máy giải phương trình bậc hai.</p></div>
+<div class="kn-k kn-cy"><p><strong>Nhớ lại.</strong> <span class="kn-nw">$\Delta=b^2-4ac$.</span> $\Delta&gt;0$: hai nghiệm <span class="kn-nw">$\dfrac{-b\pm\sqrt\Delta}{2a}$.</span> $\Delta=0$: nghiệm kép <span class="kn-nw">$-\dfrac{b}{2a}$.</span> $\Delta&lt;0$: vô nghiệm.</p></div>
 <div class="kt-mau">
-<div class="kn-k kn-kt"><span class="n">Bốn bước làm bài</span><ol><li>Tìm nghiệm của tam thức.</li><li>Kẻ bảng, ghi các nghiệm theo thứ tự từ bé đến lớn.</li><li>Ô ngoài cùng: ghi dấu của <span class="kn-nw">$a$.</span> Ô giữa hai nghiệm: ghi dấu ngược lại.</li><li>Vô nghiệm: cả hàng ghi dấu của <span class="kn-nw">$a$.</span> Nghiệm kép: hai bên đều ghi dấu của <span class="kn-nw">$a$.</span></li></ol></div>
-<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Xét dấu <span class="kn-nw">$f(x)=x^2-4x+3$.</span></p><div class="kn-giai"><p>Nghiệm: $x=1$ và $x=3$. Hệ số $a=1&gt;0$.</p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Dương khi $x&lt;1$ hoặc <span class="kn-nw">$x&gt;3$.</span></p><p>Âm khi <span class="kn-nw">$1&lt;x&lt;3$.</span></p></div></div>
+<div class="kn-k kn-kt"><span class="n">Năm bước làm bài</span><ol><li>Đặt $f(x)$ là tam thức đã cho, ghi các hệ số <span class="kn-nw">$a$, $b$, $c$.</span></li><li>Tính <span class="kn-nw">$\Delta$.</span></li><li>Tìm nghiệm, nếu có.</li><li>Kẻ bảng xét dấu. Ô ngoài cùng ghi dấu của <span class="kn-nw">$a$,</span> ô giữa hai nghiệm ghi dấu ngược lại. Vô nghiệm hoặc nghiệm kép thì ô nào cũng ghi dấu của <span class="kn-nw">$a$.</span></li><li>Kết luận $f(x)&gt;0$ trên khoảng nào, $f(x)&lt;0$ trên khoảng nào.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Xét dấu <span class="kn-nw">$f(x)=x^2-4x+3$.</span></p><div class="kn-giai"><p>Đặt <span class="kn-nw">$f(x)=x^2-4x+3$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-4$</span>, <span class="kn-nw">$c=3$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-4)^2-4\cdot1\cdot3=4$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=1$</span>, <span class="kn-nw">$x_2=3$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Vậy <span class="kn-nw">$f(x)&gt;0$</span> trên <span class="kn-nw">$(-\infty;1)$</span> và <span class="kn-nw">$(3;+\infty)$</span>.</p>
+<p>Vậy <span class="kn-nw">$f(x)&lt;0$</span> trên <span class="kn-nw">$(1;3)$</span>.</p></div></div>
 </div>
 <div class="kn-k kt-luyen" id="luyen-1"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
-<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
-<div class="kt-de c2"><p>1) $x^2-3x+2$ âm khi nào?</p><p>2) $x^2-9$ dương khi nào?</p><p>3) $-x^2+5x-6$ dương khi nào?</p><p>4) $-x^2-2x+8$ âm khi nào?</p><p>5) $x^2+x+1$</p><p>6) $-x^2+2x-1$</p></div>
-<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><div class="kt-dsb"><div><p>1) Nghiệm $1$ và <span class="kn-nw">$2$,</span> <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Âm khi $1&lt;x&lt;2$.</p></div><div><p>2) Nghiệm $-3$ và <span class="kn-nw">$3$,</span> <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-3$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Dương khi $x&lt;-3$ hoặc $x&gt;3$.</p></div><div><p>3) Nghiệm $2$ và <span class="kn-nw">$3$,</span> <span class="kn-nw">$a&lt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$2$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table><p>Dương khi $2&lt;x&lt;3$.</p></div><div><p>4) Nghiệm $-4$ và <span class="kn-nw">$2$,</span> <span class="kn-nw">$a&lt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-4$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table><p>Âm khi $x&lt;-4$ hoặc $x&gt;2$.</p></div><div><p>5) $\Delta=-3&lt;0$, <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td></td></tr></table><p>Luôn dương.</p></div><div><p>6) Nghiệm kép $1$, <span class="kn-nw">$a&lt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="a">−</td><td></td></tr></table><p>Âm với mọi $x\ne1$.</p></div></div></div></details></div>
+<div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Xét dấu các tam thức sau, viết đủ các bước như bài mẫu.</p>
+<div class="kt-de c2"><p>1) $x^2-3x+2$</p><p>2) $x^2-9$</p><p>3) $-x^2+5x-6$</p><p>4) $-x^2-2x+8$</p><p>5) $x^2+x+1$</p><p>6) $-x^2+2x-1$</p></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><div class="kt-dsb"><div><p><strong>1)</strong> Đặt <span class="kn-nw">$f(x)=x^2-3x+2$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-3$</span>, <span class="kn-nw">$c=2$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-3)^2-4\cdot1\cdot2=1$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=1$</span>, <span class="kn-nw">$x_2=2$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Vậy <span class="kn-nw">$f(x)&gt;0$</span> trên <span class="kn-nw">$(-\infty;1)$</span> và <span class="kn-nw">$(2;+\infty)$</span>.</p>
+<p>Vậy <span class="kn-nw">$f(x)&lt;0$</span> trên <span class="kn-nw">$(1;2)$</span>.</p></div><div><p><strong>2)</strong> Đặt <span class="kn-nw">$f(x)=x^2-9$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=0$</span>, <span class="kn-nw">$c=-9$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=0^2-4\cdot1\cdot(-9)=36$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=-3$</span>, <span class="kn-nw">$x_2=3$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-3$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Vậy <span class="kn-nw">$f(x)&gt;0$</span> trên <span class="kn-nw">$(-\infty;-3)$</span> và <span class="kn-nw">$(3;+\infty)$</span>.</p>
+<p>Vậy <span class="kn-nw">$f(x)&lt;0$</span> trên <span class="kn-nw">$(-3;3)$</span>.</p></div><div><p><strong>3)</strong> Đặt <span class="kn-nw">$f(x)=-x^2+5x-6$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-1$</span>, <span class="kn-nw">$b=5$</span>, <span class="kn-nw">$c=-6$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=5^2-4\cdot(-1)\cdot(-6)=1$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=2$</span>, <span class="kn-nw">$x_2=3$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$2$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
+<p>Vậy <span class="kn-nw">$f(x)&gt;0$</span> trên <span class="kn-nw">$(2;3)$</span>.</p>
+<p>Vậy <span class="kn-nw">$f(x)&lt;0$</span> trên <span class="kn-nw">$(-\infty;2)$</span> và <span class="kn-nw">$(3;+\infty)$</span>.</p></div><div><p><strong>4)</strong> Đặt <span class="kn-nw">$f(x)=-x^2-2x+8$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-1$</span>, <span class="kn-nw">$b=-2$</span>, <span class="kn-nw">$c=8$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-2)^2-4\cdot(-1)\cdot8=36$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=-4$</span>, <span class="kn-nw">$x_2=2$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-4$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
+<p>Vậy <span class="kn-nw">$f(x)&gt;0$</span> trên <span class="kn-nw">$(-4;2)$</span>.</p>
+<p>Vậy <span class="kn-nw">$f(x)&lt;0$</span> trên <span class="kn-nw">$(-\infty;-4)$</span> và <span class="kn-nw">$(2;+\infty)$</span>.</p></div><div><p><strong>5)</strong> Đặt <span class="kn-nw">$f(x)=x^2+x+1$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=1$</span>, <span class="kn-nw">$c=1$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=1^2-4\cdot1\cdot1=-3$</span>.</p>
+<p><span class="kn-nw">$\Delta&lt;0$</span> nên $f(x)$ vô nghiệm.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td></td></tr></table>
+<p>Vậy <span class="kn-nw">$f(x)&gt;0$</span> trên <span class="kn-nw">$\mathbb R$</span>.</p></div><div><p><strong>6)</strong> Đặt <span class="kn-nw">$f(x)=-x^2+2x-1$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-1$</span>, <span class="kn-nw">$b=2$</span>, <span class="kn-nw">$c=-1$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=2^2-4\cdot(-1)\cdot(-1)=0$</span>.</p>
+<p><span class="kn-nw">$\Delta=0$</span> nên $f(x)$ có nghiệm kép <span class="kn-nw">$x=1$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
+<p>Vậy <span class="kn-nw">$f(x)&lt;0$</span> trên <span class="kn-nw">$(-\infty;1)$</span> và <span class="kn-nw">$(1;+\infty)$</span>.</p></div></div></div></details></div>
 </div>
 <div class="section-card" id="muc-2"><h2 class="section-title">2. Bất phương trình bậc hai</h2>
 
-<div class="kn-k kn-hd"><span class="n">Hoạt động 3. Khi nào cửa hàng có lãi?</span><p>Cửa hàng có lãi khi <span class="kn-nw">$-x^2+50x-400&gt;0$.</span> Hãy tìm nghiệm của tam thức rồi dùng định lí về dấu để trả lời.</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Đặt <span class="kn-nw">$f(x)=-x^2+50x-400$.</span> Tam thức có hai nghiệm $10$ và <span class="kn-nw">$40$,</span> hệ số <span class="kn-nw">$a=-1&lt;0$.</span></p>
+<div class="kn-k kn-hd"><span class="n">Hoạt động 3. Khi nào cửa hàng có lãi?</span><p>Cửa hàng có lãi khi <span class="kn-nw">$-x^2+50x-400&gt;0$.</span> Hãy tìm nghiệm của tam thức rồi dùng định lí về dấu để trả lời.</p><details><summary>Xem câu trả lời</summary><div class="kn-giai"><p>Đặt <span class="kn-nw">$f(x)=-x^2+50x-400$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-1$</span>, <span class="kn-nw">$b=50$</span>, <span class="kn-nw">$c=-400$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=50^2-4\cdot(-1)\cdot(-400)=900$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=10$</span>, <span class="kn-nw">$x_2=40$</span>.</p>
+<p>Bảng xét dấu:</p>
 <table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$10$</td><td></td><td>$40$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
-<p>Tam thức dương ở giữa hai nghiệm. Cửa hàng có lãi khi bán nhiều hơn 10 và ít hơn 40 chiếc.</p></div></details></div>
+<p>$f(x)&gt;0$ trên <span class="kn-nw">$(10;40)$.</span> Vậy cửa hàng có lãi khi bán nhiều hơn 10 và ít hơn 40 chiếc.</p></div></details></div>
 <div class="kn-k kn-kt"><span class="n">Bất phương trình bậc hai</span><p><strong>Bất phương trình bậc hai</strong> ẩn $x$ là bất phương trình có dạng $ax^2+bx+c&gt;0$ (hoặc <span class="kn-nw">$&lt;0$,</span> <span class="kn-nw">$\ge 0$,</span> <span class="kn-nw">$\le 0$),</span> trong đó $a,b,c$ là các số thực đã cho và <span class="kn-nw">$a\ne 0$.</span></p>
 <p>Số $x_0$ làm cho bất phương trình đúng gọi là một <strong>nghiệm</strong>. Tập hợp tất cả các nghiệm gọi là <strong>tập nghiệm</strong>. <strong>Giải</strong> bất phương trình là tìm tập nghiệm của nó.</p>
-<p><strong>Ba bước giải:</strong> tìm nghiệm của tam thức, lập bảng xét dấu, chọn khoảng có dấu phù hợp.</p></div>
+<p><strong>Ba bước giải:</strong> đặt $f(x)$ là vế trái rồi tìm nghiệm, lập bảng xét dấu, chọn khoảng có dấu phù hợp.</p></div>
 <div class="kn-k kn-vd"><span class="n">Ví dụ 2</span><p>Giải các bất phương trình:</p>
 <p>a) <span class="kn-nw">$x^2-5x+4\le 0$.</span></p>
 <p>b) <span class="kn-nw">$-2x^2+x+3&lt;0$.</span></p>
-<p>c) <span class="kn-nw">$x^2-2x+5&lt;0$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Trong mỗi câu, gọi $f(x)$ là vế trái.</p>
-<p>a) Tam thức có hai nghiệm $1$ và <span class="kn-nw">$4$,</span> <span class="kn-nw">$a=1&gt;0$.</span></p>
+<p>c) <span class="kn-nw">$x^2-2x+5&lt;0$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p><strong>a)</strong> Đặt <span class="kn-nw">$f(x)=x^2-5x+4$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-5$</span>, <span class="kn-nw">$c=4$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-5)^2-4\cdot1\cdot4=9$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=1$</span>, <span class="kn-nw">$x_2=4$</span>.</p>
+<p>Bảng xét dấu:</p>
 <table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$4$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
-<p>Cần dấu trừ, có dấu bằng nên lấy cả hai nghiệm. Tập nghiệm <span class="kn-nw">$S=[1;4]$.</span></p>
-<p>b) Hai nghiệm $-1$ và <span class="kn-nw">$\dfrac32$,</span> <span class="kn-nw">$a=-2&lt;0$.</span></p>
-<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-1$</td><td></td><td>$\dfrac32$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
-<p>Cần dấu trừ, không lấy hai nghiệm. <span class="kn-nw">$S=(-\infty;-1)\cup\left(\dfrac32;+\infty\right)$.</span></p>
-<p>c) $\Delta'=1-5=-4&lt;0$ và <span class="kn-nw">$a=1&gt;0$.</span> Tam thức vô nghiệm.</p>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=[1;4]$</span>.</p>
+<p><strong>b)</strong> Đặt <span class="kn-nw">$f(x)=-2x^2+x+3$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-2$</span>, <span class="kn-nw">$b=1$</span>, <span class="kn-nw">$c=3$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=1^2-4\cdot(-2)\cdot3=25$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=-1$</span>, <span class="kn-nw">$x_2=\dfrac{3}{2}$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-1$</td><td></td><td>$\dfrac{3}{2}$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=\left(-\infty;-1\right)\cup\left(\dfrac{3}{2};+\infty\right)$</span>.</p>
+<p><strong>c)</strong> Đặt <span class="kn-nw">$f(x)=x^2-2x+5$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-2$</span>, <span class="kn-nw">$c=5$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-2)^2-4\cdot1\cdot5=-16$</span>.</p>
+<p><span class="kn-nw">$\Delta&lt;0$</span> nên $f(x)$ vô nghiệm.</p>
+<p>Bảng xét dấu:</p>
 <table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td></td></tr></table>
-<p>Không có dấu trừ nên bất phương trình vô nghiệm.</p></div></div>
+<p>Không có khoảng nào mang dấu trừ. Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=\varnothing$</span>.</p></div></div>
 <div class="kn-k kn-cy"><span class="n">Lấy hay không lấy đầu mút</span><p>Dấu <span class="kn-nw">$\le$,</span> $\ge$ thì lấy cả nghiệm của tam thức, dùng ngoặc vuông. Dấu <span class="kn-nw">$&lt;$,</span> $&gt;$ thì không lấy, dùng ngoặc tròn. Bên cạnh $\pm\infty$ luôn là ngoặc tròn.</p></div>
-<div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Giải bất phương trình <span class="kn-nw">$x^2+6x+9\le 0$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>$f(x)=x^2+6x+9$ có nghiệm kép <span class="kn-nw">$-3$,</span> <span class="kn-nw">$a=1&gt;0$.</span></p>
+<div class="kn-k kn-lt"><span class="n">Luyện tập 2</span><p>Giải bất phương trình <span class="kn-nw">$x^2+6x+9\le 0$.</span></p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Đặt <span class="kn-nw">$f(x)=x^2+6x+9$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=6$</span>, <span class="kn-nw">$c=9$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=6^2-4\cdot1\cdot9=0$</span>.</p>
+<p><span class="kn-nw">$\Delta=0$</span> nên $f(x)$ có nghiệm kép <span class="kn-nw">$x=-3$</span>.</p>
+<p>Bảng xét dấu:</p>
 <table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
-<p>Không có dấu trừ, chỉ lấy chỗ bằng 0. Tập nghiệm <span class="kn-nw">$S=\{-3\}$.</span></p></div></details></div>
+<p>Không có khoảng nào mang dấu trừ, chỉ có <span class="kn-nw">$f(-3)=0$</span>. Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=\{-3\}$</span>.</p></div></details></div>
 </div>
 <div class="section-card" id="ki-thuat-2"><h2 class="section-title">Kĩ thuật. Giải bất phương trình bậc hai</h2>
 <div class="kt-mau">
-<div class="kn-k kn-kt"><span class="n">Bốn bước làm bài</span><ol><li>Chuyển hết sang vế trái, vế phải là <span class="kn-nw">$0$.</span></li><li>Tìm nghiệm của tam thức.</li><li><strong>Kẻ bảng xét dấu.</strong> Bài tự luận phải có bảng này.</li><li>Đề hỏi <span class="kn-nw">$&gt;0$,</span> $\ge0$ thì lấy phần dấu cộng. Đề hỏi <span class="kn-nw">$&lt;0$,</span> $\le0$ thì lấy phần dấu trừ. Có dấu bằng thì lấy cả nghiệm, dùng ngoặc vuông.</li></ol></div>
-<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Giải <span class="kn-nw">$x^2-4x\ge-3$.</span></p><div class="kn-giai"><p>Chuyển vế: <span class="kn-nw">$x^2-4x+3\ge0$.</span></p><p>Nghiệm: $x=1$ và $x=3$. Hệ số <span class="kn-nw">$a=1&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Cần dấu cộng, có dấu bằng nên lấy cả nghiệm.</p><p><span class="kn-nw">$S=(-\infty;1]\cup[3;+\infty)$.</span></p></div></div>
+<div class="kn-k kn-kt"><span class="n">Năm bước làm bài</span><ol><li>Chuyển hết sang vế trái cho vế phải bằng <span class="kn-nw">$0$.</span> Đặt $f(x)$ là vế trái.</li><li>Ghi các hệ số <span class="kn-nw">$a$, $b$, $c$.</span> Tính <span class="kn-nw">$\Delta$.</span></li><li>Tìm nghiệm, nếu có.</li><li>Kẻ bảng xét dấu.</li><li>Kết luận tập nghiệm. Đề hỏi <span class="kn-nw">$&gt;0$,</span> $\ge0$ thì lấy phần dấu cộng. Đề hỏi <span class="kn-nw">$&lt;0$,</span> $\le0$ thì lấy phần dấu trừ. Có dấu bằng thì lấy cả nghiệm, dùng ngoặc vuông.</li></ol></div>
+<div class="kn-k kn-vd"><span class="n">Bài mẫu</span><p>Giải <span class="kn-nw">$x^2-4x\ge-3$.</span></p><div class="kn-giai"><p>Chuyển vế: <span class="kn-nw">$x^2-4x+3\ge0$.</span></p>
+<p>Đặt <span class="kn-nw">$f(x)=x^2-4x+3$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-4$</span>, <span class="kn-nw">$c=3$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-4)^2-4\cdot1\cdot3=4$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=1$</span>, <span class="kn-nw">$x_2=3$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=(-\infty;1]\cup[3;+\infty)$</span>.</p></div></div>
 </div>
 <div class="kn-k kt-luyen" id="luyen-2"><span class="n">Luyện đến khi quen tay</span><p>Mỗi lần bấm là một câu mới. Làm đến khi đúng 5 câu liên tiếp.</p></div>
 <div class="kn-k kn-lt"><span class="n">Tự viết ra giấy</span><p>Làm như bài mẫu, viết đủ các bước.</p>
 <div class="kt-de c3"><p>1) $x^2-6x+8&lt;0$</p><p>2) $x^2-x-2\ge0$</p><p>3) $x^2\le16$</p><p>4) $-x^2+3x&gt;0$</p><p>5) $x^2+2x&lt;15$</p><p>6) $x^2-2x+3&gt;0$</p><p>7) $x^2-4x+4\le0$</p></div>
-<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><div class="kt-dsb"><div><p>1) Nghiệm $2$ và <span class="kn-nw">$4$,</span> <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$2$</td><td></td><td>$4$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Cần dấu trừ: $S=(2;4)$.</p></div><div><p>2) Nghiệm $-1$ và <span class="kn-nw">$2$,</span> <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-1$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Cần dấu cộng, có dấu bằng: <span class="kn-nw">$S=(-\infty;-1]\cup[2;+\infty)$.</span></p></div><div><p>3) $x^2-16\le0$. Nghiệm $-4$ và <span class="kn-nw">$4$,</span> <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-4$</td><td></td><td>$4$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Cần dấu trừ, có dấu bằng: <span class="kn-nw">$S=[-4;4]$.</span></p></div><div><p>4) Nghiệm $0$ và <span class="kn-nw">$3$,</span> <span class="kn-nw">$a&lt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$0$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table><p>Cần dấu cộng: $S=(0;3)$.</p></div><div><p>5) $x^2+2x-15&lt;0$. Nghiệm $-5$ và <span class="kn-nw">$3$,</span> <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-5$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Cần dấu trừ: $S=(-5;3)$.</p></div><div><p>6) $\Delta'=-2&lt;0$, <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td></td></tr></table><p>Cần dấu cộng: $S=\mathbb R$.</p></div><div><p>7) Nghiệm kép $2$, <span class="kn-nw">$a&gt;0$.</span></p><table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="c">+</td><td></td></tr></table><p>Không có dấu trừ, chỉ lấy chỗ bằng 0: $S=\{2\}$.</p></div></div></div></details></div>
+<details><summary>Đối chiếu đáp số</summary><div class="kn-giai"><div class="kt-dsb"><div><p><strong>1)</strong> Đặt <span class="kn-nw">$f(x)=x^2-6x+8$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-6$</span>, <span class="kn-nw">$c=8$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-6)^2-4\cdot1\cdot8=4$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=2$</span>, <span class="kn-nw">$x_2=4$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$2$</td><td></td><td>$4$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=(2;4)$</span>.</p></div><div><p><strong>2)</strong> Đặt <span class="kn-nw">$f(x)=x^2-x-2$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-1$</span>, <span class="kn-nw">$c=-2$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-1)^2-4\cdot1\cdot(-2)=9$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=-1$</span>, <span class="kn-nw">$x_2=2$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-1$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=(-\infty;-1]\cup[2;+\infty)$</span>.</p></div><div><p><strong>3)</strong> Chuyển vế: <span class="kn-nw">$x^2-16\le0$</span>.</p>
+<p>Đặt <span class="kn-nw">$f(x)=x^2-16$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=0$</span>, <span class="kn-nw">$c=-16$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=0^2-4\cdot1\cdot(-16)=64$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=-4$</span>, <span class="kn-nw">$x_2=4$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-4$</td><td></td><td>$4$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=[-4;4]$</span>.</p></div><div><p><strong>4)</strong> Đặt <span class="kn-nw">$f(x)=-x^2+3x$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-1$</span>, <span class="kn-nw">$b=3$</span>, <span class="kn-nw">$c=0$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=3^2-4\cdot(-1)\cdot0=9$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=0$</span>, <span class="kn-nw">$x_2=3$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$0$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=(0;3)$</span>.</p></div><div><p><strong>5)</strong> Chuyển vế: <span class="kn-nw">$x^2+2x-15&lt;0$</span>.</p>
+<p>Đặt <span class="kn-nw">$f(x)=x^2+2x-15$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=2$</span>, <span class="kn-nw">$c=-15$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=2^2-4\cdot1\cdot(-15)=64$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(x)$ có hai nghiệm <span class="kn-nw">$x_1=-5$</span>, <span class="kn-nw">$x_2=3$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$-5$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=(-5;3)$</span>.</p></div><div><p><strong>6)</strong> Đặt <span class="kn-nw">$f(x)=x^2-2x+3$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-2$</span>, <span class="kn-nw">$c=3$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-2)^2-4\cdot1\cdot3=-8$</span>.</p>
+<p><span class="kn-nw">$\Delta&lt;0$</span> nên $f(x)$ vô nghiệm.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td></td></tr></table>
+<p>Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=\mathbb R$</span>.</p></div><div><p><strong>7)</strong> Đặt <span class="kn-nw">$f(x)=x^2-4x+4$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-4$</span>, <span class="kn-nw">$c=4$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-4)^2-4\cdot1\cdot4=0$</span>.</p>
+<p><span class="kn-nw">$\Delta=0$</span> nên $f(x)$ có nghiệm kép <span class="kn-nw">$x=2$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$x$</th><td>$-\infty$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(x)$</th><td></td><td class="c">+</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>Không có khoảng nào mang dấu trừ, chỉ có <span class="kn-nw">$f(2)=0$</span>. Vậy tập nghiệm của bất phương trình là <span class="kn-nw">$S=\{2\}$</span>.</p></div></div></div></details></div>
 </div>
 <div class="section-card kn-bt" id="bai-tap"><h2 class="section-title">Bài tập</h2>
 <p class="kn-pt">Phần I. Chọn một phương án đúng</p>
@@ -459,12 +594,22 @@ html{scroll-padding-top:58px}
 </div>
 <div class="section-card" id="nang-cao"><h2 class="section-title">Vận dụng và nâng cao</h2>
 <p>Làm phần này sau khi đã chắc các bài ở trên.</p>
-<div class="kn-k kn-vdg"><span class="n">Vận dụng. Quả bóng trên cao</span><p>Một quả bóng được đá lên từ mặt đất, độ cao sau $t$ giây là $h(t)=-5t^2+15t$ (m). Trong khoảng thời gian nào bóng ở độ cao trên 10 m?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Cần <span class="kn-nw">$-5t^2+15t&gt;10$,</span> tức là <span class="kn-nw">$-5t^2+15t-10&gt;0$,</span> hay <span class="kn-nw">$t^2-3t+2&lt;0$.</span> Hai nghiệm là $1$ và $2$, <span class="kn-nw">$a=1&gt;0$.</span></p>
-<table class="kt-xd"><tr><th>$t$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$t^2-3t+2$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
-<p>Cần dấu trừ nên <span class="kn-nw">$1&lt;t&lt;2$.</span> Bóng ở trên 10 m trong đúng 1 giây, từ giây thứ nhất đến giây thứ hai.</p></div></details></div>
-<div class="kn-k kn-vd"><span class="n">Nâng cao. Bài toán chứa tham số</span><p>Tìm $m$ để $x^2+2mx+m+6&gt;0$ với mọi <span class="kn-nw">$x\in\mathbb{R}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Vì $a=1&gt;0$ nên yêu cầu tương đương với <span class="kn-nw">$\Delta'&lt;0$,</span> tức là <span class="kn-nw">$m^2-m-6&lt;0$.</span> Tam thức theo $m$ này có hai nghiệm $-2$ và $3$.</p>
-<table class="kt-xd"><tr><th>$m$</th><td>$-\infty$</td><td></td><td>$-2$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$m^2-m-6$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
-<p>Cần dấu trừ nên <span class="kn-nw">$-2&lt;m&lt;3$.</span></p></div></div>
+<div class="kn-k kn-vdg"><span class="n">Vận dụng. Quả bóng trên cao</span><p>Một quả bóng được đá lên từ mặt đất, độ cao sau $t$ giây là $h(t)=-5t^2+15t$ (m). Trong khoảng thời gian nào bóng ở độ cao trên 10 m?</p><details><summary>Đối chiếu lời giải</summary><div class="kn-giai"><p>Cần <span class="kn-nw">$-5t^2+15t&gt;10$,</span> tức là <span class="kn-nw">$-5t^2+15t-10&gt;0$.</span></p>
+<p>Đặt <span class="kn-nw">$f(t)=-5t^2+15t-10$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=-5$</span>, <span class="kn-nw">$b=15$</span>, <span class="kn-nw">$c=-10$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=15^2-4\cdot(-5)\cdot(-10)=25$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(t)$ có hai nghiệm <span class="kn-nw">$t_1=1$</span>, <span class="kn-nw">$t_2=2$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$t$</th><td>$-\infty$</td><td></td><td>$1$</td><td></td><td>$2$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(t)$</th><td></td><td class="a">−</td><td>$0$</td><td class="c">+</td><td>$0$</td><td class="a">−</td><td></td></tr></table>
+<p>$f(t)&gt;0$ trên <span class="kn-nw">$(1;2)$.</span> Vậy bóng ở trên 10 m trong đúng 1 giây, từ giây thứ nhất đến giây thứ hai.</p></div></details></div>
+<div class="kn-k kn-vd"><span class="n">Nâng cao. Bài toán chứa tham số</span><p>Tìm $m$ để $x^2+2mx+m+6&gt;0$ với mọi <span class="kn-nw">$x\in\mathbb{R}$.</span></p><p style="font-weight:600;margin:12px 0 4px">Lời giải</p><div class="kn-giai"><p>Vì $a=1&gt;0$ nên yêu cầu tương đương với <span class="kn-nw">$\Delta'&lt;0$,</span> tức là <span class="kn-nw">$m^2-m-6&lt;0$.</span></p>
+<p>Đặt <span class="kn-nw">$f(m)=m^2-m-6$</span>.</p>
+<p>Hệ số: <span class="kn-nw">$a=1$</span>, <span class="kn-nw">$b=-1$</span>, <span class="kn-nw">$c=-6$</span>.</p>
+<p><span class="kn-nw">$\Delta=b^2-4ac=(-1)^2-4\cdot1\cdot(-6)=25$</span>.</p>
+<p><span class="kn-nw">$\Delta&gt;0$</span> nên $f(m)$ có hai nghiệm <span class="kn-nw">$m_1=-2$</span>, <span class="kn-nw">$m_2=3$</span>.</p>
+<p>Bảng xét dấu:</p>
+<table class="kt-xd"><tr><th>$m$</th><td>$-\infty$</td><td></td><td>$-2$</td><td></td><td>$3$</td><td></td><td>$+\infty$</td></tr><tr><th>$f(m)$</th><td></td><td class="c">+</td><td>$0$</td><td class="a">−</td><td>$0$</td><td class="c">+</td><td></td></tr></table>
+<p>$f(m)&lt;0$ trên <span class="kn-nw">$(-2;3)$.</span> Vậy <span class="kn-nw">$-2&lt;m&lt;3$.</span></p></div></div>
 </div>
 </main></div>
 <footer class="gd-chan"><div><p>Biên soạn: Lê Nguyễn Hồng Linh, có AI hỗ trợ.<br>Theo mạch bài của sách Kết nối tri thức với cuộc sống.</p><div class="hai"><p>Bài trước<a href="BaiGiang10_B16_HamSoBacHai.html">Bài 16. Hàm số bậc hai</a></p><p>Bài tiếp theo<a href="BaiGiang10_B18_PTQuyVeBacHai.html">Bài 18. Phương trình quy về phương trình bậc hai</a></p></div></div></footer>
@@ -626,8 +771,9 @@ function luyen(id,bo){
   function ba(id,ds){luyen(id,ds.map(function(d){return {ten:d[0],tao:function(){var c=d[1]();c.de=an(c.de);c.giai=an(c.giai);c.buoc.forEach(function(b){b.dai=b.chon.some(dai);b.hoi=an(b.hoi);b.chon=b.chon.map(an);if(b.xep)b.xep=b.xep.map(an)});return c}}}));
     if(ds.length<2)document.querySelector('#'+id+' .kt-muc').style.display='none'}
   function xd(x,y,a){var c='<td class="c">+</td>',t='<td class="a">−</td>',n=a>0?c:t,g=a>0?t:c;return '<table class="kt-xd"><tr><th>$x$</th><td>$-\\infty$</td><td></td><td>$'+x+'$</td><td></td><td>$'+y+'$</td><td></td><td>$+\\infty$</td></tr><tr><th>$f(x)$</th><td></td>'+n+'<td>$0$</td>'+g+'<td>$0$</td>'+n+'<td></td></tr></table>'}
-  ba('luyen-1',[['Dấu trong từng khoảng',function(){var x=nn(-6,4),y=x+nn(1,6),a=lay([1,1,-1,-1,2,-2]),o=lay([0,1,2]),k=['x<'+x,x+'<x<'+y,'x>'+y][o],d=(o===1)?-a:a,X=['Dương','Âm'];return {de:'Xét '+M('f(x)='+dth([a,-a*(x+y),a*x*y])),buoc:[{hoi:'Hai nghiệm là',chon:C(M(x)+' và '+M(y),[M(-y)+' và '+M(-x),M(x-1)+' và '+M(y),M(x)+' và '+M(y+1),M(x-1)+' và '+M(y+1)])},{hoi:'Khi '+M(k)+' thì $f(x)$',chon:d>0?X:[X[1],X[0]],xep:X}],giai:xd(x,y,a)+'<p>'+M('a='+a)+'. '+(o===1?'Giữa hai nghiệm: trái dấu với $a$':'Ngoài hai nghiệm: cùng dấu với $a$')+', nên $f(x)$ '+(d>0?'dương.':'âm.')+'</p>'}}]]);
-  ba('luyen-2',[['Giải bất phương trình',function(){var x=nn(-6,4),y=x+nn(1,6),a=lay([1,1,1,-1,-1]),r=lay(['>','<','\\ge','\\le']),b=r[0]==='\\',duong=r==='>'||r==='\\ge',ngoai=(a>0)===duong,T=function(e){return e?'['+x+';'+y+']':'('+x+';'+y+')'},N=function(e){return e?'(-\\infty;'+x+']\\cup['+y+';+\\infty)':'(-\\infty;'+x+')\\cup('+y+';+\\infty)'},d=(ngoai?N:T)(b);return Q('Giải '+M(dth([a,-a*(x+y),a*x*y])+r+' 0'),'Tập nghiệm là',CM(d,[(ngoai?T:N)(b),(ngoai?N:T)(!b),(ngoai?T:N)(!b)]),'Hai nghiệm '+M(x)+', '+M(y)+'; '+M('a='+a)+'.</p>'+xd(x,y,a)+'<p>Cần dấu '+(duong?'cộng':'trừ')+' nên lấy '+(ngoai?'bên ngoài hai nghiệm':'giữa hai nghiệm')+', '+(b?'lấy':'không lấy')+' hai nghiệm: '+M('S='+d)+'.')}]]);
+  function tb(x,y,a){var b=-a*(x+y),c=a*x*y,g=function(v){return v<0?'('+v+')':v};return 'Hệ số: '+M('a='+a)+', '+M('b='+b)+', '+M('c='+c)+'.</p><p>'+M('\\Delta='+g(b)+'^2-4\\cdot'+g(a)+'\\cdot'+g(c)+'='+(b*b-4*a*c))+'.</p><p>Hai nghiệm '+M('x_1='+x)+', '+M('x_2='+y)+'.</p>'+xd(x,y,a)}
+  ba('luyen-1',[['Dấu trong từng khoảng',function(){var x=nn(-6,4),y=x+nn(1,6),a=lay([1,1,-1,-1,2,-2]),o=lay([0,1,2]),k=['x<'+x,x+'<x<'+y,'x>'+y][o],d=(o===1)?-a:a,X=['Dương','Âm'];return {de:'Xét '+M('f(x)='+dth([a,-a*(x+y),a*x*y])),buoc:[{hoi:'Hai nghiệm là',chon:C(M(x)+' và '+M(y),[M(-y)+' và '+M(-x),M(x-1)+' và '+M(y),M(x)+' và '+M(y+1),M(x-1)+' và '+M(y+1)])},{hoi:'Khi '+M(k)+' thì $f(x)$',chon:d>0?X:[X[1],X[0]],xep:X}],giai:'<p>'+tb(x,y,a)+'<p>'+(o===1?'Giữa hai nghiệm: trái dấu với $a$':'Ngoài hai nghiệm: cùng dấu với $a$')+', nên $f(x)$ '+(d>0?'dương.':'âm.')+'</p>'}}]]);
+  ba('luyen-2',[['Giải bất phương trình',function(){var x=nn(-6,4),y=x+nn(1,6),a=lay([1,1,1,-1,-1]),r=lay(['>','<','\\ge','\\le']),b=r[0]==='\\',duong=r==='>'||r==='\\ge',ngoai=(a>0)===duong,T=function(e){return e?'['+x+';'+y+']':'('+x+';'+y+')'},N=function(e){return e?'(-\\infty;'+x+']\\cup['+y+';+\\infty)':'(-\\infty;'+x+')\\cup('+y+';+\\infty)'},d=(ngoai?N:T)(b);return Q('Giải '+M(dth([a,-a*(x+y),a*x*y])+r+' 0'),'Tập nghiệm là',CM(d,[(ngoai?T:N)(b),(ngoai?N:T)(!b),(ngoai?T:N)(!b)]),'Đặt $f(x)$ là vế trái. '+tb(x,y,a)+'<p>Cần dấu '+(duong?'cộng':'trừ')+' nên lấy '+(ngoai?'bên ngoài hai nghiệm':'giữa hai nghiệm')+', '+(b?'lấy':'không lấy')+' hai nghiệm: '+M('S='+d)+'.')}]]);
 })();
 </script>
 <script>
