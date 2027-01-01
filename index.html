@@ -398,6 +398,7 @@ const DANH_SACH_HOC_LIEU = [
   { loai: "tro-choi", lop: 10, mach: "hh", hinh: "vecto",  title: "Hải trình an toàn", anh: "anh/hai-trinh.jpg", url: "TroChoiVecTo.html", mota: "Cộng vectơ để lái tàu về bến" },
   { loai: "tro-choi", lop: 10, mach: "hh", hinh: "vecto",  title: "Tàu cứu hộ", anh: "anh/tau-cuu-ho.jpg", url: "TauCuuHo.html", mota: "Biết nơi phải tới và dòng chảy, tìm vectơ động cơ" },
   { loai: "tro-choi", lop: 10, mach: "hh", hinh: "vecto",  title: "Ếch săn ngọc", anh: "anh/san-ngoc.jpg", url: "TroChoiSanNgoc.html", mota: "Nhân hay cộng vectơ để nhảy trúng ngọc, đấu máy hoặc hai người" },
+  { loai: "tro-choi", lop: 10, mach: "hh", hinh: "vecto",  title: "Ếch săn ngọc, bản giấy", anh: "anh/san-ngoc-giay.jpg", url: "EchSanNgoc_InA4.pdf", nut: "Mở tệp in", mota: "Tệp PDF khổ A4 để in, cắt dán rồi chơi hai người trên bàn" },
   { loai: "tro-choi", lop: 11, mach: "lg", hinh: "euler",  title: "Đường đi Euler", anh: "anh/euler.jpg", url: "HLTT_DDEuler_v2.html", mota: "Đi qua mọi cây cầu, mỗi cầu một lần" },
 
   // TRẮC NGHIỆM
@@ -583,7 +584,7 @@ var HINH=(function(){
   const N=DS.length,GOC=25,tinhLang=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
   const dau=$('#dau'),vong=$('#vong'),san=$('.san'),truc=$('#truc'),dia=$('#dia');
   const cau=function(t){return t&&!/[.?!”]$/.test(t)?t+'.':t||''};
-  truc.innerHTML=DS.map(function(x,i){return '<a class="the" draggable="false" href="'+duong(x)+'" data-i="'+i+'"><span class="giay"><span class="do"></span></span><span class="tranh '+(x.anh?'':'luoi ')+x.mach+'"'+(x.anh?' style="background:url('+x.anh+') center/cover"':'')+'></span><span class="net">'+(x.anh?'':hinh(x))+'</span><span class="chu"><strong>'+x.title+'</strong><em>'+cau(x.mota)+'</em><i>'+(x.bai?'Bài '+x.bai:NHOM.filter(function(n){return n[0]===x.loai})[0][1])+', lớp '+x.lop+'<b class="'+x.mach+'">'+MO[x.loai]+'</b></i></span><span class="toi"></span></a>'}).join('');
+  truc.innerHTML=DS.map(function(x,i){return '<a class="the" draggable="false" href="'+duong(x)+'" data-i="'+i+'"><span class="giay"><span class="do"></span></span><span class="tranh '+(x.anh?'':'luoi ')+x.mach+'"'+(x.anh?' style="background:url('+x.anh+') center/cover"':'')+'></span><span class="net">'+(x.anh?'':hinh(x))+'</span><span class="chu"><strong>'+x.title+'</strong><em>'+cau(x.mota)+'</em><i>'+(x.bai?'Bài '+x.bai:NHOM.filter(function(n){return n[0]===x.loai})[0][1])+', lớp '+x.lop+'<b class="'+x.mach+'">'+(x.nut||MO[x.loai])+'</b></i></span><span class="toi"></span></a>'}).join('');
   $('#loai').innerHTML=NHOM.map(function(n){return '<button type="button" value="'+n[0]+'">'+n[1]+'</button>'}).join('');
   const THE=het('.the').map(function(a){return{a:a,net:$('.net',a),toi:$('.toi',a),bong:$('.do',a),noi:0,dich:0,nx:0,ny:0,hx:0,hy:0,hien:true}});
   /* nét vàng tự kẻ lại mỗi khi thẻ về giữa */
