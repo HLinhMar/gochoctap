@@ -84,6 +84,8 @@ body{font-size:15px;line-height:1.5}h1{font-size:23px}h2{font-size:16px;margin:1
 .o{width:74px;height:42px;border:1.5px solid var(--vien);border-radius:6px;text-align:center;font-weight:700;background:#fff;padding:0 4px;font-size:16px}.o.d{border-color:var(--dung);background:#e2f5ec}.o.s{border-color:var(--sai);background:#fff1ee}
 .nhap{display:flex;flex-wrap:wrap;align-items:center;margin:4px 0}.nhap>*{margin:0 8px 6px 0}
 .chan-buoc{display:flex;justify-content:space-between;margin-top:16px}.chan-buoc .nut:last-child{margin-left:auto}
+.san.sang{background-image:none}
+.ct.doi{display:grid;grid-template-columns:auto minmax(0,1fr);grid-gap:3px 12px;align-items:baseline;font-size:16px}.ct.doi>span{color:var(--phu)}.ct.doi>:nth-child(odd){font-size:13.5px}.ct.doi b{font-weight:600}mark{background:#fbd877;color:inherit;border-radius:4px;padding:1px 4px}
 /* bảng xét dấu: chỉ một kẻ ngang, một kẻ dọc */
 .xd{width:100%;table-layout:fixed;max-width:400px;margin:6px 0 10px;border-collapse:collapse}.xd td,.xd th{border:0;padding:6px 1px;font-size:16px;font-weight:400;text-align:center;vertical-align:middle;height:42px}
 .xd th{width:48px;border-right:1.5px solid #41557d}.xd tr:first-child>*{border-bottom:1.5px solid #41557d;height:34px}.xd .vc{white-space:nowrap}
@@ -96,6 +98,7 @@ body{font-size:15px;line-height:1.5}h1{font-size:23px}h2{font-size:16px;margin:1
 .nv{display:flex;padding:7px 0;border-top:1px solid var(--ke2)}.nv i{flex:none;width:22px;height:22px;border:1.5px solid var(--vien);border-radius:50%;margin:0 10px 0 0;font-style:normal;text-align:center;line-height:19px;font-size:14px}.nv.x i{background:var(--dung);border-color:var(--dung);color:#fff}
 .lien{display:inline-block;color:var(--c);font-weight:600;padding:10px 0}
 @media(max-width:860px){.san,.san.sang{height:42vh;min-height:280px}#noi h2{font-size:17px}.san{scroll-margin-top:0}.doc{left:8px;top:8px;font-size:14px;padding:3px 9px}.zoom{right:8px;top:auto;bottom:8px;grid-auto-flow:column}#noi,#cc{scroll-margin-top:calc(42vh + 8px)}}
+.doc.pt,.doc.pd{left:auto;right:10px}.doc.pd{top:auto;bottom:10px}
 </style>
 </head>
 <body class="ds">
@@ -132,10 +135,10 @@ const cv=$('#cv'),noi=$('#noi'),docO=$('#doc');
 const F='<span class="toan">f(x)</span>',X1='<span class="toan">x</span>',X2=X1+'²',it=t=>'<span class="toan">'+t+'</span>',am=x=>x<0?'('+gon(x,3)+')':gon(x,3);
 const tron=x=>Math.round(x*1e6)/1e6,giam=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* S: mọi thứ đang hiện trên hình */
-const S={a:-1,b:4,c:-3,x:null,quet:null,vat:'',nuoc:true,dai:null,dau:false,an:false,luoi:0,bong:null,diem:[],giau:false,cc:false,cam:{x:2,y:0,s:0}};
+const S={a:-1,b:4,c:-3,x:null,quet:null,vat:'',nuoc:true,dai:null,dau:false,an:false,luoi:0,bong:null,diem:[],giau:false,cho:null,mui:[],cc:false,cam:{x:2,y:0,s:0}};
 const f=(x,h)=>{h=h||S;return h.a*x*x+h.b*x+h.c};
 function nghiem(h){h=h||S;if(!h.a)return h.b?[-h.c/h.b]:[];const D=tron(h.b*h.b-4*h.a*h.c);if(D<0)return[];if(!D)return[-h.b/2/h.a];const q=Math.sqrt(D);return[(-h.b-q)/2/h.a,(-h.b+q)/2/h.a].sort((m,n)=>m-n)}
-function bt(h){let s='';[[h.a,X2],[h.b,X1],[h.c,'']].forEach(k=>{const v=k[0];if(!v)return;const m=Math.abs(v);s+=(s?(v<0?' − ':' + '):(v<0?'−':''))+(m===1&&k[1]?'':gon(m,3))+k[1]});return s||'0'}
+function bt(h,cu){let s='';[[h.a,X2,'a'],[h.b,X1,'b'],[h.c,'','c']].forEach(k=>{const v=k[0];if(!v)return;const m=Math.abs(v);const t=(s?(v<0?'− ':'+ '):(v<0?'−':''))+(m===1&&k[1]?'':gon(m,3))+k[1];s+=(s?' ':'')+(cu&&cu[k[2]]!==v?'<mark>'+t+'</mark>':t)});return s||'0'}
 const dauCua=v=>v>0?1:-1,kd=v=>v>0?'<span class="c">+</span>':'<span class="a">−</span>';
 
 /* ---------- Hình ---------- */
@@ -171,8 +174,10 @@ function ve(){const {g,W,H}=net(cv);if(S.luoi)return veLuoi(g,W,H);
     const P=[];for(let p=X(l);p<X(r);p+=1.5)P.push([p,Math.max(-2e4,Math.min(2e4,Y(f(x0+p/s))))]);P.push([X(r),Math.max(-2e4,Math.min(2e4,Y(f(r))))]);
     if(!S.nuoc){g.beginPath();g.moveTo(P[0][0],Yo);P.forEach(t=>g.lineTo(t[0],t[1]));g.lineTo(P[P.length-1][0],Yo);g.fillStyle=k?'rgba(15,115,80,.12)':'rgba(200,57,31,.13)';g.fill()}
     g.strokeStyle=k?XANH:DO;g.lineWidth=4;g.lineJoin='round';g.beginPath();P.forEach(t=>g.lineTo(t[0],t[1]));g.stroke();
-    if(S.dau&&X(r)-X(l)>30){let mx=(X(l)+X(r))/2;if(S.x!==null&&Math.abs(X(S.x)-mx)<24)mx=X(S.x)+(W<520?23:30);g.font='700 '+(W<520?24:30)+'px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.fillStyle=k?XANH:DO;g.fillText(k?'+':'−',mx,Y(0)+(k?-9:42))}}
+    if(S.dau&&X(r)-X(l)>30){let mx=(X(l)+X(r))/2;const giua=i>0&&i<mep.length-2;if(S.nuoc&&!giua)mx=i?Math.min(mx,X(mep[i])+(W<520?1.05:1.35)*s):Math.max(mx,X(mep[1])-1.35*s);if(S.nuoc&&giua&&W<520&&S.x===null||S.nuoc&&giua&&W<520&&Math.abs(X(S.x)-mx)>=24)mx+=s*.5;if(S.x!==null&&Math.abs(X(S.x)-mx)<24)mx=X(S.x)+(W<520?23:30);g.font='700 '+(W<520?24:30)+'px "Be Vietnam Pro",sans-serif';g.textAlign='center';g.fillStyle=k?XANH:DO;g.fillText(k?'+':'−',mx,Y(0)+(k?-9:giua&&W<520?25:42))}}
   if(!S.giau)R.forEach(r=>{if(S.quet&&(r<S.quet[0]||r>S.quet[1]))return;g.fillStyle='#fff';g.strokeStyle='#10254a';g.lineWidth=2.4;g.beginPath();g.arc(X(r),Y(0),5.5,0,7);g.fill();g.stroke()});
+  S.mui.forEach(m=>muiTen(g,X(m[0]),Y(m[1]),X(m[0]),Y(m[2]),'#b36200',3));
+  if(S.cho!==null)conVat(g,X(S.cho),Y(f(S.cho)),-Math.atan(2*S.a*S.cho+S.b),1);
   S.diem.forEach(x=>{const y=f(x);g.setLineDash([4,5]);g.strokeStyle=y>0?XANH:DO;g.lineWidth=2;g.beginPath();g.moveTo(X(x),Y(0));g.lineTo(X(x),Y(y));g.stroke();g.setLineDash([]);conVat(g,X(x),Y(y),0,.95)});
   /* điểm x kéo được trên Ox */
   if(S.x!==null){const x=S.x,y=f(x),yy=Math.max(-50,Math.min(H+50,Y(y)));
@@ -191,7 +196,7 @@ function veLuoi(g,W,H){const t=34,tr=46,w=(W-tr)/3,h=(H-t)/2,co=W<520;g.fillStyl
     /* dòng dấu */
     const yb=cy+h-10;g.textAlign='center';const o=[];for(let i=0;i<m.length-1;i++){o.push([f((m[i]+m[i+1])/2,q)>0?'+':'−']);if(i<R.length)o.push(['0'])}
     o.forEach((z,i)=>{g.font='700 '+(z[0]==='0'?14:22)+'px "Be Vietnam Pro",sans-serif';g.fillStyle=z[0]==='+'?XANH:z[0]==='0'?'#10254a':DO;g.fillText(z[0],ox+(i-(o.length-1)/2)*Math.min(26,w/5.4),yb)});g.restore()})}
-function docSo(){if(S.x===null||S.luoi||S.an){docO.hidden=true;return}const y=tron(f(S.x)),le=v=>Math.abs(v*100-Math.round(v*100))>1e-4?' ≈ ':' = ';docO.hidden=false;docO.innerHTML=X1+le(S.x)+gon(S.x)+'<br>'+F+le(y)+gon(y)+' <span class="'+(y>0?'c':y<0?'a':'')+'">'+(y>0?'&gt; 0':y<0?'&lt; 0':'')+'</span>'}
+function docSo(){docO.className='doc'+(S.bong&&S.giau?S.bong.a>0?' pd':' pt':'');if(S.bong&&S.giau){docO.hidden=false;docO.innerHTML='<span style="color:#6b7fa3">- - -</span> đường '+(S.lat?'của cá heo':'lúc nãy');return}if(S.x===null||S.luoi||S.an){docO.hidden=true;return}const y=tron(f(S.x)),le=v=>Math.abs(v*100-Math.round(v*100))>1e-4?' ≈ ':' = ';docO.hidden=false;docO.innerHTML=X1+le(S.x)+gon(S.x)+'<br>'+F+le(y)+gon(y)+' <span class="'+(y>0?'c':y<0?'a':'')+'">'+(y>0?'&gt; 0':y<0?'&lt; 0':'')+'</span>'}
 function lai(){ve();docSo()}
 /* chuyển động mượt; lượt sau huỷ lượt trước */
 let luot=0;function chay(ms,ham,het){const n=++luot,t0=performance.now();if(giam)ms=0;(function b(t){if(n!==luot)return;const k=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1;ham(k<.5?2*k*k:1-2*(1-k)*(1-k));lai();if(k<1)requestAnimationFrame(b);else if(het)het()})(t0)}
@@ -238,12 +243,14 @@ const nhinHinh=k=>'Xem lại khoảng '+k+'. Nhìn phần tô vàng trên hình:
 /* ---------- Kịch bản ---------- */
 let buoc=0,toi=0,dangChay=false;const LUU='xd-tamthuc';try{toi=Math.min(10,+localStorage.getItem(LUU)||0)}catch(e){}
 function xong(){if(buoc>=toi){toi=buoc+1;try{localStorage.setItem(LUU,toi)}catch(e){}}$('#tiep').disabled=false}
-const dat=o=>Object.assign(S,{x:null,quet:null,khiQuet:null,dai:null,dau:false,an:false,luoi:0,bong:null,diem:[],giau:false,nuoc:true,vat:'ca',cc:false,cam:{x:2,y:0,s:0}},o),hs=k=>({a:k[0],b:k[1],c:k[2]}),ctF=()=>'<div class="ct">'+F+' = '+bt(S)+'</div>';
+const dat=o=>Object.assign(S,{x:null,quet:null,khiQuet:null,dai:null,dau:false,an:false,luoi:0,bong:null,diem:[],giau:false,cho:null,mui:[],nuoc:true,vat:'ca',cc:false,cam:{x:2,y:0,s:0}},o),hs=k=>({a:k[0],b:k[1],c:k[2]}),ctF=()=>'<div class="ct">'+F+' = '+bt(S)+'</div>';
 /* một lần đổi đường cong: đoán số lần gặp mặt nước, xem hình, điền bảng */
-function doiDuong(tu,den,ten,mo,hoiDoan,ket,vat,lat){dat(Object.assign(hs(tu),{x:2,dau:true,vat:lat?'ca':vat}));lai();
-  them('<h2>'+ten+'</h2><p>'+mo+'</p><div class="ct">'+F+' = '+bt(hs(den))+'</div>');
+function doiDuong(tu,den,ten,mo,hoiDoan,ket,vat,lat){const cu=hs(tu),moi=hs(den);
+  /* hình, nhân vật và công thức đều là của tình huống mới; đường cũ chỉ còn nét đứt */
+  dat(Object.assign(moi,{vat:vat,giau:true,cho:.6,bong:cu,lat:lat,mui:(lat?[2,3.6]:[1,2,3]).map(x=>[x,f(x,cu),f(x,hs(den))])}));lai();
+  them('<h2>'+ten+'</h2><p>'+mo+'</p><div class="ct doi"><span>'+(lat?'Cá heo':'Lúc nãy')+'</span><span>'+F+' = '+bt(cu)+'</span><b>'+(lat?'Hải âu':'Bây giờ')+'</b><b>'+F+' = '+bt(hs(den),cu)+'</b></div>');
   const so2=nghiem(hs(den)).length,LAN=['Không lần nào','1 lần','2 lần'];
-  doan(hoiDoan,LAN,(i,d,b)=>{S.bong=hs(tu);S.dau=false;if(lat)S.vat='';chay(lat?1300:900,k=>{S.a=tu[0]+(den[0]-tu[0])*k;S.b=tu[1]+(den[1]-tu[1])*k;S.c=tu[2]+(den[2]-tu[2])*k},()=>{Object.assign(S,hs(den));S.vat=vat;S.bong=null;lai();b.className=i===so2?'d':'s';
+  doan(hoiDoan,LAN,(i,d,b)=>{S.giau=false;S.cho=null;S.quet=[.6,.6];S.x=.6;chay(2000,k=>{S.x=tron(.6+2.8*k);S.quet[1]=S.x},()=>{S.quet=null;S.bong=null;S.mui=[];lai();b.className=i===so2?'d':'s';
       nx(d,i===so2,(i===so2?'Em đoán đúng. ':'Hình cho thấy khác với em đoán. ')+ket);
       dienBang('Điền dấu của '+F+' vào bảng.',nhinHinh,(R,T)=>{them(ketLuan(R,T));xong()})})})}
 const BUOC=[
@@ -260,11 +267,11 @@ function(){dat(Object.assign(hs([-1,4,-3]),{x:0,quet:[0,0]}));lai();
 function(){dat(Object.assign(hs([-1,4,-3]),{x:2}));lai();
   them('<h2>Ghi gọn vào bảng</h2>'+ctF()+'<p>Hai nghiệm 1 và 3 chia trục '+it('Ox')+' thành ba khoảng. Trên mỗi khoảng, '+F+' chỉ mang một dấu:</p><p>trên mặt nước ghi <b class="c">+</b>, dưới mặt nước ghi <b class="a">−</b>.</p>');
   dienBang('Bấm vào từng ô để chọn dấu.',nhinHinh,(R,T)=>{them(ketLuan(R,T)+'<p>Vậy cá heo ở trên mặt nước khi 1 &lt; '+X1+' &lt; 3.</p><div class="ghi-nho">Bảng này gọi là <b>bảng xét dấu</b> của '+F+'.</div>');xong()})},
-function(){doiDuong(SAU[0],SAU[1],'Cá heo nhảy yếu hơn','Cả đường đi hạ xuống 1 m.','Em đoán cá heo gặp mặt nước mấy lần?','Cá heo chỉ vừa chạm mặt nước tại '+X1+' = 2.','ca')},
-function(){doiDuong(SAU[1],SAU[2],'Cá heo nhảy yếu hơn nữa','Đường đi lại hạ thêm 1 m.','Em đoán cá heo gặp mặt nước mấy lần?','Cá heo luôn ở dưới mặt nước, '+F+' vô nghiệm.','ca')},
-function(){doiDuong(SAU[0],SAU[3],'Hải âu bắt cá','Hải âu lao xuống nước rồi bay lên. Đường bay là đường đi đầu tiên của cá heo lật qua mặt nước, nên mọi hệ số đổi dấu.','Em đoán hải âu gặp mặt nước mấy lần?','Hải âu xuống nước tại '+X1+' = 1 và lên khỏi nước tại '+X1+' = 3.','chim',true)},
-function(){doiDuong(SAU[3],SAU[4],'Hải âu bay cao hơn','Cả đường bay nâng lên 1 m.','Em đoán hải âu gặp mặt nước mấy lần?','Hải âu chỉ vừa chạm mặt nước tại '+X1+' = 2.','chim')},
-function(){doiDuong(SAU[4],SAU[5],'Hải âu bay cao hơn nữa','Đường bay lại nâng thêm 1 m.','Em đoán hải âu gặp mặt nước mấy lần?','Hải âu luôn ở trên mặt nước, '+F+' vô nghiệm.','chim')},
+function(){doiDuong(SAU[0],SAU[1],'Cá heo nhảy yếu hơn','Cả đường đi lúc nãy <b>hạ xuống 1 m</b>, theo mũi tên trên hình.','Trên đường mới, em đoán cá heo gặp mặt nước mấy lần?','Cá heo chỉ vừa chạm mặt nước tại '+X1+' = 2.','ca')},
+function(){doiDuong(SAU[1],SAU[2],'Cá heo nhảy yếu hơn nữa','Cả đường đi lúc nãy <b>hạ xuống 1 m</b> nữa, theo mũi tên trên hình.','Trên đường mới, em đoán cá heo gặp mặt nước mấy lần?','Cá heo luôn ở dưới mặt nước, '+F+' vô nghiệm.','ca')},
+function(){doiDuong(SAU[0],SAU[3],'Nhân vật mới: hải âu','Cá heo đã bơi đi. Bây giờ hải âu từ trên cao lao xuống rồi bay lên. Đường bay của nó là đường nhảy đầu tiên của cá heo <b>lật qua mặt nước</b>, nên mọi hệ số đổi dấu.','Em đoán hải âu gặp mặt nước mấy lần?','Hải âu xuống nước tại '+X1+' = 1 và lên khỏi nước tại '+X1+' = 3.','chim',true)},
+function(){doiDuong(SAU[3],SAU[4],'Hải âu bay cao hơn','Cả đường bay lúc nãy <b>nâng lên 1 m</b>, theo mũi tên trên hình.','Trên đường mới, em đoán hải âu gặp mặt nước mấy lần?','Hải âu chỉ vừa chạm mặt nước tại '+X1+' = 2.','chim')},
+function(){doiDuong(SAU[4],SAU[5],'Hải âu bay cao hơn nữa','Cả đường bay lúc nãy <b>nâng lên 1 m</b> nữa, theo mũi tên trên hình.','Trên đường mới, em đoán hải âu gặp mặt nước mấy lần?','Hải âu luôn ở trên mặt nước, '+F+' vô nghiệm.','chim')},
 function(){dat({luoi:1});lai();them('<h2>Tìm quy tắc chung</h2><p>Hình đặt sáu trường hợp em vừa xét cạnh nhau. Hàng trên là cá heo ('+it('a')+' &lt; 0), hàng dưới là hải âu ('+it('a')+' &gt; 0).</p>');
   const C=['Cùng dấu với '+it('a'),'Trái dấu với '+it('a')];
   hoi('Không có hình, tính số nào để biết '+F+' có mấy nghiệm?',['Δ',it('a'),it('c')],0,'Đúng, Δ = '+it('b')+'² − 4'+it('ac')+'.','Nhớ lại cách giải phương trình bậc hai.',()=>{S.luoi=2;lai();
