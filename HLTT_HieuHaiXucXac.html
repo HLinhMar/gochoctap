@@ -21,8 +21,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,h2:focus-visible{outlin
 .thanh{background:var(--cd);color:#fff}.thanh>div{max-width:1040px;margin:0 auto;padding:0 20px;height:46px;display:flex;align-items:center;justify-content:space-between}
 .thanh a{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font:800 16px/1 var(--fd)}.thanh a:hover{text-decoration:underline;text-underline-offset:5px}.thanh svg{width:22px;height:22px;margin-right:8px}.thanh span{font-size:13.5px;opacity:.92}
 main{max-width:1040px;margin:0 auto;padding:16px 20px 32px}
-.dau{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.che{display:flex;border:1.5px solid var(--c);border-radius:6px;overflow:hidden;background:#fff;flex:none;margin-left:16px}.che button{border:0;background:none;padding:6px 14px;min-height:40px;font-weight:600;color:var(--c)}.che button[aria-pressed=true]{background:var(--c);color:#fff}
+.thanh .che{display:flex;border:1.5px solid rgba(255,255,255,.7);border-radius:6px;overflow:hidden;flex:none}.che button{border:0;background:none;padding:4px 13px;min-height:34px;font-size:14px;font-weight:600;color:#fff}.che button[aria-pressed=true]{background:#fff;color:var(--cd)}h1{margin-bottom:12px}
 .vo{background:#fff;border:1px solid var(--vien);border-radius:6px;padding:18px 24px 20px}
 .buoc{display:grid;grid-template-columns:repeat(5,1fr);grid-gap:6px;margin:0 0 16px;list-style:none}
 .buoc button{width:100%;border:0;border-top:4px solid var(--vien);background:none;padding:5px 0 0;text-align:left;font-size:13px;line-height:1.3;color:var(--phu);min-height:36px}.buoc button:disabled{cursor:default;opacity:.75}
@@ -59,25 +58,27 @@ main{max-width:1040px;margin:0 auto;padding:16px 20px 32px}
 .the .oa,.chia .oa{background:var(--an);color:var(--a)}.the .ob,.chia .ob{background:var(--bn);color:var(--b)}
 .can{display:flex;height:34px;border-radius:6px;overflow:hidden;font-weight:700;color:#fff;line-height:34px;position:relative}.can div{transition:width .3s;text-align:center;white-space:nowrap;overflow:hidden}.can .oa{background:var(--a)}.can .ob{background:var(--b)}.can i{position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed #fff}
 .ss{border-collapse:collapse;width:100%}.ss td,.ss th{padding:5px 6px;text-align:center;font-weight:600}.ss tr:first-child>*{border-bottom:1.5px solid #41557d}.ss th:first-child,.ss td:first-child{border-right:1.5px solid #41557d;text-align:left;font-weight:400}
-/* công cụ tự thử */
-.cc{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);grid-gap:16px 28px}.cc section>*+*{margin-top:8px}.cc section>h3{margin-top:16px}.cc section>h3:first-child{margin-top:0}
-.mat{display:grid;grid-template-columns:30px repeat(6,1fr);grid-gap:5px;align-items:center}.mat svg{width:28px;height:28px;display:block}.mat .o{width:100%;height:40px;padding:0;-moz-appearance:textfield}.mat .vg{background:#fff3cf}
+/* phần tự thử: hai màn, mỗi màn một việc */
+.cc{display:grid;grid-template-columns:1fr 1fr;grid-gap:36px}.cc section>*+*{margin-top:10px}
 .chon{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1.5px solid var(--vien);border-radius:6px;overflow:hidden}.chon button{border:0;border-left:1px solid var(--vien);background:#fff;min-height:40px;padding:4px 2px}.chon button:first-child{border-left:0}.chon button[aria-pressed=true]{background:var(--c);color:#fff;font-weight:600}
-.chia{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));grid-gap:5px}.chia button{min-height:40px;font-size:15px}
-.nho{font-size:13.5px;color:var(--phu)}.tich{display:flex;align-items:center;min-height:40px;cursor:pointer}.tich input{width:20px;height:20px;margin:0 8px 0 0;accent-color:var(--c)}
-.ttc{border-top:1px solid var(--vien);padding-top:12px;margin-top:12px!important}.ttc h3{margin-bottom:5px}.thu{padding-left:19px}.thu li+li{margin-top:5px}
-.ph{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);grid-gap:14px 20px;align-items:start}.ph .bg6 th,.ph .bg6 td,.ph .bg6 td>span{height:31px}.ph .bg6 th svg{width:26px;height:26px}.ph>div>*+*{margin-top:8px}.ph .san{height:96px}.ph .nghieng{margin:0 13px}.ph .pt{min-width:112px;font-size:17px}.ss td+td{white-space:nowrap}.ss .ps{margin:0 1px}
+.chon.man{display:none}#dl button[aria-pressed=true]{background:var(--ct);color:var(--c)}#hd{min-height:42px}#hd.ngan{min-height:0}#hd.thu{color:var(--muc);background:#fff6dc;border-radius:6px;padding:6px 10px}
+.nho{font-size:13.5px;color:var(--phu)}
+.bg6 th button{border:0;background:none;height:36px;cursor:pointer}.bg6 th button svg{width:32px;height:32px}.bg6 th .mo svg{outline:3px solid var(--c);outline-offset:1px;border-radius:6px}
+.so10{display:grid;grid-template-columns:repeat(10,1fr);grid-gap:4px}.so10 button{border:1.5px solid var(--vien);border-radius:5px;background:#fff;min-height:40px;font-weight:700;padding:0}
+.duoi{display:flex;justify-content:space-between;align-items:center}.chu{border:0;background:none;color:var(--c);font-weight:600;min-height:40px;padding:0;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:800px){
- main{padding:12px 10px 24px}.thanh>div{padding:0 12px}h1{font-size:19px}.dau{display:block}.che{margin:8px 0 0}.che button{flex:1;padding:6px}
- .vo{padding:12px 14px 14px}.hai,.cc,.ph{grid-template-columns:minmax(0,1fr)}.buoc{margin-bottom:10px;grid-gap:4px}.buoc button{font-size:11.5px}h2{font-size:18px}.chan{margin-top:12px;padding-top:12px}.san{height:96px}.pt{min-width:128px}.san .nghieng{margin:0 14px}
+ main{padding:12px 10px 14px}.thanh>div{padding:0 12px}h1{font-size:19px}h1{margin-bottom:8px}.che button{padding:4px 10px}
+ .vo{padding:12px 14px 14px}.hai{grid-template-columns:minmax(0,1fr)}.buoc{margin-bottom:10px;grid-gap:4px}.buoc button{font-size:11.5px}h2{font-size:18px}.chan{margin-top:12px;padding-top:12px}.san{height:96px}.pt{min-width:128px}.san .nghieng{margin:0 14px}
+ .cc{display:block}.cc section{display:none}.cc[data-m="0"] section:nth-child(1),.cc[data-m="1"] section:nth-child(2){display:block}.chon.man{display:grid;margin-bottom:10px}.cc h2{display:none}
+ .buoc button{font-size:0;min-height:26px;padding:0}.buoc .dang{font-size:12px;white-space:nowrap}.buoc{margin-bottom:4px}#dem .o{width:42px}#dem .nut{padding:8px 11px}#kham .chan{position:-webkit-sticky;position:sticky;bottom:0;background:#fff;padding:8px 0;margin-bottom:-10px;z-index:2}.goc h1{display:none}#sai.roi button:not(.d){display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9C9 31 23 31 27 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="17" r="2.8" fill="#f8bd2f"/></svg>Góc học tập Toán</a><span>Toán 10, Bài 26</span></div></div>
+<div class="thanh"><div><a href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9C9 31 23 31 27 9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="17" r="2.8" fill="#f8bd2f"/></svg>Góc học tập Toán</a><div class="che"><button type="button" id="c1" aria-pressed="true">Khám phá</button><button type="button" id="c2" aria-pressed="false">Tự thử</button></div></div></div>
 <main>
-<div class="dau"><h1>Chia trực nhật bằng hai xúc xắc</h1><div class="che"><button type="button" id="c1" aria-pressed="true">Khám phá</button><button type="button" id="c2" aria-pressed="false">Tự thử nghiệm</button></div></div>
+<h1 id="h1">Chia trực nhật bằng hai xúc xắc</h1>
 
 <div class="vo" id="kham">
 <ol class="buoc" id="buoc"></ol>
@@ -109,26 +110,27 @@ main{max-width:1040px;margin:0 auto;padding:16px 20px 32px}
 
 <section data-b="4" hidden><h2 tabindex="-1">Em hãy sửa lại quy tắc</h2><div class="hai">
 <div><p>Vẫn gieo hai xúc xắc và lấy hiệu. Chạm vào một số để chuyển nó sang tổ kia, sao cho hai tổ có khả năng trực như nhau.</p><div class="the" id="the"></div><div class="can" id="can"></div><p class="bao" id="bao5" aria-live="polite"></p></div>
-<div><h3>Cách chia công bằng em đã tìm được</h3><ul id="cach" style="list-style:none"><li class="nho">Chưa có cách nào.</li></ul><div class="ket" id="ket5" hidden><p>Tiếp theo, em tự đặt quy tắc của mình: đổi số trên các mặt, thay hiệu bằng tổng hoặc tích, rồi gieo kiểm tra.</p><p style="margin-top:8px"><button class="nut" id="mo" type="button">Mở phần Tự thử nghiệm</button></p></div></div>
+<div><h3>Cách chia công bằng em đã tìm được</h3><ul id="cach" style="list-style:none"><li class="nho">Chưa có cách nào.</li></ul><div class="ket" id="ket5" hidden><p>Tiếp theo, em tự đặt quy tắc của mình: đổi số trên các mặt, thay hiệu bằng tổng hoặc tích, rồi gieo kiểm tra.</p><p style="margin-top:8px"><button class="nut" id="mo" type="button">Mở phần Tự thử</button></p></div></div>
 </div></section>
 <div class="chan"><button class="nut nhe" id="lui" type="button">Quay lại</button><button class="nut" id="tiep" type="button">Tiếp tục</button></div>
 </div>
 
-<div class="vo" id="tu" hidden><div class="cc">
-<section><h3>1. Số ghi trên sáu mặt (từ 0 đến 9)</h3><div class="mat" id="mat"></div>
-<h3>2. Từ hai số gieo được, em lấy</h3><div class="chon" id="dl"><button type="button" value="hieu">Hiệu</button><button type="button" value="tong">Tổng</button><button type="button" value="tich">Tích</button><button type="button" value="lon">Số lớn</button></div>
-<h3>3. Chia các giá trị cho <span class="ca">A</span> và <span class="cb">B</span> (chạm để đổi)</h3><div class="chia" id="chia"></div>
-<div class="hang"><button class="nut nhe" id="cl" type="button">Chẵn A, lẻ B</button><button class="nut nhe" id="ve" type="button">Về quy tắc của An</button></div>
-<h3>4. Gieo</h3><div class="hang"><input class="o" id="sl" type="text" inputmode="numeric" value="100" maxlength="5" aria-label="Số lần gieo" style="width:76px"><span>lần</span><button class="nut" id="gt" type="button">Gieo</button><button class="nut nhe" id="xoa" type="button">Xoá kết quả</button></div><p class="bao s" id="baoT" aria-live="polite"></p><div class="ttc"><h3>Thử thách</h3><ol class="thu"><li>Lấy tích rồi chia chẵn, lẻ. Vì sao hai bên lệch nhiều đến vậy?</li><li>Lấy tổng. Chia các giá trị thế nào để A và B có xác suất bằng nhau?</li><li>Giữ quy tắc của An (hiệu 0, 1, 2 và 3, 4, 5). Chỉ đổi số trên xúc xắc vàng, em làm cho hai tổ công bằng được không?</li></ol></div></section>
-<section><div class="ph"><div><div class="san" id="sTu"></div><table class="bg6" id="bangT"></table></div>
-<div><table class="ss" id="ssT"></table><label class="tich"><input type="checkbox" id="hien" checked>Hiện xác suất (vạch đen, nét đứt)</label><h3>Tần suất từng giá trị</h3><svg class="cot" id="cotT" role="img" aria-label="Biểu đồ tần suất từng giá trị"></svg><h3>Tần suất của A theo số lần gieo</h3><svg class="cot" id="duong" role="img" aria-label="Đồ thị tần suất của biến cố A theo số lần gieo"></svg></div></div></section>
+<div class="vo" id="tu" hidden>
+<div class="chon man" id="man"><button type="button">1. Đặt quy tắc</button><button type="button">2. Gieo kiểm tra</button></div>
+<div class="cc" id="cc" data-m="0">
+<section><h2>1. Đặt quy tắc</h2><div class="chon" id="dl"><button type="button" value="hieu">Hiệu</button><button type="button" value="tong">Tổng</button><button type="button" value="tich">Tích</button></div>
+<p class="nho" id="hd"></p><div class="so10" id="so10" hidden></div>
+<table class="bg6" id="bangT"></table><div class="can" id="canT"></div>
+<div class="duoi"><button class="chu" id="ve" type="button">Đặt lại</button><button class="chu" id="tt" type="button">Cho em một thử thách</button></div></section>
+<section><h2>2. Gieo kiểm tra</h2><div class="san" id="sTu"></div><div class="hang" id="nT"><button class="nut" type="button" value="1">Gieo 1 lần</button><button class="nut nhe" type="button" value="100">100 lần</button><button class="nut nhe" type="button" value="1000">1000 lần</button></div>
+<table class="ss" id="ssT"></table><svg class="cot" id="cotT" role="img" aria-label="Biểu đồ tần suất từng giá trị, vạch đen là xác suất"></svg><p class="nho">Cột màu là tần suất, vạch đen là xác suất.</p></section>
 </div></div>
 </main>
 <script>
 (function(){
 const $=s=>document.querySelector(s),$$=s=>Array.prototype.slice.call(document.querySelectorAll(s)),CHUAN=[1,2,3,4,5,6];
 const pt=x=>(x*100).toFixed(1).replace('.',',')+'%',ngau=()=>Math.floor(Math.random()*6);
-const LAY={hieu:(a,b)=>Math.abs(a-b),tong:(a,b)=>a+b,tich:(a,b)=>a*b,lon:(a,b)=>Math.max(a,b)},KH={tong:'+',tich:'×'};
+const LAY={hieu:(a,b)=>Math.abs(a-b),tong:(a,b)=>a+b,tich:(a,b)=>a*b},KH={tong:'+',tich:'×'};
 const ucln=(a,b)=>b?ucln(b,a%b):a,ps=(a,b)=>'<span class="ps"><span>'+a+'</span><span>'+b+'</span></span>';
 /* ---------- Xúc xắc ---------- */
 const CH={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]};
@@ -141,7 +143,7 @@ function San(h){h=$(h);h.innerHTML='<div class="nghieng"><div class="cub"></div>
   return{mat(D){[0,1].forEach(k=>{cu[k].innerHTML=D[k].map((x,i)=>mat(x,k,chuan(D[k])).replace('<svg','<svg style="transform:'+DAT[i]+' translateZ(27.5px)"')).join('')})},
     hien(i,j,chu,ngay){if(!ngay)v++;[i,j].forEach((f,k)=>{cu[k].style.transform='rotateX('+(XEM[f][0]+v*720)+'deg) rotateY('+(XEM[f][1]+v*360*(k?-1:1))+'deg)'});clearTimeout(hen);if(ngay)p.innerHTML=chu;else{p.innerHTML='';hen=setTimeout(()=>{p.innerHTML=chu},850)}},
     xoa(){clearTimeout(hen);p.innerHTML=''}}}
-function pheptinh(q,a,b){const v=LAY[q](a,b);return q==='lon'?'Số lớn: '+v:q==='hieu'?Math.max(a,b)+' − '+Math.min(a,b)+' = '+v:a+' '+KH[q]+' '+b+' = '+v}
+function pheptinh(q,a,b){const v=LAY[q](a,b);return q==='hieu'?Math.max(a,b)+' − '+Math.min(a,b)+' = '+v:a+' '+KH[q]+' '+b+' = '+v}
 /* ---------- Biểu đồ cột: n = 0 thì để trống; lt là xác suất (vạch đậm) ---------- */
 function cot(el,V,F,nhom,nhan,lt,H){const W=el.clientWidth||320,d=18,tr=18,w=(W-4)/V.length,M=Math.max.apply(null,F.concat(lt||[],[.0001]))*1.02;let t='';el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';
   V.forEach((v,i)=>{const x=2+i*w,r=Math.min(w*.72,54),cx=x+w/2,h=F[i]/M*(H-d-tr),m=nhom(v)?'#0e7c6e':'#dd7a12';t+='<rect x="'+(cx-r/2)+'" y="'+(H-d-h)+'" width="'+r+'" height="'+h+'" rx="2" fill="'+m+'"/>';
@@ -151,12 +153,12 @@ function cot(el,V,F,nhom,nhan,lt,H){const W=el.clientWidth||320,d=18,tr=18,w=(W-
   el.innerHTML=t+'<path d="M0 '+(H-d)+'H'+W+'" stroke="#41557d" stroke-width="1.5"/>'}
 
 /* ================= PHẦN 1: KHÁM PHÁ ================= */
-const TEN=['Tình huống','Gieo thử','Tìm lí do','Kết luận','Sửa quy tắc'],SO_O=[6,10,8,6,4,2];
+const TEN=['Tình huống','Gieo thử','Tìm lí do','Kết luận','Sửa lại'],SO_O=[6,10,8,6,4,2];
 const K={b:0,toi:0,doan:-1,ts:[0,0,0,0,0,0],n:0,xong:[0,0,0,0,0]};
 const sVd=San('#sVd'),sG=San('#sGieo');[sVd,sG].forEach(s=>s.mat([CHUAN,CHUAN]));
 sVd.hien(4,1,'5 − 2 = 3<small class="cb">Tổ 2 trực</small>',1);sG.hien(0,5,'',1);
 $('#buoc').innerHTML=TEN.map((t,i)=>'<li><button type="button" value="'+i+'">'+(i+1)+'. '+t+'</button></li>').join('');
-function den(b,cuon){K.b=b;K.toi=Math.max(K.toi,b);$$('#kham section').forEach((s,i)=>s.hidden=i!==b);if(b===1)ve2();if(b===3)ve4();nutBuoc();if(cuon){$$('#kham section')[b].querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0)}}
+function den(b,cuon){K.b=b;document.body.className=b?'goc':'';K.toi=Math.max(K.toi,b);$$('#kham section').forEach((s,i)=>s.hidden=i!==b);if(b===1)ve2();if(b===3)ve4();nutBuoc();if(cuon){$$('#kham section')[b].querySelector('h2').focus({preventScroll:true});window.scrollTo(0,0)}}
 function nutBuoc(){$$('#buoc button').forEach((x,i)=>{x.disabled=i>K.toi;x.className=i===K.b?'dang':i<K.toi||K.xong[i]?'qua':'';if(i===K.b)x.setAttribute('aria-current','step');else x.removeAttribute('aria-current')});$('#lui').style.visibility=K.b?'visible':'hidden';$('#tiep').hidden=K.b===4;$('#tiep').disabled=!K.xong[K.b]}
 $$('#buoc button').forEach(x=>x.onclick=()=>den(+x.value,1));$('#lui').onclick=()=>den(K.b-1,1);$('#tiep').onclick=()=>den(K.b+1,1);
 /* bước 1 */
@@ -188,7 +190,7 @@ $('#kt3').onclick=()=>{const a=$('#d1').value.trim(),b=$('#d2').value.trim();if(
 $$('#dem input').forEach(x=>x.onkeydown=e=>{if(e.key==='Enter')$('#kt3').click()});
 /* bước 4 */
 const LOI=['Ta coi hai xúc xắc là cân đối, nên 36 ô có khả năng như nhau. Lí do nằm ở chỗ khác.','Đúng. Hiệu 1 có 10 ô mà hiệu 5 chỉ có 2 ô.','Gieo nhiều chỉ làm sự chênh lệch hiện ra rõ hơn. Lí do nằm ở chỗ khác.'];
-$$('#sai button').forEach((x,i,l)=>x.onclick=()=>{l.forEach(y=>y.className='');x.className=i===1?'d':'s';bao('#bao4',LOI[i],i===1?'d':'s');if(i===1){K.xong[3]=1;$('#ket4').hidden=false;l.forEach(y=>y.disabled=true);nutBuoc()}});
+$$('#sai button').forEach((x,i,l)=>x.onclick=()=>{l.forEach(y=>y.className='');x.className=i===1?'d':'s';bao('#bao4',LOI[i],i===1?'d':'s');if(i===1){K.xong[3]=1;$('#ket4').hidden=false;$('#sai').className='lua roi';l.forEach(y=>y.disabled=true);nutBuoc()}});
 function ve4(){const a=nA()/K.n;$('#ss').innerHTML='<tr><th></th><th class="ca">Tổ 1 trực</th><th class="cb">Tổ 2 trực</th></tr><tr><td>Em gieo '+K.n+' lần</td><td>'+pt(a)+'</td><td>'+pt(1-a)+'</td></tr><tr><td>Xác suất</td><td>66,7%</td><td>33,3%</td></tr>';
   $('#nx4').textContent=['Lúc đầu em đoán hai tổ trực gần bằng nhau, giống như An. Đếm số ô cho thấy không phải vậy.','Dự đoán lúc đầu của em đúng: tổ 1 trực nhiều hơn hẳn.','Lúc đầu em đoán tổ 2 trực nhiều hơn. Đếm số ô cho thấy không phải vậy.'][K.doan]}
 /* bước 5 */
@@ -202,44 +204,38 @@ function ve5(){const a=chiaK.reduce((s,x,i)=>s+(x?SO_O[i]:0),0);$$('#the button'
 $('#the').innerHTML=SO_O.map((s,i)=>'<button type="button">'+i+'<small>'+s+' ô</small></button>').join('');
 $$('#the button').forEach((x,i)=>x.onclick=()=>{chiaK[i]=1-chiaK[i];dong=true;ve5()});ve5();
 
-/* ================= PHẦN 2: TỰ THỬ NGHIỆM ================= */
-const NG={hieu:2,tong:6,tich:9,lon:4};
-const T={q:'hieu',D:[CHUAN.slice(),CHUAN.slice()],doi:{},moi:null,ts:{},n:0,dg:[]};
-const sT=San('#sTu');
+/* ================= PHẦN 2: TỰ THỬ ================= */
+const NG={hieu:2,tong:6,tich:9},DIEM=()=>[CHUAN.slice(),CHUAN.slice()];
+const T={q:'hieu',D:DIEM(),doi:{},moi:null,ts:{},n:0,sua:null},sT=San('#sTu');
 const laA=v=>v in T.doi?T.doi[v]:v<=NG[T.q];
 function dem(){const o={};T.D[0].forEach(a=>T.D[1].forEach(b=>{const v=LAY[T.q](a,b);o[v]=(o[v]||0)+1}));return o}
-function xoaKq(){T.ts={};T.n=0;T.dg=[];T.moi=null;sT.xoa()}
-$('#mat').innerHTML=[0,1].map(k=>mat('',k).replace(/aria-label="[^"]*"/,'aria-label="Xúc xắc '+(k?'vàng':'trắng')+'"')+CHUAN.map((v,i)=>'<input class="o'+(k?' vg':'')+'" type="text" inputmode="numeric" maxlength="1" autocomplete="off" data-k="'+k+'" data-i="'+i+'" value="'+v+'" aria-label="Xúc xắc '+(k?'vàng':'trắng')+', mặt '+(i+1)+'">').join('')).join('');
-$$('#mat input').forEach(x=>{x.onfocus=()=>x.select();x.oninput=()=>{if(!/^[0-9]$/.test(x.value))return;const v=+x.value;if(T.D[x.dataset.k][x.dataset.i]===v)return;T.D[x.dataset.k][x.dataset.i]=v;doiMat()};x.onblur=()=>{x.value=T.D[x.dataset.k][x.dataset.i]}});
+function xoaKq(){T.ts={};T.n=0;T.moi=null;sT.xoa()}
 function doiMat(){xoaKq();sT.mat(T.D);sT.hien(0,0,'',1);veT()}
-$$('#dl button').forEach(x=>x.onclick=()=>{T.q=x.value;T.doi={};xoaKq();veT()});
-$('#chia').onclick=e=>{const x=e.target.closest('button');if(!x)return;const v=+x.value;T.doi[v]=!laA(v);T.dg=[];veT()};
-$('#cl').onclick=()=>{Object.keys(dem()).forEach(v=>T.doi[v]=v%2===0);T.dg=[];veT()};
-$('#ve').onclick=()=>{T.q='hieu';T.doi={};T.D=[CHUAN.slice(),CHUAN.slice()];$$('#mat input').forEach(x=>x.value=+x.dataset.i+1);doiMat()};
-$('#xoa').onclick=()=>{xoaKq();veT()};$('#hien').onchange=veT;
-$('#sl').onkeydown=e=>{if(e.key==='Enter')$('#gt').click()};
-$('#gt').onclick=()=>{const t=$('#sl').value.trim(),n=+t;if(!/^\d+$/.test(t)||n<1||n>10000){$('#baoT').textContent='Số lần gieo là số nguyên từ 1 đến 10000.';return}$('#baoT').textContent='';
-  /* chia lại A, B giữa chừng thì đồ thị đường bắt đầu từ tần suất hiện có */
-  let i,j,a=Object.keys(T.ts).reduce((s,v)=>s+(laA(+v)?T.ts[v]:0),0);const b=Math.max(1,Math.floor(n/300));
-  for(let k=1;k<=n;k++){i=ngau();j=ngau();const v=LAY[T.q](T.D[0][i],T.D[1][j]);T.ts[v]=(T.ts[v]||0)+1;T.n++;if(laA(v))a++;if(k%b===0||k===n||T.n<50)T.dg.push([T.n,a/T.n])}
-  const v=LAY[T.q](T.D[0][i],T.D[1][j]);T.moi=[i,j];sT.hien(i,j,pheptinh(T.q,T.D[0][i],T.D[1][j])+'<small class="'+(laA(v)?'ca">A':'cb">B')+' xảy ra</small>');$('#gt').disabled=true;setTimeout(()=>{$('#gt').disabled=false;veT()},870)};
-function veT(){const O=dem(),V=Object.keys(O).map(Number).sort((a,b)=>a-b),ht=$('#hien').checked,kA=V.reduce((s,v)=>s+(laA(v)?O[v]:0),0),tA=V.reduce((s,v)=>s+(laA(v)?T.ts[v]||0:0),0),n=T.n;
+$$('#dl button').forEach(x=>x.onclick=()=>{T.q=x.value;T.doi={};T.sua=null;xoaKq();veT()});
+/* chạm ô: đổi bên cho mọi ô cùng giá trị; chạm xúc xắc: chọn số mới cho mặt đó */
+$('#bangT').onclick=e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.k){const k=x.dataset.k+x.dataset.i;T.sua=T.sua===k?null:k}else{const v=+x.textContent;T.doi[v]=!laA(v);T.sua=null}veT()};
+$('#so10').innerHTML=[0,1,2,3,4,5,6,7,8,9].map(v=>'<button type="button">'+v+'</button>').join('');
+$$('#so10 button').forEach((x,v)=>x.onclick=()=>{T.D[+T.sua[0]][+T.sua[1]]=v;T.sua=null;doiMat()});
+$('#ve').onclick=()=>{T.q='hieu';T.doi={};T.sua=null;T.D=DIEM();doiMat()};
+const THU=['Chọn Tích, cho số chẵn về A, số lẻ về B. Vì sao hai bên lệch nhiều đến vậy?','Chọn Tổng. Chia thế nào để A và B có xác suất bằng nhau?','Chọn Hiệu, giữ quy tắc của An (0, 1, 2 và 3, 4, 5). Chỉ đổi số trên xúc xắc vàng, em làm cho hai bên bằng nhau được không?'];let thu=-1;
+$('#tt').onclick=()=>{thu=(thu+1)%THU.length;T.sua=null;$('#tt').textContent='Thử thách khác';veT()};
+$$('#nT button').forEach(x=>x.onclick=()=>{let i,j,v;for(let k=0;k<+x.value;k++){i=ngau();j=ngau();v=LAY[T.q](T.D[0][i],T.D[1][j]);T.ts[v]=(T.ts[v]||0)+1;T.n++}
+  T.moi=[i,j];sT.hien(i,j,pheptinh(T.q,T.D[0][i],T.D[1][j])+'<small class="'+(laA(v)?'ca">A':'cb">B')+' xảy ra</small>');const B=$$('#nT button');B.forEach(y=>y.disabled=true);setTimeout(()=>{B.forEach(y=>y.disabled=false);veT()},870)});
+function man(m){$('#cc').dataset.m=m;$$('#man button').forEach((x,i)=>x.setAttribute('aria-pressed',i===m));veT()}
+$$('#man button').forEach((x,i)=>x.onclick=()=>man(i));
+function veT(){const O=dem(),V=Object.keys(O).map(Number).sort((a,b)=>a-b),kA=V.reduce((s,v)=>s+(laA(v)?O[v]:0),0),tA=V.reduce((s,v)=>s+(laA(v)?T.ts[v]||0:0),0),n=T.n;
   $$('#dl button').forEach(x=>x.setAttribute('aria-pressed',x.value===T.q));
-  $('#chia').innerHTML=V.map(v=>'<button type="button" value="'+v+'" class="'+(laA(v)?'oa':'ob')+'" aria-label="Giá trị '+v+' thuộc '+(laA(v)?'A':'B')+'">'+v+'</button>').join('');
-  $('#bangT').innerHTML='<tr><th></th>'+T.D[1].map(v=>'<th>'+mat(v,1,chuan(T.D[1]))+'</th>').join('')+'</tr>'+T.D[0].map((a,i)=>'<tr><th>'+mat(a,0,chuan(T.D[0]))+'</th>'+T.D[1].map((b,j)=>{const v=LAY[T.q](a,b);return'<td><span class="'+(laA(v)?'oa':'ob')+(T.moi&&T.moi[0]===i&&T.moi[1]===j?' moi':'')+'">'+v+'</span></td>'}).join('')+'</tr>').join('');
-  const P=k=>{const g=ucln(k,36);return ps(k,36)+(g>1&&k&&k<36?' = '+ps(k/g,36/g):k===36?' = 1':k?'':' = 0')};
-  $('#ssT').innerHTML='<tr><th></th><th class="ca">A</th><th class="cb">B</th></tr><tr><td>Gieo '+n+' lần</td><td>'+(n?tA:'–')+'</td><td>'+(n?n-tA:'–')+'</td></tr><tr><td>Tần suất</td><td>'+(n?pt(tA/n):'–')+'</td><td>'+(n?pt(1-tA/n):'–')+'</td></tr>'+(ht?'<tr><td>Xác suất</td><td>'+P(kA)+'</td><td>'+P(36-kA)+'</td></tr><tr><td></td><td>'+pt(kA/36)+'</td><td>'+pt(1-kA/36)+'</td></tr>':'');
-  cot($('#cotT'),V,V.map(v=>n?(T.ts[v]||0)/n:0),laA,i=>n?Math.round((T.ts[V[i]]||0)/n*100)+'%':'',ht?V.map(v=>O[v]/36):null,130);duong(kA/36,ht)}
-function duong(p,ht){const el=$('#duong'),W=el.clientWidth||320,H=104,L=40,M=Math.max(20,T.n),X=n=>L+n/M*(W-L-4),Y=f=>7+(1-f)*(H-27);el.setAttribute('viewBox','0 0 '+W+' '+H);el.style.height=H+'px';
-  let t=[0,.5,1].map(f=>'<path d="M'+L+' '+Y(f)+'H'+(W-4)+'" stroke="#c9d8ef"/><text x="'+(L-5)+'" y="'+(Y(f)+4)+'" text-anchor="end" font-size="11.5" fill="#4c6083">'+f*100+'%</text>').join('')+'<text x="'+L+'" y="'+(H-3)+'" font-size="11.5" fill="#4c6083">0</text><text x="'+(W-4)+'" y="'+(H-3)+'" text-anchor="end" font-size="11.5" fill="#4c6083">'+M+' lần</text>';
-  if(ht)t+='<path d="M'+L+' '+Y(p)+'H'+(W-4)+'" stroke="#10254a" stroke-width="2" stroke-dasharray="6 4"/>';
-  if(T.dg.length)t+='<path d="M'+T.dg.map(d=>X(d[0]).toFixed(1)+' '+Y(d[1]).toFixed(1)).join('L')+'" fill="none" stroke="#0e7c6e" stroke-width="2.2" stroke-linejoin="round"/>';el.innerHTML=t}
+  const dau=(k,v,i)=>'<th><button type="button" data-k="'+k+'" data-i="'+i+'" class="'+(T.sua===''+k+i?'mo':'')+'" aria-label="Đổi số trên xúc xắc '+(k?'vàng':'trắng')+', mặt '+(i+1)+'">'+mat(v,k,chuan(T.D[k]))+'</button></th>';
+  $('#hd').innerHTML=T.sua?'Chọn số mới cho mặt <b>'+T.D[+T.sua[0]][+T.sua[1]]+'</b> của xúc xắc '+(T.sua[0]==='1'?'vàng':'trắng')+':':thu<0?'Chạm một số trong bảng để đổi bên. Chạm xúc xắc để đổi số trên mặt.':THU[thu];$('#hd').className=T.sua?'nho ngan':thu<0?'nho':'nho thu';$('#so10').hidden=!T.sua;
+  $('#bangT').innerHTML='<tr><th></th>'+T.D[1].map((v,i)=>dau(1,v,i)).join('')+'</tr>'+T.D[0].map((a,i)=>'<tr>'+dau(0,a,i)+T.D[1].map((b,j)=>{const v=LAY[T.q](a,b);return'<td><button type="button" class="'+(laA(v)?'oa':'ob')+(T.moi&&T.moi[0]===i&&T.moi[1]===j?' moi':'')+'">'+v+'</button></td>'}).join('')+'</tr>').join('');
+  $('#canT').innerHTML='<div class="oa" style="width:'+kA/.36+'%">'+(kA>6?'A: '+kA+' ô':'')+'</div><div class="ob" style="width:'+(36-kA)/.36+'%">'+(kA<30?'B: '+(36-kA)+' ô':'')+'</div><i></i>';
+  const P=k=>{const g=ucln(k,36);return(k&&k<36?ps(k/g,36/g)+(k%9?' ≈ ':' = '):'')+pt(k/36)};
+  $('#ssT').innerHTML='<tr><th>Đã gieo '+n+' lần</th><th class="ca">A</th><th class="cb">B</th></tr><tr><td>Tần suất</td><td>'+(n?pt(tA/n):'–')+'</td><td>'+(n?pt(1-tA/n):'–')+'</td></tr><tr><td>Xác suất</td><td>'+P(kA)+'</td><td>'+P(36-kA)+'</td></tr>';
+  cot($('#cotT'),V,V.map(v=>n?(T.ts[v]||0)/n:0),laA,i=>n?Math.round((T.ts[V[i]]||0)/n*100)+'%':'',V.map(v=>O[v]/36),innerWidth<800?130:170)}
 /* ---------- Chuyển giữa hai phần ---------- */
-function che(tu,cuon){$('#kham').hidden=tu;$('#tu').hidden=!tu;$('#c1').setAttribute('aria-pressed',!tu);$('#c2').setAttribute('aria-pressed',tu);if(tu)veT();else den(K.b);if(cuon)window.scrollTo(0,0);try{history.replaceState(null,'',tu?'#tu-thu':location.pathname+location.search)}catch(e){}}
+function che(tu,cuon){$('#kham').hidden=tu;$('#tu').hidden=!tu;$('#c1').setAttribute('aria-pressed',!tu);$('#c2').setAttribute('aria-pressed',tu);document.body.className=tu?'goc':'';if(tu)man(+$('#cc').dataset.m);else den(K.b);if(cuon)window.scrollTo(0,0);try{history.replaceState(null,'',tu?'#tu-thu':location.pathname+location.search)}catch(e){}}
 $('#c1').onclick=()=>che(false,1);$('#c2').onclick=()=>che(true,1);$('#mo').onclick=()=>che(true,1);
-/* điện thoại: thử thách nằm cuối, để kết quả ở ngay dưới nút Gieo */
-const xepTt=()=>{const c=$$('.cc>section')[innerWidth<=800?1:0],t=$('.ttc');if(t.parentNode!==c)c.appendChild(t)};xepTt();
-addEventListener('resize',()=>{xepTt();if(!$('#tu').hidden)veT();else if(K.b===1)ve2()});
+addEventListener('resize',()=>{if(!$('#tu').hidden)veT();else if(K.b===1)ve2()});
 sT.mat(T.D);sT.hien(0,0,'',1);che(location.hash==='#tu-thu');
 })();
 </script>
